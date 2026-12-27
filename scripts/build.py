@@ -244,6 +244,7 @@ def page(
   <title>{escape(title)}</title>
   <meta name="description" content="{escape(description)}">
   <link rel="canonical" href="{escape(canonical)}">
+  <link rel="icon" href="{prefix}/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="designpatterns.fyi">
   <meta property="og:title" content="{escape(title)}">
