@@ -262,6 +262,7 @@ def page(
     extra_head: str = "",
     json_ld: dict | list | None = None,
     og_type: str = "website",
+    robots: str = "",
 ) -> str:
     depth = 0 if path in {"/", "/404.html"} else len([part for part in path.split("/") if part])
     prefix = "." if depth == 0 else "/".join([".."] * depth)
@@ -280,6 +281,7 @@ def page(
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{escape(title)}</title>
   <meta name="description" content="{escape(description)}">
+  {f'<meta name="robots" content="{escape(robots)}">' if robots else ""}
   <link rel="canonical" href="{escape(canonical)}">
   <link rel="icon" href="{prefix}/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="{escape(og_type)}">
@@ -1359,6 +1361,7 @@ def build() -> None:
           <a class="button secondary" href="./sitemap/">See the sitemap</a>
         </p>
       """,
+            robots="noindex, follow",
         ),
     )
 
