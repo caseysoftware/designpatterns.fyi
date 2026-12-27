@@ -1254,11 +1254,6 @@ def build() -> None:
         <p class="kicker">Site</p>
         <h1>Sitemap</h1>
         <p class="lede">The map of the site. Each pattern page carries a definition, problem, symptoms, warnings, diagram, and source.</p>
-        <h2>Later work</h2>
-        <ul>
-          <li>Search by symptom and problem, not only by name</li>
-          <li>A dedicated criticism index for when a pattern is the wrong tool</li>
-        </ul>
         {''.join(
             f'''<section>
               <h2>{escape(title)}</h2>
