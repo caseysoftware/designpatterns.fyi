@@ -688,10 +688,8 @@ def build() -> None:
           <p class="lede">{escape(category['summary'])}</p>
           <section class="answer">
             <h2>Short answer</h2>
-            <p>{escape(category['summary'])}</p>
-            <p>This family currently holds {len(members)} patterns. A pattern may also belong to other families.</p>
+            <p>The {escape(category['name'])} family currently holds {len(members)} patterns. A pattern in this family may also belong to other families.</p>
           </section>
-          <p>{len(members)} patterns in this family.</p>
           {extra}
           <div class="grid two">
             {cards}
