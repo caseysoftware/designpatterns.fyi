@@ -21,6 +21,7 @@ AFFILIATE_PATH = ROOT / "data" / "affiliate-books.json"
 CITATION_PATH = ROOT / "data" / "citations.json"
 ALIASES_PATH = ROOT / "data" / "aliases.json"
 COMPARISONS_PATH = ROOT / "data" / "comparisons.json"
+EXAMPLES_PATH = ROOT / "data" / "examples.json"
 
 
 def normalize_title(value: str) -> str:
@@ -345,6 +346,10 @@ def build() -> None:
             if pattern["slug"] not in reverse:
                 reverse.append(pattern["slug"])
 
+    examples = json.loads(EXAMPLES_PATH.read_text())
+    unknown_example_slugs = sorted(set(examples) - {p["slug"] for p in patterns})
+    if unknown_example_slugs:
+        raise SystemExit("Unknown example slugs: " + ", ".join(unknown_example_slugs))
     comparisons = json.loads(COMPARISONS_PATH.read_text())
     comparison_by_pattern: dict[str, list[dict]] = {}
     for comparison in comparisons:
@@ -734,6 +739,14 @@ def build() -> None:
                 )
                 + "</ul></section>"
             )
+        example_html = ""
+        example_nav = ""
+        example = examples.get(pattern["slug"])
+        if example:
+            example_html = (
+                f'<section id="example"><h2>Example</h2><p>{escape(example)}</p></section>'
+            )
+            example_nav = '<a href="#example">Example</a>'
         comparison_html = ""
         linked = comparison_by_pattern.get(pattern["slug"], [])
         if linked:
@@ -807,6 +820,7 @@ def build() -> None:
             <a href="#symptoms">Symptoms</a>
             <a href="#warnings">Warnings</a>
             <a href="#diagram">Diagram</a>
+            {example_nav}
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
@@ -838,6 +852,7 @@ def build() -> None:
               <figcaption>{escape(writeup['diagram']['caption'])}</figcaption>
             </figure>
           </section>
+          {example_html}
           <section id="source">
             <h2>Source</h2>
             <p>{citation_anchor(source['title'], citations)}, {escape(source['authors'])}, {escape(str(source['year']))}.{buy_anchor(source['title'], affiliates)}</p>
