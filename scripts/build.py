@@ -429,6 +429,11 @@ def build() -> None:
           <p class="kicker">Library</p>
           <h1>A clearing house of software design patterns</h1>
           <p class="lede">Named solutions, the problems they solve, the symptoms that call for them, and the catalogs that recorded them.</p>
+          <section class="answer">
+            <h2>Short answer</h2>
+            <p>designpatterns.fyi is a clearing house of software design patterns. Each pattern page states the problem, the symptoms that call for the pattern, the warnings against using it, an original diagram, and the earliest or best-known source.</p>
+            <p>The library currently holds {counts['patterns']} patterns in {counts['categories']} categories, drawn from {counts['catalogs']} source catalogs.</p>
+          </section>
           <p class="stats"><strong>{counts['patterns']}</strong> patterns · <strong>{counts['categories']}</strong> categories · <strong>{counts['catalogs']}</strong> source catalogs</p>
           <p class="actions">
             <a class="button" href="./patterns/">Browse the library</a>
@@ -494,6 +499,11 @@ def build() -> None:
         <p class="kicker">About</p>
         <h1>What a design pattern is</h1>
         <p class="lede">A software design pattern is a named, reusable approach to a recurring design problem. It is a description and a template, not a library you import or a block of code you paste.</p>
+        <section class="answer">
+          <h2>Short answer</h2>
+          <p>A software design pattern is a named, reusable approach to a recurring design problem. It describes the forces in a situation, the participants, and the shape of a solution that you still adapt to your code.</p>
+          <p>A pattern is a description and a template. It is not a library you import or a block of code you paste.</p>
+        </section>
         <p>Christopher Alexander used patterns to describe recurring solutions in architecture. Kent Beck and Ward Cunningham brought that idea to software in 1987. The 1994 book <cite><a href="{escape(gof_citation)}">Design Patterns</a></cite>{gof_buy} by Gamma, Helm, Johnson, and Vlissides made the practice widely known.</p>
         <p>A pattern sits between an algorithm and a finished design. An algorithm lists steps. A pattern names the forces in a situation, the participants, and the shape of a solution you still have to fit to your code.</p>
         <h2>How a pattern page reads</h2>
@@ -540,6 +550,11 @@ def build() -> None:
         <p class="kicker">About</p>
         <h1>Why we use design patterns</h1>
         <p class="lede">Patterns earn their keep as a shared language and as a record of trade-offs that keep appearing in real systems.</p>
+        <section class="answer">
+          <h2>Short answer</h2>
+          <p>Teams use design patterns as a shared vocabulary and as a record of trade-offs that keep appearing in real systems. A pattern is useful when it names a recurring problem and the cost of the usual solutions.</p>
+          <p>Avoid applying a pattern by habit. Extra indirection, ceremony, and names can hide a simpler design, and some language features make a pattern unnecessary.</p>
+        </section>
         <ul>
           <li><strong>Vocabulary.</strong> Saying “this is a Strategy” is shorter than describing interchangeable algorithms every time.</li>
           <li><strong>Proven structure.</strong> The pattern records a shape that has already survived contact with real constraints.</li>
