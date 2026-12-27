@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/site.css?v=b01b41442f">
+  <link rel="stylesheet" href="../../css/site.css?v=d92d224110">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Separate Ways", "name": "Separate Ways", "description": "Separate ways means two contexts choose not to integrate. Each keeps its own model, even if that means some duplicated data or parallel processes. The choice is justified when the cost of translation, coordination, and ongoing coupling exceeds the cost of living with independence. It is a strategic decision that should be recorded, because accidental non-integration looks the same until someone tries to join the data later.", "url": "https://designpatterns.fyi/patterns/separate-ways/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Domain-Driven Design: Tackling Complexity in the Heart of Software", "author": "Eric Evans", "datePublished": "2003", "url": "https://www.domainlanguage.com/ddd/"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Separate Ways", "description": "Separate ways means two contexts choose not to integrate. Each keeps its own model, even if that means some duplicated data or parallel processes. The choice is justified when the cost of translation, coordination, and ongoing coupling exceeds the cost of living with independence. It is a strategic decision that should be recorded, because accidental non-integration looks the same until someone tries to join the data later.", "alternateName": ["Separate Ways pattern"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Separate Ways?", "acceptedAnswer": {"@type": "Answer", "text": "Separate ways means two contexts choose not to integrate. Each keeps its own model, even if that means some duplicated data or parallel processes. The choice is justified when the cost of translation, coordination, and ongoing coupling exceeds the cost of living with independence. It is a strategic decision that should be recorded, because accidental non-integration looks the same until someone tries to join the data later."}}, {"@type": "Question", "name": "What problem does Separate Ways solve?", "acceptedAnswer": {"@type": "Answer", "text": "Teams often assume every pair of systems must be connected. The resulting integration then costs more than the duplicated fields or manual reconciliation it was meant to avoid, especially when the models barely overlap. A forced shared identifier or nightly sync can also couple release cycles that had no real dependency. Sometimes the cheaper design is to leave the contexts apart and accept a bounded amount of duplication."}}, {"@type": "Question", "name": "When should I use Separate Ways?", "acceptedAnswer": {"@type": "Answer", "text": "An integration project spends more effort mapping concepts than either side spends using the exchanged data. The two contexts share only a few fields, and those fields can be re-entered or copied without harming the business. A proposed sync would couple two release trains that currently ship independently. Users already work around the missing link with a simple export, and a live interface would add little."}}, {"@type": "Question", "name": "When should I avoid Separate Ways?", "acceptedAnswer": {"@type": "Answer", "text": "Separate ways is a poor choice when duplicated data must stay strictly consistent for money, safety, or legal reasons. Record the decision; otherwise a later team will treat the gap as an oversight and build a brittle join. Duplication still needs an owner, or the two copies will drift in ways users notice. If the business later requires a single view, the cost of remaining separate can rise quickly."}}, {"@type": "Question", "name": "Where was Separate Ways first published?", "acceptedAnswer": {"@type": "Answer", "text": "Domain-Driven Design: Tackling Complexity in the Heart of Software, Eric Evans, 2003."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Separate Ways", "item": "https://designpatterns.fyi/patterns/separate-ways/"}]}]}</script>
   
 </head>
@@ -46,12 +46,9 @@
         <a href="../../patterns/">Library</a>
         <a href="../../compare/">Compare</a>
         <a href="../../categories/">Categories</a>
-        <a href="../../categories/cloud/">Cloud</a>
-        <a href="../../catalogs/">Catalogs</a>
         <a href="../../about/">About</a>
         <a href="../../why/">Why</a>
         <a href="../../glossary/">Glossary</a>
-        <a href="../../sitemap/">Sitemap</a>
       </nav>
     </div>
   </header>
@@ -152,6 +149,17 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">
+      <nav aria-label="Footer">
+        <a href="../../patterns/">Library</a>
+        <a href="../../compare/">Compare</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../why/">Why</a>
+        <a href="../../glossary/">Glossary</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
       <p>A clearing house of software design patterns.</p>
       <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
     </div>

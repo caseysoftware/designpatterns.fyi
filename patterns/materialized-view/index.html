@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/site.css?v=b01b41442f">
+  <link rel="stylesheet" href="../../css/site.css?v=d92d224110">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Materialized View", "name": "Materialized View", "description": "A materialized view stores a precomputed result shaped for a known query. Instead of joining and aggregating on every read, the application reads the view. The view is rebuilt or updated when source data changes. It trades storage and update work for cheaper, more predictable reads.", "url": "https://designpatterns.fyi/patterns/materialized-view/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Cloud Design Patterns", "author": "Alex Homer, John Sharp, Larry Brader, Masashi Narumoto, and Trent Swanson", "datePublished": "2014", "url": "https://learn.microsoft.com/en-us/previous-versions/msp-n-p/dn568099(v=pandp.10)"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Materialized View", "description": "A materialized view stores a precomputed result shaped for a known query. Instead of joining and aggregating on every read, the application reads the view. The view is rebuilt or updated when source data changes. It trades storage and update work for cheaper, more predictable reads.", "alternateName": ["CQRS read model"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Materialized View?", "acceptedAnswer": {"@type": "Answer", "text": "A materialized view stores a precomputed result shaped for a known query. Instead of joining and aggregating on every read, the application reads the view. The view is rebuilt or updated when source data changes. It trades storage and update work for cheaper, more predictable reads."}}, {"@type": "Question", "name": "What problem does Materialized View solve?", "acceptedAnswer": {"@type": "Answer", "text": "Source data is often stored in a form that is convenient to write and awkward to query. Screens and APIs then recompute the same joins, filters, and totals on every request. Those reads get slower as data grows and can contend with writers. Caching raw rows does not help if the expensive part is the transformation, not the fetch."}}, {"@type": "Question", "name": "When should I use Materialized View?", "acceptedAnswer": {"@type": "Answer", "text": "The same expensive join or aggregation runs on every page load. Read latency grows even though the underlying writes are simple. The store is keyed for writes and cannot answer the required query efficiently. Reporting queries interfere with transactional traffic on the same tables."}}, {"@type": "Question", "name": "When should I avoid Materialized View?", "acceptedAnswer": {"@type": "Answer", "text": "Views go stale unless the update path is designed; readers must tolerate or detect lag. Each view is another dataset to rebuild after a bug or schema change. Materializing every possible query wastes storage and write capacity. If the source query is already cheap, a view adds complexity without benefit."}}, {"@type": "Question", "name": "Where was Materialized View first published?", "acceptedAnswer": {"@type": "Answer", "text": "Cloud Design Patterns, Alex Homer, John Sharp, Larry Brader, Masashi Narumoto, and Trent Swanson, 2014."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Materialized View", "item": "https://designpatterns.fyi/patterns/materialized-view/"}]}]}</script>
   
 </head>
@@ -46,12 +46,9 @@
         <a href="../../patterns/">Library</a>
         <a href="../../compare/">Compare</a>
         <a href="../../categories/">Categories</a>
-        <a href="../../categories/cloud/">Cloud</a>
-        <a href="../../catalogs/">Catalogs</a>
         <a href="../../about/">About</a>
         <a href="../../why/">Why</a>
         <a href="../../glossary/">Glossary</a>
-        <a href="../../sitemap/">Sitemap</a>
       </nav>
     </div>
   </header>
@@ -151,6 +148,17 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">
+      <nav aria-label="Footer">
+        <a href="../../patterns/">Library</a>
+        <a href="../../compare/">Compare</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../why/">Why</a>
+        <a href="../../glossary/">Glossary</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
       <p>A clearing house of software design patterns.</p>
       <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
     </div>

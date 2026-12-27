@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/site.css?v=b01b41442f">
+  <link rel="stylesheet" href="../../css/site.css?v=d92d224110">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Eager Acquisition", "name": "Eager Acquisition", "description": "Eager Acquisition obtains resources up front, typically at startup or at the beginning of a well-defined phase, so later access is predictable. The process fails fast if a required resource cannot be obtained, and request paths do not pay acquisition latency. Pools, caches, and preloaded configuration are common forms. The pattern fits resources that every run will need and whose setup cost should not land on a user request.", "url": "https://designpatterns.fyi/patterns/eager-acquisition/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Pattern-Oriented Software Architecture Volume 3: Patterns for Resource Management", "author": "Kircher, Jain", "datePublished": "2004", "url": "https://en.wikipedia.org/wiki/Pattern-Oriented_Software_Architecture"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Eager Acquisition", "description": "Eager Acquisition obtains resources up front, typically at startup or at the beginning of a well-defined phase, so later access is predictable. The process fails fast if a required resource cannot be obtained, and request paths do not pay acquisition latency. Pools, caches, and preloaded configuration are common forms. The pattern fits resources that every run will need and whose setup cost should not land on a user request.", "alternateName": ["Eager resource acquisition"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Eager Acquisition?", "acceptedAnswer": {"@type": "Answer", "text": "Eager Acquisition obtains resources up front, typically at startup or at the beginning of a well-defined phase, so later access is predictable. The process fails fast if a required resource cannot be obtained, and request paths do not pay acquisition latency. Pools, caches, and preloaded configuration are common forms. The pattern fits resources that every run will need and whose setup cost should not land on a user request."}}, {"@type": "Question", "name": "What problem does Eager Acquisition solve?", "acceptedAnswer": {"@type": "Answer", "text": "If a required connection or file is opened only when the first request arrives, that request absorbs setup latency and may fail after the process has already advertised itself as ready. Partial startup also leaves the system in a half-configured state that is hard to monitor. Lazy acquisition is the wrong default when every request path needs the resource and operators need a clear ready-or-not signal."}}, {"@type": "Question", "name": "When should I use Eager Acquisition?", "acceptedAnswer": {"@type": "Answer", "text": "Every request path needs the same resource. Operators require the process to fail at startup if a dependency is missing. First-request latency spikes are unacceptable. Resource setup is expensive and should happen before traffic is accepted."}}, {"@type": "Question", "name": "When should I avoid Eager Acquisition?", "acceptedAnswer": {"@type": "Answer", "text": "Eager setup lengthens startup and can acquire resources the current run never uses. A process that grabs scarce resources at boot can starve other processes during idle periods. If an eagerly acquired resource later dies, the system still needs a reacquisition policy. Eager acquisition of optional features wastes capacity and hides which features are actually used."}}, {"@type": "Question", "name": "Where was Eager Acquisition first published?", "acceptedAnswer": {"@type": "Answer", "text": "Pattern-Oriented Software Architecture Volume 3: Patterns for Resource Management, Kircher, Jain, 2004."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Eager Acquisition", "item": "https://designpatterns.fyi/patterns/eager-acquisition/"}]}]}</script>
   
 </head>
@@ -46,12 +46,9 @@
         <a href="../../patterns/">Library</a>
         <a href="../../compare/">Compare</a>
         <a href="../../categories/">Categories</a>
-        <a href="../../categories/cloud/">Cloud</a>
-        <a href="../../catalogs/">Catalogs</a>
         <a href="../../about/">About</a>
         <a href="../../why/">Why</a>
         <a href="../../glossary/">Glossary</a>
-        <a href="../../sitemap/">Sitemap</a>
       </nav>
     </div>
   </header>
@@ -148,6 +145,17 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">
+      <nav aria-label="Footer">
+        <a href="../../patterns/">Library</a>
+        <a href="../../compare/">Compare</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../why/">Why</a>
+        <a href="../../glossary/">Glossary</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
       <p>A clearing house of software design patterns.</p>
       <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
     </div>

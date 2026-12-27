@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/site.css?v=b01b41442f">
+  <link rel="stylesheet" href="../../css/site.css?v=d92d224110">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Intention-Revealing Interfaces", "name": "Intention-Revealing Interfaces", "description": "Intention-revealing interfaces name types and operations so that a reader can tell what they do in the domain language without reading the implementation. A method called reserve or closeAccount communicates purpose. The names should match the ubiquitous language used with domain experts. This is a design discipline for the public surface of the model, applied when the operation is named rather than after the code is finished.", "url": "https://designpatterns.fyi/patterns/intention-revealing-interfaces/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Domain-Driven Design: Tackling Complexity in the Heart of Software", "author": "Eric Evans", "datePublished": "2003", "url": "https://www.domainlanguage.com/ddd/"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Intention-Revealing Interfaces", "description": "Intention-revealing interfaces name types and operations so that a reader can tell what they do in the domain language without reading the implementation. A method called reserve or closeAccount communicates purpose. The names should match the ubiquitous language used with domain experts. This is a design discipline for the public surface of the model, applied when the operation is named rather than after the code is finished.", "alternateName": ["Intention Revealing Interfaces"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Intention-Revealing Interfaces?", "acceptedAnswer": {"@type": "Answer", "text": "Intention-revealing interfaces name types and operations so that a reader can tell what they do in the domain language without reading the implementation. A method called reserve or closeAccount communicates purpose. The names should match the ubiquitous language used with domain experts. This is a design discipline for the public surface of the model, applied when the operation is named rather than after the code is finished."}}, {"@type": "Question", "name": "What problem does Intention-Revealing Interfaces solve?", "acceptedAnswer": {"@type": "Answer", "text": "Models often expose setters, flags, and generic update methods that hide the business action the caller actually wants. Readers then reconstruct intent from sequences of mutations, and two callers can perform the same business change in incompatible ways. Domain experts cannot review an interface that does not use their words. The naive approach of documenting the hidden meaning in comments fails as soon as the comments drift from the code."}}, {"@type": "Question", "name": "When should I use Intention-Revealing Interfaces?", "acceptedAnswer": {"@type": "Answer", "text": "Callers set several flags in a particular order to achieve a business result that has no named operation. Method names describe mechanics, such as updateStatus or processData, rather than the domain action. Domain experts cannot recognize their own procedures in the public API of the model. Code review spends most of its time explaining what a call is supposed to mean."}}, {"@type": "Question", "name": "When should I avoid Intention-Revealing Interfaces?", "acceptedAnswer": {"@type": "Answer", "text": "A revealing name cannot rescue an operation that does the wrong thing; the implementation still has to match the promise. Do not invent cute names that domain experts do not use; the language has to be shared. Overloading one intention-revealing method with unrelated side effects makes the name a lie. Internal helpers can stay mechanical; the discipline matters most on the surface other developers and tests call."}}, {"@type": "Question", "name": "Where was Intention-Revealing Interfaces first published?", "acceptedAnswer": {"@type": "Answer", "text": "Domain-Driven Design: Tackling Complexity in the Heart of Software, Eric Evans, 2003."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Intention-Revealing Interfaces", "item": "https://designpatterns.fyi/patterns/intention-revealing-interfaces/"}]}]}</script>
   
 </head>
@@ -46,12 +46,9 @@
         <a href="../../patterns/">Library</a>
         <a href="../../compare/">Compare</a>
         <a href="../../categories/">Categories</a>
-        <a href="../../categories/cloud/">Cloud</a>
-        <a href="../../catalogs/">Catalogs</a>
         <a href="../../about/">About</a>
         <a href="../../why/">Why</a>
         <a href="../../glossary/">Glossary</a>
-        <a href="../../sitemap/">Sitemap</a>
       </nav>
     </div>
   </header>
@@ -145,6 +142,17 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">
+      <nav aria-label="Footer">
+        <a href="../../patterns/">Library</a>
+        <a href="../../compare/">Compare</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../why/">Why</a>
+        <a href="../../glossary/">Glossary</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
       <p>A clearing house of software design patterns.</p>
       <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
     </div>

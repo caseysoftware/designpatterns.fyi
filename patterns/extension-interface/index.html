@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/site.css?v=b01b41442f">
+  <link rel="stylesheet" href="../../css/site.css?v=d92d224110">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Extension Interface", "name": "Extension Interface", "description": "An extension interface lets a component export several role-specific interfaces instead of one growing interface. Clients query the component for the role they need and program against that role. New capabilities arrive as new interfaces, so existing clients keep compiling against the roles they already use. The component remains one implementation while its published surface can evolve.", "url": "https://designpatterns.fyi/patterns/extension-interface/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Pattern-Oriented Software Architecture, Volume 2: Patterns for Concurrent and Networked Objects", "author": "Schmidt, Stal, Rohnert, Buschmann", "datePublished": "2000", "url": "https://en.wikipedia.org/wiki/Pattern-Oriented_Software_Architecture"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Extension Interface", "description": "An extension interface lets a component export several role-specific interfaces instead of one growing interface. Clients query the component for the role they need and program against that role. New capabilities arrive as new interfaces, so existing clients keep compiling against the roles they already use. The component remains one implementation while its published surface can evolve.", "alternateName": ["Multiple interfaces"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Extension Interface?", "acceptedAnswer": {"@type": "Answer", "text": "An extension interface lets a component export several role-specific interfaces instead of one growing interface. Clients query the component for the role they need and program against that role. New capabilities arrive as new interfaces, so existing clients keep compiling against the roles they already use. The component remains one implementation while its published surface can evolve."}}, {"@type": "Question", "name": "What problem does Extension Interface solve?", "acceptedAnswer": {"@type": "Answer", "text": "A long-lived component accumulates operations as new clients appear. If every operation lands on one interface, unrelated clients recompile when a neighbor's method changes, and the interface becomes hard to understand. Versioning the whole component for each addition is expensive. The design needs a stable way to publish additional roles without breaking clients of the original role."}}, {"@type": "Question", "name": "When should I use Extension Interface?", "acceptedAnswer": {"@type": "Answer", "text": "A component interface grows with every new client feature request. Unrelated clients recompile because a method they never call was added. Callers downcast to a concrete component to reach newer operations. Versioned copies of the same component exist only to freeze old method sets."}}, {"@type": "Question", "name": "When should I avoid Extension Interface?", "acceptedAnswer": {"@type": "Answer", "text": "A query that returns a loosely typed extension pushes cast errors to runtime. Too many tiny interfaces make discovery harder than one well-factored role. Clients that always need the new role should depend on it directly rather than probing. Extension interfaces do not replace a coherent core; they only keep that core from absorbing every later idea."}}, {"@type": "Question", "name": "Where was Extension Interface first published?", "acceptedAnswer": {"@type": "Answer", "text": "Pattern-Oriented Software Architecture, Volume 2: Patterns for Concurrent and Networked Objects, Schmidt, Stal, Rohnert, Buschmann, 2000."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Extension Interface", "item": "https://designpatterns.fyi/patterns/extension-interface/"}]}]}</script>
   
 </head>
@@ -46,12 +46,9 @@
         <a href="../../patterns/">Library</a>
         <a href="../../compare/">Compare</a>
         <a href="../../categories/">Categories</a>
-        <a href="../../categories/cloud/">Cloud</a>
-        <a href="../../catalogs/">Catalogs</a>
         <a href="../../about/">About</a>
         <a href="../../why/">Why</a>
         <a href="../../glossary/">Glossary</a>
-        <a href="../../sitemap/">Sitemap</a>
       </nav>
     </div>
   </header>
@@ -156,6 +153,17 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">
+      <nav aria-label="Footer">
+        <a href="../../patterns/">Library</a>
+        <a href="../../compare/">Compare</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../why/">Why</a>
+        <a href="../../glossary/">Glossary</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
       <p>A clearing house of software design patterns.</p>
       <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
     </div>

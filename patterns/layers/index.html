@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/site.css?v=b01b41442f">
+  <link rel="stylesheet" href="../../css/site.css?v=d92d224110">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Layers", "name": "Layers", "description": "Layers partitions a system into stacked levels of abstraction. Each level offers services to the level above and uses services from the level below, so a change in one band stays local when the interfaces hold. Higher layers speak in coarser operations; lower layers deal with mechanisms such as storage, devices, or protocols. The structure is a way to keep policy, coordination, and machinery from mixing in the same code.", "url": "https://designpatterns.fyi/patterns/layers/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Pattern-Oriented Software Architecture Volume 1: A System of Patterns", "author": "Buschmann, Meunier, Rohnert, Sommerlad, Stal", "datePublished": "1996", "url": "https://en.wikipedia.org/wiki/Pattern-Oriented_Software_Architecture"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Layers", "description": "Layers partitions a system into stacked levels of abstraction. Each level offers services to the level above and uses services from the level below, so a change in one band stays local when the interfaces hold. Higher layers speak in coarser operations; lower layers deal with mechanisms such as storage, devices, or protocols. The structure is a way to keep policy, coordination, and machinery from mixing in the same code.", "alternateName": ["Layered system"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Layers?", "acceptedAnswer": {"@type": "Answer", "text": "Layers partitions a system into stacked levels of abstraction. Each level offers services to the level above and uses services from the level below, so a change in one band stays local when the interfaces hold. Higher layers speak in coarser operations; lower layers deal with mechanisms such as storage, devices, or protocols. The structure is a way to keep policy, coordination, and machinery from mixing in the same code."}}, {"@type": "Question", "name": "What problem does Layers solve?", "acceptedAnswer": {"@type": "Answer", "text": "When presentation, business rules, and device or database access share one module, every UI tweak risks breaking persistence and every storage change ripples into screens. Teams then copy logic upward or reach downward through private details. A single undifferentiated codebase also makes it hard to replace one technology without rewriting the rest of the application."}}, {"@type": "Question", "name": "When should I use Layers?", "acceptedAnswer": {"@type": "Answer", "text": "UI code opens database connections or speaks a wire protocol directly. A storage or vendor change forces edits in screens and reports. The same business rule is reimplemented in several technical entry points. New developers cannot tell which modules are allowed to call which others."}}, {"@type": "Question", "name": "When should I avoid Layers?", "acceptedAnswer": {"@type": "Answer", "text": "Strict layering adds hops and mapping code that a small program may not need. Layers that leak types upward, or that skip levels for convenience, lose the isolation they promised. A layer that only forwards calls without adding policy is ceremony. Performance-sensitive paths may need a carefully justified shortcut rather than a silent violation."}}, {"@type": "Question", "name": "Where was Layers first published?", "acceptedAnswer": {"@type": "Answer", "text": "Pattern-Oriented Software Architecture Volume 1: A System of Patterns, Buschmann, Meunier, Rohnert, Sommerlad, Stal, 1996."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Layers", "item": "https://designpatterns.fyi/patterns/layers/"}]}]}</script>
   
 </head>
@@ -46,12 +46,9 @@
         <a href="../../patterns/">Library</a>
         <a href="../../compare/">Compare</a>
         <a href="../../categories/">Categories</a>
-        <a href="../../categories/cloud/">Cloud</a>
-        <a href="../../catalogs/">Catalogs</a>
         <a href="../../about/">About</a>
         <a href="../../why/">Why</a>
         <a href="../../glossary/">Glossary</a>
-        <a href="../../sitemap/">Sitemap</a>
       </nav>
     </div>
   </header>
@@ -148,6 +145,17 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">
+      <nav aria-label="Footer">
+        <a href="../../patterns/">Library</a>
+        <a href="../../compare/">Compare</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../why/">Why</a>
+        <a href="../../glossary/">Glossary</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
       <p>A clearing house of software design patterns.</p>
       <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
     </div>

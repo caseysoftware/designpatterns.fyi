@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/site.css?v=b01b41442f">
+  <link rel="stylesheet" href="../../css/site.css?v=d92d224110">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Blackboard", "name": "Blackboard", "description": "A blackboard architecture lets independent specialists read and write a shared working store until a solution takes shape. No specialist needs to know which other specialist will act next; each watches the board for a state it can improve. A control component may schedule who runs, or the specialists may fire opportunistically. The style fits problems whose next useful step depends on partial results that no single algorithm owns.", "url": "https://designpatterns.fyi/patterns/blackboard/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Pattern-Oriented Software Architecture Volume 1: A System of Patterns", "author": "Buschmann, Meunier, Rohnert, Sommerlad, Stal", "datePublished": "1996", "url": "https://en.wikipedia.org/wiki/Pattern-Oriented_Software_Architecture"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Blackboard", "description": "A blackboard architecture lets independent specialists read and write a shared working store until a solution takes shape. No specialist needs to know which other specialist will act next; each watches the board for a state it can improve. A control component may schedule who runs, or the specialists may fire opportunistically. The style fits problems whose next useful step depends on partial results that no single algorithm owns.", "alternateName": ["Blackboard architecture"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Blackboard?", "acceptedAnswer": {"@type": "Answer", "text": "A blackboard architecture lets independent specialists read and write a shared working store until a solution takes shape. No specialist needs to know which other specialist will act next; each watches the board for a state it can improve. A control component may schedule who runs, or the specialists may fire opportunistically. The style fits problems whose next useful step depends on partial results that no single algorithm owns."}}, {"@type": "Question", "name": "What problem does Blackboard solve?", "acceptedAnswer": {"@type": "Answer", "text": "Some recognition, planning, or diagnosis tasks cannot be expressed as a fixed pipeline because the useful next step depends on incomplete evidence. Wiring specialists to call each other creates a brittle graph that must change whenever a new heuristic appears. Letting every module talk to every other module produces the same coupling without a shared place to inspect the current hypothesis."}}, {"@type": "Question", "name": "When should I use Blackboard?", "acceptedAnswer": {"@type": "Answer", "text": "Several independent heuristics contribute partial answers to one evolving solution. The order of useful work changes with the data rather than following a fixed sequence. Teams keep adding specialist modules and struggling to decide who should call whom. Operators need to inspect intermediate hypotheses while the system is still working."}}, {"@type": "Question", "name": "When should I avoid Blackboard?", "acceptedAnswer": {"@type": "Answer", "text": "A shared board becomes a contention and consistency hotspot if specialists write without a clear protocol. Without a control policy, specialists can thrash, starve, or loop on the same partial result. Debugging is hard when many writers mutate the same structure and no one owns the final answer. If the steps are already a stable pipeline, a blackboard adds indirection without buying flexibility."}}, {"@type": "Question", "name": "Where was Blackboard first published?", "acceptedAnswer": {"@type": "Answer", "text": "Pattern-Oriented Software Architecture Volume 1: A System of Patterns, Buschmann, Meunier, Rohnert, Sommerlad, Stal, 1996."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Blackboard", "item": "https://designpatterns.fyi/patterns/blackboard/"}]}]}</script>
   
 </head>
@@ -46,12 +46,9 @@
         <a href="../../patterns/">Library</a>
         <a href="../../compare/">Compare</a>
         <a href="../../categories/">Categories</a>
-        <a href="../../categories/cloud/">Cloud</a>
-        <a href="../../catalogs/">Catalogs</a>
         <a href="../../about/">About</a>
         <a href="../../why/">Why</a>
         <a href="../../glossary/">Glossary</a>
-        <a href="../../sitemap/">Sitemap</a>
       </nav>
     </div>
   </header>
@@ -156,6 +153,17 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">
+      <nav aria-label="Footer">
+        <a href="../../patterns/">Library</a>
+        <a href="../../compare/">Compare</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../why/">Why</a>
+        <a href="../../glossary/">Glossary</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
       <p>A clearing house of software design patterns.</p>
       <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
     </div>

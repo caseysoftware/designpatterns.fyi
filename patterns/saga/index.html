@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/site.css?v=b01b41442f">
+  <link rel="stylesheet" href="../../css/site.css?v=d92d224110">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Saga", "name": "Saga", "description": "A saga is a long-running business transaction broken into a sequence of local transactions. Each step commits in its own service or database. If a later step fails, the saga runs compensating actions for the steps that already succeeded. The system aims for a consistent business outcome without holding a distributed lock across the whole operation.", "url": "https://designpatterns.fyi/patterns/saga/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Sagas", "author": "Hector Garcia-Molina and Kenneth Salem", "datePublished": "1987", "url": "https://dl.acm.org/doi/10.1145/38714.38742"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Saga", "description": "A saga is a long-running business transaction broken into a sequence of local transactions. Each step commits in its own service or database. If a later step fails, the saga runs compensating actions for the steps that already succeeded. The system aims for a consistent business outcome without holding a distributed lock across the whole operation.", "alternateName": ["Saga pattern"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Saga?", "acceptedAnswer": {"@type": "Answer", "text": "A saga is a long-running business transaction broken into a sequence of local transactions. Each step commits in its own service or database. If a later step fails, the saga runs compensating actions for the steps that already succeeded. The system aims for a consistent business outcome without holding a distributed lock across the whole operation."}}, {"@type": "Question", "name": "What problem does Saga solve?", "acceptedAnswer": {"@type": "Answer", "text": "A business action such as booking travel may touch several services that do not share one database. Two-phase commit across those services is often unavailable or too fragile. Holding locks until every participant finishes blocks other work and fails when a participant is slow. Treating the whole action as independent local commits, with no recovery plan, leaves partial bookings and charges in place."}}, {"@type": "Question", "name": "When should I use Saga?", "acceptedAnswer": {"@type": "Answer", "text": "One business operation must update several services that own separate data. Distributed transactions are unavailable or time out under load. Partial failures leave some services updated and others untouched. Locks held across services cause contention and deadlocks."}}, {"@type": "Question", "name": "When should I avoid Saga?", "acceptedAnswer": {"@type": "Answer", "text": "Sagas provide eventual consistency; other readers can observe intermediate states. Compensations must be designed with the forward steps, not added after the first incident. Lack of isolation means concurrent sagas can interfere unless semantic locks or checks exist. A single local transaction is simpler when all the data lives in one store."}}, {"@type": "Question", "name": "Where was Saga first published?", "acceptedAnswer": {"@type": "Answer", "text": "Sagas, Hector Garcia-Molina and Kenneth Salem, 1987."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Saga", "item": "https://designpatterns.fyi/patterns/saga/"}]}]}</script>
   
 </head>
@@ -46,12 +46,9 @@
         <a href="../../patterns/">Library</a>
         <a href="../../compare/">Compare</a>
         <a href="../../categories/">Categories</a>
-        <a href="../../categories/cloud/">Cloud</a>
-        <a href="../../catalogs/">Catalogs</a>
         <a href="../../about/">About</a>
         <a href="../../why/">Why</a>
         <a href="../../glossary/">Glossary</a>
-        <a href="../../sitemap/">Sitemap</a>
       </nav>
     </div>
   </header>
@@ -150,6 +147,17 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">
+      <nav aria-label="Footer">
+        <a href="../../patterns/">Library</a>
+        <a href="../../compare/">Compare</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../why/">Why</a>
+        <a href="../../glossary/">Glossary</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
       <p>A clearing house of software design patterns.</p>
       <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
     </div>

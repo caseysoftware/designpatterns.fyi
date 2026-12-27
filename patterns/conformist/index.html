@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/site.css?v=b01b41442f">
+  <link rel="stylesheet" href="../../css/site.css?v=d92d224110">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Conformist", "name": "Conformist", "description": "Conformist means the downstream context adopts the upstream model as-is, without building a translation layer. This is a pragmatic choice when the upstream team will not accommodate the downstream team and a full anti-corruption layer is too expensive. The downstream model then follows the upstream vocabulary and structure. Local design is constrained by someone else's model, and that constraint should be an explicit decision rather than an accident.", "url": "https://designpatterns.fyi/patterns/conformist/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Domain-Driven Design: Tackling Complexity in the Heart of Software", "author": "Eric Evans", "datePublished": "2003", "url": "https://www.domainlanguage.com/ddd/"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Conformist", "description": "Conformist means the downstream context adopts the upstream model as-is, without building a translation layer. This is a pragmatic choice when the upstream team will not accommodate the downstream team and a full anti-corruption layer is too expensive. The downstream model then follows the upstream vocabulary and structure. Local design is constrained by someone else's model, and that constraint should be an explicit decision rather than an accident.", "alternateName": ["Conformist pattern"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Conformist?", "acceptedAnswer": {"@type": "Answer", "text": "Conformist means the downstream context adopts the upstream model as-is, without building a translation layer. This is a pragmatic choice when the upstream team will not accommodate the downstream team and a full anti-corruption layer is too expensive. The downstream model then follows the upstream vocabulary and structure. Local design is constrained by someone else's model, and that constraint should be an explicit decision rather than an accident."}}, {"@type": "Question", "name": "What problem does Conformist solve?", "acceptedAnswer": {"@type": "Answer", "text": "A downstream team often depends on a vendor, a corporate platform, or a more powerful internal system that will not change for them. Building a complete translation layer takes time the team may not have, and pretending the foreign model is local produces a half-translated design that is hard to maintain. Copying upstream types into the downstream codebase without admitting the dependence leaves developers unsure which rules they are allowed to change. Conformist names the choice to follow the upstream model on purpose."}}, {"@type": "Question", "name": "When should I use Conformist?", "acceptedAnswer": {"@type": "Answer", "text": "The upstream team rejects requests to change names, fields, or workflows for downstream convenience. Downstream code already uses the vendor's or platform's types throughout, and a translation layer was never funded. Local ubiquitous language has started to pick up upstream jargon because the integration surface dominates daily work. Estimates for an anti-corruption layer exceed the value of keeping a distinct downstream model."}}, {"@type": "Question", "name": "When should I avoid Conformist?", "acceptedAnswer": {"@type": "Answer", "text": "Conformist is a poor choice when the upstream model would corrupt a core domain that is the product's distinctive value. Adopting the upstream model does not remove the need to isolate infrastructure details such as transport and authentication. If the upstream model is unstable, conforming couples the downstream release cycle to someone else's churn. Revisit the choice when the downstream context grows enough leverage or complexity to justify translation."}}, {"@type": "Question", "name": "Where was Conformist first published?", "acceptedAnswer": {"@type": "Answer", "text": "Domain-Driven Design: Tackling Complexity in the Heart of Software, Eric Evans, 2003."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Conformist", "item": "https://designpatterns.fyi/patterns/conformist/"}]}]}</script>
   
 </head>
@@ -46,12 +46,9 @@
         <a href="../../patterns/">Library</a>
         <a href="../../compare/">Compare</a>
         <a href="../../categories/">Categories</a>
-        <a href="../../categories/cloud/">Cloud</a>
-        <a href="../../catalogs/">Catalogs</a>
         <a href="../../about/">About</a>
         <a href="../../why/">Why</a>
         <a href="../../glossary/">Glossary</a>
-        <a href="../../sitemap/">Sitemap</a>
       </nav>
     </div>
   </header>
@@ -147,6 +144,17 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">
+      <nav aria-label="Footer">
+        <a href="../../patterns/">Library</a>
+        <a href="../../compare/">Compare</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../why/">Why</a>
+        <a href="../../glossary/">Glossary</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
       <p>A clearing house of software design patterns.</p>
       <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
     </div>

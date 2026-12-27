@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/site.css?v=b01b41442f">
+  <link rel="stylesheet" href="../../css/site.css?v=d92d224110">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Session Facade", "name": "Session Facade", "description": "Session Facade exposes coarse-grained business operations and hides the fine-grained objects that implement them. A client invokes one facade method for a use case; the facade coordinates entities, services, and transactions behind that call. Remote clients especially benefit, because one network call replaces a chatter of fine-grained invocations. Local clients also gain a stable use-case API.", "url": "https://designpatterns.fyi/patterns/session-facade/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Core J2EE Patterns", "author": "Deepak Alur, John Crupi, Dan Malks", "datePublished": "2001", "url": "https://en.wikipedia.org/wiki/Core_J2EE_Patterns"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Session Facade", "description": "Session Facade exposes coarse-grained business operations and hides the fine-grained objects that implement them. A client invokes one facade method for a use case; the facade coordinates entities, services, and transactions behind that call. Remote clients especially benefit, because one network call replaces a chatter of fine-grained invocations. Local clients also gain a stable use-case API.", "alternateName": ["Session Facade pattern"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Session Facade?", "acceptedAnswer": {"@type": "Answer", "text": "Session Facade exposes coarse-grained business operations and hides the fine-grained objects that implement them. A client invokes one facade method for a use case; the facade coordinates entities, services, and transactions behind that call. Remote clients especially benefit, because one network call replaces a chatter of fine-grained invocations. Local clients also gain a stable use-case API."}}, {"@type": "Question", "name": "What problem does Session Facade solve?", "acceptedAnswer": {"@type": "Answer", "text": "If clients call many fine-grained business objects directly, they must understand the object graph, manage transactions, and pay for each remote call. A naive remote wrapper around each entity multiplies network traffic and leaks the model. Session Facade offers one operation per use case and keeps the graph on the server."}}, {"@type": "Question", "name": "When should I use Session Facade?", "acceptedAnswer": {"@type": "Answer", "text": "A single user action currently requires several remote calls to entity or service objects. Clients contain transaction and workflow logic that belongs on the server. The business object graph is exposed across a network boundary. Use cases need a coarse API while the implementation remains fine-grained."}}, {"@type": "Question", "name": "When should I avoid Session Facade?", "acceptedAnswer": {"@type": "Answer", "text": "A Session Facade that becomes a dumping ground for unrelated operations is hard to evolve. Chatty facade methods that still return live remote graphs undo the coarseness. Putting all domain rules in the facade leaves business objects anemic. Local applications may prefer a Service Layer without the remote-session machinery."}}, {"@type": "Question", "name": "Where was Session Facade first published?", "acceptedAnswer": {"@type": "Answer", "text": "Core J2EE Patterns, Deepak Alur, John Crupi, Dan Malks, 2001."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Session Facade", "item": "https://designpatterns.fyi/patterns/session-facade/"}]}]}</script>
   
 </head>
@@ -46,12 +46,9 @@
         <a href="../../patterns/">Library</a>
         <a href="../../compare/">Compare</a>
         <a href="../../categories/">Categories</a>
-        <a href="../../categories/cloud/">Cloud</a>
-        <a href="../../catalogs/">Catalogs</a>
         <a href="../../about/">About</a>
         <a href="../../why/">Why</a>
         <a href="../../glossary/">Glossary</a>
-        <a href="../../sitemap/">Sitemap</a>
       </nav>
     </div>
   </header>
@@ -145,6 +142,17 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">
+      <nav aria-label="Footer">
+        <a href="../../patterns/">Library</a>
+        <a href="../../compare/">Compare</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../why/">Why</a>
+        <a href="../../glossary/">Glossary</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
       <p>A clearing house of software design patterns.</p>
       <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
     </div>

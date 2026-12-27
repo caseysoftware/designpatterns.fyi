@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/site.css?v=b01b41442f">
+  <link rel="stylesheet" href="../../css/site.css?v=d92d224110">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Read-Write Lock", "name": "Read-Write Lock", "description": "A read-write lock lets many threads hold a shared read lock at the same time, while a write lock remains exclusive. Readers proceed together when no writer is active. A writer waits until every reader and any other writer has left. The lock matches workloads that read far more often than they write.", "url": "https://designpatterns.fyi/patterns/read-write-lock/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Concurrent Control with Readers and Writers", "author": "Courtois, Heymans, Parnas", "datePublished": "1971", "url": "https://dl.acm.org/doi/10.1145/362759.362813"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Read-Write Lock", "description": "A read-write lock lets many threads hold a shared read lock at the same time, while a write lock remains exclusive. Readers proceed together when no writer is active. A writer waits until every reader and any other writer has left. The lock matches workloads that read far more often than they write.", "alternateName": ["Readers-Writer Lock", "Shared-exclusive lock"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Read-Write Lock?", "acceptedAnswer": {"@type": "Answer", "text": "A read-write lock lets many threads hold a shared read lock at the same time, while a write lock remains exclusive. Readers proceed together when no writer is active. A writer waits until every reader and any other writer has left. The lock matches workloads that read far more often than they write."}}, {"@type": "Question", "name": "What problem does Read-Write Lock solve?", "acceptedAnswer": {"@type": "Answer", "text": "A plain exclusive lock serializes readers that could safely run together. Read-mostly caches, routing tables, and configuration snapshots then spend their time waiting on each other. Dropping locks entirely lets a writer tear the structure under a reader. The exclusion rule needs to distinguish shared reads from exclusive writes."}}, {"@type": "Question", "name": "When should I use Read-Write Lock?", "acceptedAnswer": {"@type": "Answer", "text": "A shared structure is read often and written rarely. An exclusive lock currently makes readers wait for each other. Readers can tolerate a stable snapshot for the duration of the read. Writers must still exclude every reader while they mutate the structure."}}, {"@type": "Question", "name": "When should I avoid Read-Write Lock?", "acceptedAnswer": {"@type": "Answer", "text": "Writer starvation occurs if a steady stream of readers never lets the write lock in. Upgrading a read lock to a write lock is a classic deadlock if two readers both try it. Read-write locks cost more than a simple mutex when writes are frequent. A reader that mutates state while holding only the read lock corrupts the structure."}}, {"@type": "Question", "name": "Where was Read-Write Lock first published?", "acceptedAnswer": {"@type": "Answer", "text": "Concurrent Control with Readers and Writers, Courtois, Heymans, Parnas, 1971."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Read-Write Lock", "item": "https://designpatterns.fyi/patterns/read-write-lock/"}]}]}</script>
   
 </head>
@@ -46,12 +46,9 @@
         <a href="../../patterns/">Library</a>
         <a href="../../compare/">Compare</a>
         <a href="../../categories/">Categories</a>
-        <a href="../../categories/cloud/">Cloud</a>
-        <a href="../../catalogs/">Catalogs</a>
         <a href="../../about/">About</a>
         <a href="../../why/">Why</a>
         <a href="../../glossary/">Glossary</a>
-        <a href="../../sitemap/">Sitemap</a>
       </nav>
     </div>
   </header>
@@ -150,6 +147,17 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">
+      <nav aria-label="Footer">
+        <a href="../../patterns/">Library</a>
+        <a href="../../compare/">Compare</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../why/">Why</a>
+        <a href="../../glossary/">Glossary</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
       <p>A clearing house of software design patterns.</p>
       <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
     </div>

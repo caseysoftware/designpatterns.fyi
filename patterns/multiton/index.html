@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/site.css?v=b01b41442f">
+  <link rel="stylesheet" href="../../css/site.css?v=d92d224110">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Multiton", "name": "Multiton", "description": "A multiton keeps a registry of instances and returns the same object whenever a caller asks with the same key. Each key maps to at most one live instance, while different keys yield distinct objects. Construction stays under the registry's control, so callers cannot allocate a competing copy for a key that already exists. The pattern generalizes a single shared instance to a named set of shared instances.", "url": "https://designpatterns.fyi/patterns/multiton/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Object-Oriented Analysis and Design: Understanding System Development with UML 2.0", "author": "O'Docherty", "datePublished": "2005", "url": "https://www.craiglarman.com/"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Multiton", "description": "A multiton keeps a registry of instances and returns the same object whenever a caller asks with the same key. Each key maps to at most one live instance, while different keys yield distinct objects. Construction stays under the registry's control, so callers cannot allocate a competing copy for a key that already exists. The pattern generalizes a single shared instance to a named set of shared instances.", "alternateName": ["Registry of singletons"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Multiton?", "acceptedAnswer": {"@type": "Answer", "text": "A multiton keeps a registry of instances and returns the same object whenever a caller asks with the same key. Each key maps to at most one live instance, while different keys yield distinct objects. Construction stays under the registry's control, so callers cannot allocate a competing copy for a key that already exists. The pattern generalizes a single shared instance to a named set of shared instances."}}, {"@type": "Question", "name": "What problem does Multiton solve?", "acceptedAnswer": {"@type": "Answer", "text": "Some resources are unique per name rather than unique per process: a logger for a category, a theme for a brand, or a connection pool for a tenant. If every caller constructs its own object for that name, the copies diverge or contend. A plain map of objects lets any caller insert a second instance or retrieve a missing key as empty. The design needs a controlled lookup that creates on first request and thereafter always returns the stored instance."}}, {"@type": "Question", "name": "When should I use Multiton?", "acceptedAnswer": {"@type": "Answer", "text": "Callers independently construct objects that should be unique for a given name. A singleton was copied and parameterized because one instance was not enough. Lookups return empty when a missing key should have created a default instance. Two modules hold different objects for the same logical key and drift apart."}}, {"@type": "Question", "name": "When should I avoid Multiton?", "acceptedAnswer": {"@type": "Answer", "text": "A multiton is still global state, keyed rather than singular, and complicates tests. An unbounded key space retains every instance for the life of the process. Callers that can insert arbitrary keys turn the registry into an open cache. Passing the needed instance explicitly is clearer when only a few collaborators need it."}}, {"@type": "Question", "name": "Where was Multiton first published?", "acceptedAnswer": {"@type": "Answer", "text": "Object-Oriented Analysis and Design: Understanding System Development with UML 2.0, O'Docherty, 2005."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Multiton", "item": "https://designpatterns.fyi/patterns/multiton/"}]}]}</script>
   
 </head>
@@ -46,12 +46,9 @@
         <a href="../../patterns/">Library</a>
         <a href="../../compare/">Compare</a>
         <a href="../../categories/">Categories</a>
-        <a href="../../categories/cloud/">Cloud</a>
-        <a href="../../catalogs/">Catalogs</a>
         <a href="../../about/">About</a>
         <a href="../../why/">Why</a>
         <a href="../../glossary/">Glossary</a>
-        <a href="../../sitemap/">Sitemap</a>
       </nav>
     </div>
   </header>
@@ -146,6 +143,17 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">
+      <nav aria-label="Footer">
+        <a href="../../patterns/">Library</a>
+        <a href="../../compare/">Compare</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../why/">Why</a>
+        <a href="../../glossary/">Glossary</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
       <p>A clearing house of software design patterns.</p>
       <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
     </div>

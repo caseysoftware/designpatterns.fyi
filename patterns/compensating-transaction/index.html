@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/site.css?v=b01b41442f">
+  <link rel="stylesheet" href="../../css/site.css?v=d92d224110">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Compensating Transaction", "name": "Compensating Transaction", "description": "A compensating transaction is a business action that undoes the effect of an earlier step. It does not restore the exact prior bytes; it applies a reverse operation, such as releasing a reservation or issuing a refund. Compensations run when a later step of an eventually consistent workflow fails. Each forward step that can succeed independently needs a defined way to walk it back.", "url": "https://designpatterns.fyi/patterns/compensating-transaction/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Cloud Design Patterns", "author": "Alex Homer, John Sharp, Larry Brader, Masashi Narumoto, and Trent Swanson", "datePublished": "2014", "url": "https://learn.microsoft.com/en-us/previous-versions/msp-n-p/dn568099(v=pandp.10)"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Compensating Transaction", "description": "A compensating transaction is a business action that undoes the effect of an earlier step. It does not restore the exact prior bytes; it applies a reverse operation, such as releasing a reservation or issuing a refund. Compensations run when a later step of an eventually consistent workflow fails. Each forward step that can succeed independently needs a defined way to walk it back.", "alternateName": ["Compensation"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Compensating Transaction?", "acceptedAnswer": {"@type": "Answer", "text": "A compensating transaction is a business action that undoes the effect of an earlier step. It does not restore the exact prior bytes; it applies a reverse operation, such as releasing a reservation or issuing a refund. Compensations run when a later step of an eventually consistent workflow fails. Each forward step that can succeed independently needs a defined way to walk it back."}}, {"@type": "Question", "name": "What problem does Compensating Transaction solve?", "acceptedAnswer": {"@type": "Answer", "text": "Distributed workflows cannot hold locks across every service until the whole operation finishes. Local commits happen one after another, so a failure in step three leaves steps one and two already visible. Rolling back a single database transaction does not reach those other services. Ignoring the partial work leaves inventory reserved, money captured, or messages sent with no matching completion."}}, {"@type": "Question", "name": "When should I use Compensating Transaction?", "acceptedAnswer": {"@type": "Answer", "text": "A multi-step operation can fail after some services have already committed. Support staff manually reverse charges or reservations after partial failures. Locks cannot be held across the services involved in one business action. Retrying the whole workflow would duplicate work that already succeeded."}}, {"@type": "Question", "name": "When should I avoid Compensating Transaction?", "acceptedAnswer": {"@type": "Answer", "text": "Compensation is semantic, not a perfect rollback; other transactions may have observed the intermediate state. Some actions, such as sending an email, cannot be fully undone and need a follow-up action instead. Compensations themselves can fail and need retries, logging, and operator intervention. If a single ACID transaction can cover the work, compensation adds needless complexity."}}, {"@type": "Question", "name": "Where was Compensating Transaction first published?", "acceptedAnswer": {"@type": "Answer", "text": "Cloud Design Patterns, Alex Homer, John Sharp, Larry Brader, Masashi Narumoto, and Trent Swanson, 2014."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Compensating Transaction", "item": "https://designpatterns.fyi/patterns/compensating-transaction/"}]}]}</script>
   
 </head>
@@ -46,12 +46,9 @@
         <a href="../../patterns/">Library</a>
         <a href="../../compare/">Compare</a>
         <a href="../../categories/">Categories</a>
-        <a href="../../categories/cloud/">Cloud</a>
-        <a href="../../catalogs/">Catalogs</a>
         <a href="../../about/">About</a>
         <a href="../../why/">Why</a>
         <a href="../../glossary/">Glossary</a>
-        <a href="../../sitemap/">Sitemap</a>
       </nav>
     </div>
   </header>
@@ -150,6 +147,17 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">
+      <nav aria-label="Footer">
+        <a href="../../patterns/">Library</a>
+        <a href="../../compare/">Compare</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../why/">Why</a>
+        <a href="../../glossary/">Glossary</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
       <p>A clearing house of software design patterns.</p>
       <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
     </div>

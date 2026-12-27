@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/site.css?v=b01b41442f">
+  <link rel="stylesheet" href="../../css/site.css?v=d92d224110">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Layer Supertype", "name": "Layer Supertype", "description": "Layer Supertype gives every type in a layer a common parent that holds behavior shared across that layer. Domain objects might inherit identity and validation hooks; mappers might inherit connection handling; controllers might inherit request helpers. Subclasses keep their specific behavior and reuse the shared machinery. The supertype is a convenience for the layer, not a domain concept.", "url": "https://designpatterns.fyi/patterns/layer-supertype/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Patterns of Enterprise Application Architecture", "author": "Martin Fowler", "datePublished": "2002", "url": "https://martinfowler.com/books/eaa.html"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Layer Supertype", "description": "Layer Supertype gives every type in a layer a common parent that holds behavior shared across that layer. Domain objects might inherit identity and validation hooks; mappers might inherit connection handling; controllers might inherit request helpers. Subclasses keep their specific behavior and reuse the shared machinery. The supertype is a convenience for the layer, not a domain concept.", "alternateName": ["Layer base type"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Layer Supertype?", "acceptedAnswer": {"@type": "Answer", "text": "Layer Supertype gives every type in a layer a common parent that holds behavior shared across that layer. Domain objects might inherit identity and validation hooks; mappers might inherit connection handling; controllers might inherit request helpers. Subclasses keep their specific behavior and reuse the shared machinery. The supertype is a convenience for the layer, not a domain concept."}}, {"@type": "Question", "name": "What problem does Layer Supertype solve?", "acceptedAnswer": {"@type": "Answer", "text": "Without a shared parent, each class in a layer copies the same identity field, logging, or persistence hooks. A naive helper class works for some of that, but frameworks and polymorphic layer code often need a common type. Layer Supertype puts the shared implementation in one place that every type in the layer can inherit."}}, {"@type": "Question", "name": "When should I use Layer Supertype?", "acceptedAnswer": {"@type": "Answer", "text": "Every domain class repeats the same identity, dirty-tracking, or validation scaffolding. Layer-wide utilities need a common type to accept any object from that layer. A framework expects entities or controllers to extend a known base. Bug fixes to shared layer behavior currently require editing many classes."}}, {"@type": "Question", "name": "When should I avoid Layer Supertype?", "acceptedAnswer": {"@type": "Answer", "text": "A Layer Supertype that accumulates unrelated helpers becomes a god base class. Deep inheritance for reuse fights composition and makes types harder to test. Domain types should not inherit persistence behavior just because a layer base made it convenient. If only two classes share a behavior, a helper or mixin may be clearer than a layer-wide parent."}}, {"@type": "Question", "name": "Where was Layer Supertype first published?", "acceptedAnswer": {"@type": "Answer", "text": "Patterns of Enterprise Application Architecture, Martin Fowler, 2002."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Layer Supertype", "item": "https://designpatterns.fyi/patterns/layer-supertype/"}]}]}</script>
   
 </head>
@@ -46,12 +46,9 @@
         <a href="../../patterns/">Library</a>
         <a href="../../compare/">Compare</a>
         <a href="../../categories/">Categories</a>
-        <a href="../../categories/cloud/">Cloud</a>
-        <a href="../../catalogs/">Catalogs</a>
         <a href="../../about/">About</a>
         <a href="../../why/">Why</a>
         <a href="../../glossary/">Glossary</a>
-        <a href="../../sitemap/">Sitemap</a>
       </nav>
     </div>
   </header>
@@ -145,6 +142,17 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">
+      <nav aria-label="Footer">
+        <a href="../../patterns/">Library</a>
+        <a href="../../compare/">Compare</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../why/">Why</a>
+        <a href="../../glossary/">Glossary</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
       <p>A clearing house of software design patterns.</p>
       <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
     </div>

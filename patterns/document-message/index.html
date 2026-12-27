@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/site.css?v=b01b41442f">
+  <link rel="stylesheet" href="../../css/site.css?v=d92d224110">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Document Message", "name": "Document Message", "description": "A document message carries a data structure from one application to another without telling the receiver what to do with it. The payload might be an order, a customer record, or a report; the receiver decides how to store or display it. This keeps the sender from dictating the consumer's workflow. The contract is the document schema, not a remote procedure name.", "url": "https://designpatterns.fyi/patterns/document-message/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Enterprise Integration Patterns", "author": "Gregor Hohpe, Bobby Woolf", "datePublished": "2003", "url": "https://www.enterpriseintegrationpatterns.com/"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Document Message", "description": "A document message carries a data structure from one application to another without telling the receiver what to do with it. The payload might be an order, a customer record, or a report; the receiver decides how to store or display it. This keeps the sender from dictating the consumer's workflow. The contract is the document schema, not a remote procedure name.", "alternateName": ["Document Message pattern"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Document Message?", "acceptedAnswer": {"@type": "Answer", "text": "A document message carries a data structure from one application to another without telling the receiver what to do with it. The payload might be an order, a customer record, or a report; the receiver decides how to store or display it. This keeps the sender from dictating the consumer's workflow. The contract is the document schema, not a remote procedure name."}}, {"@type": "Question", "name": "What problem does Document Message solve?", "acceptedAnswer": {"@type": "Answer", "text": "Systems often need to hand over a snapshot of data rather than issue an instruction. If the sender encodes a command, every consumer is forced into the sender's idea of the next step. The design problem is to move a structured document across a boundary so each receiver can apply its own rules."}}, {"@type": "Question", "name": "When should I use Document Message?", "acceptedAnswer": {"@type": "Answer", "text": "A producer publishes a complete record that several consumers interpret differently. The receiver already knows its own workflow and only needs the data. Partners exchange invoices, catalogs, or statements as self-contained payloads. The sender should not fail if a consumer stores the document and does nothing else."}}, {"@type": "Question", "name": "When should I avoid Document Message?", "acceptedAnswer": {"@type": "Answer", "text": "A document that silently implies a command, such as 'here is an order, so ship it', confuses ownership of the side effect. Large documents copied to every subscriber waste bandwidth; consider a claim check for bulky payloads. Schema changes in a widely consumed document ripple through every reader. If the sender must know that a specific action completed, a document alone does not provide that confirmation."}}, {"@type": "Question", "name": "Where was Document Message first published?", "acceptedAnswer": {"@type": "Answer", "text": "Enterprise Integration Patterns, Gregor Hohpe, Bobby Woolf, 2003."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Document Message", "item": "https://designpatterns.fyi/patterns/document-message/"}]}]}</script>
   
 </head>
@@ -46,12 +46,9 @@
         <a href="../../patterns/">Library</a>
         <a href="../../compare/">Compare</a>
         <a href="../../categories/">Categories</a>
-        <a href="../../categories/cloud/">Cloud</a>
-        <a href="../../catalogs/">Catalogs</a>
         <a href="../../about/">About</a>
         <a href="../../why/">Why</a>
         <a href="../../glossary/">Glossary</a>
-        <a href="../../sitemap/">Sitemap</a>
       </nav>
     </div>
   </header>
@@ -145,6 +142,17 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">
+      <nav aria-label="Footer">
+        <a href="../../patterns/">Library</a>
+        <a href="../../compare/">Compare</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../why/">Why</a>
+        <a href="../../glossary/">Glossary</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
       <p>A clearing house of software design patterns.</p>
       <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
     </div>

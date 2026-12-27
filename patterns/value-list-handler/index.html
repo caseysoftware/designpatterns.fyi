@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/site.css?v=b01b41442f">
+  <link rel="stylesheet" href="../../css/site.css?v=d92d224110">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Value List Handler", "name": "Value List Handler", "description": "Value List Handler runs a query, caches the result list on the server, and lets the client page through that list. The client asks for the next or previous window of transfer objects rather than receiving the entire result. The handler owns iteration, caching, and translation of rows into transfer objects. It is aimed at search results that are too large to ship in one response.", "url": "https://designpatterns.fyi/patterns/value-list-handler/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Core J2EE Patterns", "author": "Deepak Alur, John Crupi, Dan Malks", "datePublished": "2001", "url": "https://en.wikipedia.org/wiki/Core_J2EE_Patterns"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Value List Handler", "description": "Value List Handler runs a query, caches the result list on the server, and lets the client page through that list. The client asks for the next or previous window of transfer objects rather than receiving the entire result. The handler owns iteration, caching, and translation of rows into transfer objects. It is aimed at search results that are too large to ship in one response.", "alternateName": ["Paged query handler"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Value List Handler?", "acceptedAnswer": {"@type": "Answer", "text": "Value List Handler runs a query, caches the result list on the server, and lets the client page through that list. The client asks for the next or previous window of transfer objects rather than receiving the entire result. The handler owns iteration, caching, and translation of rows into transfer objects. It is aimed at search results that are too large to ship in one response."}}, {"@type": "Question", "name": "What problem does Value List Handler solve?", "acceptedAnswer": {"@type": "Answer", "text": "Returning every matching row to a client wastes bandwidth and memory, while re-running the query for every page can be expensive and can show inconsistent pages if the data changes. A naive client-side cache of the full list moves the problem to the browser. Value List Handler keeps the list on the server and serves stable pages."}}, {"@type": "Question", "name": "When should I use Value List Handler?", "acceptedAnswer": {"@type": "Answer", "text": "Search screens currently load entire result sets into the client. Paging re-executes a costly query and can skip or duplicate rows. The client only ever displays a window of results at a time. The server can afford to hold a result list for the duration of a user search."}}, {"@type": "Question", "name": "When should I avoid Value List Handler?", "acceptedAnswer": {"@type": "Answer", "text": "Caching large result lists per user can exhaust server memory. A cached list becomes stale; the design must say whether pages reflect a snapshot or live data. Holding a database cursor open across requests is fragile in a pooled, multi-server environment. If the client needs random access or live filtering, a new query per page may be simpler."}}, {"@type": "Question", "name": "Where was Value List Handler first published?", "acceptedAnswer": {"@type": "Answer", "text": "Core J2EE Patterns, Deepak Alur, John Crupi, Dan Malks, 2001."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Value List Handler", "item": "https://designpatterns.fyi/patterns/value-list-handler/"}]}]}</script>
   
 </head>
@@ -46,12 +46,9 @@
         <a href="../../patterns/">Library</a>
         <a href="../../compare/">Compare</a>
         <a href="../../categories/">Categories</a>
-        <a href="../../categories/cloud/">Cloud</a>
-        <a href="../../catalogs/">Catalogs</a>
         <a href="../../about/">About</a>
         <a href="../../why/">Why</a>
         <a href="../../glossary/">Glossary</a>
-        <a href="../../sitemap/">Sitemap</a>
       </nav>
     </div>
   </header>
@@ -145,6 +142,17 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">
+      <nav aria-label="Footer">
+        <a href="../../patterns/">Library</a>
+        <a href="../../compare/">Compare</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../why/">Why</a>
+        <a href="../../glossary/">Glossary</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
       <p>A clearing house of software design patterns.</p>
       <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
     </div>

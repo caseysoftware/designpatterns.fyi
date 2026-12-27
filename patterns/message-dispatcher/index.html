@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/site.css?v=b01b41442f">
+  <link rel="stylesheet" href="../../css/site.css?v=d92d224110">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Message Dispatcher", "name": "Message Dispatcher", "description": "A message dispatcher is a single consumer that receives messages and hands each one to a performer from a pool. The dispatcher owns the channel connection; the performers do the work. This separates delivery from execution and lets the pool size be tuned independently of the broker subscription. The dispatcher can also choose a performer based on load or message type.", "url": "https://designpatterns.fyi/patterns/message-dispatcher/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Enterprise Integration Patterns", "author": "Gregor Hohpe, Bobby Woolf", "datePublished": "2003", "url": "https://www.enterpriseintegrationpatterns.com/"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Message Dispatcher", "description": "A message dispatcher is a single consumer that receives messages and hands each one to a performer from a pool. The dispatcher owns the channel connection; the performers do the work. This separates delivery from execution and lets the pool size be tuned independently of the broker subscription. The dispatcher can also choose a performer based on load or message type.", "alternateName": ["Dispatcher consumer"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Message Dispatcher?", "acceptedAnswer": {"@type": "Answer", "text": "A message dispatcher is a single consumer that receives messages and hands each one to a performer from a pool. The dispatcher owns the channel connection; the performers do the work. This separates delivery from execution and lets the pool size be tuned independently of the broker subscription. The dispatcher can also choose a performer based on load or message type."}}, {"@type": "Question", "name": "What problem does Message Dispatcher solve?", "acceptedAnswer": {"@type": "Answer", "text": "Giving every worker its own channel connection can exhaust broker resources, and a single-threaded consumer cannot use spare CPU. Competing consumers solve scale-out at the process level, but inside one process the receive loop and the work still need to be split. The design problem is to receive on one connection and distribute messages to a pool of performers."}}, {"@type": "Question", "name": "When should I use Message Dispatcher?", "acceptedAnswer": {"@type": "Answer", "text": "One process must handle many messages concurrently without opening many broker connections. Receive logic and business handling are tangled in the same thread. The team wants a bounded worker pool with a single subscription. Slow handlers block the receive loop and stall the channel."}}, {"@type": "Question", "name": "When should I avoid Message Dispatcher?", "acceptedAnswer": {"@type": "Answer", "text": "If the dispatcher acknowledges before a performer finishes, a crash can lose work. An unbounded performer pool recreates the overload the dispatcher was meant to prevent. Dispatching without regard to message keys can break per-key ordering. Across machines, competing consumers are usually a better scale-out tool than one dispatcher process."}}, {"@type": "Question", "name": "Where was Message Dispatcher first published?", "acceptedAnswer": {"@type": "Answer", "text": "Enterprise Integration Patterns, Gregor Hohpe, Bobby Woolf, 2003."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Message Dispatcher", "item": "https://designpatterns.fyi/patterns/message-dispatcher/"}]}]}</script>
   
 </head>
@@ -46,12 +46,9 @@
         <a href="../../patterns/">Library</a>
         <a href="../../compare/">Compare</a>
         <a href="../../categories/">Categories</a>
-        <a href="../../categories/cloud/">Cloud</a>
-        <a href="../../catalogs/">Catalogs</a>
         <a href="../../about/">About</a>
         <a href="../../why/">Why</a>
         <a href="../../glossary/">Glossary</a>
-        <a href="../../sitemap/">Sitemap</a>
       </nav>
     </div>
   </header>
@@ -146,6 +143,17 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">
+      <nav aria-label="Footer">
+        <a href="../../patterns/">Library</a>
+        <a href="../../compare/">Compare</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../why/">Why</a>
+        <a href="../../glossary/">Glossary</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
       <p>A clearing house of software design patterns.</p>
       <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
     </div>

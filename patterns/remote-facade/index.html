@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/site.css?v=b01b41442f">
+  <link rel="stylesheet" href="../../css/site.css?v=d92d224110">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Remote Facade", "name": "Remote Facade", "description": "Fine-grained objects work well inside one process and poorly across a network. A remote facade presents a coarse-grained interface that matches a use case, such as placing an order, rather than exposing every getter and setter. The facade gathers the work that would otherwise require many remote calls and performs it locally on the server. Clients stay simpler because they talk to one remote entry point per task.", "url": "https://designpatterns.fyi/patterns/remote-facade/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Patterns of Enterprise Application Architecture", "author": "Martin Fowler", "datePublished": "2002", "url": "https://martinfowler.com/books/eaa.html"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Remote Facade", "description": "Fine-grained objects work well inside one process and poorly across a network. A remote facade presents a coarse-grained interface that matches a use case, such as placing an order, rather than exposing every getter and setter. The facade gathers the work that would otherwise require many remote calls and performs it locally on the server. Clients stay simpler because they talk to one remote entry point per task.", "alternateName": ["Remote Facade pattern"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Remote Facade?", "acceptedAnswer": {"@type": "Answer", "text": "Fine-grained objects work well inside one process and poorly across a network. A remote facade presents a coarse-grained interface that matches a use case, such as placing an order, rather than exposing every getter and setter. The facade gathers the work that would otherwise require many remote calls and performs it locally on the server. Clients stay simpler because they talk to one remote entry point per task."}}, {"@type": "Question", "name": "What problem does Remote Facade solve?", "acceptedAnswer": {"@type": "Answer", "text": "A local object model invites callers to read and write small pieces of state one method at a time. Over a network each of those calls pays latency, serialization, and failure cost. A screen that needs twenty attributes can easily make twenty round trips, and a partial failure can leave the client with an incomplete picture. Publishing the local interface as a remote API looks convenient and then collapses under real latency."}}, {"@type": "Question", "name": "When should I use Remote Facade?", "acceptedAnswer": {"@type": "Answer", "text": "A single user action triggers a burst of small remote calls. Client code spends most of its time waiting on getters across the network. Partial failures leave the client holding some fields and missing others. Server objects designed for in-process use are being invoked remotely one method at a time."}}, {"@type": "Question", "name": "When should I avoid Remote Facade?", "acceptedAnswer": {"@type": "Answer", "text": "A facade that grows without bound becomes a god interface that is hard to version. Coarse operations can hide useful detail and force clients to fetch more data than they need. The facade must still enforce authorization; a wide operation is a wide attack surface. Do not use a remote facade as a substitute for a well-shaped domain model on the server."}}, {"@type": "Question", "name": "Where was Remote Facade first published?", "acceptedAnswer": {"@type": "Answer", "text": "Patterns of Enterprise Application Architecture, Martin Fowler, 2002."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Remote Facade", "item": "https://designpatterns.fyi/patterns/remote-facade/"}]}]}</script>
   
 </head>
@@ -46,12 +46,9 @@
         <a href="../../patterns/">Library</a>
         <a href="../../compare/">Compare</a>
         <a href="../../categories/">Categories</a>
-        <a href="../../categories/cloud/">Cloud</a>
-        <a href="../../catalogs/">Catalogs</a>
         <a href="../../about/">About</a>
         <a href="../../why/">Why</a>
         <a href="../../glossary/">Glossary</a>
-        <a href="../../sitemap/">Sitemap</a>
       </nav>
     </div>
   </header>
@@ -145,6 +142,17 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">
+      <nav aria-label="Footer">
+        <a href="../../patterns/">Library</a>
+        <a href="../../compare/">Compare</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../why/">Why</a>
+        <a href="../../glossary/">Glossary</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
       <p>A clearing house of software design patterns.</p>
       <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
     </div>

@@ -335,12 +335,9 @@ def page(
         <a href="{prefix}/patterns/">Library</a>
         <a href="{prefix}/compare/">Compare</a>
         <a href="{prefix}/categories/">Categories</a>
-        <a href="{prefix}/categories/cloud/">Cloud</a>
-        <a href="{prefix}/catalogs/">Catalogs</a>
         <a href="{prefix}/about/">About</a>
         <a href="{prefix}/why/">Why</a>
         <a href="{prefix}/glossary/">Glossary</a>
-        <a href="{prefix}/sitemap/">Sitemap</a>
       </nav>
     </div>
   </header>
@@ -349,6 +346,17 @@ def page(
   </main>
   <footer class="site-footer">
     <div class="wrap">
+      <nav aria-label="Footer">
+        <a href="{prefix}/patterns/">Library</a>
+        <a href="{prefix}/compare/">Compare</a>
+        <a href="{prefix}/categories/">Categories</a>
+        <a href="{prefix}/categories/cloud/">Cloud</a>
+        <a href="{prefix}/catalogs/">Catalogs</a>
+        <a href="{prefix}/about/">About</a>
+        <a href="{prefix}/why/">Why</a>
+        <a href="{prefix}/glossary/">Glossary</a>
+        <a href="{prefix}/sitemap/">Sitemap</a>
+      </nav>
       <p>A clearing house of software design patterns.</p>
       <p>Published by {escape(PUBLISHER)}. Updated {escape(UPDATED_LABEL)}.</p>
     </div>

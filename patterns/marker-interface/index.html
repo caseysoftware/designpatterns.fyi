@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/site.css?v=b01b41442f">
+  <link rel="stylesheet" href="../../css/site.css?v=d92d224110">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Marker Interface", "name": "Marker Interface", "description": "A marker interface declares no methods and exists only so a type can claim membership in a role. Utilities and frameworks test for that role with an ordinary type check. Because the marker is a type, method parameters can require it and the compiler can reject unmarked arguments. The pattern is a way to attach a capability flag that participates in the type system.", "url": "https://designpatterns.fyi/patterns/marker-interface/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Patterns in Java, Volume 1: A Catalog of Reusable Design Patterns Illustrated with UML", "author": "Grand", "datePublished": "1998", "url": "https://en.wikipedia.org/wiki/Mark_Grand"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Marker Interface", "description": "A marker interface declares no methods and exists only so a type can claim membership in a role. Utilities and frameworks test for that role with an ordinary type check. Because the marker is a type, method parameters can require it and the compiler can reject unmarked arguments. The pattern is a way to attach a capability flag that participates in the type system.", "alternateName": ["Marker"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Marker Interface?", "acceptedAnswer": {"@type": "Answer", "text": "A marker interface declares no methods and exists only so a type can claim membership in a role. Utilities and frameworks test for that role with an ordinary type check. Because the marker is a type, method parameters can require it and the compiler can reject unmarked arguments. The pattern is a way to attach a capability flag that participates in the type system."}}, {"@type": "Question", "name": "What problem does Marker Interface solve?", "acceptedAnswer": {"@type": "Answer", "text": "A utility sometimes needs to know that an object belongs to a category, such as serializable or remotely accessible, without requiring a shared base class or a set of methods. Encoding the category as a boolean on a common parent forces every type to carry the flag. Encoding it as a runtime annotation may skip compile-time checks. The design needs an empty type that classes can implement to opt into the category."}}, {"@type": "Question", "name": "When should I use Marker Interface?", "acceptedAnswer": {"@type": "Answer", "text": "A framework branches on class names or package names to decide whether an object is eligible. Callers pass objects that fail later because a required role was only documented. A boolean flag on a wide base type is ignored by most implementers. Reflection looks for a naming convention instead of a declared role."}}, {"@type": "Question", "name": "When should I avoid Marker Interface?", "acceptedAnswer": {"@type": "Answer", "text": "A marker that later needs methods forces every implementer to change, so add methods only when the role truly requires them. Markers on classes that cannot implement interfaces, or on methods and fields, need annotations instead. Too many markers turn the type hierarchy into a bag of flags with no behavior. A marker that implies a contract without documenting that contract misleads implementers."}}, {"@type": "Question", "name": "Where was Marker Interface first published?", "acceptedAnswer": {"@type": "Answer", "text": "Patterns in Java, Volume 1: A Catalog of Reusable Design Patterns Illustrated with UML, Grand, 1998."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Marker Interface", "item": "https://designpatterns.fyi/patterns/marker-interface/"}]}]}</script>
   
 </head>
@@ -46,12 +46,9 @@
         <a href="../../patterns/">Library</a>
         <a href="../../compare/">Compare</a>
         <a href="../../categories/">Categories</a>
-        <a href="../../categories/cloud/">Cloud</a>
-        <a href="../../catalogs/">Catalogs</a>
         <a href="../../about/">About</a>
         <a href="../../why/">Why</a>
         <a href="../../glossary/">Glossary</a>
-        <a href="../../sitemap/">Sitemap</a>
       </nav>
     </div>
   </header>
@@ -145,6 +142,17 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">
+      <nav aria-label="Footer">
+        <a href="../../patterns/">Library</a>
+        <a href="../../compare/">Compare</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../why/">Why</a>
+        <a href="../../glossary/">Glossary</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
       <p>A clearing house of software design patterns.</p>
       <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
     </div>

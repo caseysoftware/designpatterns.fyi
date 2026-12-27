@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/site.css?v=b01b41442f">
+  <link rel="stylesheet" href="../../css/site.css?v=d92d224110">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Messaging Bridge", "name": "Messaging Bridge", "description": "A messaging bridge connects two messaging systems so messages can cross from one to the other. Each side keeps its own broker, protocol, and administration; the bridge consumes on one and produces on the other. It can translate headers and destinations as it copies. Organizations use a bridge when mergers, cloud migrations, or product boundaries leave more than one bus in place.", "url": "https://designpatterns.fyi/patterns/messaging-bridge/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Enterprise Integration Patterns", "author": "Gregor Hohpe, Bobby Woolf", "datePublished": "2003", "url": "https://www.enterpriseintegrationpatterns.com/"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Messaging Bridge", "description": "A messaging bridge connects two messaging systems so messages can cross from one to the other. Each side keeps its own broker, protocol, and administration; the bridge consumes on one and produces on the other. It can translate headers and destinations as it copies. Organizations use a bridge when mergers, cloud migrations, or product boundaries leave more than one bus in place.", "alternateName": ["Messaging Bridge pattern"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Messaging Bridge?", "acceptedAnswer": {"@type": "Answer", "text": "A messaging bridge connects two messaging systems so messages can cross from one to the other. Each side keeps its own broker, protocol, and administration; the bridge consumes on one and produces on the other. It can translate headers and destinations as it copies. Organizations use a bridge when mergers, cloud migrations, or product boundaries leave more than one bus in place."}}, {"@type": "Question", "name": "What problem does Messaging Bridge solve?", "acceptedAnswer": {"@type": "Answer", "text": "Two teams or two products may already run different brokers that cannot share a channel. Rewriting every client onto one platform is slow, and dual-writing from each producer is error-prone. The design problem is to move selected traffic between messaging systems without forcing a single broker on everyone."}}, {"@type": "Question", "name": "When should I use Messaging Bridge?", "acceptedAnswer": {"@type": "Answer", "text": "A acquired company runs a different message broker from the parent platform. On-premises queues must feed a cloud messaging service during a migration. Two products need a few shared events but should not share a cluster. Clients cannot be upgraded together, so a temporary crossing point is required."}}, {"@type": "Question", "name": "When should I avoid Messaging Bridge?", "acceptedAnswer": {"@type": "Answer", "text": "A bridge that copies everything creates a hidden coupling between two operational domains. Duplicate delivery and lost acknowledgements are easy at the boundary; the bridge must define its own reliability rules. Header and security models rarely match; naive copying can drop identity or correlation data. A permanent bridge between two buses often becomes an accidental enterprise backbone with no owner."}}, {"@type": "Question", "name": "Where was Messaging Bridge first published?", "acceptedAnswer": {"@type": "Answer", "text": "Enterprise Integration Patterns, Gregor Hohpe, Bobby Woolf, 2003."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Messaging Bridge", "item": "https://designpatterns.fyi/patterns/messaging-bridge/"}]}]}</script>
   
 </head>
@@ -46,12 +46,9 @@
         <a href="../../patterns/">Library</a>
         <a href="../../compare/">Compare</a>
         <a href="../../categories/">Categories</a>
-        <a href="../../categories/cloud/">Cloud</a>
-        <a href="../../catalogs/">Catalogs</a>
         <a href="../../about/">About</a>
         <a href="../../why/">Why</a>
         <a href="../../glossary/">Glossary</a>
-        <a href="../../sitemap/">Sitemap</a>
       </nav>
     </div>
   </header>
@@ -145,6 +142,17 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">
+      <nav aria-label="Footer">
+        <a href="../../patterns/">Library</a>
+        <a href="../../compare/">Compare</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../why/">Why</a>
+        <a href="../../glossary/">Glossary</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
       <p>A clearing house of software design patterns.</p>
       <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
     </div>
