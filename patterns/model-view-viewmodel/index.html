@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NC6Z2C8H');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model-View-ViewModel · designpatterns.fyi</title>
+  <meta name="description" content="Model-View-ViewModel binds a view to a view-model that exposes presentation state and commands. The view-model translates domain data into properties the view can display and accepts user intent as commands rather than as widget events. A binding engine keeps the view and view-model in sync, so the view-model does not hold widget references. The pattern is aimed at toolkits that support declarative binding.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+  
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC6Z2C8H"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../">designpatterns.fyi</a>
+      <nav aria-label="Primary">
+        <a href="../../patterns/">Library</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    
+          <p class="kicker"><a href="../">Library</a> · <a href="../../categories/architectural/">Architectural</a></p>
+          <h1>Model-View-ViewModel</h1>
+          
+          <p class="lede">Bind a view to a view-model that exposes presentation state and commands.</p>
+          <nav class="section-nav" aria-label="On this page">
+            <a href="#definition">Definition</a>
+            <a href="#problem">Problem</a>
+            <a href="#symptoms">Symptoms</a>
+            <a href="#warnings">Warnings</a>
+            <a href="#diagram">Diagram</a>
+            <a href="#source">Source</a>
+          </nav>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/architectural/">Architectural</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/wikipedia/">Wikipedia: Software design pattern</a></dd></div>
+          </dl>
+          <section id="definition">
+            <h2>Definition</h2>
+            <p>Model-View-ViewModel binds a view to a view-model that exposes presentation state and commands. The view-model translates domain data into properties the view can display and accepts user intent as commands rather than as widget events. A binding engine keeps the view and view-model in sync, so the view-model does not hold widget references. The pattern is aimed at toolkits that support declarative binding.</p>
+          </section>
+          <section id="problem">
+            <h2>Problem</h2>
+            <p>Code-behind that copies values between widgets and domain objects becomes a thicket of event handlers. The view then depends on both the toolkit and the domain, and tests must construct windows. Presenters that push every change into the view by hand recreate the same synchronization bugs the binding engine was meant to remove.</p>
+          </section>
+          <section id="symptoms">
+            <h2>Symptoms</h2>
+            <p>This pattern may be necessary when:</p>
+            <ul><li>The UI toolkit supports data binding between controls and objects.</li><li>Code-behind is full of manual widget updates after every model change.</li><li>Presentation state such as enabled buttons and validation messages has no home.</li><li>The team wants to test screen logic without launching the UI.</li></ul>
+          </section>
+          <section id="warnings">
+            <h2>Warnings</h2>
+            <ul><li>A view-model that exposes domain entities directly leaks the model into the view.</li><li>Binding errors are often silent until runtime and can be hard to trace.</li><li>Without a binding toolkit, MVVM degenerates into a hand-written presenter.</li><li>Complex bindings can hide control flow that a simple event handler would make obvious.</li></ul>
+          </section>
+          <section id="diagram">
+            <h2>Diagram</h2>
+            <figure class="diagram-figure">
+              <svg class="diagram" viewBox="0 0 1000 296" role="img" aria-label="The view binds to view-model properties and commands; the view-model talks to the model." xmlns="http://www.w3.org/2000/svg">
+<rect width="1000" height="296" fill="#f4efe4"/>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#8f3b1b"/>
+</marker>
+</defs>
+<line x1="214.0" y1="200.0" x2="308.0" y2="200.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="248.8" y="175.0" width="24.4" height="14" fill="#f4efe4"/>
+<text x="261.0" y="186.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">bind</text>
+<line x1="450.0" y1="200.0" x2="544.0" y2="200.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="484.8" y="175.0" width="24.4" height="14" fill="#f4efe4"/>
+<text x="497.0" y="186.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">sync</text>
+<line x1="686.0" y1="200.0" x2="780.0" y2="200.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="711.6" y="175.0" width="42.7" height="14" fill="#f4efe4"/>
+<text x="733.0" y="186.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">command</text>
+<line x1="786.0" y1="200.0" x2="692.0" y2="200.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="723.8" y="175.0" width="30.5" height="14" fill="#f4efe4"/>
+<text x="739.0" y="186.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">state</text>
+<rect x="80.0" y="174.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="146.0" y="200.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Bound View</text>
+<rect x="316.0" y="174.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="382.0" y="200.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Binding Engine</text>
+<rect x="552.0" y="174.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="618.0" y="200.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">View Model</text>
+<rect x="788.0" y="174.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="854.0" y="200.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Domain Model</text>
+</svg>
+              <figcaption>The view binds to view-model properties and commands; the view-model talks to the model.</figcaption>
+            </figure>
+          </section>
+          <section id="source">
+            <h2>Source</h2>
+            <p><cite>Introduction to Model/View/ViewModel pattern for building WPF apps</cite>, John Gossman, 2005.</p>
+            <p>Gossman&#x27;s 2005 note is the earliest well-known description of Model-View-ViewModel.</p>
+          </section>
+          <section><h2>Related patterns</h2><ul class="plain"><li><a href="../model-view-controller/">Model-View-Controller</a></li></ul></section>
+        
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A clearing house of software design patterns.</p>
+    </div>
+  </footer>
+</body>
+</html>

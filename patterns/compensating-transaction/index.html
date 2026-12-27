@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NC6Z2C8H');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compensating Transaction · designpatterns.fyi</title>
+  <meta name="description" content="A compensating transaction is a business action that undoes the effect of an earlier step. It does not restore the exact prior bytes; it applies a reverse operation, such as releasing a reservation or issuing a refund. Compensations run when a later step of an eventually consistent workflow fails. Each forward step that can succeed independently needs a defined way to walk it back.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+  
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC6Z2C8H"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../">designpatterns.fyi</a>
+      <nav aria-label="Primary">
+        <a href="../../patterns/">Library</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    
+          <p class="kicker"><a href="../">Library</a> · <a href="../../categories/distributed/">Distributed and cloud</a> · <a href="../../categories/cloud/">Cloud Design Patterns</a></p>
+          <h1>Compensating Transaction</h1>
+          
+          <p class="lede">Undo completed steps when a later step of an eventually consistent operation fails.</p>
+          <nav class="section-nav" aria-label="On this page">
+            <a href="#definition">Definition</a>
+            <a href="#problem">Problem</a>
+            <a href="#symptoms">Symptoms</a>
+            <a href="#warnings">Warnings</a>
+            <a href="#diagram">Diagram</a>
+            <a href="#source">Source</a>
+          </nav>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/distributed/">Distributed and cloud</a>, <a href="../../categories/cloud/">Cloud Design Patterns</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/azure/">Azure Architecture Center: Cloud Design Patterns</a>, <a href="../../catalogs/ms-cloud-patterns/">Cloud Design Patterns (Microsoft patterns &amp; practices)</a></dd></div>
+          </dl>
+          <section id="definition">
+            <h2>Definition</h2>
+            <p>A compensating transaction is a business action that undoes the effect of an earlier step. It does not restore the exact prior bytes; it applies a reverse operation, such as releasing a reservation or issuing a refund. Compensations run when a later step of an eventually consistent workflow fails. Each forward step that can succeed independently needs a defined way to walk it back.</p>
+          </section>
+          <section id="problem">
+            <h2>Problem</h2>
+            <p>Distributed workflows cannot hold locks across every service until the whole operation finishes. Local commits happen one after another, so a failure in step three leaves steps one and two already visible. Rolling back a single database transaction does not reach those other services. Ignoring the partial work leaves inventory reserved, money captured, or messages sent with no matching completion.</p>
+          </section>
+          <section id="symptoms">
+            <h2>Symptoms</h2>
+            <p>This pattern may be necessary when:</p>
+            <ul><li>A multi-step operation can fail after some services have already committed.</li><li>Support staff manually reverse charges or reservations after partial failures.</li><li>Locks cannot be held across the services involved in one business action.</li><li>Retrying the whole workflow would duplicate work that already succeeded.</li></ul>
+          </section>
+          <section id="warnings">
+            <h2>Warnings</h2>
+            <ul><li>Compensation is semantic, not a perfect rollback; other transactions may have observed the intermediate state.</li><li>Some actions, such as sending an email, cannot be fully undone and need a follow-up action instead.</li><li>Compensations themselves can fail and need retries, logging, and operator intervention.</li><li>If a single ACID transaction can cover the work, compensation adds needless complexity.</li></ul>
+          </section>
+          <section id="diagram">
+            <h2>Diagram</h2>
+            <figure class="diagram-figure">
+              <svg class="diagram" viewBox="0 0 764 296" role="img" aria-label="A failed later step triggers reverse actions for the steps that already committed." xmlns="http://www.w3.org/2000/svg">
+<rect width="764" height="296" fill="#f4efe4"/>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#8f3b1b"/>
+</marker>
+</defs>
+<line x1="214.0" y1="88.0" x2="308.0" y2="88.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="248.8" y="63.0" width="24.4" height="14" fill="#f4efe4"/>
+<text x="261.0" y="74.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">next</text>
+<line x1="450.0" y1="88.0" x2="544.0" y2="88.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="481.8" y="63.0" width="30.5" height="14" fill="#f4efe4"/>
+<text x="497.0" y="74.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">fails</text>
+<line x1="556.6" y1="100.0" x2="448.9" y2="185.4" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="490.5" y="119.7" width="24.4" height="14" fill="#f4efe4"/>
+<text x="502.7" y="130.7" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">undo</text>
+<line x1="314.0" y1="200.0" x2="220.0" y2="200.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="254.8" y="175.0" width="24.4" height="14" fill="#f4efe4"/>
+<text x="267.0" y="186.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">undo</text>
+<rect x="80.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="146.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Reserve stock</text>
+<rect x="316.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="382.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Charge card</text>
+<rect x="552.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="618.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Ship order</text>
+<rect x="316.0" y="174.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="382.0" y="200.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Refund charge</text>
+<rect x="80.0" y="174.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="146.0" y="200.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Release stock</text>
+</svg>
+              <figcaption>A failed later step triggers reverse actions for the steps that already committed.</figcaption>
+            </figure>
+          </section>
+          <section id="source">
+            <h2>Source</h2>
+            <p><cite><a href="https://link.amazon/B04AeWQwc" rel="sponsored noopener">Cloud Design Patterns</a></cite>, Alex Homer, John Sharp, Larry Brader, Masashi Narumoto, and Trent Swanson, 2014.</p>
+            <p>The 2014 Microsoft guide documents compensating transactions for eventually consistent multi-step operations.</p>
+          </section>
+          <section><h2>Related patterns</h2><ul class="plain"><li><a href="../saga/">Saga</a></li></ul></section>
+        
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A clearing house of software design patterns.</p>
+    </div>
+  </footer>
+</body>
+</html>

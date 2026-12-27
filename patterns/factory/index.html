@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NC6Z2C8H');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Factory · designpatterns.fyi</title>
+  <meta name="description" content="A domain factory encapsulates the assembly of a complex object or aggregate so that clients request a finished, valid result. Creation methods are atomic: they either return an object whose invariants hold or they fail without leaking a partial graph. The factory speaks in the client&#x27;s goals and hides the concrete classes that make up the aggregate. Reconstitution factories can also rebuild stored objects while applying a different set of identity and validation rules.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+  
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC6Z2C8H"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../">designpatterns.fyi</a>
+      <nav aria-label="Primary">
+        <a href="../../patterns/">Library</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    
+          <p class="kicker"><a href="../">Library</a> · <a href="../../categories/creational/">Creational</a></p>
+          <h1>Factory</h1>
+          
+          <p class="lede">Encapsulate creation of a complex object or aggregate.</p>
+          <nav class="section-nav" aria-label="On this page">
+            <a href="#definition">Definition</a>
+            <a href="#problem">Problem</a>
+            <a href="#symptoms">Symptoms</a>
+            <a href="#warnings">Warnings</a>
+            <a href="#diagram">Diagram</a>
+            <a href="#source">Source</a>
+          </nav>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/creational/">Creational</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/ddd/">Domain-Driven Design</a></dd></div>
+          </dl>
+          <section id="definition">
+            <h2>Definition</h2>
+            <p>A domain factory encapsulates the assembly of a complex object or aggregate so that clients request a finished, valid result. Creation methods are atomic: they either return an object whose invariants hold or they fail without leaking a partial graph. The factory speaks in the client&#x27;s goals and hides the concrete classes that make up the aggregate. Reconstitution factories can also rebuild stored objects while applying a different set of identity and validation rules.</p>
+          </section>
+          <section id="problem">
+            <h2>Problem</h2>
+            <p>An aggregate often spans several entities and value objects that must be consistent together at birth. If the client constructs the root and then adds parts, it can observe or persist a graph that violates those invariants. Putting the assembly logic on the root itself mixes lifecycle mechanics with the model&#x27;s behavior. The design needs a dedicated creator that builds the whole aggregate as one piece and keeps construction knowledge out of the client.</p>
+          </section>
+          <section id="symptoms">
+            <h2>Symptoms</h2>
+            <p>This pattern may be necessary when:</p>
+            <ul><li>Clients assemble an aggregate in several steps and can save it half-built.</li><li>Constructors of domain objects take repositories, clocks, and policy objects they should not know.</li><li>The same multi-object setup is copied across application services.</li><li>Loading a stored aggregate reuses creation rules that assign new identities.</li></ul>
+          </section>
+          <section id="warnings">
+            <h2>Warnings</h2>
+            <ul><li>A factory for a simple value with a clear constructor adds a type without adding safety.</li><li>Factories that expose setters for every part recreate the partial-assembly problem.</li><li>Creation methods that return the root while leaving required children unset break atomicity.</li><li>A factory that also runs use-case workflow becomes an application service in disguise.</li></ul>
+          </section>
+          <section id="diagram">
+            <h2>Diagram</h2>
+            <figure class="diagram-figure">
+              <svg class="diagram" viewBox="0 0 764 296" role="img" aria-label="A client asks the factory for an aggregate; the factory creates the root and its required parts together." xmlns="http://www.w3.org/2000/svg">
+<rect width="764" height="296" fill="#f4efe4"/>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#8f3b1b"/>
+</marker>
+</defs>
+<line x1="214.0" y1="88.0" x2="308.0" y2="88.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="236.6" y="63.0" width="48.8" height="14" fill="#f4efe4"/>
+<text x="261.0" y="74.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">requests</text>
+<line x1="450.0" y1="88.0" x2="544.0" y2="88.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="475.6" y="63.0" width="42.7" height="14" fill="#f4efe4"/>
+<text x="497.0" y="74.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">creates</text>
+<line x1="443.4" y1="100.0" x2="551.1" y2="185.4" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="475.9" y="119.7" width="42.7" height="14" fill="#f4efe4"/>
+<text x="497.3" y="130.7" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">creates</text>
+<line x1="618.0" y1="116.0" x2="618.0" y2="166.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="605.8" y="118.0" width="24.4" height="14" fill="#f4efe4"/>
+<text x="618.0" y="129.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">owns</text>
+<rect x="80.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="146.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Client</text>
+<rect x="316.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="382.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Factory</text>
+<rect x="552.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="618.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Aggregate Root</text>
+<rect x="552.0" y="174.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="618.0" y="200.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Required Part</text>
+</svg>
+              <figcaption>A client asks the factory for an aggregate; the factory creates the root and its required parts together.</figcaption>
+            </figure>
+          </section>
+          <section id="source">
+            <h2>Source</h2>
+            <p><cite><a href="https://link.amazon/B0cqzXkWA" rel="sponsored noopener">Domain-Driven Design: Tackling Complexity in the Heart of Software</a></cite>, Evans, 2003.</p>
+            <p>Eric Evans&#x27;s 2003 book is the best-known publication of Factory as a domain-layer creation pattern.</p>
+          </section>
+          <section><h2>Related patterns</h2><ul class="plain"><li><a href="../factory-method/">Factory Method</a></li><li><a href="../abstract-factory/">Abstract Factory</a></li></ul></section>
+        
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A clearing house of software design patterns.</p>
+    </div>
+  </footer>
+</body>
+</html>

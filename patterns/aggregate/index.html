@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NC6Z2C8H');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aggregate · designpatterns.fyi</title>
+  <meta name="description" content="An aggregate is a cluster of related entities and value objects treated as one consistency boundary. One entity acts as the root: outside code talks to the root, and the root keeps the cluster&#x27;s invariants true. References from outside the cluster should point at the root rather than at internal members. The boundary also defines what is typically loaded, saved, and locked together when a change is committed.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+  
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC6Z2C8H"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../">designpatterns.fyi</a>
+      <nav aria-label="Primary">
+        <a href="../../patterns/">Library</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    
+          <p class="kicker"><a href="../">Library</a> · <a href="../../categories/domain-modeling/">Domain modeling</a></p>
+          <h1>Aggregate</h1>
+          
+          <p class="lede">Cluster entities and value objects behind a root that enforces invariants.</p>
+          <nav class="section-nav" aria-label="On this page">
+            <a href="#definition">Definition</a>
+            <a href="#problem">Problem</a>
+            <a href="#symptoms">Symptoms</a>
+            <a href="#warnings">Warnings</a>
+            <a href="#diagram">Diagram</a>
+            <a href="#source">Source</a>
+          </nav>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/domain-modeling/">Domain modeling</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/ddd/">Domain-Driven Design</a></dd></div>
+          </dl>
+          <section id="definition">
+            <h2>Definition</h2>
+            <p>An aggregate is a cluster of related entities and value objects treated as one consistency boundary. One entity acts as the root: outside code talks to the root, and the root keeps the cluster&#x27;s invariants true. References from outside the cluster should point at the root rather than at internal members. The boundary also defines what is typically loaded, saved, and locked together when a change is committed.</p>
+          </section>
+          <section id="problem">
+            <h2>Problem</h2>
+            <p>When every table or object can be edited independently, rules that span several records are enforced only by hopeful application code. Two concurrent updates can leave an order whose lines no longer match its total, or a shipment that refers to a cancelled reservation. Loading the entire object graph to protect those rules does not scale, and locking unrelated data creates contention. Without a named boundary, nobody can say which objects must stay consistent in one transaction.</p>
+          </section>
+          <section id="symptoms">
+            <h2>Symptoms</h2>
+            <p>This pattern may be necessary when:</p>
+            <ul><li>Invariants that span parent and child records are checked in UI or service code after the data has already been written.</li><li>Callers hold references to internal line items or nested entities and change them without going through the owner.</li><li>A single user action updates several tables, and partial failure leaves the business data in an impossible state.</li><li>Repositories return large graphs because nobody has decided which objects must be consistent together.</li></ul>
+          </section>
+          <section id="warnings">
+            <h2>Warnings</h2>
+            <ul><li>An aggregate that is too large becomes a contention hotspot and a slow load; keep the boundary around true invariants.</li><li>Cross-aggregate rules usually need eventual consistency, a process manager, or a domain event rather than a giant transaction.</li><li>Exposing internal collections for outside mutation defeats the root&#x27;s job.</li><li>Do not treat every parent-child database relationship as an aggregate if the children have independent life cycles.</li></ul>
+          </section>
+          <section id="diagram">
+            <h2>Diagram</h2>
+            <figure class="diagram-figure">
+              <svg class="diagram" viewBox="0 0 764 408" role="img" aria-label="Outside code talks only to the order root, which owns line items and the shipping address." xmlns="http://www.w3.org/2000/svg">
+<rect width="764" height="408" fill="#f4efe4"/>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#8f3b1b"/>
+</marker>
+</defs>
+<line x1="214.0" y1="88.0" x2="308.0" y2="88.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="236.6" y="63.0" width="48.8" height="14" fill="#f4efe4"/>
+<text x="261.0" y="74.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">commands</text>
+<line x1="320.6" y1="100.0" x2="212.9" y2="185.4" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="254.5" y="119.7" width="24.4" height="14" fill="#f4efe4"/>
+<text x="266.7" y="130.7" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">owns</text>
+<line x1="443.4" y1="100.0" x2="551.1" y2="185.4" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="485.1" y="119.7" width="24.4" height="14" fill="#f4efe4"/>
+<text x="497.3" y="130.7" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">owns</text>
+<line x1="382.0" y1="116.0" x2="382.0" y2="278.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="357.6" y="174.0" width="48.8" height="14" fill="#f4efe4"/>
+<text x="382.0" y="185.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">enforces</text>
+<rect x="80.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="146.0" y="81.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Application</text>
+<text x="146.0" y="95.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">caller</text>
+<rect x="316.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="382.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Order root</text>
+<rect x="80.0" y="174.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="146.0" y="200.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Line item</text>
+<rect x="552.0" y="174.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="618.0" y="200.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Shipping address</text>
+<rect x="316.0" y="286.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#d7cfc0" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="382.0" y="312.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Total must match</text>
+</svg>
+              <figcaption>Outside code talks only to the order root, which owns line items and the shipping address.</figcaption>
+            </figure>
+          </section>
+          <section id="source">
+            <h2>Source</h2>
+            <p><cite><a href="https://link.amazon/B0cqzXkWA" rel="sponsored noopener">Domain-Driven Design: Tackling Complexity in the Heart of Software</a></cite>, Eric Evans, 2003.</p>
+            <p>Evans defined Aggregate as a consistency and access boundary around a cluster of domain objects.</p>
+          </section>
+          <section><h2>Related patterns</h2><ul class="plain"><li><a href="../entity/">Entity</a></li><li><a href="../repository/">Repository</a></li></ul></section>
+        
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A clearing house of software design patterns.</p>
+    </div>
+  </footer>
+</body>
+</html>

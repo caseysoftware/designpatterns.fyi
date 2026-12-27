@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NC6Z2C8H');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Context Object · designpatterns.fyi</title>
+  <meta name="description" content="Context Object wraps request, session, or protocol-specific state in a form the rest of the application can use without depending on the container API. Controllers copy the needed values into the context, and services read typed fields instead of parsing headers or servlet objects. Tests can construct a context without a running server. The object is a boundary adapter, not a place to accumulate unrelated globals.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+  
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC6Z2C8H"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../">designpatterns.fyi</a>
+      <nav aria-label="Primary">
+        <a href="../../patterns/">Library</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    
+          <p class="kicker"><a href="../">Library</a> · <a href="../../categories/enterprise/">Enterprise application</a></p>
+          <h1>Context Object</h1>
+          
+          <p class="lede">Carry request or protocol state in a form the rest of the application can use without depending on the container.</p>
+          <nav class="section-nav" aria-label="On this page">
+            <a href="#definition">Definition</a>
+            <a href="#problem">Problem</a>
+            <a href="#symptoms">Symptoms</a>
+            <a href="#warnings">Warnings</a>
+            <a href="#diagram">Diagram</a>
+            <a href="#source">Source</a>
+          </nav>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/enterprise/">Enterprise application</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/j2ee/">Core J2EE Patterns</a></dd></div>
+          </dl>
+          <section id="definition">
+            <h2>Definition</h2>
+            <p>Context Object wraps request, session, or protocol-specific state in a form the rest of the application can use without depending on the container API. Controllers copy the needed values into the context, and services read typed fields instead of parsing headers or servlet objects. Tests can construct a context without a running server. The object is a boundary adapter, not a place to accumulate unrelated globals.</p>
+          </section>
+          <section id="problem">
+            <h2>Problem</h2>
+            <p>When business and presentation code call the HTTP request or container API directly, those layers cannot run outside the web stack and become tied to one protocol. A naive pass-through of the raw request object spreads container types through the codebase. Context Object extracts the relevant state once and hands over a protocol-neutral carrier.</p>
+          </section>
+          <section id="symptoms">
+            <h2>Symptoms</h2>
+            <p>This pattern may be necessary when:</p>
+            <ul><li>Service methods take an HTTP request or servlet context as a parameter.</li><li>Unit tests must mock the web container to exercise application logic.</li><li>The same header or session value is parsed in several layers.</li><li>A second protocol, such as a message listener, needs the same application operations as the web UI.</li></ul>
+          </section>
+          <section id="warnings">
+            <h2>Warnings</h2>
+            <ul><li>A Context Object that exposes the raw request recreates the coupling it was meant to hide.</li><li>Using the context as a grab bag of optional fields makes dependencies invisible.</li><li>Mutable context shared across threads can leak one request&#x27;s state into another.</li><li>Do not store long-lived domain state in a request context; persist it properly instead.</li></ul>
+          </section>
+          <section id="diagram">
+            <h2>Diagram</h2>
+            <figure class="diagram-figure">
+              <svg class="diagram" viewBox="0 0 764 296" role="img" aria-label="A controller copies protocol data into a context object; application code reads only that object." xmlns="http://www.w3.org/2000/svg">
+<rect width="764" height="296" fill="#f4efe4"/>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#8f3b1b"/>
+</marker>
+</defs>
+<line x1="214.0" y1="88.0" x2="308.0" y2="88.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="239.7" y="63.0" width="42.7" height="14" fill="#f4efe4"/>
+<text x="261.0" y="74.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">arrives</text>
+<line x1="450.0" y1="88.0" x2="544.0" y2="88.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="481.8" y="63.0" width="30.5" height="14" fill="#f4efe4"/>
+<text x="497.0" y="74.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">fills</text>
+<line x1="618.0" y1="172.0" x2="618.0" y2="122.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="602.8" y="124.0" width="30.5" height="14" fill="#f4efe4"/>
+<text x="618.0" y="135.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">reads</text>
+<rect x="80.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="146.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">HTTP request</text>
+<rect x="316.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="382.0" y="81.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Request</text>
+<text x="382.0" y="95.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">controller</text>
+<rect x="552.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="618.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Context object</text>
+<rect x="552.0" y="174.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="618.0" y="200.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Application code</text>
+</svg>
+              <figcaption>A controller copies protocol data into a context object; application code reads only that object.</figcaption>
+            </figure>
+          </section>
+          <section id="source">
+            <h2>Source</h2>
+            <p><cite><a href="https://link.amazon/B04jIVP01" rel="sponsored noopener">Core J2EE Patterns</a></cite>, Deepak Alur, John Crupi, Dan Malks, 2003.</p>
+            <p>Alur, Crupi, and Malks added Context Object in the 2003 second edition of Core J2EE Patterns.</p>
+          </section>
+          
+        
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A clearing house of software design patterns.</p>
+    </div>
+  </footer>
+</body>
+</html>

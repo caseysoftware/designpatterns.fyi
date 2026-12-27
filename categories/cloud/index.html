@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NC6Z2C8H');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud Design Patterns · designpatterns.fyi</title>
+  <meta name="description" content="Patterns for applications that run on cloud platforms: elasticity, tenancy, managed services, and the failures those environments make routine.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+  
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC6Z2C8H"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../">designpatterns.fyi</a>
+      <nav aria-label="Primary">
+        <a href="../../patterns/">Library</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    
+          <p class="kicker"><a href="../">Categories</a></p>
+          <h1>Cloud Design Patterns</h1>
+          <p class="lede">Patterns for applications that run on cloud platforms: elasticity, tenancy, managed services, and the failures those environments make routine.</p>
+          <p>61 patterns in this family.</p>
+          
+          <p>Cloud patterns often also belong to distributed systems, integration, or architecture. Each card lists every family the pattern sits in.</p>
+          <h2>Catalogs</h2>
+          <div class="grid two">
+            <article class="card">
+                  <p class="kicker">2014</p>
+                  <h3><a href="../../catalogs/ms-cloud-patterns/">Cloud Design Patterns (Microsoft patterns &amp; practices)</a></h3>
+                  <p>Twenty-four cloud patterns from the 2014 Microsoft guide, covering availability, data, messaging, resiliency, and management.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">2026</p>
+                  <h3><a href="../../catalogs/azure/">Azure Architecture Center: Cloud Design Patterns</a></h3>
+                  <p>The current Azure catalog of technology-agnostic cloud patterns, organized around Well-Architected Framework pillars.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">2026</p>
+                  <h3><a href="../../catalogs/aws-cloud-patterns/">AWS Prescriptive Guidance: Cloud Design Patterns</a></h3>
+                  <p>AWS modernization patterns for microservices, including API routing, saga variants, retry with backoff, and transactional outbox.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">2024</p>
+                  <h3><a href="../../catalogs/medium-cloud/">Cloud Design Patterns: An Overview (Medium)</a></h3>
+                  <p>A practitioner overview grouping cloud patterns into architecture, storage, compute, and resiliency.</p>
+                </article>
+          </div>
+          <h2>Patterns</h2>
+            
+          <div class="grid two">
+            <article class="card">
+                  <p class="kicker">Cloud Design Patterns · Distributed and cloud</p>
+                  <h2><a href="../../patterns/api-composition/">API Composition</a></h2>
+                  <p>Assemble a client response by calling several services and combining their results.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/api-gateway/">API Gateway</a></h2>
+                  <p>Provide a single entry point that routes, aggregates, and offloads work for clients.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/ambassador/">Ambassador</a></h2>
+                  <p>Send network requests through a helper process that handles retries, logging, or security.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Domain modeling · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/anti-corruption-layer/">Anti-Corruption Layer</a></h2>
+                  <p>Translate between a new model and a legacy or foreign model so the new model stays clean.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/asynchronous-request-reply/">Asynchronous Request-Reply</a></h2>
+                  <p>Accept a request immediately and let the client poll or wait for the result.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/backends-for-frontends/">Backends for Frontends</a></h2>
+                  <p>Give each frontend its own backend tailored to that client&#x27;s needs.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/bulkhead/">Bulkhead</a></h2>
+                  <p>Isolate resources into pools so a failure in one pool does not sink the rest.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/cqrs/">CQRS</a></h2>
+                  <p>Use different models for reading data and for updating it.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/cache-aside/">Cache-Aside</a></h2>
+                  <p>Load data into a cache on demand and keep the cache and store loosely coupled.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Cloud Design Patterns · Distributed and cloud</p>
+                  <h2><a href="../../patterns/chaos-engineering/">Chaos Engineering</a></h2>
+                  <p>Inject controlled failures to learn how a system behaves under fault.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/choreography/">Choreography</a></h2>
+                  <p>Let each service decide the next step of a business operation without a central orchestrator.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/circuit-breaker/">Circuit Breaker</a></h2>
+                  <p>Stop calling a failing dependency for a while so it can recover and callers fail fast.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Integration · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/claim-check/">Claim Check</a></h2>
+                  <p>Store a large payload and send a token that can retrieve it later.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/compensating-transaction/">Compensating Transaction</a></h2>
+                  <p>Undo completed steps when a later step of an eventually consistent operation fails.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Integration · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/competing-consumers/">Competing Consumers</a></h2>
+                  <p>Let several consumers pull from the same channel so work is shared.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/compute-resource-consolidation/">Compute Resource Consolidation</a></h2>
+                  <p>Combine several tasks into one computational unit to reduce overhead.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/data-lake/">Data Lake</a></h2>
+                  <p>Store large volumes of structured and unstructured data in native form for later analysis.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/deployment-stamps/">Deployment Stamps</a></h2>
+                  <p>Deploy independent copies of an application, including its data stores, as stamps.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/event-sourcing/">Event Sourcing</a></h2>
+                  <p>Store every change as an event and rebuild state by replaying those events.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/external-configuration-store/">External Configuration Store</a></h2>
+                  <p>Keep configuration outside the deployment package in a central store.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/federated-identity/">Federated Identity</a></h2>
+                  <p>Delegate authentication to an external identity provider.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/gatekeeper/">Gatekeeper</a></h2>
+                  <p>Validate and sanitize requests on a dedicated host before they reach private backends.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/gateway-aggregation/">Gateway Aggregation</a></h2>
+                  <p>Have a gateway combine several backend calls into one client request.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/gateway-offloading/">Gateway Offloading</a></h2>
+                  <p>Move shared work such as TLS termination or authentication onto a gateway.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/gateway-routing/">Gateway Routing</a></h2>
+                  <p>Expose one endpoint that routes requests to the right backend service.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Cloud Design Patterns · Distributed and cloud</p>
+                  <h2><a href="../../patterns/geo-replication/">Geo-Replication</a></h2>
+                  <p>Copy data across regions so reads stay local and a region failure does not lose the dataset.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/geode/">Geode</a></h2>
+                  <p>Run backend nodes in several geographies, each able to serve any client.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Cloud Design Patterns · Distributed and cloud</p>
+                  <h2><a href="../../patterns/http-header-routing/">HTTP Header Routing</a></h2>
+                  <p>Route API requests by an HTTP header rather than by hostname or path.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/health-endpoint-monitoring/">Health Endpoint Monitoring</a></h2>
+                  <p>Expose endpoints that external tools can poll to check application health.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Architectural · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/hexagonal-architecture/">Hexagonal Architecture</a></h2>
+                  <p>Put the domain at the center and attach UI, storage, and other adapters through ports.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Cloud Design Patterns · Distributed and cloud</p>
+                  <h2><a href="../../patterns/hostname-routing/">Hostname Routing</a></h2>
+                  <p>Expose each API service on its own hostname.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Integration · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/idempotent-receiver/">Idempotent Receiver</a></h2>
+                  <p>Make repeated delivery of the same message safe.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/immutable-infrastructure/">Immutable Infrastructure</a></h2>
+                  <p>Replace servers or images instead of changing them in place.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/inbox-and-outbox/">Inbox and Outbox</a></h2>
+                  <p>Persist incoming and outgoing messages with local state so delivery stays reliable.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/index-table/">Index Table</a></h2>
+                  <p>Maintain indexes over fields that queries frequently filter on.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/leader-election/">Leader Election</a></h2>
+                  <p>Elect one instance to coordinate work among a set of peers.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/materialized-view/">Materialized View</a></h2>
+                  <p>Keep a precomputed view of data shaped for the queries that read it.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Integration · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/messaging-bridge/">Messaging Bridge</a></h2>
+                  <p>Connect two messaging systems so messages can cross between them.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Architectural · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/microservices/">Microservices</a></h2>
+                  <p>Decompose a system into independently deployable services organized around business capabilities.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Cloud Design Patterns · Distributed and cloud</p>
+                  <h2><a href="../../patterns/path-routing/">Path Routing</a></h2>
+                  <p>Expose each API service as a path under a shared hostname.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Architectural · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/pipes-and-filters/">Pipes and Filters</a></h2>
+                  <p>Process a stream of data through independent filters connected by pipes.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/priority-queue/">Priority Queue</a></h2>
+                  <p>Process higher-priority requests before lower-priority ones.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Integration · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/publisher-subscriber/">Publisher-Subscriber</a></h2>
+                  <p>Propagate state changes from one publisher to any number of subscribers.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/quarantine/">Quarantine</a></h2>
+                  <p>Hold external assets until they meet an agreed quality or security bar.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/queue-based-load-leveling/">Queue-Based Load Leveling</a></h2>
+                  <p>Put a queue between producers and consumers to smooth bursts of load.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/rate-limiting/">Rate Limiting</a></h2>
+                  <p>Cap how quickly a client or service may consume a resource.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/retry/">Retry</a></h2>
+                  <p>Repeat a failed operation when the failure is likely to be temporary.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Cloud Design Patterns · Distributed and cloud</p>
+                  <h2><a href="../../patterns/retry-storm/">Retry Storm</a></h2>
+                  <p>A failure mode in which many clients retry at once and overload an already struggling service.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Cloud Design Patterns · Distributed and cloud</p>
+                  <h2><a href="../../patterns/runtime-reconfiguration/">Runtime Reconfiguration</a></h2>
+                  <p>Change an application&#x27;s configuration without redeploying or restarting it.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/saga/">Saga</a></h2>
+                  <p>Coordinate a long-running business transaction as a sequence of local transactions.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Cloud Design Patterns · Distributed and cloud</p>
+                  <h2><a href="../../patterns/saga-orchestration/">Saga Orchestration</a></h2>
+                  <p>Use a central orchestrator to drive a saga and trigger compensation when a step fails.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Integration · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/scatter-gather/">Scatter-Gather</a></h2>
+                  <p>Broadcast a request and aggregate the replies.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/scheduler-agent-supervisor/">Scheduler Agent Supervisor</a></h2>
+                  <p>Coordinate distributed actions with a scheduler, agents, and a supervisor.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/sequential-convoy/">Sequential Convoy</a></h2>
+                  <p>Process related messages in order without blocking unrelated groups.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Cloud Design Patterns · Architectural</p>
+                  <h2><a href="../../patterns/serverless-architecture/">Serverless Architecture</a></h2>
+                  <p>Run application logic as managed functions that scale with demand and hide server operations.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/sharding/">Sharding</a></h2>
+                  <p>Split a data store into horizontal partitions.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/sidecar/">Sidecar</a></h2>
+                  <p>Deploy a helper component beside an application to provide supporting features.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/static-content-hosting/">Static Content Hosting</a></h2>
+                  <p>Serve static assets from storage built for direct client delivery.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/strangler-fig/">Strangler Fig</a></h2>
+                  <p>Replace a legacy system gradually by routing more functionality to a new system.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/throttling/">Throttling</a></h2>
+                  <p>Control resource consumption by applications, tenants, or services.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                  <h2><a href="../../patterns/valet-key/">Valet Key</a></h2>
+                  <p>Issue a limited token that lets a client access a specific resource directly.</p>
+                </article>
+          </div>
+        
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A clearing house of software design patterns.</p>
+    </div>
+  </footer>
+</body>
+</html>

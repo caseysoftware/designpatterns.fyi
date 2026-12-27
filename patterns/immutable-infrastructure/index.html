@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NC6Z2C8H');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Immutable Infrastructure · designpatterns.fyi</title>
+  <meta name="description" content="Immutable infrastructure treats servers, images, or containers as replaceable units. After an instance is created, nobody patches or edits it in place. A change means building a new image and replacing the old instances. The running fleet stays close to a known-good artifact, and rollback is a matter of deploying the previous image.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+  
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC6Z2C8H"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../">designpatterns.fyi</a>
+      <nav aria-label="Primary">
+        <a href="../../patterns/">Library</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    
+          <p class="kicker"><a href="../">Library</a> · <a href="../../categories/cloud/">Cloud Design Patterns</a></p>
+          <h1>Immutable Infrastructure</h1>
+          
+          <p class="lede">Replace servers or images instead of changing them in place.</p>
+          <nav class="section-nav" aria-label="On this page">
+            <a href="#definition">Definition</a>
+            <a href="#problem">Problem</a>
+            <a href="#symptoms">Symptoms</a>
+            <a href="#warnings">Warnings</a>
+            <a href="#diagram">Diagram</a>
+            <a href="#source">Source</a>
+          </nav>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/cloud/">Cloud Design Patterns</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/medium-cloud/">Cloud Design Patterns: An Overview (Medium)</a></dd></div>
+          </dl>
+          <section id="definition">
+            <h2>Definition</h2>
+            <p>Immutable infrastructure treats servers, images, or containers as replaceable units. After an instance is created, nobody patches or edits it in place. A change means building a new image and replacing the old instances. The running fleet stays close to a known-good artifact, and rollback is a matter of deploying the previous image.</p>
+          </section>
+          <section id="problem">
+            <h2>Problem</h2>
+            <p>Long-lived servers accumulate manual fixes, leftover packages, and configuration drift. Two instances that started from the same recipe no longer match, and only one of them can be reproduced. In-place upgrades fail halfway and leave a machine in an unknown state. Configuration management helps, but it still mutates live systems and can leave partial changes behind.</p>
+          </section>
+          <section id="symptoms">
+            <h2>Symptoms</h2>
+            <p>This pattern may be necessary when:</p>
+            <ul><li>Production hosts differ from each other and from the documented baseline.</li><li>Emergency edits on live servers never make it back into automation.</li><li>A failed in-place upgrade leaves instances that cannot be trusted or rebuilt.</li><li>Nobody can recreate the current production machine from source control alone.</li></ul>
+          </section>
+          <section id="warnings">
+            <h2>Warnings</h2>
+            <ul><li>Immutable replacement requires automated image builds and a deploy path that can drain traffic.</li><li>Stateful hosts and local disks need a separate data strategy; replacing the machine must not lose data.</li><li>Image sprawl and slow builds can make small changes expensive.</li><li>Emergency break-glass access will recreate drift unless those changes are rebuilt into the next image.</li></ul>
+          </section>
+          <section id="diagram">
+            <h2>Diagram</h2>
+            <figure class="diagram-figure">
+              <svg class="diagram" viewBox="0 0 764 296" role="img" aria-label="A new image is built and instances are replaced; live servers are not edited." xmlns="http://www.w3.org/2000/svg">
+<rect width="764" height="296" fill="#f4efe4"/>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#8f3b1b"/>
+</marker>
+</defs>
+<line x1="214.0" y1="88.0" x2="308.0" y2="88.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="245.8" y="63.0" width="30.5" height="14" fill="#f4efe4"/>
+<text x="261.0" y="74.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">build</text>
+<line x1="443.4" y1="100.0" x2="551.1" y2="185.4" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="479.0" y="119.7" width="36.6" height="14" fill="#f4efe4"/>
+<text x="497.3" y="130.7" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">deploy</text>
+<line x1="618.0" y1="116.0" x2="618.0" y2="166.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="596.6" y="118.0" width="42.7" height="14" fill="#f4efe4"/>
+<text x="618.0" y="129.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">replace</text>
+<rect x="80.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="146.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Source change</text>
+<rect x="316.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="382.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">New image</text>
+<rect x="552.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="618.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Old instances</text>
+<rect x="552.0" y="174.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="618.0" y="200.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">New instances</text>
+</svg>
+              <figcaption>A new image is built and instances are replaced; live servers are not edited.</figcaption>
+            </figure>
+          </section>
+          <section id="source">
+            <h2>Source</h2>
+            <p><cite>Trash Your Servers and Burn Your Code: Immutable Infrastructure and Disposable Components</cite>, Chad Fowler, 2013.</p>
+            <p>Fowler’s 2013 essay popularized replacing servers or images instead of changing them in place.</p>
+          </section>
+          
+        
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A clearing house of software design patterns.</p>
+    </div>
+  </footer>
+</body>
+</html>

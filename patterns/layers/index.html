@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NC6Z2C8H');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Layers · designpatterns.fyi</title>
+  <meta name="description" content="Layers partitions a system into stacked levels of abstraction. Each level offers services to the level above and uses services from the level below, so a change in one band stays local when the interfaces hold. Higher layers speak in coarser operations; lower layers deal with mechanisms such as storage, devices, or protocols. The structure is a way to keep policy, coordination, and machinery from mixing in the same code.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+  
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC6Z2C8H"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../">designpatterns.fyi</a>
+      <nav aria-label="Primary">
+        <a href="../../patterns/">Library</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    
+          <p class="kicker"><a href="../">Library</a> · <a href="../../categories/architectural/">Architectural</a></p>
+          <h1>Layers</h1>
+          <p class="aliases">Also known as Layered architecture</p>
+          <p class="lede">Organize a system into levels of abstraction, each using the services of the level below.</p>
+          <nav class="section-nav" aria-label="On this page">
+            <a href="#definition">Definition</a>
+            <a href="#problem">Problem</a>
+            <a href="#symptoms">Symptoms</a>
+            <a href="#warnings">Warnings</a>
+            <a href="#diagram">Diagram</a>
+            <a href="#source">Source</a>
+          </nav>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/architectural/">Architectural</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/posa1/">POSA Volume 1: A System of Patterns</a>, <a href="../../catalogs/architecture-styles/">Architecture styles and patterns</a>, <a href="../../catalogs/ddd/">Domain-Driven Design</a></dd></div>
+          </dl>
+          <section id="definition">
+            <h2>Definition</h2>
+            <p>Layers partitions a system into stacked levels of abstraction. Each level offers services to the level above and uses services from the level below, so a change in one band stays local when the interfaces hold. Higher layers speak in coarser operations; lower layers deal with mechanisms such as storage, devices, or protocols. The structure is a way to keep policy, coordination, and machinery from mixing in the same code.</p>
+          </section>
+          <section id="problem">
+            <h2>Problem</h2>
+            <p>When presentation, business rules, and device or database access share one module, every UI tweak risks breaking persistence and every storage change ripples into screens. Teams then copy logic upward or reach downward through private details. A single undifferentiated codebase also makes it hard to replace one technology without rewriting the rest of the application.</p>
+          </section>
+          <section id="symptoms">
+            <h2>Symptoms</h2>
+            <p>This pattern may be necessary when:</p>
+            <ul><li>UI code opens database connections or speaks a wire protocol directly.</li><li>A storage or vendor change forces edits in screens and reports.</li><li>The same business rule is reimplemented in several technical entry points.</li><li>New developers cannot tell which modules are allowed to call which others.</li></ul>
+          </section>
+          <section id="warnings">
+            <h2>Warnings</h2>
+            <ul><li>Strict layering adds hops and mapping code that a small program may not need.</li><li>Layers that leak types upward, or that skip levels for convenience, lose the isolation they promised.</li><li>A layer that only forwards calls without adding policy is ceremony.</li><li>Performance-sensitive paths may need a carefully justified shortcut rather than a silent violation.</li></ul>
+          </section>
+          <section id="diagram">
+            <h2>Diagram</h2>
+            <figure class="diagram-figure">
+              <svg class="diagram" viewBox="0 0 528 408" role="img" aria-label="Each layer uses the services of the layer immediately below it." xmlns="http://www.w3.org/2000/svg">
+<rect width="528" height="408" fill="#f4efe4"/>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#8f3b1b"/>
+</marker>
+</defs>
+<line x1="146.0" y1="116.0" x2="146.0" y2="166.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="133.8" y="118.0" width="24.4" height="14" fill="#f4efe4"/>
+<text x="146.0" y="129.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">uses</text>
+<line x1="146.0" y1="228.0" x2="146.0" y2="278.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="133.8" y="230.0" width="24.4" height="14" fill="#f4efe4"/>
+<text x="146.0" y="241.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">uses</text>
+<line x1="214.0" y1="312.0" x2="308.0" y2="312.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="248.8" y="287.0" width="24.4" height="14" fill="#f4efe4"/>
+<text x="261.0" y="298.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">uses</text>
+<rect x="80.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="146.0" y="81.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Presentation</text>
+<text x="146.0" y="95.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Layer</text>
+<rect x="80.0" y="174.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="146.0" y="193.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Application</text>
+<text x="146.0" y="207.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Layer</text>
+<rect x="80.0" y="286.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="146.0" y="312.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Domain Services</text>
+<rect x="316.0" y="286.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="382.0" y="305.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Infrastructure</text>
+<text x="382.0" y="319.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Layer</text>
+</svg>
+              <figcaption>Each layer uses the services of the layer immediately below it.</figcaption>
+            </figure>
+          </section>
+          <section id="source">
+            <h2>Source</h2>
+            <p><cite><a href="https://link.amazon/B05ATJ9qZ" rel="sponsored noopener">Pattern-Oriented Software Architecture Volume 1: A System of Patterns</a></cite>, Buschmann, Meunier, Rohnert, Sommerlad, Stal, 1996.</p>
+            <p>POSA1 is the best-known pattern catalog that treats Layers as a system-structuring pattern.</p>
+          </section>
+          <section><h2>Related patterns</h2><ul class="plain"><li><a href="../hexagonal-architecture/">Hexagonal Architecture</a></li></ul></section>
+        
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A clearing house of software design patterns.</p>
+    </div>
+  </footer>
+</body>
+</html>

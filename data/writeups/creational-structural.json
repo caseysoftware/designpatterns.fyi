@@ -1,0 +1,937 @@
+[
+  {
+    "slug": "abstract-factory",
+    "definition": "An abstract factory is a creation interface that produces a matching set of products, such as widgets that share a visual theme or drivers that share a platform. Client code asks the factory for each product by role and receives objects that are designed to work together. Swapping the factory instance changes the whole family at once, so the rest of the program never names the concrete classes. The pattern is useful when mixing products from different families would be a bug.",
+    "problem": "A program that must support several product families often grows a thicket of conditionals that pick a button class here, a scrollbar class there, and a dialog class somewhere else. Those choices drift out of sync: a dark-theme button can end up next to a light-theme menu because one call site was missed. Hard-coding the concrete types also forces every new family to touch every construction site. The design needs one place that decides which family is active and then hands out only members of that family.",
+    "symptoms": [
+      "Construction sites repeat the same family switch for several related types.",
+      "A new product family requires edits in many modules that only needed to create objects.",
+      "Runtime bugs appear when objects from two families are combined by accident.",
+      "Tests stub one product type but still construct sibling types from the real family."
+    ],
+    "warnings": [
+      "Adding a new product role forces every factory implementation to grow a new method.",
+      "A single family with no realistic second family rarely pays for the extra types.",
+      "Factories that also configure, cache, or look up services become hidden service locators.",
+      "Clients that downcast factory products back to concrete classes undo the isolation the pattern bought."
+    ],
+    "source": {
+      "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+      "authors": "Gamma, Helm, Johnson, Vlissides",
+      "year": 1994,
+      "note": "The 1994 Design Patterns catalog is the earliest well-known publication of Abstract Factory."
+    },
+    "diagram": {
+      "caption": "A client asks one factory for a matching pair of products; the factory decides which family to instantiate.",
+      "nodes": [
+        {"id": "client", "label": "Client", "col": 0, "row": 0},
+        {"id": "factory", "label": "Theme Factory", "col": 1, "row": 0},
+        {"id": "button", "label": "Theme Button", "col": 2, "row": 0},
+        {"id": "menu", "label": "Theme Menu", "col": 2, "row": 1}
+      ],
+      "edges": [
+        {"from": "client", "to": "factory", "label": "requests family"},
+        {"from": "factory", "to": "button", "label": "creates"},
+        {"from": "factory", "to": "menu", "label": "creates"}
+      ]
+    }
+  },
+  {
+    "slug": "builder",
+    "definition": "A builder collects the pieces of a complex object through a sequence of steps and only then produces the finished result. The same construction sequence can drive different builders, so one recipe can yield a document, a test fixture, or a serialized form. Callers describe what they want in domain terms while the builder owns validation, defaults, and the order of assembly. The finished object can stay immutable because all mutation happens on the builder.",
+    "problem": "Constructors and telescoping overloads collapse when an object has many optional parts, nested collections, or invariants that span several fields. Callers either pass a long list of loosely related arguments or mutate a half-built object and hope every required field was set. That approach leaks construction rules into every call site and makes it easy to observe an object before it is valid. The design needs a dedicated assembler that accepts parts over time and refuses to emit a product until the invariants hold.",
+    "symptoms": [
+      "Constructors take long lists of optional arguments that callers struggle to read.",
+      "Objects are mutated after construction just to finish assembling required parts.",
+      "The same assembly steps are copied wherever a similar structure is built.",
+      "Invalid intermediate states escape into the rest of the program."
+    ],
+    "warnings": [
+      "A type with a handful of required fields is clearer with a plain constructor.",
+      "Builders that skip a final validation step can still emit incomplete products.",
+      "Fluent chains hide missing required steps unless the build method checks them.",
+      "Sharing one mutable builder across threads or requests mixes unrelated assemblies."
+    ],
+    "source": {
+      "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+      "authors": "Gamma, Helm, Johnson, Vlissides",
+      "year": 1994,
+      "note": "The 1994 Design Patterns catalog is the earliest well-known publication of Builder."
+    },
+    "diagram": {
+      "caption": "A director walks a fixed recipe while the builder accumulates parts and finally yields the product.",
+      "nodes": [
+        {"id": "director", "label": "Director", "col": 0, "row": 0},
+        {"id": "builder", "label": "Builder", "col": 1, "row": 0},
+        {"id": "product", "label": "Product", "col": 2, "row": 0},
+        {"id": "parts", "label": "Collected Parts", "col": 1, "row": 1}
+      ],
+      "edges": [
+        {"from": "director", "to": "builder", "label": "steps"},
+        {"from": "builder", "to": "parts", "label": "stores"},
+        {"from": "builder", "to": "product", "label": "builds"}
+      ]
+    }
+  },
+  {
+    "slug": "factory-method",
+    "definition": "A factory method is a creation hook on a type that already owns an algorithm, so subclasses or implementers decide which product class appears. The surrounding code works only with the product interface and never constructs the concrete type itself. New product variants arrive by adding a new creator, which keeps the original algorithm closed to those edits. The pattern fits frameworks that must instantiate application-specific objects from a shared workflow.",
+    "problem": "A reusable workflow often needs to create a collaborator whose concrete class depends on the application that hosts the workflow. If the workflow calls a constructor for a default class, every new variant requires editing the workflow or sprinkling type checks through it. Passing the class name as a string or enum merely moves the same coupling into a switch. The design needs a single overridable creation point so the workflow stays stable while products vary.",
+    "symptoms": [
+      "A shared algorithm constructs a collaborator with a hard-coded concrete class.",
+      "Each new product variant requires editing the algorithm that uses the product.",
+      "Call sites switch on a type code before they know which class to instantiate.",
+      "Framework code cannot create application objects without depending on application classes."
+    ],
+    "warnings": [
+      "A creator hierarchy that exists only to call constructors adds types without buying flexibility.",
+      "Factory methods that take many flags become disguised abstract factories.",
+      "Subclassing a large creator just to change one product class is heavier than injecting a factory function.",
+      "Creators that return null or a loosely typed object push failure handling onto every caller."
+    ],
+    "source": {
+      "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+      "authors": "Gamma, Helm, Johnson, Vlissides",
+      "year": 1994,
+      "note": "The 1994 Design Patterns catalog is the earliest well-known publication of Factory Method."
+    },
+    "diagram": {
+      "caption": "A creator runs a shared workflow and asks a factory method for the product the subclass chooses.",
+      "nodes": [
+        {"id": "creator", "label": "Creator", "col": 0, "row": 0},
+        {"id": "product", "label": "Product", "col": 1, "row": 0},
+        {"id": "concrete", "label": "App Creator", "col": 0, "row": 1},
+        {"id": "impl", "label": "App Product", "col": 1, "row": 1}
+      ],
+      "edges": [
+        {"from": "creator", "to": "product", "label": "uses"},
+        {"from": "concrete", "to": "creator", "label": "specializes"},
+        {"from": "concrete", "to": "impl", "label": "creates"},
+        {"from": "impl", "to": "product", "label": "implements"}
+      ]
+    }
+  },
+  {
+    "slug": "prototype",
+    "definition": "A prototype creates a new object by copying an existing instance that already holds the desired configuration. The client asks the instance to clone itself and then adjusts only the fields that must differ. This avoids reconstructing expensive graphs from scratch and avoids encoding every variant as a subclass. The clone operation must decide which parts are shared and which parts are duplicated.",
+    "problem": "Some objects are costly to build because they load assets, compile expressions, or assemble deep graphs, yet the program needs many near-copies with small differences. Reconstructing each copy from raw inputs repeats that cost and duplicates the setup logic at every call site. Subclassing every variant explodes the type hierarchy when the differences are data, not behavior. The design needs a way to start from a prepared instance and produce an independent working copy.",
+    "symptoms": [
+      "Object setup repeats expensive I/O or computation for nearly identical instances.",
+      "Call sites copy field by field and miss a nested object when the type evolves.",
+      "A combinatorial set of subclasses exists only to hold different default data.",
+      "Runtime configuration must spawn objects whose classes are not known at compile time."
+    ],
+    "warnings": [
+      "A shallow copy that shares mutable nested state lets one clone corrupt another.",
+      "Clone methods that skip invariants can produce objects constructors would have rejected.",
+      "Prototypes that hide identity, such as database keys, clone the wrong kind of uniqueness.",
+      "Languages with cheap constructors and immutable values rarely need a dedicated clone protocol."
+    ],
+    "source": {
+      "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+      "authors": "Gamma, Helm, Johnson, Vlissides",
+      "year": 1994,
+      "note": "The 1994 Design Patterns catalog is the earliest well-known publication of Prototype."
+    },
+    "diagram": {
+      "caption": "A client asks a prepared prototype to clone itself, then customizes the new instance.",
+      "nodes": [
+        {"id": "client", "label": "Client", "col": 0, "row": 0},
+        {"id": "proto", "label": "Prototype", "col": 1, "row": 0},
+        {"id": "clone", "label": "Clone", "col": 2, "row": 0}
+      ],
+      "edges": [
+        {"from": "client", "to": "proto", "label": "clone"},
+        {"from": "proto", "to": "clone", "label": "copies"},
+        {"from": "client", "to": "clone", "label": "adjusts"}
+      ]
+    }
+  },
+  {
+    "slug": "singleton",
+    "definition": "A singleton is a type that owns its sole instance and offers a well-known access path to that instance. Construction is restricted so ordinary callers cannot allocate a second copy. The instance often holds process-wide resources such as a configuration snapshot or a hardware handle. The pattern trades convenient access for global lifetime and global visibility.",
+    "problem": "Some resources must exist once in a process: a connection pool, a metrics registry, or a device driver. If every caller constructs its own copy, the copies fight over the same underlying resource or diverge in configuration. Passing the instance through every constructor is the cleaner design, yet legacy code and static entry points often have no such wiring. The design then concentrates creation and access in the type itself so every caller meets the same object.",
+    "symptoms": [
+      "Two independently constructed objects contend for one underlying resource.",
+      "Configuration loaded twice produces inconsistent process-wide settings.",
+      "Call stacks have no practical place to thread a required collaborator through.",
+      "Tests observe leftover state because a previous case mutated a shared instance."
+    ],
+    "warnings": [
+      "A singleton is global mutable state and makes unit tests order-dependent.",
+      "Hidden access through a static getter conceals dependencies that a constructor would reveal.",
+      "Lazy creation without synchronization can yield two instances under concurrency.",
+      "Most services that feel unique still work better when the composition root owns the single instance."
+    ],
+    "source": {
+      "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+      "authors": "Gamma, Helm, Johnson, Vlissides",
+      "year": 1994,
+      "note": "The 1994 Design Patterns catalog is the earliest well-known publication of Singleton."
+    },
+    "diagram": {
+      "caption": "Two clients reach the same restricted instance through the type's access point.",
+      "nodes": [
+        {"id": "client-a", "label": "Client A", "col": 0, "row": 0},
+        {"id": "access", "label": "Access Point", "col": 1, "row": 0},
+        {"id": "instance", "label": "Sole Instance", "col": 2, "row": 0},
+        {"id": "client-b", "label": "Client B", "col": 0, "row": 1}
+      ],
+      "edges": [
+        {"from": "client-a", "to": "access", "label": "asks"},
+        {"from": "client-b", "to": "access", "label": "asks"},
+        {"from": "access", "to": "instance", "label": "returns"}
+      ]
+    }
+  },
+  {
+    "slug": "dependency-injection",
+    "definition": "Dependency injection gives an object its collaborators from the outside, through a constructor, a setter, or an assembler, instead of letting the object construct them. The object declares the roles it needs and remains ignorant of concrete classes, lifetimes, and configuration. A composition root or container performs the wiring once, at the edge of the program. The same object can then run against production services, fakes, or alternate implementations without internal edits.",
+    "problem": "When a class constructs its own collaborators, it hard-wires concrete types, connection details, and lifetimes into business logic. Tests must then boot real infrastructure or resort to brittle global replacement. Changing a collaborator means editing every class that built it. The design needs a seam where the caller supplies the collaborator so the class can stay focused on its own work.",
+    "symptoms": [
+      "Constructors or methods call new on infrastructure types the class does not own.",
+      "Unit tests require network, disk, or clock access because collaborators cannot be replaced.",
+      "A configuration change forces edits inside classes that only consume a service.",
+      "Hidden lookups make it hard to see what a class actually depends on."
+    ],
+    "warnings": [
+      "Injecting every primitive and local helper produces constructors that no human can read.",
+      "A container used as a service locator inside business code reintroduces hidden dependencies.",
+      "Setter injection can leave an object usable before its required collaborators are set.",
+      "Framework magic that wires by naming convention makes the object graph hard to trace."
+    ],
+    "source": {
+      "title": "Inversion of Control Containers and the Dependency Injection pattern",
+      "authors": "Fowler",
+      "year": 2004,
+      "note": "Martin Fowler's 2004 article is the best-known publication that named and described Dependency Injection."
+    },
+    "diagram": {
+      "caption": "An assembler constructs the service and hands it to the client, which only knows the service role.",
+      "nodes": [
+        {"id": "assembler", "label": "Assembler", "col": 0, "row": 0},
+        {"id": "client", "label": "Client", "col": 1, "row": 0},
+        {"id": "service", "label": "Service", "col": 2, "row": 0}
+      ],
+      "edges": [
+        {"from": "assembler", "to": "service", "label": "creates"},
+        {"from": "assembler", "to": "client", "label": "injects"},
+        {"from": "client", "to": "service", "label": "uses"}
+      ]
+    }
+  },
+  {
+    "slug": "lazy-initialization",
+    "definition": "Lazy initialization postpones creating an object or computing a value until the first request that actually needs it. The holder keeps a sentinel, usually an empty reference, and fills it on demand through a controlled accessor. Later requests reuse the stored result. The technique shortens startup and skips work that a given run never uses.",
+    "problem": "Eager construction pays the full cost of every field even when a particular execution path never reads some of them. Startup becomes slow, memory fills with unused graphs, and constructors start doing I/O. Leaving fields uninitialized and letting callers check for emptiness scatters the same guard across the program. The design needs one accessor that performs the work once and then returns the ready value.",
+    "symptoms": [
+      "Startup time is dominated by objects a typical request never touches.",
+      "Constructors open files, compile queries, or allocate buffers before any use.",
+      "Call sites repeat null checks and ad hoc setup for the same field.",
+      "Memory profiles show large graphs that remain unread for the life of the process."
+    ],
+    "warnings": [
+      "The first request pays a latency spike that eager setup would have absorbed at start.",
+      "Unsynchronized lazy fields can initialize twice or publish a half-built object.",
+      "A getter that performs I/O surprises callers who expected a cheap field read.",
+      "Lazy initialization of cheap values adds branches without a measurable saving."
+    ],
+    "source": {
+      "title": "Smalltalk Best Practice Patterns",
+      "authors": "Beck",
+      "year": 1997,
+      "note": "Kent Beck's 1997 book is the earliest well-known catalog description of Lazy Initialization as a named pattern."
+    },
+    "diagram": {
+      "caption": "A caller reads through an accessor that fills an empty holder on first use and reuses it afterward.",
+      "nodes": [
+        {"id": "caller", "label": "Caller", "col": 0, "row": 0},
+        {"id": "accessor", "label": "Accessor", "col": 1, "row": 0},
+        {"id": "holder", "label": "Value Holder", "col": 2, "row": 0},
+        {"id": "factory", "label": "Initializer", "col": 1, "row": 1}
+      ],
+      "edges": [
+        {"from": "caller", "to": "accessor", "label": "gets"},
+        {"from": "accessor", "to": "holder", "label": "checks"},
+        {"from": "accessor", "to": "factory", "label": "fills if empty"},
+        {"from": "factory", "to": "holder", "label": "stores"}
+      ]
+    }
+  },
+  {
+    "slug": "multiton",
+    "definition": "A multiton keeps a registry of instances and returns the same object whenever a caller asks with the same key. Each key maps to at most one live instance, while different keys yield distinct objects. Construction stays under the registry's control, so callers cannot allocate a competing copy for a key that already exists. The pattern generalizes a single shared instance to a named set of shared instances.",
+    "problem": "Some resources are unique per name rather than unique per process: a logger for a category, a theme for a brand, or a connection pool for a tenant. If every caller constructs its own object for that name, the copies diverge or contend. A plain map of objects lets any caller insert a second instance or retrieve a missing key as empty. The design needs a controlled lookup that creates on first request and thereafter always returns the stored instance.",
+    "symptoms": [
+      "Callers independently construct objects that should be unique for a given name.",
+      "A singleton was copied and parameterized because one instance was not enough.",
+      "Lookups return empty when a missing key should have created a default instance.",
+      "Two modules hold different objects for the same logical key and drift apart."
+    ],
+    "warnings": [
+      "A multiton is still global state, keyed rather than singular, and complicates tests.",
+      "An unbounded key space retains every instance for the life of the process.",
+      "Callers that can insert arbitrary keys turn the registry into an open cache.",
+      "Passing the needed instance explicitly is clearer when only a few collaborators need it."
+    ],
+    "source": {
+      "title": "Object-Oriented Analysis and Design: Understanding System Development with UML 2.0",
+      "authors": "O'Docherty",
+      "year": 2005,
+      "note": "The first publication of the Multiton name is unclear; O'Docherty's 2005 textbook is an early well-known catalog treatment."
+    },
+    "diagram": {
+      "caption": "Clients ask the registry by key; the registry returns the stored instance or creates it once.",
+      "nodes": [
+        {"id": "client", "label": "Client", "col": 0, "row": 0},
+        {"id": "registry", "label": "Instance Registry", "col": 1, "row": 0},
+        {"id": "inst-a", "label": "Instance A", "col": 2, "row": 0},
+        {"id": "inst-b", "label": "Instance B", "col": 2, "row": 1}
+      ],
+      "edges": [
+        {"from": "client", "to": "registry", "label": "get by key"},
+        {"from": "registry", "to": "inst-a", "label": "returns"},
+        {"from": "registry", "to": "inst-b", "label": "returns"}
+      ]
+    }
+  },
+  {
+    "slug": "factory",
+    "definition": "A domain factory encapsulates the assembly of a complex object or aggregate so that clients request a finished, valid result. Creation methods are atomic: they either return an object whose invariants hold or they fail without leaking a partial graph. The factory speaks in the client's goals and hides the concrete classes that make up the aggregate. Reconstitution factories can also rebuild stored objects while applying a different set of identity and validation rules.",
+    "problem": "An aggregate often spans several entities and value objects that must be consistent together at birth. If the client constructs the root and then adds parts, it can observe or persist a graph that violates those invariants. Putting the assembly logic on the root itself mixes lifecycle mechanics with the model's behavior. The design needs a dedicated creator that builds the whole aggregate as one piece and keeps construction knowledge out of the client.",
+    "symptoms": [
+      "Clients assemble an aggregate in several steps and can save it half-built.",
+      "Constructors of domain objects take repositories, clocks, and policy objects they should not know.",
+      "The same multi-object setup is copied across application services.",
+      "Loading a stored aggregate reuses creation rules that assign new identities."
+    ],
+    "warnings": [
+      "A factory for a simple value with a clear constructor adds a type without adding safety.",
+      "Factories that expose setters for every part recreate the partial-assembly problem.",
+      "Creation methods that return the root while leaving required children unset break atomicity.",
+      "A factory that also runs use-case workflow becomes an application service in disguise."
+    ],
+    "source": {
+      "title": "Domain-Driven Design: Tackling Complexity in the Heart of Software",
+      "authors": "Evans",
+      "year": 2003,
+      "note": "Eric Evans's 2003 book is the best-known publication of Factory as a domain-layer creation pattern."
+    },
+    "diagram": {
+      "caption": "A client asks the factory for an aggregate; the factory creates the root and its required parts together.",
+      "nodes": [
+        {"id": "client", "label": "Client", "col": 0, "row": 0},
+        {"id": "factory", "label": "Factory", "col": 1, "row": 0},
+        {"id": "root", "label": "Aggregate Root", "col": 2, "row": 0},
+        {"id": "part", "label": "Required Part", "col": 2, "row": 1}
+      ],
+      "edges": [
+        {"from": "client", "to": "factory", "label": "requests"},
+        {"from": "factory", "to": "root", "label": "creates"},
+        {"from": "factory", "to": "part", "label": "creates"},
+        {"from": "root", "to": "part", "label": "owns"}
+      ]
+    }
+  },
+  {
+    "slug": "adapter",
+    "definition": "An adapter sits between a client and an existing type whose interface does not match what the client already calls. The adapter implements the expected interface and translates each call into the operations the existing type actually provides. Clients keep their current contracts while the adapted type stays unchanged. The pattern is the usual way to reuse a library, a legacy module, or a vendor SDK behind a local interface.",
+    "problem": "A client is written against one interface, but the only available implementation speaks a different set of method names, argument shapes, or error conventions. Editing the client to match the foreign API spreads that vendor's vocabulary through the application. Editing the foreign type is often impossible. The design needs a thin translator that presents the client's interface and forwards work to the existing implementation.",
+    "symptoms": [
+      "A useful class cannot be passed where the client expects a different interface.",
+      "Call sites wrap the same third-party object with repeated conversion code.",
+      "A library upgrade changes method names and forces edits across the application.",
+      "Tests cannot substitute a fake because production code depends on a concrete foreign type."
+    ],
+    "warnings": [
+      "An adapter that adds new behavior is doing decorator or facade work under the wrong name.",
+      "Leaky adapters that expose the adaptee's types pull the foreign API back into clients.",
+      "Deep translation of error models and units can hide failures the client still needs to see.",
+      "If both sides can change, agreeing on one interface is simpler than keeping a permanent translator."
+    ],
+    "source": {
+      "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+      "authors": "Gamma, Helm, Johnson, Vlissides",
+      "year": 1994,
+      "note": "The 1994 Design Patterns catalog is the earliest well-known publication of Adapter."
+    },
+    "diagram": {
+      "caption": "The client calls the target interface; the adapter translates those calls into the adaptee's operations.",
+      "nodes": [
+        {"id": "client", "label": "Client", "col": 0, "row": 0},
+        {"id": "target", "label": "Target Port", "col": 1, "row": 0},
+        {"id": "adapter", "label": "Adapter", "col": 2, "row": 0},
+        {"id": "adaptee", "label": "Adaptee", "col": 3, "row": 0}
+      ],
+      "edges": [
+        {"from": "client", "to": "target", "label": "calls"},
+        {"from": "adapter", "to": "target", "label": "implements"},
+        {"from": "adapter", "to": "adaptee", "label": "translates"}
+      ]
+    }
+  },
+  {
+    "slug": "bridge",
+    "definition": "A bridge splits a type into an abstraction that clients use and an implementor that performs the work, connected by a reference rather than by inheritance. The abstraction can grow new operations or refinements while implementors vary by platform, protocol, or storage. Clients depend only on the abstraction, so a new implementor does not ripple into call sites. The two hierarchies evolve on separate axes.",
+    "problem": "A design that subclasses both by feature and by platform produces a class for every combination: window-on-X, window-on-Win, icon-on-X, icon-on-Win. Each new platform multiplies the hierarchy, and each new feature does the same. Shared code gets copied into every leaf. The design needs one hierarchy for the client-facing concept and another for the underlying mechanism, joined at runtime.",
+    "symptoms": [
+      "Class names encode two independent dimensions, such as shape and renderer.",
+      "Adding a platform requires a new subclass of every existing feature type.",
+      "Platform-specific code is duplicated across feature subclasses.",
+      "Clients must know which platform subclass to construct."
+    ],
+    "warnings": [
+      "A single implementation with no second axis does not need a bridge.",
+      "A bridge whose abstraction merely forwards every call adds indirection without a second hierarchy.",
+      "Putting platform checks back into the abstraction recreates the combinatorial mess.",
+      "Too many tiny implementor methods make the bridge chatty and hard to evolve."
+    ],
+    "source": {
+      "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+      "authors": "Gamma, Helm, Johnson, Vlissides",
+      "year": 1994,
+      "note": "The 1994 Design Patterns catalog is the earliest well-known publication of Bridge."
+    },
+    "diagram": {
+      "caption": "A refined abstraction talks to an implementor interface, so feature and platform vary separately.",
+      "nodes": [
+        {"id": "client", "label": "Client", "col": 0, "row": 0},
+        {"id": "abstraction", "label": "Abstraction", "col": 1, "row": 0},
+        {"id": "implementor", "label": "Implementor", "col": 2, "row": 0},
+        {"id": "refined", "label": "Refined Form", "col": 1, "row": 1},
+        {"id": "concrete", "label": "Platform Impl", "col": 2, "row": 1}
+      ],
+      "edges": [
+        {"from": "client", "to": "abstraction", "label": "uses"},
+        {"from": "refined", "to": "abstraction", "label": "extends"},
+        {"from": "abstraction", "to": "implementor", "label": "delegates"},
+        {"from": "concrete", "to": "implementor", "label": "implements"}
+      ]
+    }
+  },
+  {
+    "slug": "composite",
+    "definition": "A composite lets clients treat a single object and a tree of objects through one component interface. Leaves perform the work; composites hold children and forward or combine the same operations. Clients recurse or invoke without asking whether they hold a leaf or a group. The structure fits documents, scene graphs, menus, and any model that is naturally a tree.",
+    "problem": "Tree-shaped data often forces clients to branch on node kind: if this is a file, do one thing; if it is a folder, loop and recurse. Those branches spread through every operation and break when a new node kind appears. Treating groups as a special case also duplicates traversal logic. The design needs a shared interface so a client can invoke an operation on a node and let the node decide how to apply it to children.",
+    "symptoms": [
+      "Operations on a tree start with type tests for leaf versus group.",
+      "Adding a new node kind requires editing every recursive client.",
+      "Callers special-case empty groups and single items as different APIs.",
+      "The same walk over children is copied for drawing, totaling, and validation."
+    ],
+    "warnings": [
+      "A composite interface that includes child-management methods forces leaves to stub those methods.",
+      "Unrestricted trees can form cycles if a composite is added under its own descendant.",
+      "Operations that only make sense on leaves become awkward when forced onto the shared interface.",
+      "Deep composites with expensive recursive calls need explicit traversal or caching."
+    ],
+    "source": {
+      "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+      "authors": "Gamma, Helm, Johnson, Vlissides",
+      "year": 1994,
+      "note": "The 1994 Design Patterns catalog is the earliest well-known publication of Composite."
+    },
+    "diagram": {
+      "caption": "A client invokes one component interface; a composite forwards the call to its leaf children.",
+      "nodes": [
+        {"id": "client", "label": "Client", "col": 0, "row": 0},
+        {"id": "component", "label": "Component", "col": 1, "row": 0},
+        {"id": "composite", "label": "Composite Node", "col": 2, "row": 0},
+        {"id": "leaf-a", "label": "Leaf A", "col": 3, "row": 0},
+        {"id": "leaf-b", "label": "Leaf B", "col": 3, "row": 1}
+      ],
+      "edges": [
+        {"from": "client", "to": "component", "label": "invokes"},
+        {"from": "composite", "to": "component", "label": "implements"},
+        {"from": "composite", "to": "leaf-a", "label": "forwards"},
+        {"from": "composite", "to": "leaf-b", "label": "forwards"}
+      ]
+    }
+  },
+  {
+    "slug": "decorator",
+    "definition": "A decorator wraps an object that already implements a component interface and implements that same interface itself. Each wrapper adds a responsibility, such as buffering, logging, or compression, and then forwards the call inward. Wrappers can be stacked at runtime, so combinations arise without a subclass for each mix. Clients keep talking to the original interface and remain unaware of the stack.",
+    "problem": "Optional behaviors around a core object multiply quickly: a stream that is buffered, a stream that is compressed, a stream that is both. Encoding each combination as a subclass produces a combinatorial hierarchy. Putting every option on the core class makes the type heavy and forces unused features onto every instance. The design needs a way to attach responsibilities by wrapping, one concern at a time.",
+    "symptoms": [
+      "Subclass names list combinations of optional features.",
+      "The core type grows flags and branches for behaviors only some callers want.",
+      "Call sites manually sequence the same extra steps around every invocation.",
+      "A new optional concern requires editing the core class or every subclass."
+    ],
+    "warnings": [
+      "A long decorator stack makes runtime behavior hard to see in a debugger.",
+      "Decorators that change the interface are adapters, and clients will break if they assume the original type.",
+      "Identity checks and equality fail when callers compare the wrapper with the inner object.",
+      "Order-sensitive wrappers, such as compress-then-encrypt, produce silent bugs if stacked backward."
+    ],
+    "source": {
+      "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+      "authors": "Gamma, Helm, Johnson, Vlissides",
+      "year": 1994,
+      "note": "The 1994 Design Patterns catalog is the earliest well-known publication of Decorator."
+    },
+    "diagram": {
+      "caption": "The client calls the component interface; a decorator adds work and forwards to the wrapped object.",
+      "nodes": [
+        {"id": "client", "label": "Client", "col": 0, "row": 0},
+        {"id": "component", "label": "Component", "col": 1, "row": 0},
+        {"id": "decorator", "label": "Decorator", "col": 2, "row": 0},
+        {"id": "core", "label": "Core Object", "col": 3, "row": 0}
+      ],
+      "edges": [
+        {"from": "client", "to": "component", "label": "calls"},
+        {"from": "decorator", "to": "component", "label": "implements"},
+        {"from": "decorator", "to": "core", "label": "forwards"}
+      ]
+    }
+  },
+  {
+    "slug": "facade",
+    "definition": "A facade offers a small, task-oriented interface in front of a larger subsystem of types. Clients call the facade for a complete operation, and the facade sequences the subsystem calls, handles their coupling, and returns a simple result. The subsystem can stay available for callers that need finer control. The pattern reduces the surface area most clients must learn.",
+    "problem": "A subsystem of parsers, validators, stores, and notifiers may be well factored internally, yet a typical client only wants to complete one job. If every client talks to those types directly, each client reimplements the same sequence and depends on internal details. A change inside the subsystem then breaks many callers. The design needs one entry point that performs the common job and hides the choreography.",
+    "symptoms": [
+      "Clients import many subsystem types to complete one routine task.",
+      "The same multi-step sequence is copied in several application layers.",
+      "A subsystem refactor breaks callers that depended on internal types.",
+      "New team members cannot find the supported way to perform a common operation."
+    ],
+    "warnings": [
+      "A facade that grows every subsystem method becomes a second, messier API.",
+      "Hiding the subsystem completely blocks advanced clients that need a lower-level call.",
+      "A god facade that fronts unrelated subsystems couples those subsystems together.",
+      "Business rules that belong in the domain should not accumulate in a convenience wrapper."
+    ],
+    "source": {
+      "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+      "authors": "Gamma, Helm, Johnson, Vlissides",
+      "year": 1994,
+      "note": "The 1994 Design Patterns catalog is the earliest well-known publication of Facade."
+    },
+    "diagram": {
+      "caption": "A client calls one facade operation; the facade coordinates several subsystem collaborators.",
+      "nodes": [
+        {"id": "client", "label": "Client", "col": 0, "row": 0},
+        {"id": "facade", "label": "Facade", "col": 1, "row": 0},
+        {"id": "parser", "label": "Parser", "col": 2, "row": 0},
+        {"id": "store", "label": "Store", "col": 2, "row": 1},
+        {"id": "notify", "label": "Notifier", "col": 2, "row": 2}
+      ],
+      "edges": [
+        {"from": "client", "to": "facade", "label": "requests job"},
+        {"from": "facade", "to": "parser", "label": "uses"},
+        {"from": "facade", "to": "store", "label": "uses"},
+        {"from": "facade", "to": "notify", "label": "uses"}
+      ]
+    }
+  },
+  {
+    "slug": "flyweight",
+    "definition": "A flyweight stores the intrinsic state that many logical objects share and leaves extrinsic state with the client or the surrounding context. A factory returns the shared instance for a given intrinsic key so duplicates collapse to one object. Clients pass the extrinsic data, such as position or owner, on each call. The pattern keeps large populations of similar objects affordable.",
+    "problem": "A document, map, or game world may contain tens of thousands of items that differ only in a few contextual fields. Allocating a full object per item repeats fonts, meshes, or rule tables until memory and construction time dominate. Interning ad hoc caches without a clear split between shared and unique state leads to accidental mutation of shared data. The design needs an explicit boundary: share what is identical, and keep what varies outside the shared object.",
+    "symptoms": [
+      "Memory grows linearly with item count even though most items share the same core data.",
+      "Construction time is spent rebuilding identical lookup tables or glyphs.",
+      "Profilers show huge numbers of objects that compare equal on most fields.",
+      "Caches of shared objects exist, but callers still allocate duplicates beside them."
+    ],
+    "warnings": [
+      "Mutable intrinsic state lets one client's change appear in every other client.",
+      "Flyweights add lookup cost that is wasted when the population is small.",
+      "Pushing too much state outward makes every call site pass a bulky context object.",
+      "Identity-based logic breaks when two logical items share one flyweight instance."
+    ],
+    "source": {
+      "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+      "authors": "Gamma, Helm, Johnson, Vlissides",
+      "year": 1994,
+      "note": "The 1994 Design Patterns catalog is the earliest well-known publication of Flyweight."
+    },
+    "diagram": {
+      "caption": "Clients ask a factory for a shared flyweight and supply extrinsic state on each use.",
+      "nodes": [
+        {"id": "client", "label": "Client", "col": 0, "row": 0},
+        {"id": "factory", "label": "Flyweight Factory", "col": 1, "row": 0},
+        {"id": "shared", "label": "Shared Flyweight", "col": 2, "row": 0},
+        {"id": "context", "label": "Extrinsic State", "col": 0, "row": 1}
+      ],
+      "edges": [
+        {"from": "client", "to": "factory", "label": "get shared"},
+        {"from": "factory", "to": "shared", "label": "returns"},
+        {"from": "client", "to": "shared", "label": "uses with"},
+        {"from": "client", "to": "context", "label": "supplies"}
+      ]
+    }
+  },
+  {
+    "slug": "proxy",
+    "definition": "A proxy implements the same interface as a real subject and stands in front of it. The proxy can delay creation, check access, count references, or forward a call across a process boundary before the subject runs. Clients hold the proxy and use the subject interface as usual. The real subject remains focused on its own work.",
+    "problem": "Some subjects are expensive to create, live in another address space, or must not run until a permission check passes. If clients talk to the subject directly, every caller must remember the extra protocol. Putting that protocol inside the subject mixes access policy or remoting with domain behavior. The design needs a stand-in that speaks the subject's interface and applies the extra control before forwarding.",
+    "symptoms": [
+      "Clients construct a heavy object long before any method is called.",
+      "Permission checks are copied at every call site of a sensitive type.",
+      "Remote invocation details leak into application code that only wanted a local interface.",
+      "Access to a subject must be logged or counted without editing the subject."
+    ],
+    "warnings": [
+      "A proxy that changes method meanings surprises clients who thought they held the real subject.",
+      "Lazy proxies hide latency and failures until the first real call.",
+      "Identity comparisons fail when one caller holds the proxy and another holds the subject.",
+      "Stacking proxies without a clear order makes access control and remoting hard to reason about."
+    ],
+    "source": {
+      "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+      "authors": "Gamma, Helm, Johnson, Vlissides",
+      "year": 1994,
+      "note": "The 1994 Design Patterns catalog is the earliest well-known publication of Proxy."
+    },
+    "diagram": {
+      "caption": "The client calls the subject interface on a proxy, which checks or defers work before reaching the real subject.",
+      "nodes": [
+        {"id": "client", "label": "Client", "col": 0, "row": 0},
+        {"id": "subject", "label": "Subject", "col": 1, "row": 0},
+        {"id": "proxy", "label": "Proxy", "col": 2, "row": 0},
+        {"id": "real", "label": "Real Subject", "col": 3, "row": 0}
+      ],
+      "edges": [
+        {"from": "client", "to": "subject", "label": "calls"},
+        {"from": "proxy", "to": "subject", "label": "implements"},
+        {"from": "proxy", "to": "real", "label": "forwards"}
+      ]
+    }
+  },
+  {
+    "slug": "delegation",
+    "definition": "Delegation lets an object extend its behavior by forwarding a request to a composed helper instead of inheriting that behavior from a parent class. The receiver keeps its own identity and state, and the helper performs a well-defined piece of work. Helpers can be replaced at runtime, which inheritance cannot do after construction. The pattern is the practical form of favoring composition when reuse is about behavior rather than type.",
+    "problem": "Subclassing to reuse a few methods pulls in the parent's entire contract, lifecycle, and protected state. Deep hierarchies become brittle: a change in the parent ripples into every child, and a child cannot switch the reused behavior after it is created. Copying the methods into each class duplicates bugs. The design needs a receiver that owns a helper and forwards selected requests to it.",
+    "symptoms": [
+      "A subclass exists only to reuse a handful of methods from an unrelated parent.",
+      "Runtime needs require swapping an algorithm that inheritance fixed at construction.",
+      "Parent-class changes break children that never used most of the inherited surface.",
+      "Two types share behavior but cannot share a parent without a strained taxonomy."
+    ],
+    "warnings": [
+      "Forwarding every method by hand is tedious and drifts when the helper interface grows.",
+      "A delegate that calls back into the receiver can create cycles that are hard to follow.",
+      "Delegation without a clear interface becomes an informal grab bag of helpers.",
+      "Languages with strong inheritance tools still need discipline so delegates do not become hidden globals."
+    ],
+    "source": {
+      "title": "Using Prototypical Objects to Implement Shared Behavior in Object-Oriented Systems",
+      "authors": "Lieberman",
+      "year": 1986,
+      "note": "Henry Lieberman's 1986 OOPSLA paper is the earliest well-known publication of delegation as a reuse mechanism."
+    },
+    "diagram": {
+      "caption": "A client calls the receiver; the receiver handles some work itself and forwards the rest to a delegate.",
+      "nodes": [
+        {"id": "client", "label": "Client", "col": 0, "row": 0},
+        {"id": "receiver", "label": "Receiver", "col": 1, "row": 0},
+        {"id": "delegate", "label": "Delegate", "col": 2, "row": 0}
+      ],
+      "edges": [
+        {"from": "client", "to": "receiver", "label": "requests"},
+        {"from": "receiver", "to": "delegate", "label": "forwards"}
+      ]
+    }
+  },
+  {
+    "slug": "extension-object",
+    "definition": "An extension object attaches an optional interface to a subject without widening the subject's core type. Clients that need the extra capability ask the subject for a named or typed extension and use it only when the subject provides one. Different subject classes can supply different extension implementations. The core interface stays small while new views of the object can appear later.",
+    "problem": "A widely used abstraction, such as a document component, attracts client-specific operations: spell checking, printing, or export. Adding every such operation to the core interface bloats it and forces unrelated implementers to stub methods they do not support. Changing a client-specific method then recompiles every client of the core type. The design needs a way to query for an extra interface that lives beside the subject.",
+    "symptoms": [
+      "A core interface grows methods that only one client family calls.",
+      "Implementers leave optional methods empty or throw unsupported-operation errors.",
+      "A new client capability requires a release of the core abstraction.",
+      "Callers downcast to concrete classes to reach operations the interface omitted."
+    ],
+    "warnings": [
+      "Stringly named extensions lose compile-time checking and collide across teams.",
+      "Clients that require an extension on every subject should have put that capability on the core interface.",
+      "Extension objects that reach into private subject state recreate a bloated class in two pieces.",
+      "A missing extension must be a normal outcome; treating it as an error forces every subject to implement every view."
+    ],
+    "source": {
+      "title": "Pattern Languages of Program Design 3",
+      "authors": "Gamma",
+      "year": 1997,
+      "note": "Erich Gamma's Extension Object paper in the 1997 PLoPD 3 volume is the earliest well-known publication of the pattern."
+    },
+    "diagram": {
+      "caption": "A specialist client asks the subject for an extension and uses that extra interface when it is present.",
+      "nodes": [
+        {"id": "core-client", "label": "Core Client", "col": 0, "row": 0},
+        {"id": "subject", "label": "Subject", "col": 1, "row": 0},
+        {"id": "extension", "label": "Extension Object", "col": 2, "row": 0},
+        {"id": "spec-client", "label": "Specialist Client", "col": 0, "row": 1}
+      ],
+      "edges": [
+        {"from": "core-client", "to": "subject", "label": "uses core"},
+        {"from": "spec-client", "to": "subject", "label": "asks extension"},
+        {"from": "subject", "to": "extension", "label": "provides"},
+        {"from": "spec-client", "to": "extension", "label": "uses"}
+      ]
+    }
+  },
+  {
+    "slug": "marker-interface",
+    "definition": "A marker interface declares no methods and exists only so a type can claim membership in a role. Utilities and frameworks test for that role with an ordinary type check. Because the marker is a type, method parameters can require it and the compiler can reject unmarked arguments. The pattern is a way to attach a capability flag that participates in the type system.",
+    "problem": "A utility sometimes needs to know that an object belongs to a category, such as serializable or remotely accessible, without requiring a shared base class or a set of methods. Encoding the category as a boolean on a common parent forces every type to carry the flag. Encoding it as a runtime annotation may skip compile-time checks. The design needs an empty type that classes can implement to opt into the category.",
+    "symptoms": [
+      "A framework branches on class names or package names to decide whether an object is eligible.",
+      "Callers pass objects that fail later because a required role was only documented.",
+      "A boolean flag on a wide base type is ignored by most implementers.",
+      "Reflection looks for a naming convention instead of a declared role."
+    ],
+    "warnings": [
+      "A marker that later needs methods forces every implementer to change, so add methods only when the role truly requires them.",
+      "Markers on classes that cannot implement interfaces, or on methods and fields, need annotations instead.",
+      "Too many markers turn the type hierarchy into a bag of flags with no behavior.",
+      "A marker that implies a contract without documenting that contract misleads implementers."
+    ],
+    "source": {
+      "title": "Patterns in Java, Volume 1: A Catalog of Reusable Design Patterns Illustrated with UML",
+      "authors": "Grand",
+      "year": 1998,
+      "note": "Mark Grand's 1998 catalog is the earliest well-known publication of Marker Interface as a named design pattern."
+    },
+    "diagram": {
+      "caption": "A utility accepts objects that implement a marker type and rejects unmarked objects at the type boundary.",
+      "nodes": [
+        {"id": "utility", "label": "Utility", "col": 0, "row": 0},
+        {"id": "marker", "label": "Marker Role", "col": 1, "row": 0},
+        {"id": "marked", "label": "Marked Type", "col": 2, "row": 0},
+        {"id": "unmarked", "label": "Unmarked Type", "col": 2, "row": 1}
+      ],
+      "edges": [
+        {"from": "utility", "to": "marker", "label": "requires"},
+        {"from": "marked", "to": "marker", "label": "implements"},
+        {"from": "utility", "to": "unmarked", "label": "rejects"}
+      ]
+    }
+  },
+  {
+    "slug": "module",
+    "definition": "A module groups related types and operations behind a named boundary and exposes only the surface other modules should use. Internals stay private to the group, so a change inside the module does not force unrelated code to recompile or rethink its design. The module name becomes part of the system's vocabulary and tells readers which concepts belong together. Good modules follow the domain's seams rather than technical layers alone.",
+    "problem": "A growing codebase that keeps every type visible to every other type turns into a web of accidental dependencies. Developers cannot hold the whole model in mind, and a local edit ripples through distant call sites. Splitting files by technical stereotype, such as all controllers together, hides the domain story and still leaves coupling high. The design needs named units that collect concepts that change together and hide the rest.",
+    "symptoms": [
+      "Unrelated features import each other's internal types.",
+      "A change in one concept requires hunting through folders organized by technology.",
+      "New developers cannot tell which types form a coherent capability.",
+      "Tests for one area must boot large portions of the rest of the system."
+    ],
+    "warnings": [
+      "Modules drawn around teams or frameworks rather than concepts recreate the same coupling under new names.",
+      "A module that exports every type has a boundary in name only.",
+      "Circular dependencies between modules mean the split does not match the real design.",
+      "Tiny modules for every class add ceremony without reducing what a reader must understand."
+    ],
+    "source": {
+      "title": "On the Criteria To Be Used in Decomposing Systems into Modules",
+      "authors": "Parnas",
+      "year": 1972,
+      "note": "David Parnas's 1972 paper is the earliest well-known publication of modular decomposition as a design criterion."
+    },
+    "diagram": {
+      "caption": "A client uses a module's public surface; internal types stay behind the boundary.",
+      "nodes": [
+        {"id": "client", "label": "Client", "col": 0, "row": 0},
+        {"id": "api", "label": "Public Surface", "col": 1, "row": 0},
+        {"id": "internal", "label": "Internal Types", "col": 2, "row": 0},
+        {"id": "other", "label": "Other Module", "col": 1, "row": 1}
+      ],
+      "edges": [
+        {"from": "client", "to": "api", "label": "calls"},
+        {"from": "api", "to": "internal", "label": "uses"},
+        {"from": "other", "to": "api", "label": "depends on"}
+      ]
+    }
+  },
+  {
+    "slug": "twin",
+    "definition": "The twin pattern models multiple inheritance in a language that allows a class to extend only one parent. Two tightly coupled objects, the twins, each inherit from one of the desired parents and hold a reference to the other. Messages that belong to one parent arrive at the matching twin, which can call across to its partner when the other parent's behavior is required. Together the pair behaves as one conceptual object with two compatible faces.",
+    "problem": "A type sometimes needs the implementation of two concrete parents, such as a game item that is also a schedulable thread. Interfaces alone cannot inherit method bodies, and copying those bodies duplicates the parents. In a single-inheritance language the class must pick one parent and reimplement the other. The design needs a pair of subclasses that stay linked so each parent hierarchy can treat the pair as one of its own.",
+    "symptoms": [
+      "A class must be substitutable for two concrete parents that both carry implementation.",
+      "The language allows only one superclass, so one parent's code is being copied.",
+      "Callers in two different hierarchies need to store the same conceptual object in their own collections.",
+      "Interface-only workarounds cannot reuse the non-abstract methods of the second parent."
+    ],
+    "warnings": [
+      "Two objects that must stay consistent are harder to reason about than one object with one parent.",
+      "Identity checks fail when one hierarchy holds twin A and another holds twin B.",
+      "If the second parent can be expressed as an interface plus composition, twins add needless pairing.",
+      "Lifecycle operations such as disposal must run on both twins or one parent leaks resources."
+    ],
+    "source": {
+      "title": "Twin – A Design Pattern for Modeling Multiple Inheritance",
+      "authors": "Mössenböck",
+      "year": 1999,
+      "note": "Hanspeter Mössenböck's 1999 paper is the earliest well-known publication of the Twin pattern."
+    },
+    "diagram": {
+      "caption": "Each twin inherits one parent; the twins hold references to each other so both hierarchies can use the pair.",
+      "nodes": [
+        {"id": "parent-a", "label": "Parent A", "col": 0, "row": 0},
+        {"id": "twin-a", "label": "Twin A", "col": 1, "row": 0},
+        {"id": "twin-b", "label": "Twin B", "col": 2, "row": 0},
+        {"id": "parent-b", "label": "Parent B", "col": 3, "row": 0}
+      ],
+      "edges": [
+        {"from": "twin-a", "to": "parent-a", "label": "extends"},
+        {"from": "twin-b", "to": "parent-b", "label": "extends"},
+        {"from": "twin-a", "to": "twin-b", "label": "partners"},
+        {"from": "twin-b", "to": "twin-a", "label": "partners"}
+      ]
+    }
+  },
+  {
+    "slug": "private-class-data",
+    "definition": "Private class data moves an object's attributes into a separate holder that the owner constructs and then only reads. After construction the holder exposes accessors without mutators, so even the owner's later methods cannot rewrite those fields. The owner class keeps the behavior and presents the public interface. The pattern is a way to freeze selected state once initialization is finished.",
+    "problem": "A class may need writable fields while it is being built, yet those same fields must stay fixed afterward to protect invariants. Language-level final or readonly modifiers often cannot express set-once-during-construction when the values are computed in several steps. Leaving ordinary setters on the class invites later methods, subclasses, or careless maintainers to change values the rest of the design assumed were stable. The design needs a holder that accepts the values once and thereafter offers only reads.",
+    "symptoms": [
+      "Fields that should be stable after construction still have setters.",
+      "Later methods accidentally overwrite configuration that the constructor established.",
+      "Invariants depend on values that remain mutable for the life of the object.",
+      "Subclass methods reach into parent fields and change values the parent treated as fixed."
+    ],
+    "warnings": [
+      "Attributes that must change during the object's life do not belong in a write-once holder.",
+      "A holder with setters is ordinary encapsulation and does not freeze anything.",
+      "Splitting every field into a data object adds indirection without a write-control need.",
+      "Callers who receive the holder itself can still mutate it if the holder is not truly read-only."
+    ],
+    "source": {
+      "title": "Patterns in Java, Volume 1: A Catalog of Reusable Design Patterns Illustrated with UML",
+      "authors": "Grand",
+      "year": 1998,
+      "note": "Mark Grand's 1998 catalog is the earliest well-known publication of Private Class Data as a named design pattern."
+    },
+    "diagram": {
+      "caption": "The owner constructs a data holder once; later behavior reads attributes through the holder.",
+      "nodes": [
+        {"id": "client", "label": "Client", "col": 0, "row": 0},
+        {"id": "owner", "label": "Owner", "col": 1, "row": 0},
+        {"id": "data", "label": "Data Holder", "col": 2, "row": 0}
+      ],
+      "edges": [
+        {"from": "client", "to": "owner", "label": "calls"},
+        {"from": "owner", "to": "data", "label": "reads"}
+      ]
+    }
+  },
+  {
+    "slug": "wrapper-facade",
+    "definition": "A wrapper facade gathers related low-level functions and handles into a concise, typed object interface. Callers work with methods and objects instead of error codes, raw pointers, and platform constants. The wrapper owns resource lifetime rules that the C-style API leaves to every caller. Higher-level patterns can then depend on the wrapper rather than on the operating system or library surface.",
+    "problem": "Native APIs for threads, sockets, and files expose free functions, integer handles, and platform-specific flags. Application code that calls them directly repeats setup sequences, leaks handles on error paths, and sprinkles portability conditionals through business logic. A thin one-function wrapper still leaves callers juggling the same handles. The design needs a cohesive object that groups the related calls and presents a safer interface.",
+    "symptoms": [
+      "Application code passes raw handles and checks integer error codes after every call.",
+      "The same open-configure-close sequence is copied with small variations.",
+      "Portability macros and platform branches appear far from the infrastructure layer.",
+      "Resource leaks appear on early-return paths that skipped the matching release call."
+    ],
+    "warnings": [
+      "A wrapper that merely renames each native function one-for-one adds a layer without cohesion.",
+      "Hiding every error behind a generic exception can strip diagnostics operators still need.",
+      "Wrappers that leak platform types in their signatures fail to isolate the rest of the program.",
+      "Performance-critical inner loops may still need a carefully measured escape hatch to the native call."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture, Volume 2: Patterns for Concurrent and Networked Objects",
+      "authors": "Schmidt, Stal, Rohnert, Buschmann",
+      "year": 2000,
+      "note": "POSA Volume 2 is the earliest well-known publication of Wrapper Facade."
+    },
+    "diagram": {
+      "caption": "Application code calls a typed wrapper; the wrapper manages native functions and handles.",
+      "nodes": [
+        {"id": "app", "label": "Application", "col": 0, "row": 0},
+        {"id": "wrapper", "label": "Wrapper Facade", "col": 1, "row": 0},
+        {"id": "api", "label": "Native API", "col": 2, "row": 0},
+        {"id": "handle", "label": "Raw Handle", "col": 2, "row": 1}
+      ],
+      "edges": [
+        {"from": "app", "to": "wrapper", "label": "calls"},
+        {"from": "wrapper", "to": "api", "label": "invokes"},
+        {"from": "wrapper", "to": "handle", "label": "owns"}
+      ]
+    }
+  },
+  {
+    "slug": "extension-interface",
+    "definition": "An extension interface lets a component export several role-specific interfaces instead of one growing interface. Clients query the component for the role they need and program against that role. New capabilities arrive as new interfaces, so existing clients keep compiling against the roles they already use. The component remains one implementation while its published surface can evolve.",
+    "problem": "A long-lived component accumulates operations as new clients appear. If every operation lands on one interface, unrelated clients recompile when a neighbor's method changes, and the interface becomes hard to understand. Versioning the whole component for each addition is expensive. The design needs a stable way to publish additional roles without breaking clients of the original role.",
+    "symptoms": [
+      "A component interface grows with every new client feature request.",
+      "Unrelated clients recompile because a method they never call was added.",
+      "Callers downcast to a concrete component to reach newer operations.",
+      "Versioned copies of the same component exist only to freeze old method sets."
+    ],
+    "warnings": [
+      "A query that returns a loosely typed extension pushes cast errors to runtime.",
+      "Too many tiny interfaces make discovery harder than one well-factored role.",
+      "Clients that always need the new role should depend on it directly rather than probing.",
+      "Extension interfaces do not replace a coherent core; they only keep that core from absorbing every later idea."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture, Volume 2: Patterns for Concurrent and Networked Objects",
+      "authors": "Schmidt, Stal, Rohnert, Buschmann",
+      "year": 2000,
+      "note": "POSA Volume 2 is the earliest well-known publication of Extension Interface."
+    },
+    "diagram": {
+      "caption": "Different clients query one component for the role interface each of them needs.",
+      "nodes": [
+        {"id": "client-a", "label": "Client A", "col": 0, "row": 0},
+        {"id": "component", "label": "Component", "col": 1, "row": 0},
+        {"id": "role-a", "label": "Role A", "col": 2, "row": 0},
+        {"id": "client-b", "label": "Client B", "col": 0, "row": 1},
+        {"id": "role-b", "label": "Role B", "col": 2, "row": 1}
+      ],
+      "edges": [
+        {"from": "client-a", "to": "component", "label": "queries"},
+        {"from": "component", "to": "role-a", "label": "exports"},
+        {"from": "client-a", "to": "role-a", "label": "uses"},
+        {"from": "client-b", "to": "component", "label": "queries"},
+        {"from": "component", "to": "role-b", "label": "exports"},
+        {"from": "client-b", "to": "role-b", "label": "uses"}
+      ]
+    }
+  },
+  {
+    "slug": "whole-part",
+    "definition": "Whole-Part aggregates several part objects into a whole that presents one interface to clients. The whole coordinates the parts, enforces relationships among them, and hides their types from the outside. Clients ask the whole to perform a service; the whole forwards or combines work among the parts. The parts can still collaborate internally, but they are not part of the public API.",
+    "problem": "A conceptual object, such as a car, a molecule, or a document package, is made of smaller objects that must stay consistent together. If clients manipulate the parts directly, they can break those relationships and they become coupled to the internal structure. Spreading coordination across every client duplicates the same rules. The design needs a whole that owns the parts and is the only supported entry point for outside callers.",
+    "symptoms": [
+      "Clients reach into an object's internals to update related pieces by hand.",
+      "Invariants that span several objects are checked in application code rather than in one owner.",
+      "The internal structure of an aggregate appears in many public method signatures.",
+      "Replacing one part requires edits in every client that knew about that part."
+    ],
+    "warnings": [
+      "A whole that merely forwards every part method without adding coordination is a hollow shell.",
+      "Parts that must be reused independently should not be trapped behind a whole that clients cannot open.",
+      "Deep whole-part trees can hide expensive work behind a single innocent-looking call.",
+      "If the parts form a recursive tree with a shared interface, Composite is the closer fit."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture, Volume 1: A System of Patterns",
+      "authors": "Buschmann, Meunier, Rohnert, Sommerlad, Stal",
+      "year": 1996,
+      "note": "POSA Volume 1 is the earliest well-known publication of Whole-Part as a named design pattern."
+    },
+    "diagram": {
+      "caption": "A client calls the whole; the whole coordinates hidden parts and keeps their types internal.",
+      "nodes": [
+        {"id": "client", "label": "Client", "col": 0, "row": 0},
+        {"id": "whole", "label": "Whole", "col": 1, "row": 0},
+        {"id": "part-a", "label": "Part A", "col": 2, "row": 0},
+        {"id": "part-b", "label": "Part B", "col": 2, "row": 1}
+      ],
+      "edges": [
+        {"from": "client", "to": "whole", "label": "requests"},
+        {"from": "whole", "to": "part-a", "label": "coordinates"},
+        {"from": "whole", "to": "part-b", "label": "coordinates"}
+      ]
+    }
+  }
+]

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NC6Z2C8H');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model-View-Controller · designpatterns.fyi</title>
+  <meta name="description" content="Model-View-Controller separates an interactive application into three collaborating roles: the model holds domain state and rules, views render that state, and controllers interpret user input and ask the model to change. Views observe the model so a change can refresh every presentation without the model knowing which screens exist. The split lets the same domain state appear in more than one display and keeps input handling out of the widgets themselves.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+  
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC6Z2C8H"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../">designpatterns.fyi</a>
+      <nav aria-label="Primary">
+        <a href="../../patterns/">Library</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    
+          <p class="kicker"><a href="../">Library</a> · <a href="../../categories/architectural/">Architectural</a></p>
+          <h1>Model-View-Controller</h1>
+          <p class="aliases">Also known as MVC</p>
+          <p class="lede">Separate domain state, presentation, and input handling in an interactive application.</p>
+          <nav class="section-nav" aria-label="On this page">
+            <a href="#definition">Definition</a>
+            <a href="#problem">Problem</a>
+            <a href="#symptoms">Symptoms</a>
+            <a href="#warnings">Warnings</a>
+            <a href="#diagram">Diagram</a>
+            <a href="#source">Source</a>
+          </nav>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/architectural/">Architectural</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/posa1/">POSA Volume 1: A System of Patterns</a>, <a href="../../catalogs/poeaa/">Patterns of Enterprise Application Architecture</a>, <a href="../../catalogs/architecture-styles/">Architecture styles and patterns</a></dd></div>
+          </dl>
+          <section id="definition">
+            <h2>Definition</h2>
+            <p>Model-View-Controller separates an interactive application into three collaborating roles: the model holds domain state and rules, views render that state, and controllers interpret user input and ask the model to change. Views observe the model so a change can refresh every presentation without the model knowing which screens exist. The split lets the same domain state appear in more than one display and keeps input handling out of the widgets themselves.</p>
+          </section>
+          <section id="problem">
+            <h2>Problem</h2>
+            <p>When widgets both display data and decide what a click means, the same rule is copied into every screen and a new presentation requires rewriting input handling. Domain state trapped inside a form cannot be reused by another view or by a non-UI client. A single window class that owns data, drawing, and events becomes untestable as soon as the interaction grows past a few controls.</p>
+          </section>
+          <section id="symptoms">
+            <h2>Symptoms</h2>
+            <p>This pattern may be necessary when:</p>
+            <ul><li>The same domain data must appear in more than one view.</li><li>UI event handlers contain business rules that other screens also need.</li><li>Changing a widget layout currently risks changing application behavior.</li><li>Tests cannot exercise domain updates without driving the user interface.</li></ul>
+          </section>
+          <section id="warnings">
+            <h2>Warnings</h2>
+            <ul><li>MVC variants disagree about who updates the view; mixing them in one codebase causes confusion.</li><li>A controller that grows into a dumping ground for all application logic recreates the original tangle.</li><li>Fine-grained observer updates can flood the UI unless change notifications are batched.</li><li>A static page with no evolving model does not need three collaborating roles.</li></ul>
+          </section>
+          <section id="diagram">
+            <h2>Diagram</h2>
+            <figure class="diagram-figure">
+              <svg class="diagram" viewBox="0 0 764 408" role="img" aria-label="The controller handles input, the model holds state, and the view renders and observes the model." xmlns="http://www.w3.org/2000/svg">
+<rect width="764" height="408" fill="#f4efe4"/>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#8f3b1b"/>
+</marker>
+</defs>
+<line x1="207.4" y1="188.0" x2="315.1" y2="102.6" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="246.0" y="122.3" width="30.5" height="14" fill="#f4efe4"/>
+<text x="261.3" y="133.3" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">input</text>
+<line x1="443.4" y1="100.0" x2="551.1" y2="185.4" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="479.0" y="119.7" width="36.6" height="14" fill="#f4efe4"/>
+<text x="497.3" y="130.7" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">update</text>
+<line x1="556.6" y1="212.0" x2="448.9" y2="297.4" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="484.4" y="231.7" width="36.6" height="14" fill="#f4efe4"/>
+<text x="502.7" y="242.7" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">notify</text>
+<line x1="443.4" y1="300.0" x2="551.1" y2="214.6" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="482.0" y="234.3" width="30.5" height="14" fill="#f4efe4"/>
+<text x="497.3" y="245.3" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">query</text>
+<line x1="320.6" y1="300.0" x2="212.9" y2="214.6" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="245.4" y="234.3" width="42.7" height="14" fill="#f4efe4"/>
+<text x="266.7" y="245.3" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">display</text>
+<rect x="80.0" y="174.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="146.0" y="200.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">End User</text>
+<rect x="316.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="382.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Input Controller</text>
+<rect x="552.0" y="174.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="618.0" y="200.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Domain Model</text>
+<rect x="316.0" y="286.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="382.0" y="312.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Display View</text>
+</svg>
+              <figcaption>The controller handles input, the model holds state, and the view renders and observes the model.</figcaption>
+            </figure>
+          </section>
+          <section id="source">
+            <h2>Source</h2>
+            <p><cite>Models-Views-Controllers</cite>, Trygve Reenskaug, 1979.</p>
+            <p>Reenskaug&#x27;s Xerox PARC note is the earliest published description of Model-View-Controller.</p>
+          </section>
+          <section><h2>Related patterns</h2><ul class="plain"><li><a href="../model-view-presenter/">Model-View-Presenter</a></li><li><a href="../model-view-viewmodel/">Model-View-ViewModel</a></li><li><a href="../presentation-abstraction-control/">Presentation-Abstraction-Control</a></li></ul></section>
+        
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A clearing house of software design patterns.</p>
+    </div>
+  </footer>
+</body>
+</html>

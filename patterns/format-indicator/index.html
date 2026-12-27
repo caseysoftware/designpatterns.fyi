@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NC6Z2C8H');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Format Indicator · designpatterns.fyi</title>
+  <meta name="description" content="A format indicator marks a message with the encoding or schema version of its data, such as a content type or a version field. Receivers and translators read that mark before they parse the body. The indicator lets one channel carry more than one representation during a migration. Without it, every consumer must guess the format from context or from trial parsing.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+  
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC6Z2C8H"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../">designpatterns.fyi</a>
+      <nav aria-label="Primary">
+        <a href="../../patterns/">Library</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    
+          <p class="kicker"><a href="../">Library</a> · <a href="../../categories/integration/">Integration</a></p>
+          <h1>Format Indicator</h1>
+          
+          <p class="lede">Mark a message with the format of its data.</p>
+          <nav class="section-nav" aria-label="On this page">
+            <a href="#definition">Definition</a>
+            <a href="#problem">Problem</a>
+            <a href="#symptoms">Symptoms</a>
+            <a href="#warnings">Warnings</a>
+            <a href="#diagram">Diagram</a>
+            <a href="#source">Source</a>
+          </nav>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/integration/">Integration</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/eip/">Enterprise Integration Patterns</a></dd></div>
+          </dl>
+          <section id="definition">
+            <h2>Definition</h2>
+            <p>A format indicator marks a message with the encoding or schema version of its data, such as a content type or a version field. Receivers and translators read that mark before they parse the body. The indicator lets one channel carry more than one representation during a migration. Without it, every consumer must guess the format from context or from trial parsing.</p>
+          </section>
+          <section id="problem">
+            <h2>Problem</h2>
+            <p>Payload formats change: XML gives way to JSON, a schema gains fields, a partner still sends a legacy layout. If the format is only implied by the channel or by the sender&#x27;s identity, a mixed stream becomes unreadable. The design problem is to tell the next hop how to interpret the bytes that follow.</p>
+          </section>
+          <section id="symptoms">
+            <h2>Symptoms</h2>
+            <p>This pattern may be necessary when:</p>
+            <ul><li>A channel currently carries two schema versions during a rolling upgrade.</li><li>Consumers fail with parse errors when a producer starts emitting a new encoding.</li><li>A translator must choose among several mappings based on what arrived.</li><li>Partners send the same business document in more than one wire format.</li></ul>
+          </section>
+          <section id="warnings">
+            <h2>Warnings</h2>
+            <ul><li>An indicator that nobody validates is useless; consumers must reject unknown formats instead of guessing.</li><li>Encoding the format only in a file name or queue name does not help once the message is copied elsewhere.</li><li>Too many live formats at once turn every consumer into a compatibility matrix.</li><li>A format indicator does not replace a canonical model if every pair of systems still needs a private mapping.</li></ul>
+          </section>
+          <section id="diagram">
+            <h2>Diagram</h2>
+            <figure class="diagram-figure">
+              <svg class="diagram" viewBox="0 0 1000 184" role="img" aria-label="The receiver reads the format mark, then parses the body with the matching decoder." xmlns="http://www.w3.org/2000/svg">
+<rect width="1000" height="184" fill="#f4efe4"/>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#8f3b1b"/>
+</marker>
+</defs>
+<line x1="214.0" y1="88.0" x2="308.0" y2="88.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="233.6" y="63.0" width="54.9" height="14" fill="#f4efe4"/>
+<text x="261.0" y="74.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">read mark</text>
+<line x1="450.0" y1="88.0" x2="544.0" y2="88.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="478.7" y="63.0" width="36.6" height="14" fill="#f4efe4"/>
+<text x="497.0" y="74.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">select</text>
+<line x1="686.0" y1="88.0" x2="780.0" y2="88.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="699.5" y="63.0" width="67.1" height="14" fill="#f4efe4"/>
+<text x="733.0" y="74.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">parsed data</text>
+<rect x="80.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="146.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Marked message</text>
+<rect x="316.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="382.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Format indicator</text>
+<rect x="552.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="618.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Format decoder</text>
+<rect x="788.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="854.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Message consumer</text>
+</svg>
+              <figcaption>The receiver reads the format mark, then parses the body with the matching decoder.</figcaption>
+            </figure>
+          </section>
+          <section id="source">
+            <h2>Source</h2>
+            <p><cite><a href="https://link.amazon/B0aCcrb58" rel="sponsored noopener">Enterprise Integration Patterns</a></cite>, Gregor Hohpe, Bobby Woolf, 2003.</p>
+            <p>Hohpe and Woolf described Format Indicator as a design element that marks the format of a message&#x27;s data.</p>
+          </section>
+          
+        
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A clearing house of software design patterns.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NC6Z2C8H');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microkernel · designpatterns.fyi</title>
+  <meta name="description" content="Microkernel keeps a small core that provides the minimum services every variant of the product needs. Extended, optional, or customer-specific features plug into that core through a defined interface. Internal servers implement the plugins; external servers or adapters may expose the core to other applications. The style lets one platform support many product shapes without compiling every feature into the core.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+  
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC6Z2C8H"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../">designpatterns.fyi</a>
+      <nav aria-label="Primary">
+        <a href="../../patterns/">Library</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    
+          <p class="kicker"><a href="../">Library</a> · <a href="../../categories/architectural/">Architectural</a></p>
+          <h1>Microkernel</h1>
+          
+          <p class="lede">Keep a minimal core and plug extended or customer-specific services into it.</p>
+          <nav class="section-nav" aria-label="On this page">
+            <a href="#definition">Definition</a>
+            <a href="#problem">Problem</a>
+            <a href="#symptoms">Symptoms</a>
+            <a href="#warnings">Warnings</a>
+            <a href="#diagram">Diagram</a>
+            <a href="#source">Source</a>
+          </nav>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/architectural/">Architectural</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/posa1/">POSA Volume 1: A System of Patterns</a>, <a href="../../catalogs/architecture-styles/">Architecture styles and patterns</a></dd></div>
+          </dl>
+          <section id="definition">
+            <h2>Definition</h2>
+            <p>Microkernel keeps a small core that provides the minimum services every variant of the product needs. Extended, optional, or customer-specific features plug into that core through a defined interface. Internal servers implement the plugins; external servers or adapters may expose the core to other applications. The style lets one platform support many product shapes without compiling every feature into the core.</p>
+          </section>
+          <section id="problem">
+            <h2>Problem</h2>
+            <p>A product that must serve several customers or editions tends to accumulate every optional feature in one binary. The core then cannot be understood, tested, or released without the extras, and a customer-specific change risks the shared platform. Compile-time flags hide the same complexity without giving a runtime boundary between essential and optional behavior.</p>
+          </section>
+          <section id="symptoms">
+            <h2>Symptoms</h2>
+            <p>This pattern may be necessary when:</p>
+            <ul><li>The product ships in several editions that share a common core.</li><li>Customer-specific features keep landing in the same modules as platform services.</li><li>Teams want to add a capability without rebuilding the entire application.</li><li>Optional features have clear interfaces and can fail without taking down the core.</li></ul>
+          </section>
+          <section id="warnings">
+            <h2>Warnings</h2>
+            <ul><li>A core that is too small pushes essential behavior into plugins and recreates coupling through the plugin API.</li><li>Plugin versioning and compatibility become a permanent maintenance cost.</li><li>Cross-plugin workflows are awkward if the core does not provide coordination services.</li><li>A single-purpose application with no extension story gains little from a microkernel split.</li></ul>
+          </section>
+          <section id="diagram">
+            <h2>Diagram</h2>
+            <figure class="diagram-figure">
+              <svg class="diagram" viewBox="0 0 764 408" role="img" aria-label="Internal plugins extend a minimal core, and an adapter exposes the core to external clients." xmlns="http://www.w3.org/2000/svg">
+<rect width="764" height="408" fill="#f4efe4"/>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#8f3b1b"/>
+</marker>
+</defs>
+<line x1="207.4" y1="100.0" x2="315.1" y2="185.4" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="239.9" y="119.7" width="42.7" height="14" fill="#f4efe4"/>
+<text x="261.3" y="130.7" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">extends</text>
+<line x1="556.6" y1="100.0" x2="448.9" y2="185.4" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="481.4" y="119.7" width="42.7" height="14" fill="#f4efe4"/>
+<text x="502.7" y="130.7" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">extends</text>
+<line x1="550.0" y1="312.0" x2="456.0" y2="312.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="481.6" y="287.0" width="42.7" height="14" fill="#f4efe4"/>
+<text x="503.0" y="298.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">request</text>
+<line x1="382.0" y1="284.0" x2="382.0" y2="234.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="369.8" y="236.0" width="24.4" height="14" fill="#f4efe4"/>
+<text x="382.0" y="247.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">uses</text>
+<rect x="316.0" y="174.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="382.0" y="200.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Core System</text>
+<rect x="80.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="146.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Billing Plugin</text>
+<rect x="552.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="618.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Report Plugin</text>
+<rect x="316.0" y="286.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="382.0" y="312.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">External Adapter</text>
+<rect x="552.0" y="286.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="618.0" y="312.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">External Client</text>
+</svg>
+              <figcaption>Internal plugins extend a minimal core, and an adapter exposes the core to external clients.</figcaption>
+            </figure>
+          </section>
+          <section id="source">
+            <h2>Source</h2>
+            <p><cite><a href="https://link.amazon/B05ATJ9qZ" rel="sponsored noopener">Pattern-Oriented Software Architecture Volume 1: A System of Patterns</a></cite>, Buschmann, Meunier, Rohnert, Sommerlad, Stal, 1996.</p>
+            <p>POSA1 is the best-known pattern catalog treatment of Microkernel as an application architecture.</p>
+          </section>
+          <section><h2>Related patterns</h2><ul class="plain"><li><a href="../plugin/">Plugin</a></li><li><a href="../layers/">Layers</a></li></ul></section>
+        
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A clearing house of software design patterns.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,3371 @@
+[
+  {
+    "slug": "chain-of-responsibility",
+    "definition": "A request travels through a linked sequence of handlers, and each handler either acts on it or passes it onward. The sender talks only to the first handler, so later checks, filters, or processors can be inserted without rewriting the caller. Processing can stop at the first match or continue so several handlers contribute. Routing stays separate from the work each handler performs.",
+    "problem": "A request often needs a series of independent decisions: authentication, validation, logging, then the actual operation. Hard-coding that sequence in the caller couples every new rule to every call site, and a giant conditional quickly becomes the only place that knows the order. When the set of handlers changes by configuration or by request type, the caller cannot stay stable unless the handlers themselves own the hand-off.",
+    "symptoms": [
+      "The same request is checked by several independent rules before any real work happens.",
+      "Call sites grow long if-else ladders that mix unrelated concerns in a fixed order.",
+      "New processing steps require edits in every place that currently issues the request.",
+      "Different deployments need different handler sequences for the same request type."
+    ],
+    "warnings": [
+      "A request can fall off the end of the chain with no handler, so the design needs an explicit default or failure path.",
+      "Debugging is harder because the path a request took is spread across objects rather than written in one method.",
+      "Handlers that quietly swallow a request can hide bugs that a single dispatcher would have made obvious.",
+      "A long chain adds latency and makes ordering bugs easy when two handlers both claim the same request."
+    ],
+    "source": {
+      "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+      "authors": "Gamma, Helm, Johnson, Vlissides",
+      "year": 1994,
+      "note": "The Gang of Four catalog is the earliest widely used published source for this pattern."
+    },
+    "diagram": {
+      "caption": "A request moves from the client through successive handlers until one of them accepts it.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Calling Client",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "auth",
+          "label": "Auth Handler",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "validate",
+          "label": "Validate Handler",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "process",
+          "label": "Process Handler",
+          "col": 3,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "auth",
+          "label": "submit"
+        },
+        {
+          "from": "auth",
+          "to": "validate",
+          "label": "pass"
+        },
+        {
+          "from": "validate",
+          "to": "process",
+          "label": "pass"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "command",
+    "definition": "A request is packaged as an object that holds the receiver and the arguments needed to carry it out. Callers can queue, log, retry, or reverse that object without knowing how the work is done. Undo stacks, job queues, and recorded macros all rest on this split between issuing a request and executing it. The invoker stays ignorant of the concrete operation.",
+    "problem": "UI actions, remote jobs, and scheduled tasks all need to trigger work that may run later, run twice, or need to be undone. If the caller invokes the receiver directly, the request has no identity: it cannot be stored, replayed, or reversed. Spreading execute and undo logic across buttons and menus then duplicates the same operation in every trigger.",
+    "symptoms": [
+      "The same operation is triggered from menus, shortcuts, and remote calls, each with its own copy of the call.",
+      "The product needs undo, redo, or an audit log of user actions.",
+      "Work must be queued and executed later by a different thread or process.",
+      "Callers need to parameterize, delay, or compose operations without depending on receiver internals."
+    ],
+    "warnings": [
+      "Every distinct action becomes a class or closure, which can explode the type count in a large UI.",
+      "Undo is only as correct as the state the command captured; incomplete snapshots produce silent corruption.",
+      "Commands that close over live objects can keep large graphs alive long after the user action finished.",
+      "Using commands for every method call adds indirection that a direct invocation would not need."
+    ],
+    "source": {
+      "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+      "authors": "Gamma, Helm, Johnson, Vlissides",
+      "year": 1994,
+      "note": "The Gang of Four catalog is the earliest widely used published source for this pattern."
+    },
+    "diagram": {
+      "caption": "An invoker stores command objects and later asks each one to execute against its receiver.",
+      "nodes": [
+        {
+          "id": "invoker",
+          "label": "Command Invoker",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "cmd",
+          "label": "Command Object",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "receiver",
+          "label": "Command Receiver",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "history",
+          "label": "Undo History",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "invoker",
+          "to": "cmd",
+          "label": "execute"
+        },
+        {
+          "from": "cmd",
+          "to": "receiver",
+          "label": "act"
+        },
+        {
+          "from": "invoker",
+          "to": "history",
+          "label": "record"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "interpreter",
+    "definition": "A small language is modeled as a class for each grammar rule, and a sentence becomes a tree of those objects. Evaluation walks the tree and applies each node's meaning in a shared context. The grammar stays explicit in the type structure, which makes new sentences cheap to represent. This fits domain languages whose rules are few and stable.",
+    "problem": "Some products repeatedly parse and evaluate the same compact language: search filters, pricing rules, or simple workflow predicates. Encoding every sentence as ad hoc conditionals scatters the grammar, so a new operator requires edits in the parser, the evaluator, and every caller. A full compiler is too heavy when the language is tiny and the sentences are already in memory as structured input.",
+    "symptoms": [
+      "Users or configuration files express rules in a small, repeating grammar.",
+      "The same expression tree is evaluated in several contexts with different variable bindings.",
+      "Adding a grammar rule currently means editing a large switch over token types.",
+      "Sentences need to be inspected, rewritten, or pretty-printed as well as evaluated."
+    ],
+    "warnings": [
+      "Each grammar rule becomes a class, so a growing language produces a large, rigid hierarchy.",
+      "Tree walking is a poor fit for large languages that need efficient parsing, optimization, or error recovery.",
+      "Complex grammars belong in a parser generator or a dedicated interpreter, not in hand-built node classes.",
+      "Sharing mutable evaluation context across nodes makes concurrent evaluation unsafe."
+    ],
+    "source": {
+      "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+      "authors": "Gamma, Helm, Johnson, Vlissides",
+      "year": 1994,
+      "note": "The Gang of Four catalog is the earliest widely used published source for this pattern."
+    },
+    "diagram": {
+      "caption": "A sentence is an expression tree whose nodes evaluate themselves against a shared context.",
+      "nodes": [
+        {
+          "id": "context",
+          "label": "Eval Context",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "and",
+          "label": "And Expression",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "left",
+          "label": "Term Expression",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "right",
+          "label": "Term Expression",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "and",
+          "to": "left",
+          "label": "left"
+        },
+        {
+          "from": "and",
+          "to": "right",
+          "label": "right"
+        },
+        {
+          "from": "and",
+          "to": "context",
+          "label": "lookup"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "iterator",
+    "definition": "Traversal is pulled out of a collection and placed in a separate cursor that yields elements one at a time. Clients walk the sequence through a uniform protocol and never depend on arrays, trees, or remote pages underneath. Several independent walks can proceed over the same collection at once. The collection remains free to change its storage without changing client loops.",
+    "problem": "Callers that index into a list, chase tree pointers, or page through a remote cursor each need different loop code. When the collection's storage changes, every client loop breaks. Exposing the internal structure also lets callers mutate it by accident. A shared traversal protocol keeps clients stable while the collection evolves.",
+    "symptoms": [
+      "Client loops contain storage-specific details such as indexes, child pointers, or page tokens.",
+      "The same aggregate must support more than one traversal order, such as depth-first and breadth-first.",
+      "Several callers need to walk the same collection independently and at the same time.",
+      "Changing the collection's internal representation currently forces edits in every consumer."
+    ],
+    "warnings": [
+      "An iterator that assumes a frozen collection will skip or repeat elements if the collection mutates during the walk.",
+      "External iteration can be slower than a collection's own bulk operations for simple maps and filters.",
+      "Remote or lazy iterators hide I/O and failure inside what looks like a local loop.",
+      "Exposing a live iterator can leak more of the collection's lifetime and locking rules than a snapshot would."
+    ],
+    "source": {
+      "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+      "authors": "Gamma, Helm, Johnson, Vlissides",
+      "year": 1994,
+      "note": "The Gang of Four catalog is the earliest widely used published source for this pattern."
+    },
+    "diagram": {
+      "caption": "A client asks the collection for a cursor and then pulls elements without seeing storage.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Calling Client",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "iter",
+          "label": "Collection Iterator",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "coll",
+          "label": "Object Collection",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "store",
+          "label": "Internal Store",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "iter",
+          "label": "next"
+        },
+        {
+          "from": "coll",
+          "to": "iter",
+          "label": "create"
+        },
+        {
+          "from": "iter",
+          "to": "store",
+          "label": "read"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "mediator",
+    "definition": "Colleague objects stop calling each other and instead send events to a central coordinator. The mediator owns the interaction rules: which widget enables another, which service must run after a change, which peer should hear about an update. Colleagues stay reusable because they no longer name their partners. The communication graph collapses from a mesh into a hub.",
+    "problem": "In a dialog, a workflow, or a cluster of domain objects, each participant often holds references to several others and updates them directly. The resulting mesh is hard to change: adding one field means editing every neighbor that reacts to it. Reuse suffers because a colleague cannot be dropped into another context without dragging its partners along.",
+    "symptoms": [
+      "Objects hold many references to peers solely to keep those peers in sync.",
+      "A change in one participant currently requires coordinated edits in several others.",
+      "Interaction rules are duplicated in each colleague instead of living in one place.",
+      "The same colleague class cannot be reused because it is wired to a specific set of partners."
+    ],
+    "warnings": [
+      "The mediator can grow into a god object that knows every rule in the screen or workflow.",
+      "A single hub becomes a bottleneck for understanding, testing, and change.",
+      "Over-centralizing simple pairwise updates adds indirection without buying reuse.",
+      "If colleagues still call each other on the side, the interaction rules split across two places."
+    ],
+    "source": {
+      "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+      "authors": "Gamma, Helm, Johnson, Vlissides",
+      "year": 1994,
+      "note": "The Gang of Four catalog is the earliest widely used published source for this pattern."
+    },
+    "diagram": {
+      "caption": "Colleagues send events to a mediator, which applies the interaction rules among them.",
+      "nodes": [
+        {
+          "id": "field",
+          "label": "Input Field",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "mediator",
+          "label": "Dialog Mediator",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "button",
+          "label": "Submit Button",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "list",
+          "label": "Choice List",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "field",
+          "to": "mediator",
+          "label": "changed"
+        },
+        {
+          "from": "list",
+          "to": "mediator",
+          "label": "selected"
+        },
+        {
+          "from": "mediator",
+          "to": "button",
+          "label": "enable"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "memento",
+    "definition": "An object writes a snapshot of its internal state into a token that outsiders can hold but cannot inspect. Later, the same object can restore itself from that token. Caretakers such as undo managers store the tokens without depending on the originator's private fields. Encapsulation stays intact because only the originator reads the snapshot.",
+    "problem": "Undo, checkpoints, and speculative edits all need a copy of an object's prior state. Asking the object to publish its fields so a manager can save them breaks encapsulation and freezes the internal layout. Asking callers to remember every field themselves duplicates that layout in every client. A sealed snapshot lets history be stored without opening the object.",
+    "symptoms": [
+      "Users need undo, redo, or a return to a named checkpoint.",
+      "Saving state currently requires exposing private fields to an external manager.",
+      "A speculative operation must roll the object back if a later step fails.",
+      "The originator's internal representation changes often, and clients that copied fields keep breaking."
+    ],
+    "warnings": [
+      "Snapshots of large object graphs consume memory quickly if history is unbounded.",
+      "A memento that shares mutable references with the live object is not a real snapshot.",
+      "Restoring state can skip invariants if the originator treats the token as trusted raw data.",
+      "Caretakers that inspect or edit memento contents couple themselves to the originator's internals."
+    ],
+    "source": {
+      "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+      "authors": "Gamma, Helm, Johnson, Vlissides",
+      "year": 1994,
+      "note": "The Gang of Four catalog is the earliest widely used published source for this pattern."
+    },
+    "diagram": {
+      "caption": "The originator creates a sealed snapshot that a caretaker stores and later returns for restore.",
+      "nodes": [
+        {
+          "id": "origin",
+          "label": "State Originator",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "memento",
+          "label": "Memento Token",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "caretaker",
+          "label": "History Caretaker",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "origin",
+          "to": "memento",
+          "label": "save"
+        },
+        {
+          "from": "caretaker",
+          "to": "memento",
+          "label": "store"
+        },
+        {
+          "from": "memento",
+          "to": "origin",
+          "label": "restore"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "observer",
+    "definition": "A subject keeps a list of dependents and tells them when its state changes. Observers register and unregister on their own schedule, so the subject never names the concrete listeners. Each observer then pulls or receives the data it needs and updates its own view. The subject stays focused on its own state while still keeping dependents current.",
+    "problem": "A model change often has to refresh several screens, caches, and downstream services. If the model calls each dependent directly, it must know every consumer and every new consumer requires a model edit. Polling wastes work and still lags. Without a registration protocol, consistency depends on every writer remembering every reader.",
+    "symptoms": [
+      "Several independent views or services must stay aligned with one changing source of truth.",
+      "Adding a new consumer currently requires editing the object that owns the state.",
+      "Callers poll for changes and still show stale data between polls.",
+      "Writers forget to notify one of the readers after an update."
+    ],
+    "warnings": [
+      "Notification order is rarely guaranteed, so observers must not depend on seeing updates in a particular sequence.",
+      "A forgotten unregister call leaves a dangling observer and can keep dead views alive.",
+      "Cascading notifications can recurse or storm when observers write back to the subject.",
+      "Pushing large payloads to every observer wastes work when most listeners need only a small slice."
+    ],
+    "source": {
+      "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+      "authors": "Gamma, Helm, Johnson, Vlissides",
+      "year": 1994,
+      "note": "The Gang of Four catalog is the earliest widely used published source for this pattern."
+    },
+    "diagram": {
+      "caption": "A subject notifies registered observers after its state changes.",
+      "nodes": [
+        {
+          "id": "subject",
+          "label": "Event Subject",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "obs-a",
+          "label": "Observer A",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "obs-b",
+          "label": "Observer B",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "obs-c",
+          "label": "Observer C",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "subject",
+          "to": "obs-a",
+          "label": "notify"
+        },
+        {
+          "from": "subject",
+          "to": "obs-b",
+          "label": "notify"
+        },
+        {
+          "from": "subject",
+          "to": "obs-c",
+          "label": "notify"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "state",
+    "definition": "An object delegates behavior that depends on its current mode to a separate state object. Transitions replace that state object, so the same request produces different results in different modes. Conditionals that once switched on a status flag move into the state classes. The context keeps a stable interface while its behavior changes with the lifecycle.",
+    "problem": "Objects with a lifecycle—orders, connections, media players—tend to accumulate flags and nested switches. Every method repeats the same mode checks, and adding a state means editing every method. Illegal transitions hide inside those switches. The code that should describe one mode is scattered across the whole class.",
+    "symptoms": [
+      "Methods begin with long switches or nested ifs on a status field.",
+      "Adding a lifecycle stage requires edits in many methods of the same class.",
+      "Illegal operations are possible because mode checks are incomplete or inconsistent.",
+      "Transition rules are implicit in scattered assignments to the status field."
+    ],
+    "warnings": [
+      "Each state becomes a class, which is heavy when there are only two modes and little behavior.",
+      "Transitions scattered across state classes can be harder to audit than a single transition table.",
+      "State objects that hold their own copies of context data can drift from the context.",
+      "Sharing one state instance across contexts is unsafe if that instance stores per-context fields."
+    ],
+    "source": {
+      "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+      "authors": "Gamma, Helm, Johnson, Vlissides",
+      "year": 1994,
+      "note": "The Gang of Four catalog is the earliest widely used published source for this pattern."
+    },
+    "diagram": {
+      "caption": "A context forwards requests to its current state object, which may install a successor.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Calling Client",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "context",
+          "label": "Order Context",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "draft",
+          "label": "Draft State",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "paid",
+          "label": "Paid State",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "context",
+          "label": "request"
+        },
+        {
+          "from": "context",
+          "to": "draft",
+          "label": "delegate"
+        },
+        {
+          "from": "draft",
+          "to": "paid",
+          "label": "transition"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "strategy",
+    "definition": "A family of algorithms is extracted into interchangeable objects that share one interface. The context holds a strategy and delegates the varying step to it. Callers or configuration choose the algorithm without rewriting the surrounding workflow. New variants arrive as new strategy objects rather than as new branches in the context.",
+    "problem": "A workflow often needs several ways to sort, price, compress, or route, and those ways change independently of the workflow. Embedding each variant in the context produces conditionals that grow with every new option. Subclassing the whole context for each algorithm multiplies types and mixes invariant steps with varying ones. The varying policy needs its own home.",
+    "symptoms": [
+      "A method contains a growing switch that selects among algorithms for the same job.",
+      "Clients need to pick an algorithm at runtime or from configuration.",
+      "Several classes duplicate the same family of algorithms with small local edits.",
+      "The surrounding workflow is stable, but the policy it applies keeps changing."
+    ],
+    "warnings": [
+      "Clients must know the strategy variants in order to choose among them, which leaks policy names outward.",
+      "A strategy interface that is too narrow forces algorithms to fetch extra data through back channels.",
+      "Creating a strategy object for a one-line variation can be more ceremony than a local function.",
+      "Stateful strategies shared across contexts can leak one caller's data into another's run."
+    ],
+    "source": {
+      "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+      "authors": "Gamma, Helm, Johnson, Vlissides",
+      "year": 1994,
+      "note": "The Gang of Four catalog is the earliest widely used published source for this pattern."
+    },
+    "diagram": {
+      "caption": "A context delegates the varying step to whichever strategy the client selected.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Calling Client",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "context",
+          "label": "Sort Context",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "fast",
+          "label": "Fast Strategy",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "safe",
+          "label": "Safe Strategy",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "context",
+          "label": "run"
+        },
+        {
+          "from": "client",
+          "to": "fast",
+          "label": "choose"
+        },
+        {
+          "from": "context",
+          "to": "fast",
+          "label": "apply"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "template-method",
+    "definition": "A base class writes the fixed sequence of an algorithm and leaves selected steps abstract or overridable. Subclasses fill in those steps without rearranging the overall flow. Invariant setup, teardown, and ordering stay in one place. Variation happens only at the named hooks the template exposes.",
+    "problem": "Several related procedures share the same skeleton—open, process, close—but differ in one or two steps. Copying the skeleton into each procedure lets the copies drift: one forgets cleanup, another reorders checks. Pulling the whole procedure into callers duplicates the invariant parts. The shared sequence needs a single owner.",
+    "symptoms": [
+      "Several classes repeat the same multi-step procedure with only a few steps changed.",
+      "Copies of a workflow drift, and some copies skip required setup or cleanup.",
+      "The order of steps is part of the contract and must stay identical across variants.",
+      "Framework code must call application-specific steps at fixed points in a larger flow."
+    ],
+    "warnings": [
+      "Inheritance locks subclasses to one base class and makes the hook contract hard to evolve.",
+      "A template with many optional hooks becomes a maze of partial overrides.",
+      "Subclasses that override the template method itself can break the invariant sequence.",
+      "Composition with strategy objects is often clearer when the varying step must change at runtime."
+    ],
+    "source": {
+      "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+      "authors": "Gamma, Helm, Johnson, Vlissides",
+      "year": 1994,
+      "note": "The Gang of Four catalog is the earliest widely used published source for this pattern."
+    },
+    "diagram": {
+      "caption": "A base template runs fixed steps and calls hooks that each subclass implements.",
+      "nodes": [
+        {
+          "id": "base",
+          "label": "Algorithm Base",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "csv",
+          "label": "CSV Importer",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "json",
+          "label": "JSON Importer",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "hook",
+          "label": "Parse Hook",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "csv",
+          "to": "base",
+          "label": "extends"
+        },
+        {
+          "from": "json",
+          "to": "base",
+          "label": "extends"
+        },
+        {
+          "from": "base",
+          "to": "hook",
+          "label": "calls"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "visitor",
+    "definition": "An operation that must run over a heterogeneous object structure is moved into a visitor object. Each element accepts the visitor and calls back the method that matches its own type. New operations arrive as new visitors, so element classes stay closed. Double dispatch selects the right behavior from both the element type and the operation type.",
+    "problem": "A tree of nodes—syntax, documents, UI widgets—needs many unrelated operations: type check, print, optimize, export. Putting every operation on every node class makes those classes grow without bound and mixes unrelated concerns. Type switches in external functions break whenever a new node type appears. The structure and the operations need to vary independently.",
+    "symptoms": [
+      "Element classes accumulate methods for printing, checking, exporting, and other unrelated jobs.",
+      "New operations over the same structure appear more often than new element types.",
+      "External code uses type tests to decide what to do with each node.",
+      "The object structure is stable, but the set of operations keeps growing."
+    ],
+    "warnings": [
+      "Adding a new element type forces every visitor to gain a matching method.",
+      "Visitors often need access to element internals, which weakens encapsulation.",
+      "Cyclic structures need explicit visit tracking or the walk will recurse forever.",
+      "The accept and visit protocol is ceremony that a simple structure with few operations does not need."
+    ],
+    "source": {
+      "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+      "authors": "Gamma, Helm, Johnson, Vlissides",
+      "year": 1994,
+      "note": "The Gang of Four catalog is the earliest widely used published source for this pattern."
+    },
+    "diagram": {
+      "caption": "Each element accepts a visitor, which then runs the operation that matches that element type.",
+      "nodes": [
+        {
+          "id": "visitor",
+          "label": "Print Visitor",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "assign",
+          "label": "Assign Node",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "literal",
+          "label": "Literal Node",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "binary",
+          "label": "Binary Node",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "assign",
+          "to": "visitor",
+          "label": "accept"
+        },
+        {
+          "from": "visitor",
+          "to": "assign",
+          "label": "visit"
+        },
+        {
+          "from": "binary",
+          "to": "visitor",
+          "label": "accept"
+        },
+        {
+          "from": "literal",
+          "to": "visitor",
+          "label": "accept"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "fluent-interface",
+    "definition": "An API is shaped so successive calls return the same builder or a related object, letting the caller write a chain that reads as a short sentence. Intermediate results stay on the object instead of in temporary variables. Named methods replace positional argument lists, which makes optional settings easier to scan. The chain ends with a terminal call that produces the finished value or performs the action.",
+    "problem": "Constructors and configuration methods with many optional parameters force callers to pass nulls, remember argument order, or make several disconnected setter calls. The resulting setup code is noisy and easy to misread. When the same configuration is built in many places, small mistakes in order or omission slip through. A chained API can make the legal sequence visible in the call itself.",
+    "symptoms": [
+      "Object setup requires many setter calls whose order and completeness are easy to get wrong.",
+      "Constructors take long lists of optional arguments that callers fill with placeholders.",
+      "Call sites would be clearer if configuration read as a sequence of named steps.",
+      "A builder already exists, but its API still looks like a bag of unrelated setters."
+    ],
+    "warnings": [
+      "A fluent chain can hide that intermediate calls mutate shared state or perform I/O.",
+      "Debugging is harder because a failure in the middle of a chain has a shallow stack of tiny methods.",
+      "Overloading chains to mimic natural language often produces an API that is cute and ambiguous.",
+      "Languages and tools that expect simple statements may format or analyze long chains poorly."
+    ],
+    "source": {
+      "title": "FluentInterface",
+      "authors": "Fowler",
+      "year": 2005,
+      "note": "Martin Fowler's 2005 essay is the earliest widely cited write-up of this API style; this site also lists it from the Wikipedia catalog."
+    },
+    "diagram": {
+      "caption": "A caller chains named configuration steps and finishes with a terminal build call.",
+      "nodes": [
+        {
+          "id": "caller",
+          "label": "Calling Code",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "builder",
+          "label": "Query Builder",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "where",
+          "label": "Where Step",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "order",
+          "label": "Order Step",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "query",
+          "label": "Built Query",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "caller",
+          "to": "builder",
+          "label": "from"
+        },
+        {
+          "from": "builder",
+          "to": "where",
+          "label": "where"
+        },
+        {
+          "from": "where",
+          "to": "order",
+          "label": "orderBy"
+        },
+        {
+          "from": "order",
+          "to": "query",
+          "label": "build"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "null-object",
+    "definition": "A stand-in object implements the same interface as a real collaborator and performs harmless default behavior. Callers invoke it without testing for absence. Missing logging, missing discounts, or missing listeners become ordinary objects rather than special cases. The surrounding code keeps a single path.",
+    "problem": "Optional collaborators force every call site to check for null before use. Those checks clutter the main logic, and a missed check becomes a crash. Substituting a dummy with a different interface splits the caller into two branches. A do-nothing implementation keeps the call path uniform when absence is a normal case.",
+    "symptoms": [
+      "Call sites repeat the same null check before every use of an optional collaborator.",
+      "Missing collaborators are a normal condition, such as a disabled logger or an anonymous user.",
+      "A forgotten null check has already caused production failures.",
+      "Default behavior for absence is simple and can be expressed as ordinary methods."
+    ],
+    "warnings": [
+      "A null object can hide a missing dependency that should have been treated as an error.",
+      "Callers may still need to distinguish absence from a real object that chose to do nothing.",
+      "Mutable null objects shared across callers can accumulate state that looks like real behavior.",
+      "If many methods must throw or return rich errors, a silent stand-in is the wrong default."
+    ],
+    "source": {
+      "title": "Pattern Languages of Program Design 3",
+      "authors": "Woolf",
+      "year": 1998,
+      "note": "Bobby Woolf's Null Object paper in PLoPD3 is the earliest widely cited published source; this site also lists the pattern from Wikipedia."
+    },
+    "diagram": {
+      "caption": "A client always talks to the collaborator interface, which may be a real service or a null stand-in.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Calling Client",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "iface",
+          "label": "Logger Interface",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "real",
+          "label": "File Logger",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "null",
+          "label": "Null Logger",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "iface",
+          "label": "log"
+        },
+        {
+          "from": "iface",
+          "to": "real",
+          "label": "real"
+        },
+        {
+          "from": "iface",
+          "to": "null",
+          "label": "absent"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "servant",
+    "definition": "Behavior that several classes need is moved into a helper that operates on those classes from the outside. The servant takes the target objects as arguments and performs the shared work. The served classes stay focused on their own data and identity. Common operations no longer have to be copied into each type or forced into a shared base class.",
+    "problem": "Unrelated classes sometimes need the same operation—move, persist, render, or compute a bounding box—yet they do not share a natural superclass. Copying the operation into each class duplicates logic. Pushing it into a common base invents a hierarchy that the domain does not support. The shared behavior needs a home that does not distort the class model.",
+    "symptoms": [
+      "Several classes implement the same operation with nearly identical code.",
+      "The classes that need the operation do not share a meaningful base type.",
+      "A proposed common superclass would exist only to host one helper method.",
+      "The shared operation needs to work on a group of objects at once."
+    ],
+    "warnings": [
+      "A servant that reaches into private fields forces the served classes to expose more than they should.",
+      "If the operation is truly part of each type's responsibility, moving it out weakens the model.",
+      "A servant that grows many unrelated methods becomes a grab-bag utility class.",
+      "Callers must remember to invoke the servant, so the behavior is easier to skip than a method on the object."
+    ],
+    "source": {
+      "title": "Patterns in Java, Volume 1",
+      "authors": "Grand",
+      "year": 1998,
+      "note": "Mark Grand's catalog is a widely cited published treatment; this site lists the pattern from Wikipedia, which does not name an earlier canonical paper."
+    },
+    "diagram": {
+      "caption": "A servant performs a shared operation on several otherwise unrelated objects.",
+      "nodes": [
+        {
+          "id": "servant",
+          "label": "Move Servant",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "shape",
+          "label": "Shape Object",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "label",
+          "label": "Text Label",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "group",
+          "label": "Object Group",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "servant",
+          "to": "shape",
+          "label": "move"
+        },
+        {
+          "from": "servant",
+          "to": "label",
+          "label": "move"
+        },
+        {
+          "from": "servant",
+          "to": "group",
+          "label": "move"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "specification",
+    "definition": "A business rule is expressed as an object that can answer whether a candidate satisfies it. Specifications combine with and, or, and not, so complex rules are built from small named predicates. The same rule object can validate an instance, select matching records, or explain why a candidate failed. Policy stays out of ad hoc conditionals scattered through services.",
+    "problem": "Eligibility, search filters, and validation rules tend to appear as duplicated boolean expressions in queries, UI checks, and domain services. When the rule changes, some copies are missed. Combining rules by hand produces unreadable conditionals. The business needs a named, reusable unit that means the same thing in every context.",
+    "symptoms": [
+      "The same eligibility rule is rewritten in a query, a service method, and a form validator.",
+      "Rules must be combined at runtime from smaller named predicates.",
+      "Selecting objects and validating one object currently use different encodings of the same policy.",
+      "A rule change requires hunting through conditionals that never mention the rule by name."
+    ],
+    "warnings": [
+      "A specification that cannot be translated into a query forces the application to load and filter in memory.",
+      "Deep composite trees can be harder to optimize than a carefully written query.",
+      "Specifications that hide side effects or I/O stop being simple boolean rules.",
+      "Over-abstracting a one-off check into a specification hierarchy adds types without reuse."
+    ],
+    "source": {
+      "title": "Specifications",
+      "authors": "Evans, Fowler",
+      "year": 1997,
+      "note": "Evans and Fowler's 1997 Specifications paper is the earliest widely cited source; this site also lists the pattern from Wikipedia."
+    },
+    "diagram": {
+      "caption": "Atomic rules combine into a composite specification that tests a candidate object.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Calling Client",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "and",
+          "label": "And Spec",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "active",
+          "label": "Active Spec",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "paid",
+          "label": "Paid Spec",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "order",
+          "label": "Candidate Order",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "and",
+          "label": "test"
+        },
+        {
+          "from": "and",
+          "to": "active",
+          "label": "and"
+        },
+        {
+          "from": "and",
+          "to": "paid",
+          "label": "and"
+        },
+        {
+          "from": "and",
+          "to": "order",
+          "label": "check"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "interceptor",
+    "definition": "A framework lets extra services register on the path of a request or event without changing the core dispatch code. Each interceptor can inspect, reject, enrich, or wrap the call before or after the target runs. Authentication, transactions, and metrics attach this way. The application handler stays unaware of the cross-cutting steps that surround it.",
+    "problem": "Frameworks and servers need to add services around many handlers: logging, security, transactions, compression. Editing every handler duplicates those services and makes them easy to forget. Hard-wiring the services into the framework core makes them impossible to replace per deployment. The request path needs extension points that stay outside both the handler and the kernel.",
+    "symptoms": [
+      "The same cross-cutting step is copied into many request handlers.",
+      "A framework must let applications insert behavior without modifying framework source.",
+      "Different deployments need different stacks of pre- and post-processing.",
+      "Handlers currently mix business work with security, logging, or transaction code."
+    ],
+    "warnings": [
+      "A long interceptor stack makes the real handler hard to find and the failure path hard to follow.",
+      "Interceptors that change request semantics surprise handlers that assume a raw input.",
+      "Order among interceptors is part of the contract and is easy to get wrong.",
+      "Using interceptors for ordinary business rules hides domain logic in infrastructure."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 2: Patterns for Concurrent and Networked Objects",
+      "authors": "Schmidt, Stal, Rohnert, Buschmann",
+      "year": 2000,
+      "note": "POSA Volume 2 is the best-known published catalog source for Interceptor as used in concurrent and networked frameworks."
+    },
+    "diagram": {
+      "caption": "A dispatcher runs registered interceptors around the application handler.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Calling Client",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "dispatch",
+          "label": "Request Dispatcher",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "auth",
+          "label": "Auth Interceptor",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "handler",
+          "label": "App Handler",
+          "col": 3,
+          "row": 0
+        },
+        {
+          "id": "metrics",
+          "label": "Metrics Interceptor",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "dispatch",
+          "label": "request"
+        },
+        {
+          "from": "dispatch",
+          "to": "auth",
+          "label": "before"
+        },
+        {
+          "from": "auth",
+          "to": "handler",
+          "label": "invoke"
+        },
+        {
+          "from": "dispatch",
+          "to": "metrics",
+          "label": "after"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "master-slave",
+    "definition": "A master divides a problem into independent pieces, hands those pieces to identical workers, and combines the partial results. Slaves do not coordinate with each other; they only compute what the master assigned. The master owns partitioning, collection, and the final answer. This shape fits work that can be split without shared intermediate state.",
+    "problem": "Some computations are too large for one worker, yet the pieces do not need to talk to each other. Letting each worker grab work ad hoc makes results hard to assemble and failures hard to retry. Putting the whole job on one thread wastes available processors. The split, the compute, and the join need distinct roles.",
+    "symptoms": [
+      "A computation can be partitioned into independent subproblems with a clear combine step.",
+      "Identical workers could process those subproblems in parallel.",
+      "The current design runs the whole job on one thread even though the pieces do not share state.",
+      "Partial results must be gathered and reduced before the caller can continue."
+    ],
+    "warnings": [
+      "If slaves must share mutable state, the master-slave split hides races rather than removing them.",
+      "Partitioning overhead can exceed the gain when subproblems are tiny.",
+      "A failed slave leaves the master with an incomplete reduction unless retry is designed in.",
+      "Uneven partitions leave some slaves idle while one straggler holds the combine step."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 1: A System of Patterns",
+      "authors": "Buschmann, Meunier, Rohnert, Sommerlad, Stal",
+      "year": 1996,
+      "note": "POSA Volume 1 is the earliest widely used catalog publication of Master-Slave."
+    },
+    "diagram": {
+      "caption": "A master splits work across identical slaves and then combines their partial results.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Calling Client",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "master",
+          "label": "Master Node",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "slave-a",
+          "label": "Slave A",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "slave-b",
+          "label": "Slave B",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "master",
+          "label": "solve"
+        },
+        {
+          "from": "master",
+          "to": "slave-a",
+          "label": "assign"
+        },
+        {
+          "from": "master",
+          "to": "slave-b",
+          "label": "assign"
+        },
+        {
+          "from": "slave-a",
+          "to": "master",
+          "label": "result"
+        },
+        {
+          "from": "slave-b",
+          "to": "master",
+          "label": "result"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "command-processor",
+    "definition": "A dedicated processor owns the lifecycle of command objects: it accepts them, schedules them, executes them, and records them for undo or logging. Clients submit commands and do not run the receivers themselves. The processor can serialize execution, apply macros, or keep a history. Command creation stays separate from command management.",
+    "problem": "Once requests are objects, something still has to queue them, run them in order, and remember them for undo. If every client executes commands directly, history and scheduling scatter across the UI. Concurrent clients can interleave commands that should have been atomic. A single processor gives those policies one home.",
+    "symptoms": [
+      "Commands already exist, but undo history and execution order are handled ad hoc in the UI.",
+      "Several clients submit operations that must run in a controlled sequence.",
+      "The product needs a command log, macros, or deferred execution.",
+      "Undo currently depends on each caller remembering to record the command it ran."
+    ],
+    "warnings": [
+      "A single processor can become a throughput bottleneck if every command must pass through it.",
+      "Long-running commands block the processor unless execution is handed to workers.",
+      "History that stores full command graphs can grow without bound.",
+      "If commands are not independent, reordering or retrying them inside the processor corrupts state."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 1: A System of Patterns",
+      "authors": "Buschmann, Meunier, Rohnert, Sommerlad, Stal",
+      "year": 1996,
+      "note": "POSA Volume 1 is the earliest widely used catalog publication of Command Processor."
+    },
+    "diagram": {
+      "caption": "Clients submit commands to a processor that executes them and records history.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Calling Client",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "proc",
+          "label": "Command Processor",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "cmd",
+          "label": "Command Object",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "log",
+          "label": "Command Log",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "proc",
+          "label": "submit"
+        },
+        {
+          "from": "proc",
+          "to": "cmd",
+          "label": "execute"
+        },
+        {
+          "from": "proc",
+          "to": "log",
+          "label": "record"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "view-handler",
+    "definition": "A dedicated handler opens, arranges, updates, and closes the views a system presents. Clients ask the handler for a view rather than constructing windows or pages themselves. The handler keeps the set of live views consistent with the underlying models and with each other. View lifetime becomes a managed concern instead of a side effect of random constructors.",
+    "problem": "Applications with many screens often create and destroy views from scattered controllers. Duplicate windows appear, closed views stay registered as listeners, and layout policy lives in every opener. When several views show the same model, no single place knows which ones are alive. View management needs an owner.",
+    "symptoms": [
+      "Windows or pages are constructed from many call sites with inconsistent setup.",
+      "Closed views remain subscribed to models and keep receiving updates.",
+      "The system must open, tile, or replace views according to a central policy.",
+      "Several views of the same model drift because no owner coordinates their lifetime."
+    ],
+    "warnings": [
+      "A view handler that also contains presentation logic becomes a second controller layer.",
+      "Centralizing every view open can make simple navigation slower to follow.",
+      "If views hold the only references to models, the handler must define a clear disposal order.",
+      "Platform window managers already provide some of this, and duplicating them creates two sources of truth."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 1: A System of Patterns",
+      "authors": "Buschmann, Meunier, Rohnert, Sommerlad, Stal",
+      "year": 1996,
+      "note": "POSA Volume 1 is the earliest widely used catalog publication of View Handler."
+    },
+    "diagram": {
+      "caption": "A view handler opens and disposes views and keeps them attached to the model.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Calling Client",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "handler",
+          "label": "View Handler",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "view-a",
+          "label": "Editor View",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "view-b",
+          "label": "Preview View",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "model",
+          "label": "Document Model",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "handler",
+          "label": "open"
+        },
+        {
+          "from": "handler",
+          "to": "view-a",
+          "label": "create"
+        },
+        {
+          "from": "handler",
+          "to": "view-b",
+          "label": "create"
+        },
+        {
+          "from": "view-a",
+          "to": "model",
+          "label": "observe"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "special-case",
+    "definition": "A subclass or dedicated object represents a particular situation—unknown customer, missing price, expired contract—and implements the same interface as the ordinary case. Callers use the object normally and receive behavior that fits that situation. Checks for the special condition move out of every client and into the type that owns the case. The ordinary path stays free of defensive branches.",
+    "problem": "Domain code often meets values that are absent, unknown, or otherwise exceptional in a business sense. Returning null or a sentinel forces every caller to remember the special test. Encoding the case as flags on the ordinary object clutters the common path. A dedicated case object can carry the right answers for that situation.",
+    "symptoms": [
+      "Callers repeatedly test for the same sentinel, such as unknown customer or missing price.",
+      "The special situation has well-defined behavior that differs from the ordinary object.",
+      "Null returns have already caused missed checks in billing or reporting code.",
+      "The special case needs its own identity, such as a guest user with limited rights."
+    ],
+    "warnings": [
+      "Too many special-case subclasses fragment the model and hide a missing domain concept.",
+      "A special case that silently succeeds can mask data errors that should stop the transaction.",
+      "Persistence layers must know how to store and reload the special case, or it collapses back to null.",
+      "If callers still branch on type, the special case has not removed the conditional."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Fowler",
+      "year": 2002,
+      "note": "Fowler's Patterns of Enterprise Application Architecture is the best-known published source for Special Case."
+    },
+    "diagram": {
+      "caption": "A billing client asks a customer for a discount, and an unknown-customer case answers with its own rule.",
+      "nodes": [
+        {
+          "id": "bill",
+          "label": "Billing Client",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "cust",
+          "label": "Customer Type",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "known",
+          "label": "Known Customer",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "unknown",
+          "label": "Unknown Customer",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "bill",
+          "to": "cust",
+          "label": "discount"
+        },
+        {
+          "from": "cust",
+          "to": "known",
+          "label": "found"
+        },
+        {
+          "from": "cust",
+          "to": "unknown",
+          "label": "missing"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "active-object",
+    "definition": "Method calls on an object are turned into requests that a scheduler later executes on the object's own thread. The caller receives a future or similar placeholder and can continue without waiting for the work. Invocation and execution are decoupled, so the object's state is touched by only one thread. Clients keep a familiar method-call style while the object runs asynchronously.",
+    "problem": "A shared object that must stay consistent cannot let every caller thread mutate it directly. Forcing every caller to take a lock serializes unrelated work and invites deadlock. Running the work on the caller thread also blocks clients that could have continued. The object needs its own execution context and a queue of requests.",
+    "symptoms": [
+      "Many threads call methods on one object that owns mutable state.",
+      "Callers should not block for the full duration of the object's work.",
+      "Locking around every method has already produced contention or deadlock.",
+      "Requests must be queued, prioritized, or completed later with a result placeholder."
+    ],
+    "warnings": [
+      "Every call pays queueing and context-switch cost, which is wasteful for tiny methods.",
+      "Callers that immediately wait on the future recreate synchronous coupling.",
+      "A single servant thread becomes a bottleneck if the object's work is CPU-heavy.",
+      "Debugging is harder because the stack that ran the method is not the stack that invoked it."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 2: Patterns for Concurrent and Networked Objects",
+      "authors": "Schmidt, Stal, Rohnert, Buschmann",
+      "year": 2000,
+      "note": "POSA Volume 2 is the best-known published catalog source for Active Object."
+    },
+    "diagram": {
+      "caption": "A proxy enqueues method requests, and a servant thread executes them and fulfills futures.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Calling Client",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "proxy",
+          "label": "Object Proxy",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "queue",
+          "label": "Activation Queue",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "servant",
+          "label": "Servant Thread",
+          "col": 3,
+          "row": 0
+        },
+        {
+          "id": "future",
+          "label": "Result Future",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "proxy",
+          "label": "call"
+        },
+        {
+          "from": "proxy",
+          "to": "queue",
+          "label": "enqueue"
+        },
+        {
+          "from": "queue",
+          "to": "servant",
+          "label": "dispatch"
+        },
+        {
+          "from": "proxy",
+          "to": "future",
+          "label": "return"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "balking",
+    "definition": "An object refuses an action when it is not in a state that can accept that action, and it returns immediately instead of waiting. The caller learns that the request was skipped and can retry later or abandon it. The object stays in control of when work is legal. This avoids blocking a thread on a condition that may not become true soon.",
+    "problem": "Some operations are valid only in certain states: flush only if dirty, start only if idle. Waiting until the state changes can stall a thread that has other work. Proceeding anyway corrupts state or duplicates work. The object needs a fast reject when the precondition fails.",
+    "symptoms": [
+      "An operation is legal only in a particular object state, such as idle or dirty.",
+      "Callers can usefully skip the operation and try again later.",
+      "Blocking until the state changes would stall a thread that has other duties.",
+      "Duplicate starts or flushes currently race and produce overlapping work."
+    ],
+    "warnings": [
+      "A silent balk can drop work that the caller assumed had happened.",
+      "Busy retry loops around a balking call waste CPU and can livelock.",
+      "If the caller must wait for the state, guarded suspension is the matching design.",
+      "Balking without a clear status return leaves callers unable to tell skip from success."
+    ],
+    "source": {
+      "title": "Concurrent Programming in Java: Design Principles and Patterns",
+      "authors": "Lea",
+      "year": 1997,
+      "note": "Doug Lea's concurrency catalog is a widely cited published source; this site lists Balking from Wikipedia."
+    },
+    "diagram": {
+      "caption": "A caller requests a flush, and the object either runs it or balks when it is not dirty.",
+      "nodes": [
+        {
+          "id": "caller",
+          "label": "Calling Thread",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "obj",
+          "label": "Flushable Object",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "run",
+          "label": "Run Flush",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "skip",
+          "label": "Balk Reply",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "caller",
+          "to": "obj",
+          "label": "flush"
+        },
+        {
+          "from": "obj",
+          "to": "run",
+          "label": "dirty"
+        },
+        {
+          "from": "obj",
+          "to": "skip",
+          "label": "clean"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "binding-properties",
+    "definition": "Properties on different objects stay aligned by wiring observers so a change on one side writes the matching value on the other. A binding coordinator decides direction, conversion, and when to suppress echo updates. UI fields, view models, and domain objects can share a value without each side polling. The binding is an explicit object rather than scattered assignment code.",
+    "problem": "Forms and view models often duplicate the same field in several objects. Manual copy-on-change code is easy to forget in one direction, and two-way copies can recurse. Polling wastes work and still lags. Without a binding, every new pair of properties needs its own fragile sync logic.",
+    "symptoms": [
+      "The same value lives on a widget, a view model, and sometimes a domain object.",
+      "Hand-written change handlers copy values in one direction and miss the other.",
+      "Two-way updates currently recurse because each side notifies the other.",
+      "New screens repeat the same property-sync boilerplate."
+    ],
+    "warnings": [
+      "Two-way bindings can loop unless updates are marked as originating from the binding.",
+      "Bindings that convert types can hide validation failures until much later.",
+      "A forgotten unbind keeps views and models alive and continues writing into disposed objects.",
+      "Implicit binding makes data flow hard to trace compared with explicit assignments."
+    ],
+    "source": {
+      "title": "Wikipedia: Software design pattern",
+      "authors": "Wikipedia contributors",
+      "year": 2004,
+      "note": "This site lists Binding Properties from the Wikipedia catalog; no earlier widely cited paper or book is established as the canonical source."
+    },
+    "diagram": {
+      "caption": "A binding listens to two properties and copies changes in the configured direction.",
+      "nodes": [
+        {
+          "id": "field",
+          "label": "Text Field",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "bind",
+          "label": "Property Binding",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "model",
+          "label": "View Model",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "field",
+          "to": "bind",
+          "label": "changed"
+        },
+        {
+          "from": "bind",
+          "to": "model",
+          "label": "write"
+        },
+        {
+          "from": "model",
+          "to": "bind",
+          "label": "changed"
+        },
+        {
+          "from": "bind",
+          "to": "field",
+          "label": "write"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "double-checked-locking",
+    "definition": "A lazy initialization path first tests a condition without taking a lock, then takes the lock and tests again before creating the resource. After the resource exists, later callers skip the lock on the common path. The second check prevents two threads that both saw the empty state from both constructing it. The pattern is an optimization around a rarer locked path.",
+    "problem": "Lazy singletons and caches want to avoid locking on every read after the first construction. Checking without a lock and then constructing without a second check races. Always locking serializes every reader. The design needs a cheap fast path that still constructs the resource once.",
+    "symptoms": [
+      "A resource is expensive to create and is needed only after first use.",
+      "After initialization, reads are frequent and must not pay for a lock.",
+      "A naive unsynchronized lazy init has already produced duplicate instances.",
+      "Always taking the lock on the read path shows up as contention."
+    ],
+    "warnings": [
+      "Without a correct memory model—volatile, atomic, or equivalent—the first check can see a partially constructed object.",
+      "The pattern is easy to get wrong in languages whose compilers reorder writes.",
+      "Eager initialization or a holder idiom is often simpler and just as fast.",
+      "Using it for ordinary mutable fields, not just one-time publication, invites subtle races."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 2: Patterns for Concurrent and Networked Objects",
+      "authors": "Schmidt, Stal, Rohnert, Buschmann",
+      "year": 2000,
+      "note": "POSA Volume 2 documents Double-Checked Locking Optimization as a concurrent initialization pattern."
+    },
+    "diagram": {
+      "caption": "Callers check without locking, then lock and check again before constructing the instance.",
+      "nodes": [
+        {
+          "id": "caller",
+          "label": "Calling Thread",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "fast",
+          "label": "Unlocked Check",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "lock",
+          "label": "Init Lock",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "inst",
+          "label": "Shared Instance",
+          "col": 3,
+          "row": 0
+        },
+        {
+          "id": "slow",
+          "label": "Locked Check",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "caller",
+          "to": "fast",
+          "label": "read"
+        },
+        {
+          "from": "fast",
+          "to": "inst",
+          "label": "hit"
+        },
+        {
+          "from": "fast",
+          "to": "lock",
+          "label": "miss"
+        },
+        {
+          "from": "lock",
+          "to": "slow",
+          "label": "recheck"
+        },
+        {
+          "from": "slow",
+          "to": "inst",
+          "label": "create"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "event-based-asynchronous",
+    "definition": "An operation starts asynchronously and reports completion by raising an event rather than blocking the caller. The caller supplies a handler, continues other work, and later receives the result or error on the completion path. Progress and cancellation can travel through related events. The programming model stays event-driven from start to finish.",
+    "problem": "UI threads and event loops cannot block on I/O or long computation. Returning immediately with no completion signal leaves the caller unable to use the result. Blocking waits freeze the interface. Callbacks that are not structured as events scatter completion logic and make cancellation hard to attach.",
+    "symptoms": [
+      "A UI or event-loop thread must start work that cannot finish before the current handler returns.",
+      "Callers need a completion notification that carries either a result or an error.",
+      "Progress reporting and cancellation must attach to the same asynchronous operation.",
+      "Blocking waits currently freeze the interface or stall the event loop."
+    ],
+    "warnings": [
+      "Completion handlers that touch UI state must run on the thread the UI requires.",
+      "Overlapping operations need a way to match each completion to the request that started it.",
+      "Events that fire after the caller has gone away can update disposed objects.",
+      "Deep event chains become hard to follow compared with a structured async result."
+    ],
+    "source": {
+      "title": "Event-based Asynchronous Pattern Overview",
+      "authors": "Microsoft",
+      "year": 2005,
+      "note": "Microsoft's .NET documentation is the best-known published description of the Event-based Asynchronous Pattern; this site lists it from Wikipedia."
+    },
+    "diagram": {
+      "caption": "A caller starts work, continues, and later handles a completion event with the result.",
+      "nodes": [
+        {
+          "id": "caller",
+          "label": "Calling Thread",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "worker",
+          "label": "Async Worker",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "event",
+          "label": "Completed Event",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "handler",
+          "label": "Result Handler",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "caller",
+          "to": "worker",
+          "label": "start"
+        },
+        {
+          "from": "worker",
+          "to": "event",
+          "label": "raise"
+        },
+        {
+          "from": "event",
+          "to": "handler",
+          "label": "deliver"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "guarded-suspension",
+    "definition": "A thread that needs both exclusive access and a state precondition waits until both are true. It acquires the lock, tests the guard, and if the guard fails it releases the lock and suspends until another thread signals a change. When it resumes, it reacquires the lock and tests again. The action runs only when the object is both owned and ready.",
+    "problem": "A queue take, a buffer read, or a handshake step cannot proceed until data is present. Spinning wastes CPU. Checking the condition without the lock races with the producer. Waiting while still holding the lock deadlocks the producer that would make the condition true. The waiter needs to sleep without blocking the thread that can help.",
+    "symptoms": [
+      "A thread must wait until a shared object reaches a particular state, such as non-empty.",
+      "The wait must release the lock so another thread can establish that state.",
+      "Busy-wait loops currently poll a flag and burn CPU.",
+      "A waiter that held the lock while sleeping has already deadlocked a producer."
+    ],
+    "warnings": [
+      "A missed signal leaves the waiter asleep even after the guard becomes true.",
+      "Spurious wakeups require the guard to be retested in a loop after every wait.",
+      "If the caller should skip rather than wait, balking is the matching design.",
+      "Waiting without a timeout can hang forever when the producer has already failed."
+    ],
+    "source": {
+      "title": "Concurrent Programming in Java: Design Principles and Patterns",
+      "authors": "Lea",
+      "year": 1997,
+      "note": "Doug Lea's concurrency catalog is a widely cited published source; this site lists Guarded Suspension from Wikipedia."
+    },
+    "diagram": {
+      "caption": "A waiter holds the lock only while testing the guard, and suspends until a producer signals.",
+      "nodes": [
+        {
+          "id": "waiter",
+          "label": "Waiting Thread",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "guard",
+          "label": "Guarded Object",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "lock",
+          "label": "Monitor Lock",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "producer",
+          "label": "Producer Thread",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "waiter",
+          "to": "guard",
+          "label": "await"
+        },
+        {
+          "from": "waiter",
+          "to": "lock",
+          "label": "acquire"
+        },
+        {
+          "from": "producer",
+          "to": "guard",
+          "label": "signal"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "join",
+    "definition": "Progress continues only after a specified set of messages, events, or tasks has all arrived. A join point collects those arrivals and then fires the continuation with the combined inputs. Partial arrivals wait; they do not start the next step alone. This coordinates concurrent work that must be complete as a group.",
+    "problem": "A step often needs several independent results: two service replies, a timer and a message, or all shards of a query. Checking flags by hand races and is easy to get wrong. Waiting on each result in sequence throws away concurrency. The continuation needs a single place that knows the full set.",
+    "symptoms": [
+      "A later step must wait for several independent messages or tasks to finish.",
+      "Waiting for those results one after another currently serializes work that could overlap.",
+      "Hand-rolled counters and flags have already missed a completion or fired twice.",
+      "The continuation needs the combined inputs, not just a signal that something finished."
+    ],
+    "warnings": [
+      "A join that waits for a message that never arrives hangs unless a timeout or cancel path exists.",
+      "Joining on a large or open-ended set can buffer unbounded partial state.",
+      "If any one result is enough, a join is the wrong coordinator.",
+      "Error handling is easy to get wrong when some inputs succeed and others fail."
+    ],
+    "source": {
+      "title": "The Join Calculus: A Language for Distributed Mobile Programming",
+      "authors": "Fournet, Gonthier",
+      "year": 1996,
+      "note": "Fournet and Gonthier's join calculus is the earliest widely cited source for join-style coordination; this site lists the pattern from Wikipedia."
+    },
+    "diagram": {
+      "caption": "A join waits until both incoming results have arrived, then runs the continuation.",
+      "nodes": [
+        {
+          "id": "task-a",
+          "label": "Task A",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "task-b",
+          "label": "Task B",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "join",
+          "label": "Join Point",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "next",
+          "label": "Join Continuation",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "task-a",
+          "to": "join",
+          "label": "arrive"
+        },
+        {
+          "from": "task-b",
+          "to": "join",
+          "label": "arrive"
+        },
+        {
+          "from": "join",
+          "to": "next",
+          "label": "fire"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "lock",
+    "definition": "A lock grants one thread exclusive access to a resource while other threads wait or fail. The holder performs the critical section and then releases the lock so a waiter can proceed. Mutual exclusion keeps shared mutable state from being observed mid-update. The lock is the primitive that higher-level concurrency designs build on.",
+    "problem": "Two threads that read and write the same structure can interleave and leave it inconsistent. Relying on luck or on single-threaded deployment fails as soon as load increases. Ad hoc flags without atomic acquire and release race. Shared mutation needs a protocol that makes one thread the temporary owner.",
+    "symptoms": [
+      "Shared mutable state is read and written from more than one thread.",
+      "Interleaved updates have already produced lost writes or torn reads.",
+      "A critical section must appear atomic to every other thread.",
+      "Higher-level structures such as queues or caches need a primitive exclusion mechanism."
+    ],
+    "warnings": [
+      "Locks held too long serialize the system and destroy throughput.",
+      "Acquiring locks in inconsistent orders is a common source of deadlock.",
+      "A forgotten release, especially on an error path, stalls every waiter.",
+      "Locking does not help if some code paths mutate the same state without taking the lock."
+    ],
+    "source": {
+      "title": "Solution of a Problem in Concurrent Programming Control",
+      "authors": "Dijkstra",
+      "year": 1965,
+      "note": "Dijkstra's 1965 paper is the earliest widely cited treatment of mutual exclusion; this site lists Lock from the Wikipedia catalog."
+    },
+    "diagram": {
+      "caption": "One thread holds the lock and mutates the resource while another thread waits.",
+      "nodes": [
+        {
+          "id": "t1",
+          "label": "Holder Thread",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "lock",
+          "label": "Mutex Lock",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "res",
+          "label": "Shared Resource",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "t2",
+          "label": "Waiting Thread",
+          "col": 0,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "t1",
+          "to": "lock",
+          "label": "acquire"
+        },
+        {
+          "from": "t1",
+          "to": "res",
+          "label": "mutate"
+        },
+        {
+          "from": "t2",
+          "to": "lock",
+          "label": "wait"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "monitor-object",
+    "definition": "An object exposes synchronized methods and allows only one thread at a time to execute any of them. The object's lock, often with condition variables, lives with the object rather than in each caller. Clients invoke methods as usual and block if another thread is inside. The object itself is the unit of mutual exclusion.",
+    "problem": "If callers must remember to lock before every use of a shared object, some path will forget. Spreading lock acquire and release across clients also makes condition waits hard to get right. The object's invariants span several methods, so the exclusion boundary belongs on the object. Clients should not have to know the locking protocol.",
+    "symptoms": [
+      "A shared object has several methods that all touch the same mutable fields.",
+      "Callers currently take an external lock around each use, and some paths forget.",
+      "Methods must wait for a condition that another method on the same object will establish.",
+      "The object's invariants can be stated only if one thread is inside at a time."
+    ],
+    "warnings": [
+      "Synchronizing every method can serialize unrelated reads that a read-write lock would allow.",
+      "A synchronized method that calls out to alien code while holding the lock invites deadlock.",
+      "Self-calls from one synchronized method to another can deadlock on non-reentrant locks.",
+      "The monitor protects only the object's own methods; leaked references to internal fields bypass it."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 2: Patterns for Concurrent and Networked Objects",
+      "authors": "Schmidt, Stal, Rohnert, Buschmann",
+      "year": 2000,
+      "note": "POSA Volume 2 is the best-known published catalog source for Monitor Object."
+    },
+    "diagram": {
+      "caption": "Client threads enter an object's synchronized methods one at a time under the monitor lock.",
+      "nodes": [
+        {
+          "id": "t1",
+          "label": "Client Thread",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "t2",
+          "label": "Client Thread",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "mon",
+          "label": "Monitor Object",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "state",
+          "label": "Guarded State",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "t1",
+          "to": "mon",
+          "label": "call"
+        },
+        {
+          "from": "t2",
+          "to": "mon",
+          "label": "wait"
+        },
+        {
+          "from": "mon",
+          "to": "state",
+          "label": "mutate"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "reactor",
+    "definition": "A reactor waits for readiness events on many handles, then dispatches each ready handle to the handler that registered for it. Application code reacts to the event by doing a non-blocking read, write, or accept. One thread can serve many connections because it never blocks on a single handle. Demultiplexing and dispatch stay in the reactor; protocol work stays in the handlers.",
+    "problem": "A server that dedicates a thread to each connection spends memory and context switches as the connection count grows. Blocking on one socket while others have data wastes the thread. Polling every handle in a busy loop burns CPU. The process needs one wait that wakes for whichever handle is ready.",
+    "symptoms": [
+      "One process must serve many connections or handles without a thread per handle.",
+      "Handlers can do a bounded amount of work when a handle becomes ready.",
+      "A thread-per-connection design is already exhausting memory or scheduler time.",
+      "Event sources include sockets, timers, and signals that should share one wait loop."
+    ],
+    "warnings": [
+      "A handler that blocks stalls every other handle on the same reactor thread.",
+      "Long CPU work on the reactor thread adds latency for unrelated connections.",
+      "Registration and cancellation races can dispatch events to handlers that have already closed.",
+      "If the operating system completes the I/O before dispatch, a proactor may fit better."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 2: Patterns for Concurrent and Networked Objects",
+      "authors": "Schmidt, Stal, Rohnert, Buschmann",
+      "year": 2000,
+      "note": "POSA Volume 2 is the best-known book treatment; Schmidt also published Reactor in PLoPD in 1995."
+    },
+    "diagram": {
+      "caption": "The reactor demultiplexes ready handles and dispatches each one to its registered handler.",
+      "nodes": [
+        {
+          "id": "handles",
+          "label": "Event Handles",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "reactor",
+          "label": "Event Reactor",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "accept",
+          "label": "Accept Handler",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "read",
+          "label": "Read Handler",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "handles",
+          "to": "reactor",
+          "label": "ready"
+        },
+        {
+          "from": "reactor",
+          "to": "accept",
+          "label": "dispatch"
+        },
+        {
+          "from": "reactor",
+          "to": "read",
+          "label": "dispatch"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "proactor",
+    "definition": "Asynchronous operations are started first, and the operating system or runtime completes the I/O before any handler runs. A completion dispatcher then delivers the finished result to the handler that owns the operation. Handlers process completed bytes rather than readiness notices. The application overlaps computation with I/O that is already in flight.",
+    "problem": "On platforms with true asynchronous I/O, a readiness model still makes the handler perform the read or write. That extra step wastes the completion the kernel already produced. Blocking reads tie up threads. The application needs to start operations, continue other work, and later receive completed results.",
+    "symptoms": [
+      "The platform can complete reads and writes asynchronously and report the result later.",
+      "Handlers should receive finished buffers rather than readiness events.",
+      "The process must overlap several outstanding I/O operations with computation.",
+      "A reactor-style handler still has to perform the I/O after being told the handle is ready."
+    ],
+    "warnings": [
+      "Proactor designs depend on OS or library support that not every platform provides equally.",
+      "Completion handlers that start more work can recurse deeply if dispatch is synchronous.",
+      "Buffer lifetime must last until completion, which is easy to get wrong with stack buffers.",
+      "Porting a proactor design to a readiness-only platform often requires a reactor underneath."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 2: Patterns for Concurrent and Networked Objects",
+      "authors": "Schmidt, Stal, Rohnert, Buschmann",
+      "year": 2000,
+      "note": "POSA Volume 2 is the earliest widely used catalog publication of Proactor."
+    },
+    "diagram": {
+      "caption": "An initiator starts async I/O, and the proactor later dispatches the completed result.",
+      "nodes": [
+        {
+          "id": "init",
+          "label": "Async Initiator",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "os",
+          "label": "Async I/O",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "proactor",
+          "label": "Completion Proactor",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "handler",
+          "label": "Completion Handler",
+          "col": 3,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "init",
+          "to": "os",
+          "label": "start"
+        },
+        {
+          "from": "os",
+          "to": "proactor",
+          "label": "complete"
+        },
+        {
+          "from": "proactor",
+          "to": "handler",
+          "label": "dispatch"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "read-write-lock",
+    "definition": "A read-write lock lets many threads hold a shared read lock at the same time, while a write lock remains exclusive. Readers proceed together when no writer is active. A writer waits until every reader and any other writer has left. The lock matches workloads that read far more often than they write.",
+    "problem": "A plain exclusive lock serializes readers that could safely run together. Read-mostly caches, routing tables, and configuration snapshots then spend their time waiting on each other. Dropping locks entirely lets a writer tear the structure under a reader. The exclusion rule needs to distinguish shared reads from exclusive writes.",
+    "symptoms": [
+      "A shared structure is read often and written rarely.",
+      "An exclusive lock currently makes readers wait for each other.",
+      "Readers can tolerate a stable snapshot for the duration of the read.",
+      "Writers must still exclude every reader while they mutate the structure."
+    ],
+    "warnings": [
+      "Writer starvation occurs if a steady stream of readers never lets the write lock in.",
+      "Upgrading a read lock to a write lock is a classic deadlock if two readers both try it.",
+      "Read-write locks cost more than a simple mutex when writes are frequent.",
+      "A reader that mutates state while holding only the read lock corrupts the structure."
+    ],
+    "source": {
+      "title": "Concurrent Control with Readers and Writers",
+      "authors": "Courtois, Heymans, Parnas",
+      "year": 1971,
+      "note": "Courtois, Heymans, and Parnas published the classic readers-writers formulation in 1971; this site lists the pattern from Wikipedia."
+    },
+    "diagram": {
+      "caption": "Several readers share the lock while a writer waits for exclusive access.",
+      "nodes": [
+        {
+          "id": "r1",
+          "label": "Reader Thread",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "r2",
+          "label": "Reader Thread",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "rw",
+          "label": "Read-Write Lock",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "data",
+          "label": "Shared Data",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "w",
+          "label": "Writer Thread",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "r1",
+          "to": "rw",
+          "label": "read"
+        },
+        {
+          "from": "r2",
+          "to": "rw",
+          "label": "read"
+        },
+        {
+          "from": "w",
+          "to": "rw",
+          "label": "write"
+        },
+        {
+          "from": "rw",
+          "to": "data",
+          "label": "guard"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "scheduler",
+    "definition": "A scheduler decides which waiting thread or task may run next and when it may run. Policies such as priority, fairness, or deadlines live in the scheduler rather than in each worker. Workers request permission to proceed and yield when their slice ends. Explicit scheduling makes timing and ordering part of the design.",
+    "problem": "When many threads compete for a processor or a scarce resource, leaving order to the OS scheduler can miss deadlines or starve low-priority work. Embedding ad hoc sleeps and priorities in each worker duplicates policy. Without a single arbiter, two workers can both decide they should run a critical section of timing-sensitive work. Admission and order need one owner.",
+    "symptoms": [
+      "Several threads or tasks compete for CPU time or a scarce execution slot.",
+      "The system has priority, fairness, or deadline rules that the default OS policy does not express.",
+      "Workers currently sleep or spin to approximate an ordering the scheduler should own.",
+      "A burst of low-priority work can starve a time-critical task."
+    ],
+    "warnings": [
+      "A custom scheduler that fights the OS scheduler can add latency and priority inversion.",
+      "Priority schemes without aging starve low-priority work indefinitely.",
+      "Scheduling policy that lives in both the scheduler and the workers will contradict itself.",
+      "For ordinary request handling, a thread pool queue is often enough without a custom scheduler."
+    ],
+    "source": {
+      "title": "Concurrent Programming in Java: Design Principles and Patterns",
+      "authors": "Lea",
+      "year": 1997,
+      "note": "Doug Lea's concurrency catalog is a widely cited published source for explicit schedulers; this site lists the pattern from Wikipedia."
+    },
+    "diagram": {
+      "caption": "Workers ask the scheduler for a turn, and the scheduler admits them according to policy.",
+      "nodes": [
+        {
+          "id": "high",
+          "label": "High Priority Task",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "low",
+          "label": "Low Priority Task",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "sched",
+          "label": "Task Scheduler",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "cpu",
+          "label": "Worker Slot",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "high",
+          "to": "sched",
+          "label": "request"
+        },
+        {
+          "from": "low",
+          "to": "sched",
+          "label": "request"
+        },
+        {
+          "from": "sched",
+          "to": "cpu",
+          "label": "admit"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "thread-pool",
+    "definition": "A fixed or bounded set of worker threads pulls tasks from a shared queue and executes them. Callers submit work and do not create a thread per request. The pool reuses threads, caps concurrency, and absorbs bursts in the queue. Lifecycle and failure handling for workers live in one place.",
+    "problem": "Creating a thread for every request is expensive and unbounded: a traffic spike can exhaust memory and the scheduler. A single worker thread leaves processors idle and adds latency. Ad hoc thread creation also scatters shutdown and error handling. The system needs a stable set of workers and a queue between producers and those workers.",
+    "symptoms": [
+      "Request rate varies, and creating a thread per request has already caused resource exhaustion.",
+      "Tasks are independent enough to run on any available worker.",
+      "The process must cap how many tasks run at once.",
+      "Shutdown, error handling, and thread reuse are currently duplicated at every call site."
+    ],
+    "warnings": [
+      "An unbounded queue turns overload into memory growth and rising latency.",
+      "Tasks that block on each other inside a small pool can deadlock the pool.",
+      "Thread-local state leaks from one task to the next unless workers clear it.",
+      "A pool sized without measuring CPU, I/O wait, and downstream limits will either idle or thrash."
+    ],
+    "source": {
+      "title": "Patterns in Java, Volume 1",
+      "authors": "Grand",
+      "year": 1998,
+      "note": "Mark Grand's catalog is a widely cited published treatment of Thread Pool; this site lists the pattern from Wikipedia."
+    },
+    "diagram": {
+      "caption": "Producers enqueue tasks, and pooled workers pull and execute them.",
+      "nodes": [
+        {
+          "id": "prod",
+          "label": "Task Producer",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "queue",
+          "label": "Task Queue",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "w1",
+          "label": "Worker Thread",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "w2",
+          "label": "Worker Thread",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "prod",
+          "to": "queue",
+          "label": "submit"
+        },
+        {
+          "from": "queue",
+          "to": "w1",
+          "label": "pull"
+        },
+        {
+          "from": "queue",
+          "to": "w2",
+          "label": "pull"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "thread-specific-storage",
+    "definition": "Each thread receives its own copy of a value that would otherwise be a process-wide global. Access goes through a key or slot that the runtime resolves to the calling thread's copy. Threads can use familiar global-style APIs without locking, because they never share the instance. Cleanup must still run when the thread ends.",
+    "problem": "Legacy libraries and request contexts often assume a global errno, transaction, or user identity. Sharing one instance across threads races. Passing the context through every call signature can be impractical in an existing stack. Each thread needs a private copy that looks global from inside that thread.",
+    "symptoms": [
+      "A library API reads or writes a process-wide global that is not thread-safe.",
+      "Each request or thread needs its own context, such as identity or a transaction.",
+      "Threading the context through every function signature would break a large existing stack.",
+      "Locking the global would serialize threads that do not actually share data."
+    ],
+    "warnings": [
+      "Thread pools reuse threads, so leftover thread-specific values leak into the next task.",
+      "Code that hops threads loses the context unless it is copied explicitly.",
+      "Hidden globals make data flow harder to see than an explicit parameter.",
+      "Failing to destroy thread-specific objects leaks memory when threads exit."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 2: Patterns for Concurrent and Networked Objects",
+      "authors": "Schmidt, Stal, Rohnert, Buschmann",
+      "year": 2000,
+      "note": "POSA Volume 2 is the best-known published catalog source for Thread-Specific Storage."
+    },
+    "diagram": {
+      "caption": "Each thread resolves the same key to its own private storage slot.",
+      "nodes": [
+        {
+          "id": "t1",
+          "label": "Thread A",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "t2",
+          "label": "Thread B",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "key",
+          "label": "Storage Key",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "slot-a",
+          "label": "Slot A",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "slot-b",
+          "label": "Slot B",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "t1",
+          "to": "key",
+          "label": "lookup"
+        },
+        {
+          "from": "t2",
+          "to": "key",
+          "label": "lookup"
+        },
+        {
+          "from": "key",
+          "to": "slot-a",
+          "label": "thread A"
+        },
+        {
+          "from": "key",
+          "to": "slot-b",
+          "label": "thread B"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "scoped-locking",
+    "definition": "A guard object acquires a lock in its constructor or entry path and releases it when the scope ends, including on exceptions. Application code creates the guard on the stack and then runs the critical section. Early returns cannot skip the unlock. The lock lifetime matches the lexical scope.",
+    "problem": "Manual lock and unlock calls are easy to mismatch, especially when a method has several returns or can throw. A missed unlock stalls every waiter. Duplicating unlock calls on every path clutters the method and still misses a path. Acquisition and release need to be tied to a scope the language already understands.",
+    "symptoms": [
+      "Methods acquire a lock and have several return or throw paths that must all release it.",
+      "A missed unlock has already frozen waiters in production.",
+      "Critical sections are lexical blocks rather than hand-offs across callbacks.",
+      "Reviewers cannot easily see whether every path unlocks."
+    ],
+    "warnings": [
+      "A scoped guard that is copied or stored beyond the scope can unlock at the wrong time.",
+      "Holding a scoped lock across a blocking call still stalls other threads for the whole wait.",
+      "Languages without deterministic destruction need try-with-resources or an equivalent.",
+      "The guard does not choose the right lock or the right order; it only automates release."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 2: Patterns for Concurrent and Networked Objects",
+      "authors": "Schmidt, Stal, Rohnert, Buschmann",
+      "year": 2000,
+      "note": "POSA Volume 2 is the earliest widely used catalog publication of Scoped Locking."
+    },
+    "diagram": {
+      "caption": "A guard acquires the lock on entry and releases it when the critical scope ends.",
+      "nodes": [
+        {
+          "id": "method",
+          "label": "Calling Method",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "guard",
+          "label": "Scoped Guard",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "lock",
+          "label": "Mutex Lock",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "crit",
+          "label": "Critical Section",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "method",
+          "to": "guard",
+          "label": "enter"
+        },
+        {
+          "from": "guard",
+          "to": "lock",
+          "label": "acquire"
+        },
+        {
+          "from": "method",
+          "to": "crit",
+          "label": "run"
+        },
+        {
+          "from": "guard",
+          "to": "lock",
+          "label": "release"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "strategized-locking",
+    "definition": "A component is parameterized with the lock type it should use, so the same code can run with a mutex, a read-write lock, a null lock, or a recursive lock. Locking policy becomes a strategy plugged in at construction or configuration. The component's algorithm stays the same while the concurrency policy changes. Single-threaded deployments can install a no-op lock without rewriting the component.",
+    "problem": "A reusable component may run in a single-threaded tool, a read-mostly server, or a heavily contended service. Hard-coding one lock type either pays unnecessary cost or fails to protect the contended case. Copying the component for each lock type duplicates the algorithm. The locking mechanism needs to vary independently of the component logic.",
+    "symptoms": [
+      "The same component must run both single-threaded and multi-threaded.",
+      "Read-mostly and write-heavy deployments need different lock types around the same algorithm.",
+      "Hard-coded mutexes show up as overhead in the single-threaded configuration.",
+      "Copying the component just to change its lock has already started."
+    ],
+    "warnings": [
+      "A null lock installed in a concurrent deployment silently removes protection.",
+      "The component must still obey the strongest locking contract any strategy might require.",
+      "Strategized locks do not fix incorrect lock ordering or leaked internal references.",
+      "Too many lock parameters make construction and testing noisy for a component that has one real deployment."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 2: Patterns for Concurrent and Networked Objects",
+      "authors": "Schmidt, Stal, Rohnert, Buschmann",
+      "year": 2000,
+      "note": "POSA Volume 2 is the earliest widely used catalog publication of Strategized Locking."
+    },
+    "diagram": {
+      "caption": "A component delegates exclusion to whichever lock strategy it was configured with.",
+      "nodes": [
+        {
+          "id": "comp",
+          "label": "Locked Component",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "strat",
+          "label": "Lock Strategy",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "mutex",
+          "label": "Mutex Lock",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "null",
+          "label": "Null Lock",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "comp",
+          "to": "strat",
+          "label": "acquire"
+        },
+        {
+          "from": "strat",
+          "to": "mutex",
+          "label": "threaded"
+        },
+        {
+          "from": "strat",
+          "to": "null",
+          "label": "single"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "thread-safe-interface",
+    "definition": "Public methods of a component acquire the lock and then call private implementation methods that assume the lock is already held. Implementation methods can call each other without re-entering the lock. Self-deadlock on a non-reentrant mutex is avoided because locking happens only at the interface. The internal methods stay free of lock bookkeeping.",
+    "problem": "A monitor-style object often has public methods that call other public methods on the same object. If every public method locks, a non-reentrant lock deadlocks on the nested call. If nested calls skip locking, an external caller can enter the inner method without the lock. The design needs one locking boundary and unlocked internals.",
+    "symptoms": [
+      "Public methods on a locked object call other methods on the same object.",
+      "A non-reentrant mutex has already deadlocked on a nested public call.",
+      "Internal helpers must assume exclusive access without taking the lock again.",
+      "Some code paths currently call implementation methods from outside without locking."
+    ],
+    "warnings": [
+      "An implementation method that is accidentally made public becomes an unlocked entry point.",
+      "Reentrant locks hide the bug and make the interface/implementation split look optional.",
+      "Callbacks from an implementation method to alien code can re-enter the public interface and deadlock.",
+      "The pattern protects one object; it does not order locks across several objects."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 2: Patterns for Concurrent and Networked Objects",
+      "authors": "Schmidt, Stal, Rohnert, Buschmann",
+      "year": 2000,
+      "note": "POSA Volume 2 is the earliest widely used catalog publication of Thread-Safe Interface."
+    },
+    "diagram": {
+      "caption": "Public methods lock, then call unlocked implementation methods that may call each other.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Calling Client",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "pub",
+          "label": "Public Method",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "impl-a",
+          "label": "Impl Method A",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "impl-b",
+          "label": "Impl Method B",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "pub",
+          "label": "call"
+        },
+        {
+          "from": "pub",
+          "to": "impl-a",
+          "label": "locked"
+        },
+        {
+          "from": "impl-a",
+          "to": "impl-b",
+          "label": "unlocked"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "half-sync-half-async",
+    "definition": "A system splits into an asynchronous layer that handles events and a synchronous layer that runs ordinary blocking services, joined by a queue. The async side stays responsive to I/O. The sync side can use simpler blocking code and a thread pool. The queue absorbs bursts and decouples the two timing models.",
+    "problem": "Event-driven I/O code is hard to write, but blocking service code cannot sit on the reactor thread. Putting everything in threads wastes resources on idle connections. Putting everything in callbacks complicates business logic. The architecture needs a boundary where async demultiplexing hands work to synchronous workers.",
+    "symptoms": [
+      "I/O must stay event-driven, while business services are written as blocking calls.",
+      "Handlers on the event thread currently block and stall unrelated connections.",
+      "A thread-per-connection design is too expensive for the idle connection count.",
+      "Bursts of completed I/O need a buffer before synchronous workers can catch up."
+    ],
+    "warnings": [
+      "The queue is a new source of latency, overflow, and back-pressure decisions.",
+      "Data copied across the boundary must remain valid after the async handler returns.",
+      "If workers call back into the async layer carelessly, the two sides deadlock or reorder events.",
+      "A purely async stack or a purely threaded stack can be simpler when one model fits the whole system."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 2: Patterns for Concurrent and Networked Objects",
+      "authors": "Schmidt, Stal, Rohnert, Buschmann",
+      "year": 2000,
+      "note": "POSA Volume 2 is the earliest widely used catalog publication of Half-Sync/Half-Async."
+    },
+    "diagram": {
+      "caption": "The async layer enqueues completed events, and sync workers dequeue and process them.",
+      "nodes": [
+        {
+          "id": "async",
+          "label": "Async Layer",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "queue",
+          "label": "Queueing Layer",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "sync",
+          "label": "Sync Workers",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "svc",
+          "label": "Blocking Service",
+          "col": 3,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "async",
+          "to": "queue",
+          "label": "enqueue"
+        },
+        {
+          "from": "queue",
+          "to": "sync",
+          "label": "dequeue"
+        },
+        {
+          "from": "sync",
+          "to": "svc",
+          "label": "call"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "leader-followers",
+    "definition": "A pool of threads takes turns acting as the leader that waits for events on a shared set of handles. When an event arrives, the leader promotes a follower to the new leader and then processes the event itself. Followers wait to become leader rather than each waiting on the handles. The pool demultiplexes events without a separate dispatcher thread.",
+    "problem": "A reactor thread that also runs handlers serializes processing. Handing events to a separate thread pool adds a queue, a context switch, and extra synchronization. Letting every worker wait on the same handles races and can stampede. The threads need to share the wait and the work without a central dispatcher.",
+    "symptoms": [
+      "A pool of threads must wait on a shared set of event handles.",
+      "A single reactor thread cannot keep up with handler work after demultiplexing.",
+      "Handing events through a queue adds latency the design wants to avoid.",
+      "Idle threads should wait efficiently until they are promoted to listen for events."
+    ],
+    "warnings": [
+      "Leader promotion is subtle: a bug can leave the handle set with no waiter.",
+      "Handlers still must not block forever, or the pool shrinks until no leader remains.",
+      "The pattern is harder to implement correctly than a reactor plus a thread pool.",
+      "Fairness among followers depends on the promotion policy and can starve a thread."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 2: Patterns for Concurrent and Networked Objects",
+      "authors": "Schmidt, Stal, Rohnert, Buschmann",
+      "year": 2000,
+      "note": "POSA Volume 2 is the earliest widely used catalog publication of Leader/Followers."
+    },
+    "diagram": {
+      "caption": "The leader waits on handles, promotes a follower, and then processes the event.",
+      "nodes": [
+        {
+          "id": "handles",
+          "label": "Event Handles",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "leader",
+          "label": "Leader Thread",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "follow",
+          "label": "Follower Thread",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "handler",
+          "label": "Event Handler",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "leader",
+          "to": "handles",
+          "label": "wait"
+        },
+        {
+          "from": "leader",
+          "to": "follow",
+          "label": "promote"
+        },
+        {
+          "from": "leader",
+          "to": "handler",
+          "label": "process"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "asynchronous-completion-token",
+    "definition": "When an asynchronous operation starts, the initiator stores a token that carries the state needed to finish that operation later. The completion event returns the token, and the handler uses it to resume the right context. Tokens can hold connection identity, buffers, and callbacks. The completion path does not have to reconstruct that context from scratch.",
+    "problem": "Asynchronous I/O completes later, often on a different thread, with only a handle or a status code. The handler still needs the buffer, the connection, and the continuation that belong to the original request. Looking that state up in a global table races and complicates cancellation. The operation needs to carry its own completion context.",
+    "symptoms": [
+      "Completions arrive later with little more than a handle and a status.",
+      "Each outstanding operation needs its own buffer, identity, and continuation.",
+      "A global map from handle to context has already raced or leaked entries.",
+      "Several operations can be in flight on the same connection at once."
+    ],
+    "warnings": [
+      "A token that outlives its buffers produces use-after-free on completion.",
+      "Tokens stored only in the initiator are lost if the initiator is destroyed before completion.",
+      "Large tokens copied on every operation add overhead on the hot path.",
+      "Cancellation must still find and invalidate the token, or a late completion will run a dead continuation."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 2: Patterns for Concurrent and Networked Objects",
+      "authors": "Schmidt, Stal, Rohnert, Buschmann",
+      "year": 2000,
+      "note": "POSA Volume 2 is the earliest widely used catalog publication of Asynchronous Completion Token."
+    },
+    "diagram": {
+      "caption": "An initiator attaches a token to an async operation, and completion returns that token to the handler.",
+      "nodes": [
+        {
+          "id": "init",
+          "label": "Async Initiator",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "token",
+          "label": "Completion Token",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "op",
+          "label": "Async Operation",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "handler",
+          "label": "Completion Handler",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "init",
+          "to": "token",
+          "label": "create"
+        },
+        {
+          "from": "init",
+          "to": "op",
+          "label": "start"
+        },
+        {
+          "from": "op",
+          "to": "handler",
+          "label": "complete"
+        },
+        {
+          "from": "token",
+          "to": "handler",
+          "label": "resume"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "acceptor-connector",
+    "definition": "Connection setup is separated from the service that runs after a connection exists. An acceptor listens for incoming peers and creates a service handler for each new connection. A connector actively opens a connection and then hands the established handle to its service handler. Protocol code no longer mixes listen, connect, and application I/O in one object.",
+    "problem": "Servers and peers often bury accept, connect, and handshake logic inside the same class that later reads and writes application data. That mix makes it hard to reuse the service on a connection that was established another way. Passive and active setup have different timing and failure modes. Connection establishment needs its own objects.",
+    "symptoms": [
+      "Service handlers currently also listen, accept, or connect.",
+      "The same protocol service must run on connections opened by either peer.",
+      "Handshake and authentication need to finish before the application handler starts.",
+      "Connection setup failures are tangled with later I/O error handling."
+    ],
+    "warnings": [
+      "An acceptor that creates handlers without a bound on connections can exhaust file descriptors.",
+      "Handing a half-open connection to the service handler starts application I/O too early.",
+      "Connector retries without backoff can storm a down peer.",
+      "If setup is trivial, a separate acceptor and connector add types without buying reuse."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 2: Patterns for Concurrent and Networked Objects",
+      "authors": "Schmidt, Stal, Rohnert, Buschmann",
+      "year": 2000,
+      "note": "POSA Volume 2 is the earliest widely used catalog publication of Acceptor-Connector."
+    },
+    "diagram": {
+      "caption": "An acceptor and a connector establish connections, then hand them to service handlers.",
+      "nodes": [
+        {
+          "id": "peer",
+          "label": "Remote Peer",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "accept",
+          "label": "Connection Acceptor",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "connect",
+          "label": "Connection Connector",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "svc",
+          "label": "Service Handler",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "peer",
+          "to": "accept",
+          "label": "connect"
+        },
+        {
+          "from": "accept",
+          "to": "svc",
+          "label": "activate"
+        },
+        {
+          "from": "connect",
+          "to": "peer",
+          "label": "open"
+        },
+        {
+          "from": "connect",
+          "to": "svc",
+          "label": "activate"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "future",
+    "definition": "A future is a placeholder for a result that another thread or task will produce later. The caller receives the placeholder immediately and can continue, poll, or wait. When the producer finishes, it fulfills the future with a value or an error. Clients program against the eventual result rather than against the worker that computes it.",
+    "problem": "Asynchronous work still has to deliver a result to the code that asked for it. Blocking until the result exists wastes the caller's thread. Callbacks invert control and scatter error handling. A shared mutable slot without a completion protocol races. The caller needs a handle that becomes the result when the work is done.",
+    "symptoms": [
+      "A caller starts work that will finish later and still needs the result.",
+      "The caller can usefully do other work before waiting.",
+      "Callbacks currently nest deeply just to carry one result forward.",
+      "Several consumers may need to wait on the same eventual value."
+    ],
+    "warnings": [
+      "Waiting on a future from the same thread that must fulfill it deadlocks.",
+      "Ignoring a failed future drops the error until much later, or forever.",
+      "Blocking immediately after creating the future throws away the concurrency it offered.",
+      "A future that is never completed leaves waiters stuck unless a timeout is used."
+    ],
+    "source": {
+      "title": "Multilisp: A Language for Concurrent Symbolic Computation",
+      "authors": "Halstead",
+      "year": 1985,
+      "note": "Halstead's Multilisp paper is an early widely cited source for futures; this site lists the pattern from Wikipedia."
+    },
+    "diagram": {
+      "caption": "A caller receives a future immediately, and a worker later fulfills it with the result.",
+      "nodes": [
+        {
+          "id": "caller",
+          "label": "Calling Thread",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "future",
+          "label": "Result Future",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "worker",
+          "label": "Worker Thread",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "result",
+          "label": "Result Value",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "caller",
+          "to": "future",
+          "label": "receive"
+        },
+        {
+          "from": "caller",
+          "to": "worker",
+          "label": "start"
+        },
+        {
+          "from": "worker",
+          "to": "future",
+          "label": "fulfill"
+        },
+        {
+          "from": "future",
+          "to": "result",
+          "label": "yield"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "optimistic-offline-lock",
+    "definition": "A business transaction reads data without holding a lock, then at commit checks that the data has not changed since it was read. A version number or timestamp records the expected state. If another transaction committed first, the loser rolls back and retries or reports a conflict. Concurrent editors proceed in parallel until a real collision appears.",
+    "problem": "Long business transactions—editing a record across several screens—cannot hold a database lock for minutes without blocking everyone else. Letting both commits succeed loses one user's work. Checking versions only in the UI misses a concurrent write that happened in another session. Conflict detection belongs at commit, against the stored version.",
+    "symptoms": [
+      "Users edit the same records in sessions that last longer than a database transaction.",
+      "Conflicts are rare enough that most commits will succeed without retry.",
+      "Holding a lock for the whole edit session would block other users unacceptably.",
+      "Lost updates have already overwritten one editor's work with another's."
+    ],
+    "warnings": [
+      "High contention turns optimistic locking into a retry storm and wasted work.",
+      "A version check that covers only part of the edited graph misses conflicts on related rows.",
+      "Users need a clear conflict path; a silent overwrite is worse than a lock wait.",
+      "Retrying a non-idempotent business transaction can duplicate side effects."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Fowler",
+      "year": 2002,
+      "note": "Fowler's Patterns of Enterprise Application Architecture is the best-known published source for Optimistic Offline Lock."
+    },
+    "diagram": {
+      "caption": "A session reads a versioned record and commits only if the stored version is unchanged.",
+      "nodes": [
+        {
+          "id": "session",
+          "label": "Edit Session",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "record",
+          "label": "Versioned Record",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "commit",
+          "label": "Commit Check",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "other",
+          "label": "Other Session",
+          "col": 0,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "session",
+          "to": "record",
+          "label": "read v1"
+        },
+        {
+          "from": "other",
+          "to": "record",
+          "label": "write v2"
+        },
+        {
+          "from": "session",
+          "to": "commit",
+          "label": "commit"
+        },
+        {
+          "from": "commit",
+          "to": "record",
+          "label": "compare"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "pessimistic-offline-lock",
+    "definition": "Before a business transaction edits a piece of data, it acquires an exclusive offline lock that other sessions must respect. The lock lasts for the whole edit, which may span several system transactions. Other users wait or are refused until the holder releases it. Conflicts are prevented rather than detected at commit.",
+    "problem": "When two long edits of the same record are likely, optimistic retry wastes the loser's work. Database locks cannot span the user's think time. Without an application-level lock, the second editor can start work that will later be thrown away. The session needs exclusive ownership for the duration of the business transaction.",
+    "symptoms": [
+      "Conflicts on the same records are common enough that retrying lost work is expensive.",
+      "Edit sessions last across several requests or screens.",
+      "Users would rather wait than redo a long edit after a conflict.",
+      "Optimistic checks currently fail often on the same hot records."
+    ],
+    "warnings": [
+      "A session that crashes while holding the lock blocks others until a timeout or cleanup runs.",
+      "Locking too large a set of records reduces concurrency for unrelated work.",
+      "Users who walk away from an edit screen can hold locks for a long time.",
+      "Pessimistic locks add a lock manager and operational failure modes that optimistic checks avoid."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Fowler",
+      "year": 2002,
+      "note": "Fowler's Patterns of Enterprise Application Architecture is the best-known published source for Pessimistic Offline Lock."
+    },
+    "diagram": {
+      "caption": "An edit session acquires an offline lock, and other sessions are refused until release.",
+      "nodes": [
+        {
+          "id": "s1",
+          "label": "Edit Session",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "lock",
+          "label": "Offline Lock",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "record",
+          "label": "Business Record",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "s2",
+          "label": "Other Session",
+          "col": 0,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "s1",
+          "to": "lock",
+          "label": "acquire"
+        },
+        {
+          "from": "lock",
+          "to": "record",
+          "label": "guard"
+        },
+        {
+          "from": "s2",
+          "to": "lock",
+          "label": "refuse"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "coarse-grained-lock",
+    "definition": "One lock covers a cluster of related objects, such as an order and its line items, instead of locking each object separately. A business transaction that edits any member takes the group lock. Other sessions that need any member of the group wait or fail. The lock matches the unit of consistency the domain actually uses.",
+    "problem": "Locking each object in an aggregate separately lets one session lock the order while another locks a line item, and the two edits together break the aggregate. Taking many fine locks also raises deadlock risk as sessions acquire them in different orders. The domain invariant spans the group, so the lock should too.",
+    "symptoms": [
+      "Invariants span a parent object and its children, such as an order and its lines.",
+      "Sessions currently lock members of the same aggregate independently.",
+      "Deadlocks appear because sessions acquire several fine-grained locks in different orders.",
+      "A consistent edit always loads and saves the whole group together."
+    ],
+    "warnings": [
+      "A coarse lock reduces concurrency when sessions often need only one member of the group.",
+      "Choosing the wrong group root leaves some related objects outside the lock.",
+      "Very large aggregates make the coarse lock a hotspot.",
+      "The lock manager must still handle timeout and owner identity, just as with a single-object lock."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Fowler",
+      "year": 2002,
+      "note": "Fowler's Patterns of Enterprise Application Architecture is the best-known published source for Coarse-Grained Lock."
+    },
+    "diagram": {
+      "caption": "One lock on the aggregate root covers the order and its line items together.",
+      "nodes": [
+        {
+          "id": "session",
+          "label": "Edit Session",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "lock",
+          "label": "Group Lock",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "order",
+          "label": "Order Root",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "line",
+          "label": "Line Item",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "session",
+          "to": "lock",
+          "label": "acquire"
+        },
+        {
+          "from": "lock",
+          "to": "order",
+          "label": "covers"
+        },
+        {
+          "from": "lock",
+          "to": "line",
+          "label": "covers"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "implicit-lock",
+    "definition": "Framework or supertype code acquires offline locks on behalf of application code, so domain methods do not call the lock manager directly. Loading, saving, or entering a unit of work triggers the lock. Application developers write ordinary domain logic and inherit the locking policy. Missed lock calls become less likely because the infrastructure owns them.",
+    "problem": "If every application method must remember to acquire an offline lock, some path will forget and allow a conflicting edit. Scattering lock calls through domain code also mixes concurrency policy with business rules. Different screens then lock inconsistently. The persistence or session layer is a better place to apply a uniform lock rule.",
+    "symptoms": [
+      "Application methods sometimes forget to acquire the offline lock before editing.",
+      "Lock policy should be uniform across many domain types and screens.",
+      "Domain code is currently cluttered with lock-manager calls.",
+      "A framework already controls load and save, which are natural lock points."
+    ],
+    "warnings": [
+      "Implicit locking can acquire locks the developer did not expect, including on read paths.",
+      "Hidden locks make deadlocks and contention harder to diagnose.",
+      "A framework that locks too coarsely reduces concurrency across unrelated edits.",
+      "Escape hatches that skip the framework also skip the lock unless they are closed."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Fowler",
+      "year": 2002,
+      "note": "Fowler's Patterns of Enterprise Application Architecture is the best-known published source for Implicit Lock."
+    },
+    "diagram": {
+      "caption": "Application code loads a record, and the framework acquires the offline lock as part of that load.",
+      "nodes": [
+        {
+          "id": "app",
+          "label": "Application Code",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "fw",
+          "label": "Session Framework",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "lock",
+          "label": "Lock Manager",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "record",
+          "label": "Domain Record",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "app",
+          "to": "fw",
+          "label": "load"
+        },
+        {
+          "from": "fw",
+          "to": "lock",
+          "label": "acquire"
+        },
+        {
+          "from": "fw",
+          "to": "record",
+          "label": "return"
+        }
+      ]
+    }
+  }
+]

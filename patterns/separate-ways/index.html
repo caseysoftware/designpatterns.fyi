@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NC6Z2C8H');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Separate Ways · designpatterns.fyi</title>
+  <meta name="description" content="Separate ways means two contexts choose not to integrate. Each keeps its own model, even if that means some duplicated data or parallel processes. The choice is justified when the cost of translation, coordination, and ongoing coupling exceeds the cost of living with independence. It is a strategic decision that should be recorded, because accidental non-integration looks the same until someone tries to join the data later.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+  
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC6Z2C8H"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../">designpatterns.fyi</a>
+      <nav aria-label="Primary">
+        <a href="../../patterns/">Library</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    
+          <p class="kicker"><a href="../">Library</a> · <a href="../../categories/domain-modeling/">Domain modeling</a></p>
+          <h1>Separate Ways</h1>
+          
+          <p class="lede">Keep two contexts independent when integration costs more than duplication.</p>
+          <nav class="section-nav" aria-label="On this page">
+            <a href="#definition">Definition</a>
+            <a href="#problem">Problem</a>
+            <a href="#symptoms">Symptoms</a>
+            <a href="#warnings">Warnings</a>
+            <a href="#diagram">Diagram</a>
+            <a href="#source">Source</a>
+          </nav>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/domain-modeling/">Domain modeling</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/ddd/">Domain-Driven Design</a></dd></div>
+          </dl>
+          <section id="definition">
+            <h2>Definition</h2>
+            <p>Separate ways means two contexts choose not to integrate. Each keeps its own model, even if that means some duplicated data or parallel processes. The choice is justified when the cost of translation, coordination, and ongoing coupling exceeds the cost of living with independence. It is a strategic decision that should be recorded, because accidental non-integration looks the same until someone tries to join the data later.</p>
+          </section>
+          <section id="problem">
+            <h2>Problem</h2>
+            <p>Teams often assume every pair of systems must be connected. The resulting integration then costs more than the duplicated fields or manual reconciliation it was meant to avoid, especially when the models barely overlap. A forced shared identifier or nightly sync can also couple release cycles that had no real dependency. Sometimes the cheaper design is to leave the contexts apart and accept a bounded amount of duplication.</p>
+          </section>
+          <section id="symptoms">
+            <h2>Symptoms</h2>
+            <p>This pattern may be necessary when:</p>
+            <ul><li>An integration project spends more effort mapping concepts than either side spends using the exchanged data.</li><li>The two contexts share only a few fields, and those fields can be re-entered or copied without harming the business.</li><li>A proposed sync would couple two release trains that currently ship independently.</li><li>Users already work around the missing link with a simple export, and a live interface would add little.</li></ul>
+          </section>
+          <section id="warnings">
+            <h2>Warnings</h2>
+            <ul><li>Separate ways is a poor choice when duplicated data must stay strictly consistent for money, safety, or legal reasons.</li><li>Record the decision; otherwise a later team will treat the gap as an oversight and build a brittle join.</li><li>Duplication still needs an owner, or the two copies will drift in ways users notice.</li><li>If the business later requires a single view, the cost of remaining separate can rise quickly.</li></ul>
+          </section>
+          <section id="diagram">
+            <h2>Diagram</h2>
+            <figure class="diagram-figure">
+              <svg class="diagram" viewBox="0 0 764 296" role="img" aria-label="Marketing and warehouse keep separate customer records and do not exchange a live model." xmlns="http://www.w3.org/2000/svg">
+<rect width="764" height="296" fill="#f4efe4"/>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#8f3b1b"/>
+</marker>
+</defs>
+<line x1="146.0" y1="172.0" x2="146.0" y2="122.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="133.8" y="124.0" width="24.4" height="14" fill="#f4efe4"/>
+<text x="146.0" y="135.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">owns</text>
+<line x1="618.0" y1="172.0" x2="618.0" y2="122.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="605.8" y="124.0" width="24.4" height="14" fill="#f4efe4"/>
+<text x="618.0" y="135.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">owns</text>
+<line x1="214.0" y1="200.0" x2="308.0" y2="200.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="227.4" y="175.0" width="67.1" height="14" fill="#f4efe4"/>
+<text x="261.0" y="186.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">stays apart</text>
+<line x1="550.0" y1="200.0" x2="456.0" y2="200.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="469.4" y="175.0" width="67.1" height="14" fill="#f4efe4"/>
+<text x="503.0" y="186.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">stays apart</text>
+<rect x="80.0" y="174.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="146.0" y="193.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Marketing</text>
+<text x="146.0" y="207.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">context</text>
+<rect x="552.0" y="174.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="618.0" y="193.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Warehouse</text>
+<text x="618.0" y="207.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">context</text>
+<rect x="80.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="146.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Campaign contact</text>
+<rect x="552.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="618.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Ship-to party</text>
+<rect x="316.0" y="174.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#d7cfc0" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="382.0" y="200.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">No integration</text>
+</svg>
+              <figcaption>Marketing and warehouse keep separate customer records and do not exchange a live model.</figcaption>
+            </figure>
+          </section>
+          <section id="source">
+            <h2>Source</h2>
+            <p><cite><a href="https://link.amazon/B0cqzXkWA" rel="sponsored noopener">Domain-Driven Design: Tackling Complexity in the Heart of Software</a></cite>, Eric Evans, 2003.</p>
+            <p>Evans named Separate Ways as the context-mapping choice to keep two models independent when integration costs more than duplication.</p>
+          </section>
+          
+        
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A clearing house of software design patterns.</p>
+    </div>
+  </footer>
+</body>
+</html>

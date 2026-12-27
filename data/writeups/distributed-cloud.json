@@ -1,0 +1,3975 @@
+[
+  {
+    "slug": "client-dispatcher-server",
+    "definition": "Clients rarely know which machine currently hosts a service, or how to open a connection to it. A dispatcher sits between the two sides: it accepts a client request, locates a suitable server, and returns the information the client needs to talk to that server. After the lookup, the client and server can communicate directly, so the dispatcher is not on the hot path of every later call. The pattern keeps location and connection setup out of client code.",
+    "problem": "In a distributed system the set of servers changes as instances start, fail, or move. If every client hard-codes addresses and connection rituals, a topology change forces a client release, and a failed lookup often looks like an application error. Putting discovery inside each client also duplicates protocol knowledge. A naive registry that clients poll without a dedicated dispatcher still leaves connection setup scattered and easy to get wrong.",
+    "symptoms": [
+      "Clients contain hostnames or ports that must change whenever a server is redeployed.",
+      "Connection setup and service lookup are copied across several client applications.",
+      "A server restart leaves clients talking to a stale address until someone edits configuration.",
+      "New server instances cannot take traffic until every client is updated."
+    ],
+    "warnings": [
+      "The dispatcher becomes an availability dependency; if it is down, clients cannot find servers even when those servers are healthy.",
+      "A dispatcher that also forwards every request adds latency and can become a bottleneck.",
+      "Stale location data is dangerous unless the dispatcher and clients have a clear refresh and failure policy.",
+      "This pattern is unnecessary when the platform already provides stable service discovery and the clients can use it directly."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture, Volume 1: A System of Patterns",
+      "authors": "Frank Buschmann, Regine Meunier, Hans Rohnert, Peter Sommerlad, and Michael Stal",
+      "year": 1996,
+      "note": "POSA1 documents Client-Dispatcher-Server as a way to hide server location and connection setup from clients."
+    },
+    "diagram": {
+      "caption": "A client asks a dispatcher where a server lives, then opens a direct connection.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Client app",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "disp",
+          "label": "Name dispatcher",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "server",
+          "label": "Target server",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "lookup",
+          "label": "Returns location",
+          "col": 1,
+          "row": 1,
+          "kind": "note"
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "disp",
+          "label": "locate"
+        },
+        {
+          "from": "disp",
+          "to": "lookup",
+          "label": "reply"
+        },
+        {
+          "from": "client",
+          "to": "server",
+          "label": "connect"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "remote-facade",
+    "definition": "Fine-grained objects work well inside one process and poorly across a network. A remote facade presents a coarse-grained interface that matches a use case, such as placing an order, rather than exposing every getter and setter. The facade gathers the work that would otherwise require many remote calls and performs it locally on the server. Clients stay simpler because they talk to one remote entry point per task.",
+    "problem": "A local object model invites callers to read and write small pieces of state one method at a time. Over a network each of those calls pays latency, serialization, and failure cost. A screen that needs twenty attributes can easily make twenty round trips, and a partial failure can leave the client with an incomplete picture. Publishing the local interface as a remote API looks convenient and then collapses under real latency.",
+    "symptoms": [
+      "A single user action triggers a burst of small remote calls.",
+      "Client code spends most of its time waiting on getters across the network.",
+      "Partial failures leave the client holding some fields and missing others.",
+      "Server objects designed for in-process use are being invoked remotely one method at a time."
+    ],
+    "warnings": [
+      "A facade that grows without bound becomes a god interface that is hard to version.",
+      "Coarse operations can hide useful detail and force clients to fetch more data than they need.",
+      "The facade must still enforce authorization; a wide operation is a wide attack surface.",
+      "Do not use a remote facade as a substitute for a well-shaped domain model on the server."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "PoEAA describes Remote Facade as a coarse-grained remote interface over fine-grained objects."
+    },
+    "diagram": {
+      "caption": "The client makes one coarse call; the facade performs several local object calls.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Remote client",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "facade",
+          "label": "Remote facade",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "obj1",
+          "label": "Order object",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "obj2",
+          "label": "Customer object",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "facade",
+          "label": "one call"
+        },
+        {
+          "from": "facade",
+          "to": "obj1",
+          "label": "local"
+        },
+        {
+          "from": "facade",
+          "to": "obj2",
+          "label": "local"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "data-transfer-object",
+    "definition": "A data transfer object is a simple serializable bundle of fields with little or no behavior. One remote call can carry everything a client needs for a screen, a message, or a batch step. The sender assembles the bundle from domain objects; the receiver reads fields without pulling more data across the wire. The DTO is a transport shape, not the domain model itself.",
+    "problem": "Remote clients often need a snapshot of several related values at once. Sending live domain objects either fails to serialize cleanly or drags behavior, identity, and lazy loads across process boundaries. Asking for each field separately multiplies round trips. Returning the whole domain graph is also a poor fit, because the receiver usually wants a stable, purpose-built payload rather than the server's internal structure.",
+    "symptoms": [
+      "Clients issue many calls to assemble one view of related data.",
+      "Domain objects are being serialized even though the client cannot use their behavior.",
+      "A remote interface changes whenever an internal field is renamed.",
+      "Serialization fails because the object graph contains cycles or lazy associations."
+    ],
+    "warnings": [
+      "A DTO that mirrors the entire domain becomes a second model that must be kept in sync.",
+      "Anemic transfer objects can leak persistence details if they are generated straight from tables.",
+      "Large DTOs waste bandwidth when the client needed only a few fields.",
+      "Do not put business rules on the DTO; keep validation and invariants on the server side that owns the data."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "PoEAA names Data Transfer Object as a carrier of data between processes in a single call."
+    },
+    "diagram": {
+      "caption": "The server packs domain data into one transfer object for the client.",
+      "nodes": [
+        {
+          "id": "domain",
+          "label": "Domain objects",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "asm",
+          "label": "DTO assembler",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "dto",
+          "label": "Transfer object",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "client",
+          "label": "Remote client",
+          "col": 3,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "domain",
+          "to": "asm",
+          "label": "read"
+        },
+        {
+          "from": "asm",
+          "to": "dto",
+          "label": "pack"
+        },
+        {
+          "from": "dto",
+          "to": "client",
+          "label": "one call"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "ambassador",
+    "definition": "An ambassador is a helper process deployed next to a client. The client sends outbound requests to the ambassador on the local host, and the ambassador talks to the remote service. Retries, timeouts, TLS, logging, and routing can live in that helper instead of in every language runtime. The application keeps a simple outbound call while the ambassador owns the messy network policy.",
+    "problem": "Outbound calls need the same resilience and security behavior in every service, yet each codebase implements them differently. Legacy or third-party clients often cannot be changed at all. Putting retries and certificates inside the application couples release cycles to network policy. A shared library helps only when every runtime can load it, which is rarely true in a mixed estate.",
+    "symptoms": [
+      "Each service implements its own retry, timeout, and TLS settings for the same dependency.",
+      "A legacy process cannot adopt the organization's outbound security policy.",
+      "Network incidents require application redeploys just to change client behavior.",
+      "Operators cannot see outbound latency because clients do not emit consistent metrics."
+    ],
+    "warnings": [
+      "The extra hop adds latency and another process that must be deployed, monitored, and patched.",
+      "If the ambassador fails, the application loses outbound connectivity even when the remote service is healthy.",
+      "Hiding retries in the ambassador can surprise callers that assume a single attempt.",
+      "A library is often enough when every client shares one runtime and can be updated together."
+    ],
+    "source": {
+      "title": "Design Patterns for Container-based Distributed Systems",
+      "authors": "Brendan Burns and David Oppenheimer",
+      "year": 2016,
+      "note": "HotCloud paper describing the ambassador as a proxy container that handles outbound communication for a main container."
+    },
+    "diagram": {
+      "caption": "The application calls a local ambassador, which applies policy and reaches the remote service.",
+      "nodes": [
+        {
+          "id": "app",
+          "label": "Client app",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "amb",
+          "label": "Ambassador proxy",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "remote",
+          "label": "Remote service",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "policy",
+          "label": "Retries and TLS",
+          "col": 1,
+          "row": 1,
+          "kind": "note"
+        }
+      ],
+      "edges": [
+        {
+          "from": "app",
+          "to": "amb",
+          "label": "local call"
+        },
+        {
+          "from": "amb",
+          "to": "policy",
+          "label": "applies"
+        },
+        {
+          "from": "amb",
+          "to": "remote",
+          "label": "outbound"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "asynchronous-request-reply",
+    "definition": "Some work cannot finish inside a normal HTTP timeout. The front end accepts the request, records it, and returns a tracking handle immediately. The client later polls a status resource or waits for a callback while a worker completes the job. The pattern separates acceptance of work from delivery of the result.",
+    "problem": "A synchronous API assumes the server can finish before the client, proxy, or browser gives up. Long reports, provisioning jobs, and multi-step workflows routinely exceed those limits. Holding the connection open ties up threads and makes retries dangerous, because the client cannot tell whether the work started. Returning success before the work is done, with no way to check status, is equally unsafe.",
+    "symptoms": [
+      "Clients time out even though the server later completes the work.",
+      "Load balancers drop long requests and users retry, creating duplicate jobs.",
+      "Front-end threads sit blocked on backend work that takes minutes.",
+      "Callers have no identifier they can use to ask whether a submitted job finished."
+    ],
+    "warnings": [
+      "Clients must handle pending, succeeded, and failed states; a fire-and-forget reply is not enough.",
+      "Status endpoints need retention, authorization, and cleanup or they become an unbounded store.",
+      "Polling too aggressively recreates the load the pattern was meant to avoid.",
+      "Short operations should stay synchronous; the extra protocol is wasted on fast calls."
+    ],
+    "source": {
+      "title": "Cloud Design Patterns",
+      "authors": "Microsoft Azure Architecture Center",
+      "year": 2017,
+      "note": "Azure catalog description of accepting a request immediately and letting the client retrieve the result later."
+    },
+    "diagram": {
+      "caption": "The API accepts work, returns a handle, and the client later reads the result.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Calling client",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "api",
+          "label": "Front-end API",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "worker",
+          "label": "Background worker",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "status",
+          "label": "Status resource",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "api",
+          "label": "submit"
+        },
+        {
+          "from": "api",
+          "to": "worker",
+          "label": "enqueue"
+        },
+        {
+          "from": "worker",
+          "to": "status",
+          "label": "write"
+        },
+        {
+          "from": "client",
+          "to": "status",
+          "label": "poll"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "backends-for-frontends",
+    "definition": "Different clients rarely want the same API. A backend for a frontend is a server component owned by the team that builds that client, shaped around that client's screens, payload size, and latency budget. Mobile, browser, and partner integrations each get a backend that aggregates and trims downstream calls for them. Shared domain services stay behind those tailored edges.",
+    "problem": "A single general-purpose API tends to grow every field every client might need. Mobile apps then download unused data, browser apps wait on chatty calls, and every UI change queues behind one backend team. The shared API becomes a negotiation bottleneck. Letting each client call many microservices directly pushes aggregation, auth, and versioning into every frontend.",
+    "symptoms": [
+      "One API payload tries to satisfy mobile, web, and partner clients at once.",
+      "Frontend teams wait on a shared backend team for small UI-driven changes.",
+      "Mobile clients make many round trips because the shared API is too fine-grained.",
+      "Release of one client is blocked by unrelated changes for another client."
+    ],
+    "warnings": [
+      "Each extra backend is another deployable with its own auth, monitoring, and drift risk.",
+      "Duplicated aggregation logic across BFFs can diverge unless shared libraries or services exist.",
+      "A BFF should not become a second domain layer that owns business rules.",
+      "One client and one API do not need this split; the cost shows up when experiences diverge."
+    ],
+    "source": {
+      "title": "Backends For Frontends",
+      "authors": "Sam Newman",
+      "year": 2015,
+      "note": "Newman’s write-up of giving each user experience its own backend, a name he credits to Phil Calçado."
+    },
+    "diagram": {
+      "caption": "Each client talks to its own backend, which calls shared services.",
+      "nodes": [
+        {
+          "id": "mobile",
+          "label": "Mobile app",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "web",
+          "label": "Web app",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "mbff",
+          "label": "Mobile BFF",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "wbff",
+          "label": "Web BFF",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "svc",
+          "label": "Shared services",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "mobile",
+          "to": "mbff",
+          "label": "calls"
+        },
+        {
+          "from": "web",
+          "to": "wbff",
+          "label": "calls"
+        },
+        {
+          "from": "mbff",
+          "to": "svc",
+          "label": "fan-out"
+        },
+        {
+          "from": "wbff",
+          "to": "svc",
+          "label": "fan-out"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "bulkhead",
+    "definition": "A bulkhead partitions capacity so one workload cannot consume every thread, connection, or instance. Calls to a slow dependency use their own pool; other features keep a separate pool and continue. The name comes from ship compartments: flooding one section does not have to sink the vessel. Isolation can be by tenant, by dependency, or by request type.",
+    "problem": "Shared thread pools and connection pools look efficient until one dependency hangs. Every worker waits on that dependency, the pool empties, and unrelated requests fail even though their own dependencies are healthy. A single noisy tenant can do the same thing to everyone else. Scaling the whole process does not help if the shared pool is still monopolized.",
+    "symptoms": [
+      "A slow downstream service causes timeouts on unrelated endpoints.",
+      "Thread or connection pools sit fully occupied by one class of call.",
+      "One tenant's burst makes the service unusable for other tenants.",
+      "Health checks fail because the process has no spare workers left."
+    ],
+    "warnings": [
+      "Idle capacity in one partition cannot always help a busy partition, so utilization drops.",
+      "Too many tiny pools add configuration and can starve low-volume features.",
+      "Bulkheads do not fix a dependency that is down; they only contain the damage.",
+      "Partitioning without monitoring can hide saturation until a pool is already exhausted."
+    ],
+    "source": {
+      "title": "Release It!",
+      "authors": "Michael T. Nygard",
+      "year": 2007,
+      "note": "Nygard describes bulkheads as a stability pattern that isolates failure to one compartment of a system."
+    },
+    "diagram": {
+      "caption": "Separate pools keep a failing dependency from consuming every worker.",
+      "nodes": [
+        {
+          "id": "req",
+          "label": "Incoming calls",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "poola",
+          "label": "Pool A",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "poolb",
+          "label": "Pool B",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "depa",
+          "label": "Dependency A",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "depb",
+          "label": "Dependency B",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "req",
+          "to": "poola",
+          "label": "type A"
+        },
+        {
+          "from": "req",
+          "to": "poolb",
+          "label": "type B"
+        },
+        {
+          "from": "poola",
+          "to": "depa",
+          "label": "call"
+        },
+        {
+          "from": "poolb",
+          "to": "depb",
+          "label": "call"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "cache-aside",
+    "definition": "With cache-aside, application code owns the cache. On a read, the application looks in the cache first. If the item is missing, it loads the item from the store, writes it into the cache, and returns it. Writes usually update the store and then invalidate or replace the cached entry, so the cache stays a disposable copy rather than the system of record.",
+    "problem": "Repeated reads of the same rows or documents waste database capacity and add latency. A cache that is updated on a separate path from the store drifts out of date. Loading every possible key into the cache at startup wastes memory on cold data. If the application treats the cache as authoritative, a cache flush becomes a data-loss event.",
+    "symptoms": [
+      "The same records are read from the database far more often than they change.",
+      "Read latency is dominated by store round trips for hot keys.",
+      "The database saturates during traffic spikes even though most queries repeat.",
+      "Operators flush a cache and the application fails instead of falling back to the store."
+    ],
+    "warnings": [
+      "Stale reads are possible between a store write and cache invalidation.",
+      "A cache stampede can hit the store when many misses occur for the same key at once.",
+      "Cache-aside does not help write-heavy data that is rarely read.",
+      "The application must handle cache outages by reading the store, or the cache becomes a hard dependency."
+    ],
+    "source": {
+      "title": "Cloud Design Patterns",
+      "authors": "Alex Homer, John Sharp, Larry Brader, Masashi Narumoto, and Trent Swanson",
+      "year": 2014,
+      "note": "The 2014 Microsoft guide documents cache-aside as loading data into a cache on demand."
+    },
+    "diagram": {
+      "caption": "The application checks the cache, and on a miss it loads the store and fills the cache.",
+      "nodes": [
+        {
+          "id": "app",
+          "label": "Application code",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "cache",
+          "label": "Cache store",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "store",
+          "label": "Data store",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "miss",
+          "label": "Miss: load store",
+          "col": 1,
+          "row": 1,
+          "kind": "note"
+        }
+      ],
+      "edges": [
+        {
+          "from": "app",
+          "to": "cache",
+          "label": "lookup"
+        },
+        {
+          "from": "cache",
+          "to": "miss",
+          "label": "miss"
+        },
+        {
+          "from": "app",
+          "to": "store",
+          "label": "load"
+        },
+        {
+          "from": "app",
+          "to": "cache",
+          "label": "populate"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "choreography",
+    "definition": "In choreography, each service reacts to events and decides its own next step. No central coordinator holds the workflow. An order service publishes that an order was placed; inventory, payment, and shipping subscribe and continue the business operation. The overall process emerges from those local reactions.",
+    "problem": "A multi-service business operation still needs coordination, but a central orchestrator can become a coupling point and a bottleneck. Teams that own one step do not want another team to encode their internals. Hard-wiring synchronous calls from one service to the next creates a chain that fails if any hop is down. Without an explicit event contract, though, the workflow exists only in scattered handlers and is hard to see.",
+    "symptoms": [
+      "A business process spans several services that already publish domain events.",
+      "A central workflow service is becoming a release bottleneck for every team.",
+      "Adding a new participant currently requires editing a coordinator's code.",
+      "Operators cannot tell which service is supposed to act after a given event."
+    ],
+    "warnings": [
+      "The workflow is implicit, so tracing, timeouts, and compensation are harder to reason about.",
+      "Cyclic event reactions can create loops that no single service notices.",
+      "Choreography fits poorly when the process has many branches and a need for a single status view.",
+      "Each participant must be idempotent, because events can be delivered more than once."
+    ],
+    "source": {
+      "title": "Microservices Patterns",
+      "authors": "Chris Richardson",
+      "year": 2018,
+      "note": "Richardson describes saga choreography, in which participants react to each other's events without a central orchestrator."
+    },
+    "diagram": {
+      "caption": "Services continue a business operation by reacting to each other's events.",
+      "nodes": [
+        {
+          "id": "order",
+          "label": "Order service",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "bus",
+          "label": "Event bus",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "pay",
+          "label": "Payment service",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "ship",
+          "label": "Shipping service",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "order",
+          "to": "bus",
+          "label": "placed"
+        },
+        {
+          "from": "bus",
+          "to": "pay",
+          "label": "notify"
+        },
+        {
+          "from": "pay",
+          "to": "bus",
+          "label": "paid"
+        },
+        {
+          "from": "bus",
+          "to": "ship",
+          "label": "notify"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "circuit-breaker",
+    "definition": "A circuit breaker wraps calls to a dependency and watches for repeated failure. While the dependency looks healthy, calls pass through; after a failure threshold, the breaker opens and later calls fail immediately without waiting. After a pause, it allows a trial call: success closes the circuit, and failure opens it again. Callers get a fast error instead of a pile-up of blocked threads.",
+    "problem": "When a remote service is down or overloaded, every caller still waits for a timeout. Threads, connections, and request queues fill with doomed work, and the caller becomes unhealthy too. Retrying immediately makes the dependency's recovery harder. A naive timeout helps one call and still lets a flood of callers keep hammering a struggling service.",
+    "symptoms": [
+      "Callers block until timeout whenever a dependency slows down.",
+      "Thread pools fill with requests waiting on one failing service.",
+      "A brief dependency outage cascades into errors across unrelated features.",
+      "The dependency cannot recover because traffic never drops."
+    ],
+    "warnings": [
+      "A breaker that trips too easily turns a few errors into a self-inflicted outage.",
+      "Open-circuit failures still need a fallback or a clear error; failing fast is not the same as succeeding.",
+      "Shared breakers across unrelated operations can hide which call is actually failing.",
+      "Breakers do not replace timeouts; a hung call still needs a deadline."
+    ],
+    "source": {
+      "title": "Release It!",
+      "authors": "Michael T. Nygard",
+      "year": 2007,
+      "note": "Best-known description of the circuit breaker as a stability pattern."
+    },
+    "diagram": {
+      "caption": "Calls pass through a closed breaker; after failures the breaker opens and fails fast.",
+      "nodes": [
+        {
+          "id": "caller",
+          "label": "Calling service",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "breaker",
+          "label": "Circuit breaker",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "dep",
+          "label": "Remote dependency",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "open",
+          "label": "Open: fail fast",
+          "col": 1,
+          "row": 1,
+          "kind": "note"
+        }
+      ],
+      "edges": [
+        {
+          "from": "caller",
+          "to": "breaker",
+          "label": "call"
+        },
+        {
+          "from": "breaker",
+          "to": "dep",
+          "label": "closed"
+        },
+        {
+          "from": "breaker",
+          "to": "open",
+          "label": "trips"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "compensating-transaction",
+    "definition": "A compensating transaction is a business action that undoes the effect of an earlier step. It does not restore the exact prior bytes; it applies a reverse operation, such as releasing a reservation or issuing a refund. Compensations run when a later step of an eventually consistent workflow fails. Each forward step that can succeed independently needs a defined way to walk it back.",
+    "problem": "Distributed workflows cannot hold locks across every service until the whole operation finishes. Local commits happen one after another, so a failure in step three leaves steps one and two already visible. Rolling back a single database transaction does not reach those other services. Ignoring the partial work leaves inventory reserved, money captured, or messages sent with no matching completion.",
+    "symptoms": [
+      "A multi-step operation can fail after some services have already committed.",
+      "Support staff manually reverse charges or reservations after partial failures.",
+      "Locks cannot be held across the services involved in one business action.",
+      "Retrying the whole workflow would duplicate work that already succeeded."
+    ],
+    "warnings": [
+      "Compensation is semantic, not a perfect rollback; other transactions may have observed the intermediate state.",
+      "Some actions, such as sending an email, cannot be fully undone and need a follow-up action instead.",
+      "Compensations themselves can fail and need retries, logging, and operator intervention.",
+      "If a single ACID transaction can cover the work, compensation adds needless complexity."
+    ],
+    "source": {
+      "title": "Cloud Design Patterns",
+      "authors": "Alex Homer, John Sharp, Larry Brader, Masashi Narumoto, and Trent Swanson",
+      "year": 2014,
+      "note": "The 2014 Microsoft guide documents compensating transactions for eventually consistent multi-step operations."
+    },
+    "diagram": {
+      "caption": "A failed later step triggers reverse actions for the steps that already committed.",
+      "nodes": [
+        {
+          "id": "s1",
+          "label": "Reserve stock",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "s2",
+          "label": "Charge card",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "s3",
+          "label": "Ship order",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "c2",
+          "label": "Refund charge",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "c1",
+          "label": "Release stock",
+          "col": 0,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "s1",
+          "to": "s2",
+          "label": "next"
+        },
+        {
+          "from": "s2",
+          "to": "s3",
+          "label": "fails"
+        },
+        {
+          "from": "s3",
+          "to": "c2",
+          "label": "undo"
+        },
+        {
+          "from": "c2",
+          "to": "c1",
+          "label": "undo"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "compute-resource-consolidation",
+    "definition": "Compute resource consolidation packs several tasks or tenants onto one computational unit instead of giving each its own process, container, or host. Shared runtime, connection pools, and warm caches reduce overhead. The unit still needs isolation so one task cannot exhaust the others. The goal is higher utilization and fewer moving parts to operate.",
+    "problem": "Giving every small job its own instance looks tidy and wastes money. Each instance pays startup time, memory for the runtime, and idle capacity between bursts. A fleet of nearly empty hosts is hard to patch and easy to over-provision. Naive sharing without limits, though, lets one task starve the rest, which is why consolidation needs a packing policy rather than just co-location.",
+    "symptoms": [
+      "Many compute instances sit mostly idle between short tasks.",
+      "Startup and runtime overhead dominate the cost of small jobs.",
+      "Operators manage a large fleet of nearly identical hosts for light workloads.",
+      "Per-task isolation was chosen by default even when tasks are trusted and brief."
+    ],
+    "warnings": [
+      "A failure or resource leak in the shared unit can affect every consolidated task.",
+      "Noisy neighbors need quotas; packing without limits recreates the original contention.",
+      "Security or compliance boundaries may forbid sharing a process or host.",
+      "Consolidation can increase blast radius during deploys and runtime upgrades."
+    ],
+    "source": {
+      "title": "Cloud Design Patterns",
+      "authors": "Alex Homer, John Sharp, Larry Brader, Masashi Narumoto, and Trent Swanson",
+      "year": 2014,
+      "note": "The 2014 Microsoft guide describes combining tasks into one computational unit to reduce overhead."
+    },
+    "diagram": {
+      "caption": "Several tasks share one compute unit instead of each owning a host.",
+      "nodes": [
+        {
+          "id": "t1",
+          "label": "Task A",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "t2",
+          "label": "Task B",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "unit",
+          "label": "Shared unit",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "host",
+          "label": "One host",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "t1",
+          "to": "unit",
+          "label": "runs on"
+        },
+        {
+          "from": "t2",
+          "to": "unit",
+          "label": "runs on"
+        },
+        {
+          "from": "unit",
+          "to": "host",
+          "label": "packed"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "cqrs",
+    "definition": "CQRS splits the model that handles updates from the model that answers queries. Commands go to a write side that enforces invariants. Queries read from a shape that is convenient for screens, reports, or APIs, often a separate store. The two sides can scale, secure, and evolve on different schedules, at the cost of keeping them in sync.",
+    "problem": "One model that both enforces business rules and serves every read tends to satisfy neither. Write models want normalized aggregates and strict consistency. Read models want denormalized joins, filters, and cheap fan-out. Forcing both jobs onto the same schema produces awkward queries, lock contention, and a domain model bent around UI needs.",
+    "symptoms": [
+      "Read queries fight the write schema with heavy joins or repeated aggregations.",
+      "The domain model is distorted to make list screens easy to render.",
+      "Read traffic and write traffic need different scale or caching strategies.",
+      "Locking for updates slows down queries that only needed a snapshot."
+    ],
+    "warnings": [
+      "Most CRUD systems do not need CQRS; the split adds moving parts and eventual consistency.",
+      "Teams must decide how stale a read model may be and how users will see that lag.",
+      "Two models mean two code paths, two stores or projections, and more operational work.",
+      "Apply CQRS to a bounded context that needs it, not to an entire product by default."
+    ],
+    "source": {
+      "title": "CQRS Documents",
+      "authors": "Greg Young",
+      "year": 2010,
+      "note": "Young’s 2010 documents are the usual starting point for CQRS; Fowler’s 2011 bliki popularized the name."
+    },
+    "diagram": {
+      "caption": "Commands update the write model; queries read a separate read model.",
+      "nodes": [
+        {
+          "id": "ui",
+          "label": "Client app",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "cmd",
+          "label": "Command model",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "qry",
+          "label": "Query model",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "wstore",
+          "label": "Write store",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "rstore",
+          "label": "Read store",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "ui",
+          "to": "cmd",
+          "label": "command"
+        },
+        {
+          "from": "ui",
+          "to": "qry",
+          "label": "query"
+        },
+        {
+          "from": "cmd",
+          "to": "wstore",
+          "label": "write"
+        },
+        {
+          "from": "wstore",
+          "to": "rstore",
+          "label": "project"
+        },
+        {
+          "from": "qry",
+          "to": "rstore",
+          "label": "read"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "deployment-stamps",
+    "definition": "A deployment stamp is a full, independent copy of an application and its data stores. Each stamp serves a subset of tenants or traffic. Stamps can be scaled, updated, and failed independently, and a routing tier sends each request to the right stamp. Capacity grows by adding stamps rather than stretching one shared deployment without limit.",
+    "problem": "A single shared deployment eventually hits limits: connection counts, database size, noisy tenants, or blast radius of a bad release. Scaling one giant instance of every component is expensive and still leaves everyone on the same failure domain. Multi-tenant isolation in application code alone does not stop a saturated database from affecting every customer. Without a stamp boundary, a regional or tenant-level incident is a product-wide incident.",
+    "symptoms": [
+      "One tenant's load or data volume degrades service for everyone else.",
+      "A bad deploy or database incident takes down the entire customer base.",
+      "The shared data store is approaching hard scale limits.",
+      "Some customers need a slower update cadence than others."
+    ],
+    "warnings": [
+      "Every stamp multiplies infrastructure cost, monitoring, and upgrade work.",
+      "Routing and tenant placement must be correct or users land on the wrong data.",
+      "Cross-stamp queries and global uniqueness become harder.",
+      "Stamps are a poor fit when the workload is small enough for one well-scaled deployment."
+    ],
+    "source": {
+      "title": "Deployment Stamps pattern",
+      "authors": "Microsoft Azure Architecture Center",
+      "year": 2019,
+      "note": "Azure Architecture Center description of independent application copies, including data stores, as stamps."
+    },
+    "diagram": {
+      "caption": "A router sends each tenant to an independent stamp with its own data store.",
+      "nodes": [
+        {
+          "id": "users",
+          "label": "Client apps",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "router",
+          "label": "Stamp router",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "s1",
+          "label": "Stamp A",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "s2",
+          "label": "Stamp B",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "d1",
+          "label": "Store A",
+          "col": 3,
+          "row": 0
+        },
+        {
+          "id": "d2",
+          "label": "Store B",
+          "col": 3,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "users",
+          "to": "router",
+          "label": "request"
+        },
+        {
+          "from": "router",
+          "to": "s1",
+          "label": "tenant A"
+        },
+        {
+          "from": "router",
+          "to": "s2",
+          "label": "tenant B"
+        },
+        {
+          "from": "s1",
+          "to": "d1",
+          "label": "local"
+        },
+        {
+          "from": "s2",
+          "to": "d2",
+          "label": "local"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "event-sourcing",
+    "definition": "Event sourcing stores each change as an immutable event in an append-only log. Current state is derived by replaying those events, optionally from a snapshot. The log is the system of record; tables or documents are projections that can be rebuilt. Because every change is recorded, the system can answer how state reached its present value, not only what that value is.",
+    "problem": "Updating a row in place keeps the latest value and throws away the history of how it got there. Audit tables bolted on later often miss writes or disagree with the live row. Reconstructing past state for debugging, compliance, or a new read model becomes guesswork. Concurrent updates also collide on the current row even when the business cares about the sequence of intents.",
+    "symptoms": [
+      "The business needs a trustworthy history of every change, not only the latest row.",
+      "New read models are hard to build because prior states were overwritten.",
+      "Audit logs drift from the data they claim to describe.",
+      "Debugging requires knowing the sequence of actions, which the store no longer has."
+    ],
+    "warnings": [
+      "Event schemas must evolve carefully; old events remain in the log forever.",
+      "Replay time grows with history unless snapshots and projection strategy are designed in.",
+      "Querying current state usually needs projections, which lag and must be rebuilt.",
+      "Event sourcing is a poor default for simple CRUD data with no history requirement."
+    ],
+    "source": {
+      "title": "Event Sourcing",
+      "authors": "Martin Fowler",
+      "year": 2005,
+      "note": "Fowler’s 2005 write-up describes storing every state change as an event and rebuilding state by replay."
+    },
+    "diagram": {
+      "caption": "Commands append events; projections rebuild current state from the log.",
+      "nodes": [
+        {
+          "id": "cmd",
+          "label": "Incoming command",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "agg",
+          "label": "Domain aggregate",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "log",
+          "label": "Event log",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "proj",
+          "label": "Event projection",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "read",
+          "label": "Read model",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "cmd",
+          "to": "agg",
+          "label": "handle"
+        },
+        {
+          "from": "agg",
+          "to": "log",
+          "label": "append"
+        },
+        {
+          "from": "log",
+          "to": "proj",
+          "label": "replay"
+        },
+        {
+          "from": "proj",
+          "to": "read",
+          "label": "update"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "external-configuration-store",
+    "definition": "Configuration that differs by environment, tenant, or rollout stage lives in a store outside the deployment package. Instances read settings at startup or on refresh instead of baking them into the image. The same build can run in test and production with different endpoints, limits, and feature flags. Access to the store is controlled separately from access to the application binary.",
+    "problem": "Settings compiled into a package force a rebuild for every environment change. Copies of connection strings and keys spread across images, servers, and wikis. A production hotfix that is really a config change waits on a full release. When each instance keeps its own local file, drift appears and nobody can say which values are live.",
+    "symptoms": [
+      "The same build cannot be promoted because environment values are baked in.",
+      "Changing a timeout or endpoint requires a redeploy.",
+      "Secrets and URLs are duplicated across many local config files.",
+      "Instances in one environment disagree about the current settings."
+    ],
+    "warnings": [
+      "The configuration store becomes a runtime dependency; cache values and define startup behavior if it is down.",
+      "A bad config push can break every instance at once, so changes need review and staged rollout.",
+      "Secrets in a general config store still need encryption, rotation, and tight access control.",
+      "Not every constant belongs outside the package; truly fixed values can stay in code."
+    ],
+    "source": {
+      "title": "Cloud Design Patterns",
+      "authors": "Alex Homer, John Sharp, Larry Brader, Masashi Narumoto, and Trent Swanson",
+      "year": 2014,
+      "note": "The 2014 Microsoft guide documents moving configuration out of the deployment package into a central store."
+    },
+    "diagram": {
+      "caption": "Instances load settings from a central store instead of from the package.",
+      "nodes": [
+        {
+          "id": "pkg",
+          "label": "App package",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "inst",
+          "label": "App instance",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "store",
+          "label": "Config store",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "ops",
+          "label": "Ops team",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "pkg",
+          "to": "inst",
+          "label": "deploy"
+        },
+        {
+          "from": "inst",
+          "to": "store",
+          "label": "read"
+        },
+        {
+          "from": "ops",
+          "to": "store",
+          "label": "update"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "federated-identity",
+    "definition": "Federated identity lets an application trust an external identity provider to authenticate users. The application redirects the user to that provider, receives a token or assertion, and maps it to local authorization. Passwords stay with the provider. The application still decides what an authenticated identity is allowed to do.",
+    "problem": "Every application that stores its own passwords becomes a credential silo. Users juggle accounts, password resets multiply, and a breach in one app leaks secrets that people reuse elsewhere. Building authentication well is expensive: hashing, lockout, MFA, and recovery all have to be right. Trusting a partner's user directory without a federation protocol usually means copying passwords or sharing a database, both of which are worse.",
+    "symptoms": [
+      "Users must create a separate account for an application that already knows them through another provider.",
+      "The application stores password hashes even though an enterprise directory already authenticates those users.",
+      "Each new client app reimplements login, MFA, and account recovery.",
+      "A partner organization needs access without being copied into the local user table."
+    ],
+    "warnings": [
+      "The identity provider is now on the login path; its outage blocks sign-in.",
+      "Token validation, audience checks, and clock skew must be implemented correctly or federation is only theater.",
+      "Authentication is not authorization; local roles and resource checks still belong in the application.",
+      "Account linking mistakes can attach the wrong external identity to a local user."
+    ],
+    "source": {
+      "title": "Cloud Design Patterns",
+      "authors": "Alex Homer, John Sharp, Larry Brader, Masashi Narumoto, and Trent Swanson",
+      "year": 2014,
+      "note": "The 2014 Microsoft guide documents delegating authentication to an external identity provider."
+    },
+    "diagram": {
+      "caption": "The app redirects login to an identity provider and then authorizes locally.",
+      "nodes": [
+        {
+          "id": "user",
+          "label": "End user",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "app",
+          "label": "Relying app",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "idp",
+          "label": "Identity provider",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "authz",
+          "label": "Local roles",
+          "col": 1,
+          "row": 1,
+          "kind": "note"
+        }
+      ],
+      "edges": [
+        {
+          "from": "user",
+          "to": "app",
+          "label": "sign in"
+        },
+        {
+          "from": "app",
+          "to": "idp",
+          "label": "redirect"
+        },
+        {
+          "from": "idp",
+          "to": "app",
+          "label": "token"
+        },
+        {
+          "from": "app",
+          "to": "authz",
+          "label": "authorize"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "gatekeeper",
+    "definition": "A gatekeeper is a dedicated host that accepts external requests, validates and sanitizes them, and only then forwards them to private backends. The backends do not accept traffic from the public network. The gatekeeper holds the credentials and logic needed to reach those backends. Compromise of the public-facing process is less likely to expose the data tier directly.",
+    "problem": "If application servers that hold data or privileged credentials also face the internet, a single exploit can reach everything. Input checks scattered across backends are easy to skip on a new endpoint. Putting the database on a private network helps, but the public app still often has broad rights. A naive reverse proxy that only forwards packets does not inspect or constrain what reaches the private side.",
+    "symptoms": [
+      "Backend services with sensitive data are reachable from the public network.",
+      "Request validation is duplicated and inconsistently applied across services.",
+      "A public web process holds credentials that can read or write the data store.",
+      "Security reviews find endpoints that bypass the intended front door."
+    ],
+    "warnings": [
+      "The gatekeeper is a choke point; it must be scaled, patched, and monitored as a critical component.",
+      "If backends still trust any caller on the private network, a bypass around the gatekeeper undoes the design.",
+      "Overly complex validation logic in the gatekeeper can turn it into a second application.",
+      "Latency increases because every request takes an extra hop."
+    ],
+    "source": {
+      "title": "Cloud Design Patterns",
+      "authors": "Alex Homer, John Sharp, Larry Brader, Masashi Narumoto, and Trent Swanson",
+      "year": 2014,
+      "note": "The 2014 Microsoft guide documents a dedicated host that validates requests before they reach private backends."
+    },
+    "diagram": {
+      "caption": "Public traffic stops at the gatekeeper, which forwards only validated requests.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "External client",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "gate",
+          "label": "Gatekeeper host",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "back",
+          "label": "Private backend",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "block",
+          "label": "Reject bad input",
+          "col": 1,
+          "row": 1,
+          "kind": "note"
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "gate",
+          "label": "request"
+        },
+        {
+          "from": "gate",
+          "to": "block",
+          "label": "invalid"
+        },
+        {
+          "from": "gate",
+          "to": "back",
+          "label": "forward"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "gateway-aggregation",
+    "definition": "Gateway aggregation lets a client make one request while the gateway calls several backend services and combines the results. The client does not need to know the fan-out. The gateway waits for the pieces, handles partial failure according to policy, and returns a single response shaped for that caller. This is useful when a page or API resource is assembled from more than one service.",
+    "problem": "After a system is split into services, a client screen often needs data from several of them. Making the client issue those calls multiplies latency, especially on mobile networks, and spreads retry and error handling into every frontend. Chatty clients also couple themselves to the current service split. Asking each backend to know about the others recreates a distributed join in the wrong place.",
+    "symptoms": [
+      "A client issues several backend calls to render one view.",
+      "Mobile users wait on sequential round trips over a high-latency network.",
+      "Frontend code contains service-discovery and fan-out logic.",
+      "A change in service boundaries forces every client to change its call sequence."
+    ],
+    "warnings": [
+      "The gateway's latency is roughly the slowest backend call, plus aggregation time.",
+      "Partial failure policy must be explicit: fail the whole response, or return a partial one.",
+      "Large in-memory joins at the gateway do not scale for bulk queries.",
+      "Aggregation logic can become a hidden domain layer if it is not kept at the edge."
+    ],
+    "source": {
+      "title": "Gateway Aggregation pattern",
+      "authors": "Microsoft Azure Architecture Center",
+      "year": 2017,
+      "note": "Azure catalog pattern in which a gateway combines several backend calls into one client request."
+    },
+    "diagram": {
+      "caption": "One client request fans out at the gateway and returns as a combined response.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Calling client",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "gw",
+          "label": "API gateway",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "s1",
+          "label": "Catalog service",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "s2",
+          "label": "Pricing service",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "s3",
+          "label": "Review service",
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "gw",
+          "label": "one call"
+        },
+        {
+          "from": "gw",
+          "to": "s1",
+          "label": "fetch"
+        },
+        {
+          "from": "gw",
+          "to": "s2",
+          "label": "fetch"
+        },
+        {
+          "from": "gw",
+          "to": "s3",
+          "label": "fetch"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "gateway-offloading",
+    "definition": "Gateway offloading moves shared edge work out of individual services and onto a gateway. TLS termination, certificate handling, authentication, compression, and request logging are typical candidates. Backend services then see simpler requests and can focus on business behavior. Policy changes happen at the edge instead of in every service.",
+    "problem": "When every service terminates TLS, validates tokens, and emits the same access logs, that work is copied and drifts. Certificate rotation becomes a fleet-wide chore. Services written in different languages implement the same checks differently, and one weak implementation becomes the hole. Leaving all of that on the backends also exposes more code to unauthenticated traffic.",
+    "symptoms": [
+      "Each service implements its own TLS, token validation, or compression.",
+      "Certificate rotation requires redeploying many backends.",
+      "Security checks differ across services that share one public API.",
+      "Backend logs lack a consistent record of who called what at the edge."
+    ],
+    "warnings": [
+      "Offloaded authentication must still be enforced; backends should not trust unsigned headers from the open network.",
+      "The gateway becomes a critical dependency for every request.",
+      "Some work, such as fine-grained authorization, still belongs in the service that owns the resource.",
+      "Debugging can get harder if the gateway mutates requests without clear logs."
+    ],
+    "source": {
+      "title": "Gateway Offloading pattern",
+      "authors": "Microsoft Azure Architecture Center",
+      "year": 2017,
+      "note": "Azure catalog pattern for moving shared work such as TLS or authentication onto a gateway."
+    },
+    "diagram": {
+      "caption": "The gateway handles TLS and auth, then forwards a simpler request to the service.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Calling client",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "gw",
+          "label": "Edge gateway",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "svc",
+          "label": "Backend service",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "tls",
+          "label": "TLS and auth",
+          "col": 1,
+          "row": 1,
+          "kind": "note"
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "gw",
+          "label": "HTTPS"
+        },
+        {
+          "from": "gw",
+          "to": "tls",
+          "label": "offload"
+        },
+        {
+          "from": "gw",
+          "to": "svc",
+          "label": "forward"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "gateway-routing",
+    "definition": "Gateway routing exposes one endpoint and sends each request to the backend that owns it. The client uses a single hostname or base URL. The gateway inspects path, host, header, or another rule and forwards the call. Backends can move or split without every client learning new addresses.",
+    "problem": "If clients call each service directly, they must know every hostname, version, and network location. Adding a service or moving one becomes a client change. Cross-cutting concerns such as TLS and logging get reimplemented at every entry point. A load balancer that only spreads traffic across identical instances cannot send different paths to different services.",
+    "symptoms": [
+      "Clients are configured with a growing list of service URLs.",
+      "A service split or rename forces client releases.",
+      "Different paths on one public API need to land on different backends.",
+      "Operators cannot apply one edge policy because traffic enters in many places."
+    ],
+    "warnings": [
+      "A misconfigured route can send traffic to the wrong service or drop it entirely.",
+      "The gateway is a single entry point and must be highly available.",
+      "Routing rules that encode too much business logic become hard to test.",
+      "Direct service-to-service calls inside the network may still need their own discovery."
+    ],
+    "source": {
+      "title": "Gateway Routing pattern",
+      "authors": "Microsoft Azure Architecture Center",
+      "year": 2017,
+      "note": "Azure catalog pattern for exposing one endpoint that routes requests to the right backend."
+    },
+    "diagram": {
+      "caption": "One public endpoint routes each request to the matching backend service.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Calling client",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "gw",
+          "label": "Routing gateway",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "orders",
+          "label": "Order service",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "billing",
+          "label": "Billing service",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "gw",
+          "label": "request"
+        },
+        {
+          "from": "gw",
+          "to": "orders",
+          "label": "/orders"
+        },
+        {
+          "from": "gw",
+          "to": "billing",
+          "label": "/billing"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "api-gateway",
+    "definition": "An API gateway is the single entry point that clients use to reach a set of backend services. It routes requests, and it may also aggregate responses, terminate TLS, authenticate callers, and apply quotas. Clients see a stable API even as services split, merge, or move. The gateway is an edge component, not a place to hide core domain rules.",
+    "problem": "Once an application is many services, clients cannot reasonably track every service address, protocol, and auth scheme. Direct client-to-service calls also multiply round trips and leak internal topology. Cross-cutting edge concerns get copied into every service. Without a front door, versioning and access control become a negotiation with every client.",
+    "symptoms": [
+      "Clients call many services directly and must be updated when topology changes.",
+      "Each service reimplements authentication, TLS, and rate limits.",
+      "Mobile clients suffer from chatty APIs that match internal service boundaries.",
+      "There is no single place to observe or control inbound API traffic."
+    ],
+    "warnings": [
+      "The gateway can become a bottleneck and a single point of failure if it is not scaled and isolated.",
+      "Putting business workflows in the gateway recreates a monolith at the edge.",
+      "A gateway that is too chatty with backends adds latency to every request.",
+      "Internal service-to-service traffic may need a different path than public client traffic."
+    ],
+    "source": {
+      "title": "Building Microservices",
+      "authors": "Sam Newman",
+      "year": 2015,
+      "note": "Newman describes an API gateway as a single entry point that routes and adapts calls for clients of a microservice system."
+    },
+    "diagram": {
+      "caption": "Clients call one gateway, which routes, aggregates, and offloads work for backends.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "API clients",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "gw",
+          "label": "API gateway",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "s1",
+          "label": "Service A",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "s2",
+          "label": "Service B",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "edge",
+          "label": "Auth and quota",
+          "col": 1,
+          "row": 1,
+          "kind": "note"
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "gw",
+          "label": "API call"
+        },
+        {
+          "from": "gw",
+          "to": "edge",
+          "label": "offload"
+        },
+        {
+          "from": "gw",
+          "to": "s1",
+          "label": "route"
+        },
+        {
+          "from": "gw",
+          "to": "s2",
+          "label": "route"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "geode",
+    "definition": "A geode is a regional backend deployment that can serve any client, not only users pinned to that region. Several geodes run in different geographies, each with local compute and a replica of the data. A global router sends requests to a healthy nearby geode. If one region fails, others can take the traffic because they are not limited to a subset of users.",
+    "problem": "A single-region backend adds latency for distant users and becomes a global outage when that region fails. Copying only the application tier while leaving data in one place still forces every request across the world. Deployment stamps isolate tenants, but they do not let any node serve any user. Active-passive failover leaves capacity idle and still concentrates writes.",
+    "symptoms": [
+      "Users far from the primary region see consistently high latency.",
+      "A regional outage takes the whole product offline.",
+      "Read replicas exist, but writes and request handling still funnel to one geography.",
+      "Disaster recovery drills require a long cutover because only one region can serve everyone."
+    ],
+    "warnings": [
+      "Multi-region writes need a conflict and consistency story; replication lag is visible to users.",
+      "Data residency rules may forbid serving a user from an arbitrary region.",
+      "Each geode adds cost, deploy complexity, and operational surface.",
+      "Global routing and health checks become critical; a bad failover can overload the remaining geodes."
+    ],
+    "source": {
+      "title": "Geode pattern",
+      "authors": "Microsoft Azure Architecture Center",
+      "year": 2017,
+      "note": "Azure catalog pattern for geographically distributed backend nodes that can each serve any client."
+    },
+    "diagram": {
+      "caption": "A global router can send any client to any regional geode with local data.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Any client",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "dns",
+          "label": "Global router",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "g1",
+          "label": "Geode East",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "g2",
+          "label": "Geode West",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "repl",
+          "label": "Data replication",
+          "col": 3,
+          "row": 0,
+          "kind": "note"
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "dns",
+          "label": "request"
+        },
+        {
+          "from": "dns",
+          "to": "g1",
+          "label": "route"
+        },
+        {
+          "from": "dns",
+          "to": "g2",
+          "label": "route"
+        },
+        {
+          "from": "g1",
+          "to": "repl",
+          "label": "sync"
+        },
+        {
+          "from": "g2",
+          "to": "repl",
+          "label": "sync"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "health-endpoint-monitoring",
+    "definition": "Health endpoint monitoring exposes one or more URLs that report whether an application can do useful work. External monitors poll those endpoints on a schedule. A useful check goes beyond process liveness: it may verify dependencies, disk, or a critical internal path. Load balancers and orchestrators use the result to route traffic or restart instances.",
+    "problem": "A process can be running and still be unable to serve requests because a database is unreachable or a thread pool is wedged. Host-level pings miss that failure. Without a standard endpoint, each monitor invents its own probe, and some of those probes are too shallow. Checking too deeply, on the other hand, can make a dependency blip look like an application outage and pull healthy instances out of rotation.",
+    "symptoms": [
+      "Load balancers send traffic to instances that cannot reach their database.",
+      "Outages are discovered by users before any monitor fails.",
+      "Each environment uses a different ad hoc probe.",
+      "Restarts happen only after a process crash, not after the app becomes unusable."
+    ],
+    "warnings": [
+      "A health endpoint that always returns success is worse than none, because it hides failure.",
+      "Deep checks that call every dependency can amplify an outage or leak internal detail.",
+      "Unauthenticated health URLs should not expose secrets, versions, or tenant data.",
+      "Liveness and readiness are different questions; mixing them causes unnecessary restarts."
+    ],
+    "source": {
+      "title": "Cloud Design Patterns",
+      "authors": "Alex Homer, John Sharp, Larry Brader, Masashi Narumoto, and Trent Swanson",
+      "year": 2014,
+      "note": "The 2014 Microsoft guide documents exposing endpoints that external tools poll to check application health."
+    },
+    "diagram": {
+      "caption": "A monitor polls a health endpoint that checks the app and its critical dependency.",
+      "nodes": [
+        {
+          "id": "mon",
+          "label": "External monitor",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "ep",
+          "label": "Health endpoint",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "app",
+          "label": "Application process",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "dep",
+          "label": "Critical dependency",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "mon",
+          "to": "ep",
+          "label": "poll"
+        },
+        {
+          "from": "ep",
+          "to": "app",
+          "label": "check"
+        },
+        {
+          "from": "app",
+          "to": "dep",
+          "label": "probe"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "index-table",
+    "definition": "An index table stores lookup keys that point at the records a query needs. The primary store may be partitioned or keyed in a way that makes a given filter expensive. The index table is organized around that filter, so the query reads a small set of keys and then fetches the matching items. Writers must update the index when the underlying data changes.",
+    "problem": "Many cloud stores retrieve items efficiently by primary key and poorly by other fields. Scanning every partition to find rows with a given status or tenant is slow and costly. Duplicating the entire record into every access pattern wastes storage and makes updates harder. Without a secondary lookup, product features that need those filters either scan or force a different primary store.",
+    "symptoms": [
+      "Queries filter on a field that is not the store's primary key.",
+      "Lookups scan large partitions or tables to find a few matching items.",
+      "A new access path would require changing the primary key of existing data.",
+      "Read cost grows with table size even when the result set is small."
+    ],
+    "warnings": [
+      "Index tables can drift from the source data unless writes update both, or a reliable projector exists.",
+      "Each extra index adds write cost and storage.",
+      "An index that copies too much of the record becomes a second database to keep consistent.",
+      "If the store already supports efficient secondary indexes, a hand-built table may be unnecessary."
+    ],
+    "source": {
+      "title": "Cloud Design Patterns",
+      "authors": "Alex Homer, John Sharp, Larry Brader, Masashi Narumoto, and Trent Swanson",
+      "year": 2014,
+      "note": "The 2014 Microsoft guide documents maintaining indexes over fields that queries frequently filter on."
+    },
+    "diagram": {
+      "caption": "A query reads the index table for keys, then fetches matching records from the store.",
+      "nodes": [
+        {
+          "id": "query",
+          "label": "Read query",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "index",
+          "label": "Index table",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "store",
+          "label": "Primary store",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "write",
+          "label": "Data writer",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "query",
+          "to": "index",
+          "label": "lookup"
+        },
+        {
+          "from": "index",
+          "to": "store",
+          "label": "fetch"
+        },
+        {
+          "from": "write",
+          "to": "store",
+          "label": "update"
+        },
+        {
+          "from": "write",
+          "to": "index",
+          "label": "reindex"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "leader-election",
+    "definition": "Leader election chooses one instance among peers to coordinate work that must not run twice. The leader assigns tasks, writes a singleton schedule, or holds a lock that others respect. Followers watch the leader and start a new election if it disappears. The election mechanism must tolerate crashes and network partitions well enough for the job at hand.",
+    "problem": "Some work is unsafe or wasteful if every replica does it: sending a daily batch, compacting a log, or owning a shard. Hard-coding one machine as the coordinator fails when that machine dies. Letting every replica try creates duplicates and races. A lock without a renewal and fencing story can leave two leaders after a pause or partition.",
+    "symptoms": [
+      "A scheduled job runs once per replica instead of once per cluster.",
+      "Operators designate a primary by hand and forget to fail over.",
+      "Two instances both believe they own the same exclusive task.",
+      "Work stops entirely when the designated coordinator host is down."
+    ],
+    "warnings": [
+      "Split brain is the central hazard; fencing tokens or equivalent protection are required for exclusive writes.",
+      "Election adds latency during failover while followers wait to agree.",
+      "A leader that does too much becomes a bottleneck; election is for coordination, not for all traffic.",
+      "Clock-based or sticky-primary schemes fail in ways that look like success until a partition occurs."
+    ],
+    "source": {
+      "title": "Cloud Design Patterns",
+      "authors": "Alex Homer, John Sharp, Larry Brader, Masashi Narumoto, and Trent Swanson",
+      "year": 2014,
+      "note": "The 2014 Microsoft guide documents electing one instance to coordinate work among peers."
+    },
+    "diagram": {
+      "caption": "Peers elect one leader, which coordinates work while followers wait.",
+      "nodes": [
+        {
+          "id": "p1",
+          "label": "Peer A",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "p2",
+          "label": "Peer B",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "lead",
+          "label": "Elected leader",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "work",
+          "label": "Singleton task",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "p1",
+          "to": "lead",
+          "label": "elect"
+        },
+        {
+          "from": "p2",
+          "to": "lead",
+          "label": "elect"
+        },
+        {
+          "from": "lead",
+          "to": "work",
+          "label": "owns"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "materialized-view",
+    "definition": "A materialized view stores a precomputed result shaped for a known query. Instead of joining and aggregating on every read, the application reads the view. The view is rebuilt or updated when source data changes. It trades storage and update work for cheaper, more predictable reads.",
+    "problem": "Source data is often stored in a form that is convenient to write and awkward to query. Screens and APIs then recompute the same joins, filters, and totals on every request. Those reads get slower as data grows and can contend with writers. Caching raw rows does not help if the expensive part is the transformation, not the fetch.",
+    "symptoms": [
+      "The same expensive join or aggregation runs on every page load.",
+      "Read latency grows even though the underlying writes are simple.",
+      "The store is keyed for writes and cannot answer the required query efficiently.",
+      "Reporting queries interfere with transactional traffic on the same tables."
+    ],
+    "warnings": [
+      "Views go stale unless the update path is designed; readers must tolerate or detect lag.",
+      "Each view is another dataset to rebuild after a bug or schema change.",
+      "Materializing every possible query wastes storage and write capacity.",
+      "If the source query is already cheap, a view adds complexity without benefit."
+    ],
+    "source": {
+      "title": "Cloud Design Patterns",
+      "authors": "Alex Homer, John Sharp, Larry Brader, Masashi Narumoto, and Trent Swanson",
+      "year": 2014,
+      "note": "The 2014 Microsoft guide documents precomputed views shaped for the queries that read them."
+    },
+    "diagram": {
+      "caption": "Writers update source data; a projector maintains a view that readers query.",
+      "nodes": [
+        {
+          "id": "write",
+          "label": "Data writer",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "src",
+          "label": "Source data",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "proj",
+          "label": "View projector",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "view",
+          "label": "Materialized view",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "read",
+          "label": "Query reader",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "write",
+          "to": "src",
+          "label": "update"
+        },
+        {
+          "from": "src",
+          "to": "proj",
+          "label": "change"
+        },
+        {
+          "from": "proj",
+          "to": "view",
+          "label": "rebuild"
+        },
+        {
+          "from": "read",
+          "to": "view",
+          "label": "query"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "priority-queue",
+    "definition": "A priority queue delivers higher-priority messages to consumers before lower-priority ones. Producers tag work with a priority, and the messaging layer or a set of queues orders consumption accordingly. Urgent work can pass routine work without requiring a separate system for every class of request. Fairness rules may still be needed so low-priority work is not starved forever.",
+    "problem": "A single FIFO queue treats a password reset and a nightly report as equals. Under load, urgent work waits behind a backlog of bulk jobs. Creating a fully separate pipeline for every urgency level multiplies infrastructure. Processing strictly in arrival order looks fair and then misses deadlines that the business actually cares about.",
+    "symptoms": [
+      "Interactive requests wait behind batch jobs on the same queue.",
+      "SLA breaches happen during backlog even though spare consumers exist for urgent work.",
+      "Operators manually drain or reorder queues during incidents.",
+      "All messages share one priority because the queue has no other option."
+    ],
+    "warnings": [
+      "Low-priority work can starve unless aging or reserved capacity is designed in.",
+      "Priority inversion appears when a high-priority task waits on a low-priority lock or dependency.",
+      "Too many priority levels make behavior hard to predict and test.",
+      "Priority does not create capacity; it only changes who waits when the system is busy."
+    ],
+    "source": {
+      "title": "Cloud Design Patterns",
+      "authors": "Alex Homer, John Sharp, Larry Brader, Masashi Narumoto, and Trent Swanson",
+      "year": 2014,
+      "note": "The 2014 Microsoft guide documents processing higher-priority requests before lower-priority ones."
+    },
+    "diagram": {
+      "caption": "Consumers take high-priority messages before low-priority ones.",
+      "nodes": [
+        {
+          "id": "prod",
+          "label": "Message producers",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "hi",
+          "label": "High priority",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "lo",
+          "label": "Low priority",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "cons",
+          "label": "Queue consumers",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "prod",
+          "to": "hi",
+          "label": "urgent"
+        },
+        {
+          "from": "prod",
+          "to": "lo",
+          "label": "bulk"
+        },
+        {
+          "from": "hi",
+          "to": "cons",
+          "label": "first"
+        },
+        {
+          "from": "lo",
+          "to": "cons",
+          "label": "later"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "queue-based-load-leveling",
+    "definition": "Queue-based load leveling places a queue between producers and consumers. Producers enqueue work at whatever rate traffic arrives. Consumers pull at a rate they can sustain. The queue absorbs bursts so a spike does not have to be handled in the same second it arrives, and the service behind the queue sees a smoother load.",
+    "problem": "Interactive or bursty producers can emit work faster than a backend can process it. If the backend is called synchronously, the spike becomes timeouts, rejected requests, or autoscaling that arrives too late. Dropping the excess work loses business actions. Scaling the backend for the peak is expensive when the average load is much lower.",
+    "symptoms": [
+      "Traffic arrives in bursts that overwhelm a downstream service.",
+      "Users see timeouts during peaks even though average load is modest.",
+      "Autoscaling lags behind sudden spikes.",
+      "Producers and consumers are tightly coupled to each other's availability."
+    ],
+    "warnings": [
+      "The queue adds delay; callers that need an immediate result need another pattern.",
+      "An unbounded queue can grow until storage or latency becomes the new failure.",
+      "Consumers must be idempotent if the queue can redeliver.",
+      "Poison messages can block progress unless dead-letter handling exists."
+    ],
+    "source": {
+      "title": "Cloud Design Patterns",
+      "authors": "Alex Homer, John Sharp, Larry Brader, Masashi Narumoto, and Trent Swanson",
+      "year": 2014,
+      "note": "The 2014 Microsoft guide documents a queue between producers and consumers to smooth bursts."
+    },
+    "diagram": {
+      "caption": "Producers enqueue bursts; consumers drain the queue at a steady rate.",
+      "nodes": [
+        {
+          "id": "prod",
+          "label": "Work producers",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "queue",
+          "label": "Buffer queue",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "cons",
+          "label": "Work consumers",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "svc",
+          "label": "Backend service",
+          "col": 3,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "prod",
+          "to": "queue",
+          "label": "burst"
+        },
+        {
+          "from": "queue",
+          "to": "cons",
+          "label": "steady"
+        },
+        {
+          "from": "cons",
+          "to": "svc",
+          "label": "process"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "quarantine",
+    "definition": "Quarantine holds an external asset until it meets an agreed quality or security bar. Packages, container images, datasets, or third-party binaries land in a holding area first. Scanners, tests, and reviewers inspect them there. Only assets that pass are promoted into the stores that production systems consume.",
+    "problem": "Pulling dependencies straight from the public internet into production trusts every publisher and every mirror. A compromised package or a malformed dataset can spread before anyone notices. Ad hoc checks on developer laptops are inconsistent and easy to skip. Blocking all external input is unrealistic; the missing piece is a controlled intake path.",
+    "symptoms": [
+      "Production builds pull packages or images directly from public registries.",
+      "A third-party artifact reached production before malware or license checks ran.",
+      "Teams disagree about which scans are required before an asset is trusted.",
+      "Incident response cannot tell which unverified inputs a release consumed."
+    ],
+    "warnings": [
+      "Quarantine slows intake; emergency patches need a documented exception path.",
+      "Scanners produce false positives and can stall delivery if nobody owns the review queue.",
+      "A holding area that is never cleaned becomes an untrusted junk drawer.",
+      "Promotion must be the only path into production, or the quarantine is optional in practice."
+    ],
+    "source": {
+      "title": "Quarantine pattern",
+      "authors": "Microsoft Azure Architecture Center",
+      "year": 2025,
+      "note": "Azure catalog pattern for holding external assets until they meet an agreed quality or security bar."
+    },
+    "diagram": {
+      "caption": "External assets wait in quarantine until checks pass and promotion occurs.",
+      "nodes": [
+        {
+          "id": "ext",
+          "label": "External asset",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "hold",
+          "label": "Holding area",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "scan",
+          "label": "Quality checks",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "prod",
+          "label": "Trusted store",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "ext",
+          "to": "hold",
+          "label": "intake"
+        },
+        {
+          "from": "hold",
+          "to": "scan",
+          "label": "inspect"
+        },
+        {
+          "from": "scan",
+          "to": "prod",
+          "label": "promote"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "rate-limiting",
+    "definition": "Rate limiting caps how many requests a client, tenant, or service may make in a time window. When the cap is reached, further requests are delayed or rejected with a clear signal. Limits can be global, per key, or per route. The goal is to keep consumption inside the capacity the resource can actually provide.",
+    "problem": "A shared API or database has finite throughput. One buggy client, a scraper, or a retry loop can consume that throughput and leave everyone else with errors. Autoscaling cannot always grow as fast as a burst, and some backends cannot grow at all. Without an explicit cap, the first component to saturate fails in an uncontrolled way.",
+    "symptoms": [
+      "One client or tenant can exhaust a shared API or database.",
+      "Downstream services return throttle errors that callers do not expect.",
+      "Traffic spikes from retries or scrapers degrade service for ordinary users.",
+      "Capacity planning assumes polite clients that the internet does not provide."
+    ],
+    "warnings": [
+      "Limits that are too tight reject legitimate bursts and look like an outage.",
+      "Clients need a retry-after signal; silent drops cause more retries.",
+      "Distributed limiters can be approximate; local counters on each instance under-count or over-count.",
+      "Rate limiting protects capacity; it does not replace authentication or abuse detection."
+    ],
+    "source": {
+      "title": "Rate Limiting pattern",
+      "authors": "Microsoft Azure Architecture Center",
+      "year": 2018,
+      "note": "Azure catalog pattern for capping how quickly a client or service may consume a resource."
+    },
+    "diagram": {
+      "caption": "A limiter admits requests up to a cap and rejects or delays the rest.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Calling client",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "limit",
+          "label": "Rate limiter",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "svc",
+          "label": "Protected resource",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "deny",
+          "label": "Over cap",
+          "col": 1,
+          "row": 1,
+          "kind": "note"
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "limit",
+          "label": "request"
+        },
+        {
+          "from": "limit",
+          "to": "svc",
+          "label": "admit"
+        },
+        {
+          "from": "limit",
+          "to": "deny",
+          "label": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "retry",
+    "definition": "Retry repeats an operation that failed for a reason that may be temporary. The caller waits, tries again, and stops after a limit. Backoff and jitter spread attempts so many clients do not retry in lockstep. Retry is appropriate only when the operation is safe to repeat or is made safe with idempotency.",
+    "problem": "Networks drop packets, services restart, and brief overloads return errors that succeed a moment later. Failing the user on the first blip makes the system look less reliable than it is. Blind immediate retries, though, can amplify load and duplicate side effects. Treating every error as retryable also hides permanent faults such as bad input or revoked credentials.",
+    "symptoms": [
+      "Users see failures that succeed when they click again a second later.",
+      "Transient network errors abort work that is otherwise valid.",
+      "Callers have no policy for how long to wait or when to give up.",
+      "Logs show brief dependency blips that become user-visible incidents."
+    ],
+    "warnings": [
+      "Retrying a non-idempotent operation can charge a card or create a record twice.",
+      "Retries without backoff and a cap can overload a struggling dependency.",
+      "Permanent errors should fail immediately; retrying them wastes time and capacity.",
+      "The total retry budget must fit inside the caller's deadline."
+    ],
+    "source": {
+      "title": "Cloud Design Patterns",
+      "authors": "Alex Homer, John Sharp, Larry Brader, Masashi Narumoto, and Trent Swanson",
+      "year": 2014,
+      "note": "The 2014 Microsoft guide documents repeating a failed operation when the failure is likely to be temporary."
+    },
+    "diagram": {
+      "caption": "A caller retries a transient failure after a delay, then stops at the limit.",
+      "nodes": [
+        {
+          "id": "caller",
+          "label": "Calling client",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "dep",
+          "label": "Remote dependency",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "wait",
+          "label": "Backoff wait",
+          "col": 0,
+          "row": 1,
+          "kind": "note"
+        },
+        {
+          "id": "stop",
+          "label": "Give up",
+          "col": 1,
+          "row": 1,
+          "kind": "note"
+        }
+      ],
+      "edges": [
+        {
+          "from": "caller",
+          "to": "dep",
+          "label": "attempt"
+        },
+        {
+          "from": "dep",
+          "to": "wait",
+          "label": "transient"
+        },
+        {
+          "from": "wait",
+          "to": "caller",
+          "label": "retry"
+        },
+        {
+          "from": "caller",
+          "to": "stop",
+          "label": "limit"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "saga",
+    "definition": "A saga is a long-running business transaction broken into a sequence of local transactions. Each step commits in its own service or database. If a later step fails, the saga runs compensating actions for the steps that already succeeded. The system aims for a consistent business outcome without holding a distributed lock across the whole operation.",
+    "problem": "A business action such as booking travel may touch several services that do not share one database. Two-phase commit across those services is often unavailable or too fragile. Holding locks until every participant finishes blocks other work and fails when a participant is slow. Treating the whole action as independent local commits, with no recovery plan, leaves partial bookings and charges in place.",
+    "symptoms": [
+      "One business operation must update several services that own separate data.",
+      "Distributed transactions are unavailable or time out under load.",
+      "Partial failures leave some services updated and others untouched.",
+      "Locks held across services cause contention and deadlocks."
+    ],
+    "warnings": [
+      "Sagas provide eventual consistency; other readers can observe intermediate states.",
+      "Compensations must be designed with the forward steps, not added after the first incident.",
+      "Lack of isolation means concurrent sagas can interfere unless semantic locks or checks exist.",
+      "A single local transaction is simpler when all the data lives in one store."
+    ],
+    "source": {
+      "title": "Sagas",
+      "authors": "Hector Garcia-Molina and Kenneth Salem",
+      "year": 1987,
+      "note": "The SIGMOD paper that introduced sagas as sequences of local transactions with compensations."
+    },
+    "diagram": {
+      "caption": "Local transactions run in sequence; a failure triggers compensations.",
+      "nodes": [
+        {
+          "id": "t1",
+          "label": "Book flight",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "t2",
+          "label": "Book hotel",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "t3",
+          "label": "Charge card",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "c2",
+          "label": "Cancel hotel",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "c1",
+          "label": "Cancel flight",
+          "col": 0,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "t1",
+          "to": "t2",
+          "label": "commit"
+        },
+        {
+          "from": "t2",
+          "to": "t3",
+          "label": "fails"
+        },
+        {
+          "from": "t3",
+          "to": "c2",
+          "label": "compensate"
+        },
+        {
+          "from": "c2",
+          "to": "c1",
+          "label": "compensate"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "scheduler-agent-supervisor",
+    "definition": "Scheduler Agent Supervisor splits distributed work into three roles: a scheduler records what should happen and when, an agent performs the remote steps, and a supervisor watches progress. The supervisor retries failed steps and recovers after a crash. Together they coordinate actions that span services without relying on a single in-memory workflow. Durable progress records let the work resume instead of starting over blindly.",
+    "problem": "A process that calls several remote services in order can crash halfway through. If the workflow lived only in memory, nobody knows which steps completed. Retrying from the start can duplicate work; doing nothing leaves the business operation unfinished. Ad hoc cron jobs and scripts often lack a durable record of progress and a supervisor that can resume.",
+    "symptoms": [
+      "Multi-step remote work is lost when the coordinating process restarts.",
+      "Operators cannot see which step of a distributed action failed.",
+      "Retries re-run completed steps because progress was not recorded.",
+      "Scheduled work and recovery logic are mixed into one fragile job."
+    ],
+    "warnings": [
+      "The durable state store for schedules and progress is now a critical dependency.",
+      "Agents must be idempotent, because the supervisor will retry.",
+      "This pattern is heavy for a single local call that does not span services.",
+      "A supervisor that retries forever can hide a permanent failure unless it escalates."
+    ],
+    "source": {
+      "title": "Cloud Design Patterns",
+      "authors": "Alex Homer, John Sharp, Larry Brader, Masashi Narumoto, and Trent Swanson",
+      "year": 2014,
+      "note": "The 2014 Microsoft guide documents coordinating distributed actions with a scheduler, agents, and a supervisor."
+    },
+    "diagram": {
+      "caption": "The scheduler records work, the agent performs steps, and the supervisor recovers failures.",
+      "nodes": [
+        {
+          "id": "sched",
+          "label": "Work scheduler",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "agent",
+          "label": "Task agent",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "remote",
+          "label": "Remote steps",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "sup",
+          "label": "Progress supervisor",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "sched",
+          "to": "agent",
+          "label": "dispatch"
+        },
+        {
+          "from": "agent",
+          "to": "remote",
+          "label": "execute"
+        },
+        {
+          "from": "sup",
+          "to": "agent",
+          "label": "watch"
+        },
+        {
+          "from": "sup",
+          "to": "sched",
+          "label": "recover"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "sequential-convoy",
+    "definition": "Sequential convoy processes related messages in order without forcing unrelated messages to wait. Messages are grouped by a key such as order id. Within a group, processing is one-at-a-time and FIFO. Different groups can be processed in parallel, so ordering constraints do not serialize the whole system.",
+    "problem": "Some business sequences must stay in order: create an order, then add a line, then cancel. Competing consumers on one queue scale out and then apply those messages in the wrong order. A single global lock preserves order and destroys throughput. Sorting after the fact is fragile when messages arrive late or consumers crash mid-sequence.",
+    "symptoms": [
+      "Updates for the same entity are applied out of order under concurrent consumers.",
+      "A global FIFO queue cannot keep up with load.",
+      "One slow entity blocks processing of unrelated entities.",
+      "Consumers receive interleaved messages for many keys on one stream."
+    ],
+    "warnings": [
+      "The grouping key must be chosen carefully; a hot key becomes a sequential bottleneck.",
+      "The messaging system must support locking or sessions per group, or the pattern is hard to implement.",
+      "Out-of-order arrival on the network still needs sequence numbers or equivalent checks.",
+      "If order does not matter, competing consumers alone are simpler."
+    ],
+    "source": {
+      "title": "Sequential Convoy pattern",
+      "authors": "Microsoft Azure Architecture Center",
+      "year": 2019,
+      "note": "Azure catalog pattern for processing related messages in order without blocking unrelated groups."
+    },
+    "diagram": {
+      "caption": "Messages are grouped by key so each convoy stays ordered while groups run in parallel.",
+      "nodes": [
+        {
+          "id": "in",
+          "label": "Incoming messages",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "ga",
+          "label": "Group A",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "gb",
+          "label": "Group B",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "ca",
+          "label": "Consumer A",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "cb",
+          "label": "Consumer B",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "in",
+          "to": "ga",
+          "label": "key A"
+        },
+        {
+          "from": "in",
+          "to": "gb",
+          "label": "key B"
+        },
+        {
+          "from": "ga",
+          "to": "ca",
+          "label": "in order"
+        },
+        {
+          "from": "gb",
+          "to": "cb",
+          "label": "in order"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "sharding",
+    "definition": "Sharding splits a data store into horizontal partitions called shards. Each shard holds a subset of the data, usually chosen by a shard key. Queries that include the key go to one shard; queries that do not may need to scatter and gather. Sharding raises capacity beyond what one node or one database can hold.",
+    "problem": "A single database eventually hits limits on storage, write throughput, or connection count. Vertical scaling gets expensive and still has a ceiling. Read replicas help reads and do little for write volume or data size. Without a partition strategy, the store becomes the bottleneck for the whole application.",
+    "symptoms": [
+      "The primary data store is near its storage or write-throughput limit.",
+      "Adding CPU or memory to one database no longer restores latency.",
+      "Hot tables contend on locks or I/O even after read replicas are added.",
+      "Backups and maintenance windows grow with the size of one monolithic store."
+    ],
+    "warnings": [
+      "A poor shard key creates hot shards that recreate the original bottleneck.",
+      "Cross-shard transactions and joins are harder and often slower.",
+      "Rebalancing shards is operationally risky and must be planned.",
+      "Sharding too early adds complexity before a single store is actually exhausted."
+    ],
+    "source": {
+      "title": "Cloud Design Patterns",
+      "authors": "Alex Homer, John Sharp, Larry Brader, Masashi Narumoto, and Trent Swanson",
+      "year": 2014,
+      "note": "The 2014 Microsoft guide documents splitting a data store into horizontal partitions."
+    },
+    "diagram": {
+      "caption": "A router sends each key to the shard that owns that slice of data.",
+      "nodes": [
+        {
+          "id": "app",
+          "label": "Application tier",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "router",
+          "label": "Shard router",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "s1",
+          "label": "Shard 1",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "s2",
+          "label": "Shard 2",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "s3",
+          "label": "Shard 3",
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "app",
+          "to": "router",
+          "label": "query"
+        },
+        {
+          "from": "router",
+          "to": "s1",
+          "label": "key A"
+        },
+        {
+          "from": "router",
+          "to": "s2",
+          "label": "key B"
+        },
+        {
+          "from": "router",
+          "to": "s3",
+          "label": "key C"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "sidecar",
+    "definition": "A sidecar is a helper process or container deployed beside an application and sharing its lifecycle. The application handles business work. The sidecar handles supporting work such as logging, proxying, configuration sync, or platform integration. Because the sidecar is separate, it can be reused across languages and updated without rewriting the application.",
+    "problem": "Cross-cutting features tend to be reimplemented in every service runtime. Legacy applications cannot always load a new library. Putting those features in the main process also couples their failures and release cycles to business code. A remote shared service can help, but some tasks need local files, localhost networking, or the same host identity as the application.",
+    "symptoms": [
+      "Each language stack implements its own logging shipper, proxy, or config watcher.",
+      "A supporting feature cannot be added because the application cannot be modified.",
+      "Upgrading a shared library requires redeploying every service that embeds it.",
+      "Platform integration code is tangled with business logic in the same process."
+    ],
+    "warnings": [
+      "Each sidecar consumes CPU and memory on every instance.",
+      "The application and sidecar versions must be tested together; independent deploys still interact.",
+      "If the sidecar is required for traffic, its failure takes the application down with it.",
+      "A library is simpler when every service shares one runtime and can be updated together."
+    ],
+    "source": {
+      "title": "Design Patterns for Container-based Distributed Systems",
+      "authors": "Brendan Burns and David Oppenheimer",
+      "year": 2016,
+      "note": "HotCloud paper describing the sidecar as a helper container that extends a main application container."
+    },
+    "diagram": {
+      "caption": "The application and sidecar share a host; the sidecar handles supporting work.",
+      "nodes": [
+        {
+          "id": "app",
+          "label": "Main application",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "side",
+          "label": "Sidecar helper",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "plat",
+          "label": "Platform service",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "host",
+          "label": "Shared host",
+          "col": 0,
+          "row": 1,
+          "kind": "note"
+        }
+      ],
+      "edges": [
+        {
+          "from": "app",
+          "to": "side",
+          "label": "local"
+        },
+        {
+          "from": "side",
+          "to": "plat",
+          "label": "support"
+        },
+        {
+          "from": "app",
+          "to": "host",
+          "label": "runs on"
+        },
+        {
+          "from": "side",
+          "to": "host",
+          "label": "runs on"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "static-content-hosting",
+    "definition": "Static content hosting serves files such as scripts, styles, images, and downloads from storage and a delivery network built for that job. Application servers no longer stream those bytes. Clients fetch static assets directly from the hosting endpoint, often cached close to the user. Dynamic requests stay on the application tier.",
+    "problem": "Application servers are expensive places to serve unchanging files. Each asset request occupies a worker that could have handled business logic. Scaling the app tier just to push images wastes money and still leaves users far from the origin. Mixing static and dynamic traffic also complicates caching, because the two have different lifetimes and security needs.",
+    "symptoms": [
+      "Application instances spend significant capacity serving images, scripts, or downloads.",
+      "Page load time is dominated by asset delivery from the app origin.",
+      "Scaling the web tier is driven by static traffic rather than dynamic requests.",
+      "Cache headers and CDN behavior are hard to apply because assets share the app host."
+    ],
+    "warnings": [
+      "Deploying assets separately means cache invalidation and versioned URLs must be part of the release.",
+      "Private files still need authorization; public hosting is the wrong default for user data.",
+      "A mismatch between app version and cached assets can break the UI after a deploy.",
+      "Small internal tools may not repay the extra hosting path."
+    ],
+    "source": {
+      "title": "Cloud Design Patterns",
+      "authors": "Alex Homer, John Sharp, Larry Brader, Masashi Narumoto, and Trent Swanson",
+      "year": 2014,
+      "note": "The 2014 Microsoft guide documents serving static assets from storage built for direct client delivery."
+    },
+    "diagram": {
+      "caption": "Clients fetch static files from dedicated hosting and dynamic pages from the app.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Web browser",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "cdn",
+          "label": "Static host",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "app",
+          "label": "Application server",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "store",
+          "label": "Asset store",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "cdn",
+          "label": "assets"
+        },
+        {
+          "from": "cdn",
+          "to": "store",
+          "label": "origin"
+        },
+        {
+          "from": "client",
+          "to": "app",
+          "label": "dynamic"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "strangler-fig",
+    "definition": "Strangler fig replacement grows a new system around a legacy one and gradually takes over its functions. A facade or router sends some requests to the new implementation and the rest to the old one. Over time more behavior moves, until the legacy system can be retired. Each step is small enough to ship and reverse.",
+    "problem": "A big-bang rewrite of a critical system concentrates risk on one cutover. The old system keeps changing while the new one is built, and the replacement often has to reproduce forgotten behavior and even old bugs. Years of work can land in a single weekend that cannot be undone cleanly. Leaving the legacy system untouched avoids that risk and also freezes the product.",
+    "symptoms": [
+      "A rewrite has been underway for a long time with no production traffic on the new system.",
+      "The legacy system cannot be changed safely, yet the business needs new features.",
+      "A planned cutover keeps slipping because parity is never quite reached.",
+      "Teams cannot replace one module without redeploying the entire monolith."
+    ],
+    "warnings": [
+      "The routing facade can become a permanent tangle if nobody retires old paths.",
+      "Running two systems doubles operational load during the migration.",
+      "Data ownership must be clear, or both systems write conflicting records.",
+      "Strangling a small, well-understood component may be slower than a contained rewrite."
+    ],
+    "source": {
+      "title": "Strangler Fig Application",
+      "authors": "Martin Fowler",
+      "year": 2004,
+      "note": "Fowler’s 2004 essay describing gradual replacement of a legacy system by growing a new one around it."
+    },
+    "diagram": {
+      "caption": "A facade sends some traffic to the new system and the rest to the legacy system.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Client apps",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "facade",
+          "label": "Routing facade",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "new",
+          "label": "New system",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "old",
+          "label": "Legacy system",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "facade",
+          "label": "request"
+        },
+        {
+          "from": "facade",
+          "to": "new",
+          "label": "migrated"
+        },
+        {
+          "from": "facade",
+          "to": "old",
+          "label": "remaining"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "throttling",
+    "definition": "Throttling controls how much of a resource an application, tenant, or caller may consume. When demand exceeds the allowed rate or quota, the service rejects, delays, or degrades work. Limits can protect a shared backend, enforce a commercial plan, or keep one tenant from crowding out others. Callers should receive a clear signal that they were throttled.",
+    "problem": "Shared cloud resources have capacity and cost limits. Unbounded consumption by one tenant or a runaway job can exhaust the pool and raise the bill for everyone. Relying on the backend to fail when it is already overloaded produces timeouts instead of a controlled refusal. Without quotas, commercial tiers and fair use are only wishes.",
+    "symptoms": [
+      "One tenant or job can saturate a shared service.",
+      "Cost spikes come from unbounded background work.",
+      "The backend fails with timeouts instead of refusing excess load early.",
+      "Service tiers exist on paper but are not enforced at runtime."
+    ],
+    "warnings": [
+      "Throttling that is invisible to callers causes retry storms.",
+      "Limits must be measured on the right key, or innocent traffic is punished for someone else's burst.",
+      "Hard throttling of critical paths can violate availability goals unless priority is considered.",
+      "Throttling is a control, not a substitute for capacity planning."
+    ],
+    "source": {
+      "title": "Cloud Design Patterns",
+      "authors": "Alex Homer, John Sharp, Larry Brader, Masashi Narumoto, and Trent Swanson",
+      "year": 2014,
+      "note": "The 2014 Microsoft guide documents controlling resource consumption by applications, tenants, or services."
+    },
+    "diagram": {
+      "caption": "A throttle enforces per-tenant quotas before work reaches the shared resource.",
+      "nodes": [
+        {
+          "id": "t1",
+          "label": "Tenant A",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "t2",
+          "label": "Tenant B",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "thr",
+          "label": "Quota throttle",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "res",
+          "label": "Shared resource",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "t1",
+          "to": "thr",
+          "label": "use"
+        },
+        {
+          "from": "t2",
+          "to": "thr",
+          "label": "use"
+        },
+        {
+          "from": "thr",
+          "to": "res",
+          "label": "within quota"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "valet-key",
+    "definition": "A valet key is a limited token that lets a client access a specific resource directly. The application authenticates the user, issues a token with a narrow scope and expiry, and steps out of the data path. The client then uploads or downloads against storage or another service using that token. The application never has to proxy the bytes.",
+    "problem": "Proxying large uploads and downloads through application servers burns CPU, memory, and bandwidth. Giving the client the storage account's master credentials is worse: the client could read or write anything. Opening a resource to anonymous access avoids the proxy and also removes authorization. The missing middle is a credential that is powerful enough for one job and useless for anything else.",
+    "symptoms": [
+      "Application servers spend most of their capacity streaming files.",
+      "Clients need direct access to storage, but only for one object or container.",
+      "Upload size limits exist because the app tier cannot carry the bytes.",
+      "Teams consider embedding long-lived storage keys in a client."
+    ],
+    "warnings": [
+      "A token that is too broad or long-lived becomes a stolen master key.",
+      "The issuer must authenticate the caller and bind the token to the intended resource and action.",
+      "Revocation is hard once a token is in the wild; keep lifetimes short.",
+      "Direct access bypasses application logging unless the storage service records the token use."
+    ],
+    "source": {
+      "title": "Cloud Design Patterns",
+      "authors": "Alex Homer, John Sharp, Larry Brader, Masashi Narumoto, and Trent Swanson",
+      "year": 2014,
+      "note": "The 2014 Microsoft guide documents issuing a limited token for direct client access to a resource."
+    },
+    "diagram": {
+      "caption": "The app issues a scoped token; the client then accesses storage directly.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Calling client",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "app",
+          "label": "Token issuer",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "store",
+          "label": "Object storage",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "token",
+          "label": "Scoped token",
+          "col": 1,
+          "row": 1,
+          "kind": "note"
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "app",
+          "label": "request key"
+        },
+        {
+          "from": "app",
+          "to": "token",
+          "label": "issue"
+        },
+        {
+          "from": "client",
+          "to": "store",
+          "label": "direct I/O"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "inbox-and-outbox",
+    "definition": "Inbox and outbox tables persist messages beside local business state. On send, the service writes the outbound message to an outbox in the same transaction as the state change; a relay publishes it later. On receive, the service records the message id in an inbox before or as it applies the change, so duplicates can be ignored. Delivery becomes reliable without a distributed transaction across the database and the broker.",
+    "problem": "A service often must update its database and publish a message as one unit of work. If it publishes first and then crashes, consumers see an event for a change that never committed. If it commits first and then crashes, the event is lost. Message brokers also redeliver, so a consumer that is not prepared for duplicates applies the same change twice. Two-phase commit across database and broker is often unavailable or undesirable.",
+    "symptoms": [
+      "State changes commit but the corresponding events sometimes never appear.",
+      "Consumers occasionally process the same message twice and corrupt state.",
+      "The team is considering distributed transactions between the database and the broker.",
+      "Crash recovery leaves the database and the message stream disagreeing."
+    ],
+    "warnings": [
+      "The relay can publish a message more than once; consumers still need idempotency.",
+      "Outbox rows must be cleaned up or the table grows without bound.",
+      "Ordering guarantees depend on how the relay reads and publishes the outbox.",
+      "Inbox records need retention long enough to cover the broker's redelivery window."
+    ],
+    "source": {
+      "title": "Microservices Patterns",
+      "authors": "Chris Richardson",
+      "year": 2018,
+      "note": "Richardson documents the transactional outbox; inbox records are the matching consumer-side store for reliable, duplicate-safe delivery."
+    },
+    "diagram": {
+      "caption": "Local transactions write outbox and inbox rows; a relay publishes and consumers dedupe.",
+      "nodes": [
+        {
+          "id": "svc",
+          "label": "Owning service",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "db",
+          "label": "Local database",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "out",
+          "label": "Outbox relay",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "broker",
+          "label": "Message broker",
+          "col": 3,
+          "row": 0
+        },
+        {
+          "id": "in",
+          "label": "Inbox table",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "svc",
+          "to": "db",
+          "label": "commit"
+        },
+        {
+          "from": "db",
+          "to": "out",
+          "label": "unpublished"
+        },
+        {
+          "from": "out",
+          "to": "broker",
+          "label": "publish"
+        },
+        {
+          "from": "broker",
+          "to": "in",
+          "label": "dedupe"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "runtime-reconfiguration",
+    "definition": "Runtime reconfiguration lets an application pick up new settings without a redeploy or restart. Instances watch a configuration source or receive a push, then apply the new values to the parts of the system that can change safely. Timeouts, feature flags, and routing weights are typical candidates. The running process stays up while its behavior changes.",
+    "problem": "Some settings must change faster than a release cycle: a dependency URL during failover, a log level during an incident, a feature flag during a rollout. Restarting every instance to pick up a file causes a blip and can drop in-flight work. Baking the value into the image makes the change even slower. Manual edits on each host drift and are hard to audit.",
+    "symptoms": [
+      "Operators restart the fleet to change a timeout or flag.",
+      "Incident response waits on a deploy pipeline to flip a setting.",
+      "Instances disagree because someone edited local files by hand.",
+      "A failover requires a code or config release instead of a live switch."
+    ],
+    "warnings": [
+      "Not every setting is safe to change live; connection pools and thread counts may need a restart.",
+      "A bad live change can break every instance at once, so validation and staged rollout matter.",
+      "Code must re-read or subscribe; a value loaded only at startup will not move.",
+      "Runtime flags that accumulate without cleanup become an untested second codebase."
+    ],
+    "source": {
+      "title": "Cloud Design Patterns",
+      "authors": "Alex Homer, John Sharp, Larry Brader, Masashi Narumoto, and Trent Swanson",
+      "year": 2014,
+      "note": "The 2014 Microsoft guide documents changing configuration without redeploying or restarting the application."
+    },
+    "diagram": {
+      "caption": "Operators update a config source; running instances reload settings without a restart.",
+      "nodes": [
+        {
+          "id": "ops",
+          "label": "Ops team",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "src",
+          "label": "Config source",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "i1",
+          "label": "Instance A",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "i2",
+          "label": "Instance B",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "ops",
+          "to": "src",
+          "label": "change"
+        },
+        {
+          "from": "src",
+          "to": "i1",
+          "label": "reload"
+        },
+        {
+          "from": "src",
+          "to": "i2",
+          "label": "reload"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "hostname-routing",
+    "definition": "Hostname routing gives each API service its own hostname. Clients call billing.api.example.com or orders.api.example.com, and DNS or a load balancer sends the request to that service. Teams can own DNS, certificates, and deploys for their host with little shared routing config. The trade-off is that consumers must know more than one name.",
+    "problem": "When many services share one entry path, a routing change for one team can break another. Independent release of APIs is harder if every path lives in one shared gateway config. Teams that want to isolate regions or versions also need a naming scheme. Putting every service on a distinct host is simple to route and shifts the burden onto clients and DNS operations.",
+    "symptoms": [
+      "Service teams collide on a shared reverse-proxy or gateway configuration.",
+      "A routing change for one API requires a coordinated release.",
+      "Regional or versioned endpoints need a clear isolation boundary.",
+      "Path-based routing has become a bottleneck for independent deploys."
+    ],
+    "warnings": [
+      "Clients and SDKs must track multiple hostnames, or a directory has to hide them.",
+      "Each new service needs DNS, certificates, and often CORS or cookie planning.",
+      "Cross-cutting policy is harder to apply uniformly across many hosts.",
+      "Hostname routing does not by itself aggregate or offload work; it only isolates entry points."
+    ],
+    "source": {
+      "title": "Cloud design patterns, architectures, and implementations",
+      "authors": "Anitha Deenadayalan and Amazon Web Services",
+      "year": 2023,
+      "note": "AWS Prescriptive Guidance documents hostname routing as exposing each API service on its own hostname."
+    },
+    "diagram": {
+      "caption": "Each service is reached on its own hostname through DNS or a load balancer.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "API client",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "dns",
+          "label": "DNS lookup",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "bill",
+          "label": "billing host",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "ord",
+          "label": "orders host",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "dns",
+          "label": "resolve"
+        },
+        {
+          "from": "dns",
+          "to": "bill",
+          "label": "billing"
+        },
+        {
+          "from": "dns",
+          "to": "ord",
+          "label": "orders"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "path-routing",
+    "definition": "Path routing puts several API services under one hostname and distinguishes them by URI path. Clients remember a single base URL such as api.example.com. A gateway or reverse proxy maps /billing and /orders to the matching backends. Documentation and client configuration stay simpler, while the shared entry point needs careful change control.",
+    "problem": "Consumers prefer one URL, but the implementation is many services. If each service has its own host, clients and docs fragment. If every service shares a host without a routing rule, requests cannot find the right backend. Path routing solves the naming problem and creates a shared configuration surface that a bad edit can break for everyone.",
+    "symptoms": [
+      "API consumers want one hostname for many services.",
+      "Client SDKs are cluttered with a host per service.",
+      "Documentation is split across portals because each service has its own origin.",
+      "A reverse proxy already exists and can map paths to backends."
+    ],
+    "warnings": [
+      "A mistaken path rule can take down unrelated services on the same host.",
+      "Path ownership must be governed so two teams do not claim the same prefix.",
+      "The shared gateway adds a hop and becomes a common dependency.",
+      "Some clients, cookies, or TLS setups are simpler with separate hosts."
+    ],
+    "source": {
+      "title": "Cloud design patterns, architectures, and implementations",
+      "authors": "Anitha Deenadayalan and Amazon Web Services",
+      "year": 2023,
+      "note": "AWS Prescriptive Guidance documents path routing as exposing each API service as a path under a shared hostname."
+    },
+    "diagram": {
+      "caption": "One hostname routes /billing and /orders to different backend services.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "API client",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "proxy",
+          "label": "Path router",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "bill",
+          "label": "Billing service",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "ord",
+          "label": "Order service",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "proxy",
+          "label": "api host"
+        },
+        {
+          "from": "proxy",
+          "to": "bill",
+          "label": "/billing"
+        },
+        {
+          "from": "proxy",
+          "to": "ord",
+          "label": "/orders"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "http-header-routing",
+    "definition": "HTTP header routing chooses a backend from a request header rather than from the hostname or path. A client might send an action or version header, and the router forwards the call to the service that handles that value. The public URL can stay stable while the header selects behavior. This is useful when paths and hosts are already constrained by existing clients.",
+    "problem": "Some APIs cannot change their public paths or hostnames without breaking callers. Versioning, tenant-specific backends, or action-style APIs still need a way to pick a service. Overloading the path with every routing concern makes URLs unstable. Putting the choice in a header keeps the URL fixed and introduces a contract that caches, gateways, and clients must all honor.",
+    "symptoms": [
+      "Public paths cannot change, but requests still need to reach different backends.",
+      "Version or action selection is currently encoded in ad hoc URL schemes.",
+      "A gateway must route by a header that existing clients already send.",
+      "Hostname and path routing cannot express the required dispatch rule."
+    ],
+    "warnings": [
+      "Caches and CDNs often ignore custom headers unless they are configured to vary on them.",
+      "Missing or misspelled headers need a defined default or a clear error.",
+      "Header routing is harder to explore and debug than a visible path.",
+      "Security filters must not trust a client-supplied header for authorization decisions."
+    ],
+    "source": {
+      "title": "Cloud design patterns, architectures, and implementations",
+      "authors": "Anitha Deenadayalan and Amazon Web Services",
+      "year": 2023,
+      "note": "AWS Prescriptive Guidance documents routing API requests by an HTTP header rather than by hostname or path."
+    },
+    "diagram": {
+      "caption": "A router inspects a request header and forwards to the matching service.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "API client",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "router",
+          "label": "Header router",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "v1",
+          "label": "Service v1",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "v2",
+          "label": "Service v2",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "router",
+          "label": "header"
+        },
+        {
+          "from": "router",
+          "to": "v1",
+          "label": "v1"
+        },
+        {
+          "from": "router",
+          "to": "v2",
+          "label": "v2"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "saga-orchestration",
+    "definition": "Saga orchestration uses a central coordinator to drive a saga. The orchestrator knows the steps, sends commands to participants, and records replies. If a step fails, it tells earlier participants to compensate. Participants stay focused on local transactions and do not need to know the whole workflow.",
+    "problem": "A multi-service business transaction needs a defined sequence and a recovery path. If each service only reacts to events, the workflow is scattered and hard to observe. If the caller chains synchronous requests, a crash in the caller loses the plot. Without a coordinator, timeouts, retries, and compensations are reinvented in every participant.",
+    "symptoms": [
+      "A business process has many steps and branches that operators need to see in one place.",
+      "Choreographed events have become a tangle of implicit handoffs.",
+      "Compensation logic is duplicated or missing across participants.",
+      "A failed workflow cannot be resumed because no component owns its state."
+    ],
+    "warnings": [
+      "The orchestrator is a coupling point and can become a single point of failure if it is not made durable.",
+      "Orchestrator logic can absorb domain rules that belong in the participants.",
+      "Participants must still be idempotent, because commands can be retried.",
+      "A short saga with two participants may be simpler as choreography or as one local transaction."
+    ],
+    "source": {
+      "title": "Microservices Patterns",
+      "authors": "Chris Richardson",
+      "year": 2018,
+      "note": "Richardson describes saga orchestration, in which a central coordinator drives steps and compensation."
+    },
+    "diagram": {
+      "caption": "An orchestrator commands each participant and triggers compensation on failure.",
+      "nodes": [
+        {
+          "id": "orch",
+          "label": "Saga orchestrator",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "order",
+          "label": "Order service",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "pay",
+          "label": "Payment service",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "stock",
+          "label": "Inventory service",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "orch",
+          "to": "order",
+          "label": "command"
+        },
+        {
+          "from": "orch",
+          "to": "pay",
+          "label": "command"
+        },
+        {
+          "from": "orch",
+          "to": "stock",
+          "label": "command"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "api-composition",
+    "definition": "API composition answers a query by calling the services that own the pieces of data and joining the results in memory. A composer, often an API gateway or a dedicated query service, issues the calls and assembles the response. Clients see one query even though the data lives in several stores. The pattern is a query strategy for a database-per-service design.",
+    "problem": "After each service owns its data, a join that used to be one SQL statement spans several APIs. Clients that perform the join themselves become chatty and coupled to the service split. Copying all data into one store may be the right long-term read model, but it is not always available yet. Without a composer, every consumer reimplements the same fan-out and merge.",
+    "symptoms": [
+      "A screen or API needs fields that live in more than one service.",
+      "Clients issue several calls and merge the results themselves.",
+      "A former SQL join no longer works because the tables moved to different services.",
+      "Each new consumer reimplements the same aggregation."
+    ],
+    "warnings": [
+      "In-memory joins of large datasets are inefficient; composition fits modest result sets.",
+      "The composer waits on the slowest service and must define partial-failure behavior.",
+      "Composition can hide the need for a dedicated read model or materialized view.",
+      "The composer should not become the owner of the source data."
+    ],
+    "source": {
+      "title": "Microservices Patterns",
+      "authors": "Chris Richardson",
+      "year": 2018,
+      "note": "Richardson documents API composition as querying several services and joining their results in memory."
+    },
+    "diagram": {
+      "caption": "A composer calls several services and joins their results for the client.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "API client",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "comp",
+          "label": "API composer",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "s1",
+          "label": "Service A",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "s2",
+          "label": "Service B",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "comp",
+          "label": "query"
+        },
+        {
+          "from": "comp",
+          "to": "s1",
+          "label": "fetch"
+        },
+        {
+          "from": "comp",
+          "to": "s2",
+          "label": "fetch"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "data-lake",
+    "definition": "A data lake stores large volumes of data in native form, including structured tables, logs, and files, so later analysis can ask questions that were not known at ingest time. Data is kept close to its original grain rather than forced into a warehouse schema on arrival. Consumers read from the lake with the tools that fit the job. Governance, cataloging, and quality checks decide whether the lake stays usable.",
+    "problem": "Warehouses and marts require a schema and a set of questions up front. Data that does not fit, or questions that appear later, are discarded or delayed. Copying only aggregates loses the detail needed for new analysis. Dumping files into cheap storage without catalog or ownership, though, produces a swamp that nobody can trust or find.",
+    "symptoms": [
+      "Analysts cannot answer new questions because only pre-aggregated data was kept.",
+      "Raw logs and extracts are deleted after a narrow ETL job finishes.",
+      "Several teams keep private copies of the same source extracts.",
+      "Schema-on-write pipelines block ingest of useful but irregular data."
+    ],
+    "warnings": [
+      "A lake without catalog, ownership, and quality rules becomes unusable.",
+      "Storing everything forever has cost, privacy, and retention consequences.",
+      "Operational applications should not query the lake as their system of record.",
+      "Schema-on-read shifts work to consumers; some datasets still need curated tables."
+    ],
+    "source": {
+      "title": "Pentaho, Hadoop, and Data Lakes",
+      "authors": "James Dixon",
+      "year": 2010,
+      "note": "Dixon’s 2010 post introduced the data lake as a store of raw, granular data for later questions."
+    },
+    "diagram": {
+      "caption": "Sources land raw data in the lake; later jobs and analysts read it for different uses.",
+      "nodes": [
+        {
+          "id": "src",
+          "label": "Source systems",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "lake",
+          "label": "Data lake",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "etl",
+          "label": "Curated jobs",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "ana",
+          "label": "Data analysts",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "src",
+          "to": "lake",
+          "label": "ingest"
+        },
+        {
+          "from": "lake",
+          "to": "etl",
+          "label": "refine"
+        },
+        {
+          "from": "lake",
+          "to": "ana",
+          "label": "explore"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "serverless-architecture",
+    "definition": "Serverless architecture runs application logic on managed functions or backends that the platform scales and operates. The team deploys code or configuration, not servers. Invocations start on demand, and idle capacity is not reserved in the same way as an always-on fleet. State, identity, and integration usually live in other managed services.",
+    "problem": "Many workloads have uneven traffic and a small operations team. Running a fleet of servers means paying for idle capacity, patching hosts, and sizing for peaks. A traditional always-on service is a poor fit for sporadic jobs, webhooks, and glue code. Moving to functions without designing for cold starts, time limits, and statelessness simply relocates the operational problems.",
+    "symptoms": [
+      "Servers sit idle most of the day and then fail to absorb short spikes.",
+      "The team spends more time patching hosts than changing product behavior.",
+      "Work arrives as events or short requests rather than long-lived sessions.",
+      "Capacity planning is dominated by rare peaks."
+    ],
+    "warnings": [
+      "Cold starts, execution time limits, and vendor APIs constrain what belongs on functions.",
+      "Local state and long-running workflows need other services; functions are a poor place to hide them.",
+      "Cost can rise under sustained high load compared with reserved compute.",
+      "Debugging and local reproduction are harder when the runtime is fully managed."
+    ],
+    "source": {
+      "title": "Serverless Architectures",
+      "authors": "Mike Roberts",
+      "year": 2016,
+      "note": "Roberts’ 2016 essay describes serverless designs built from managed backends and functions-as-a-service."
+    },
+    "diagram": {
+      "caption": "Events invoke managed functions that call other managed services.",
+      "nodes": [
+        {
+          "id": "evt",
+          "label": "Event source",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "fn",
+          "label": "Managed function",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "baas",
+          "label": "Managed backend",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "scale",
+          "label": "Platform scales",
+          "col": 1,
+          "row": 1,
+          "kind": "note"
+        }
+      ],
+      "edges": [
+        {
+          "from": "evt",
+          "to": "fn",
+          "label": "invoke"
+        },
+        {
+          "from": "fn",
+          "to": "baas",
+          "label": "read/write"
+        },
+        {
+          "from": "fn",
+          "to": "scale",
+          "label": "on demand"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "geo-replication",
+    "definition": "Geo-replication copies data to more than one region. Reads can be served from a nearby replica, which cuts latency for distant users. If one region fails, another copy of the dataset still exists. Writes may be accepted in one region or in several, depending on the consistency model the application can tolerate.",
+    "problem": "A single-region data store makes every distant read pay cross-continent latency and makes a regional outage a data outage. Backups in another region help disaster recovery but do not serve live traffic. Copying data without a conflict and lag story produces stale or divergent reads that the application never expected. Keeping all data in one place is simpler and fails as a single geography.",
+    "symptoms": [
+      "Users far from the primary region see slow reads.",
+      "A regional failure would lose or freeze access to the dataset.",
+      "Disaster recovery depends on restoring backups rather than failing over to a live copy.",
+      "Read traffic from other continents saturates the primary region's store."
+    ],
+    "warnings": [
+      "Replication lag means readers can see stale data unless the application accounts for it.",
+      "Multi-region writes need conflict resolution; last-write-wins is not always acceptable.",
+      "Data residency laws may forbid copying certain records to some regions.",
+      "Replication multiplies storage cost and operational complexity."
+    ],
+    "source": {
+      "title": "Designing Data-Intensive Applications",
+      "authors": "Martin Kleppmann",
+      "year": 2017,
+      "note": "Kleppmann’s treatment of replication covers copying data across nodes and regions for locality and fault tolerance."
+    },
+    "diagram": {
+      "caption": "Writes in one region replicate to another so local reads and failover are possible.",
+      "nodes": [
+        {
+          "id": "u1",
+          "label": "East users",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "r1",
+          "label": "East replica",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "r2",
+          "label": "West replica",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "u2",
+          "label": "West users",
+          "col": 3,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "u1",
+          "to": "r1",
+          "label": "local read"
+        },
+        {
+          "from": "r1",
+          "to": "r2",
+          "label": "replicate"
+        },
+        {
+          "from": "u2",
+          "to": "r2",
+          "label": "local read"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "chaos-engineering",
+    "definition": "Chaos engineering runs controlled experiments that inject failure into a system to see whether it still behaves acceptably. The team states a hypothesis about steady-state behavior, introduces a realistic fault, and measures the outcome. Experiments start small and can later run in production with safeguards. The point is to learn how the system actually fails, not to cause outages for their own sake.",
+    "problem": "Distributed systems fail in combinations that unit tests and staging environments rarely reproduce. Teams assume retries, failover, and timeouts work until a real incident proves otherwise. Waiting for production accidents is an expensive way to discover missing bulkheads or broken health checks. Uncontrolled breakage, though, is not an experiment; without a hypothesis and a blast-radius limit it is just risk.",
+    "symptoms": [
+      "Failover and retry behavior have never been exercised under realistic faults.",
+      "Incidents reveal assumptions that staging tests did not cover.",
+      "The team cannot say what happens if a dependency, zone, or instance disappears.",
+      "Resilience features exist in design documents but have no experimental evidence."
+    ],
+    "warnings": [
+      "Experiments need a stop condition, a blast radius, and an owner who can abort.",
+      "Running chaos in production without observability turns learning into an outage.",
+      "Injecting failure before basic redundancy exists mostly proves that the system is fragile.",
+      "Chaos engineering does not replace testing, monitoring, or incident response."
+    ],
+    "source": {
+      "title": "Chaos Engineering",
+      "authors": "Ali Basiri, Niosha Behnam, Ruud de Rooij, Lorin Hochstein, Luke Kosewski, Justin Reynolds, and Casey Rosenthal",
+      "year": 2016,
+      "note": "IEEE Software article defining chaos engineering as experimentation on a distributed system to build confidence in production behavior."
+    },
+    "diagram": {
+      "caption": "An experiment injects a fault, measures steady state, and aborts if the hypothesis fails.",
+      "nodes": [
+        {
+          "id": "hyp",
+          "label": "Steady-state hypothesis",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "inj",
+          "label": "Fault injection",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "sys",
+          "label": "Live system",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "obs",
+          "label": "Measured results",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "hyp",
+          "to": "inj",
+          "label": "design"
+        },
+        {
+          "from": "inj",
+          "to": "sys",
+          "label": "inject"
+        },
+        {
+          "from": "sys",
+          "to": "obs",
+          "label": "measure"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "retry-storm",
+    "definition": "A retry storm is a failure mode, not a design to copy. When a dependency slows or fails, many clients retry at once. Those retries add load to a service that is already struggling, which causes more failures and more retries. In a deep call chain the amplification multiplies at each hop, and a small fault can become a wide outage.",
+    "problem": "Retry is useful for rare transient faults and harmful when the fault is overload. Each client decides locally to try again, with no view of the aggregate traffic. Synchronized retries after a timeout create a second spike. Nested services that each retry a few times can multiply load many times over at the leaf. The naive fix of adding more retries makes the storm worse.",
+    "symptoms": [
+      "A brief dependency slowdown is followed by a sharp rise in request volume.",
+      "Recovery is delayed because retries keep the failing service saturated.",
+      "Call chains show each layer retrying, so the leaf sees many times normal traffic.",
+      "Clients retry immediately and in lockstep after the same timeout."
+    ],
+    "warnings": [
+      "Do not treat retry storms as a pattern to implement; they are a hazard to prevent.",
+      "Adding retries at every layer of a call chain multiplies load exponentially.",
+      "Backoff without jitter still aligns clients onto the same retry instants.",
+      "A circuit breaker, retry budget, and honored retry-after signals are controls; unbounded retry is not."
+    ],
+    "source": {
+      "title": "Timeouts, retries, and backoff with jitter",
+      "authors": "Marc Brooker",
+      "year": 2019,
+      "note": "Amazon Builders’ Library article on how retries amplify load; the Medium overview later lists retry storm as a documented hazard."
+    },
+    "diagram": {
+      "caption": "Many clients retry a struggling service, multiplying load until it cannot recover.",
+      "nodes": [
+        {
+          "id": "c1",
+          "label": "Client A",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "c2",
+          "label": "Client B",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "c3",
+          "label": "Client C",
+          "col": 0,
+          "row": 2
+        },
+        {
+          "id": "svc",
+          "label": "Struggling service",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "amp",
+          "label": "Retry amplification",
+          "col": 2,
+          "row": 1,
+          "kind": "note"
+        }
+      ],
+      "edges": [
+        {
+          "from": "c1",
+          "to": "svc",
+          "label": "retry"
+        },
+        {
+          "from": "c2",
+          "to": "svc",
+          "label": "retry"
+        },
+        {
+          "from": "c3",
+          "to": "svc",
+          "label": "retry"
+        },
+        {
+          "from": "svc",
+          "to": "amp",
+          "label": "overload"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "immutable-infrastructure",
+    "definition": "Immutable infrastructure treats servers, images, or containers as replaceable units. After an instance is created, nobody patches or edits it in place. A change means building a new image and replacing the old instances. The running fleet stays close to a known-good artifact, and rollback is a matter of deploying the previous image.",
+    "problem": "Long-lived servers accumulate manual fixes, leftover packages, and configuration drift. Two instances that started from the same recipe no longer match, and only one of them can be reproduced. In-place upgrades fail halfway and leave a machine in an unknown state. Configuration management helps, but it still mutates live systems and can leave partial changes behind.",
+    "symptoms": [
+      "Production hosts differ from each other and from the documented baseline.",
+      "Emergency edits on live servers never make it back into automation.",
+      "A failed in-place upgrade leaves instances that cannot be trusted or rebuilt.",
+      "Nobody can recreate the current production machine from source control alone."
+    ],
+    "warnings": [
+      "Immutable replacement requires automated image builds and a deploy path that can drain traffic.",
+      "Stateful hosts and local disks need a separate data strategy; replacing the machine must not lose data.",
+      "Image sprawl and slow builds can make small changes expensive.",
+      "Emergency break-glass access will recreate drift unless those changes are rebuilt into the next image."
+    ],
+    "source": {
+      "title": "Trash Your Servers and Burn Your Code: Immutable Infrastructure and Disposable Components",
+      "authors": "Chad Fowler",
+      "year": 2013,
+      "note": "Fowler’s 2013 essay popularized replacing servers or images instead of changing them in place."
+    },
+    "diagram": {
+      "caption": "A new image is built and instances are replaced; live servers are not edited.",
+      "nodes": [
+        {
+          "id": "src",
+          "label": "Source change",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "img",
+          "label": "New image",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "old",
+          "label": "Old instances",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "new",
+          "label": "New instances",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "src",
+          "to": "img",
+          "label": "build"
+        },
+        {
+          "from": "img",
+          "to": "new",
+          "label": "deploy"
+        },
+        {
+          "from": "old",
+          "to": "new",
+          "label": "replace"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NC6Z2C8H');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twin · designpatterns.fyi</title>
+  <meta name="description" content="The twin pattern models multiple inheritance in a language that allows a class to extend only one parent. Two tightly coupled objects, the twins, each inherit from one of the desired parents and hold a reference to the other. Messages that belong to one parent arrive at the matching twin, which can call across to its partner when the other parent&#x27;s behavior is required. Together the pair behaves as one conceptual object with two compatible faces.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+  
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC6Z2C8H"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../">designpatterns.fyi</a>
+      <nav aria-label="Primary">
+        <a href="../../patterns/">Library</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    
+          <p class="kicker"><a href="../">Library</a> · <a href="../../categories/structural/">Structural</a></p>
+          <h1>Twin</h1>
+          
+          <p class="lede">Model multiple inheritance by pairing two cooperating objects in a language that lacks it.</p>
+          <nav class="section-nav" aria-label="On this page">
+            <a href="#definition">Definition</a>
+            <a href="#problem">Problem</a>
+            <a href="#symptoms">Symptoms</a>
+            <a href="#warnings">Warnings</a>
+            <a href="#diagram">Diagram</a>
+            <a href="#source">Source</a>
+          </nav>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/structural/">Structural</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/wikipedia/">Wikipedia: Software design pattern</a></dd></div>
+          </dl>
+          <section id="definition">
+            <h2>Definition</h2>
+            <p>The twin pattern models multiple inheritance in a language that allows a class to extend only one parent. Two tightly coupled objects, the twins, each inherit from one of the desired parents and hold a reference to the other. Messages that belong to one parent arrive at the matching twin, which can call across to its partner when the other parent&#x27;s behavior is required. Together the pair behaves as one conceptual object with two compatible faces.</p>
+          </section>
+          <section id="problem">
+            <h2>Problem</h2>
+            <p>A type sometimes needs the implementation of two concrete parents, such as a game item that is also a schedulable thread. Interfaces alone cannot inherit method bodies, and copying those bodies duplicates the parents. In a single-inheritance language the class must pick one parent and reimplement the other. The design needs a pair of subclasses that stay linked so each parent hierarchy can treat the pair as one of its own.</p>
+          </section>
+          <section id="symptoms">
+            <h2>Symptoms</h2>
+            <p>This pattern may be necessary when:</p>
+            <ul><li>A class must be substitutable for two concrete parents that both carry implementation.</li><li>The language allows only one superclass, so one parent&#x27;s code is being copied.</li><li>Callers in two different hierarchies need to store the same conceptual object in their own collections.</li><li>Interface-only workarounds cannot reuse the non-abstract methods of the second parent.</li></ul>
+          </section>
+          <section id="warnings">
+            <h2>Warnings</h2>
+            <ul><li>Two objects that must stay consistent are harder to reason about than one object with one parent.</li><li>Identity checks fail when one hierarchy holds twin A and another holds twin B.</li><li>If the second parent can be expressed as an interface plus composition, twins add needless pairing.</li><li>Lifecycle operations such as disposal must run on both twins or one parent leaks resources.</li></ul>
+          </section>
+          <section id="diagram">
+            <h2>Diagram</h2>
+            <figure class="diagram-figure">
+              <svg class="diagram" viewBox="0 0 1000 184" role="img" aria-label="Each twin inherits one parent; the twins hold references to each other so both hierarchies can use the pair." xmlns="http://www.w3.org/2000/svg">
+<rect width="1000" height="184" fill="#f4efe4"/>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#8f3b1b"/>
+</marker>
+</defs>
+<line x1="314.0" y1="88.0" x2="220.0" y2="88.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="245.7" y="63.0" width="42.7" height="14" fill="#f4efe4"/>
+<text x="267.0" y="74.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">extends</text>
+<line x1="686.0" y1="88.0" x2="780.0" y2="88.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="711.6" y="63.0" width="42.7" height="14" fill="#f4efe4"/>
+<text x="733.0" y="74.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">extends</text>
+<line x1="450.0" y1="88.0" x2="544.0" y2="88.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="472.6" y="63.0" width="48.8" height="14" fill="#f4efe4"/>
+<text x="497.0" y="74.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">partners</text>
+<line x1="550.0" y1="88.0" x2="456.0" y2="88.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="478.6" y="63.0" width="48.8" height="14" fill="#f4efe4"/>
+<text x="503.0" y="74.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">partners</text>
+<rect x="80.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="146.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Parent A</text>
+<rect x="316.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="382.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Twin A</text>
+<rect x="552.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="618.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Twin B</text>
+<rect x="788.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="854.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Parent B</text>
+</svg>
+              <figcaption>Each twin inherits one parent; the twins hold references to each other so both hierarchies can use the pair.</figcaption>
+            </figure>
+          </section>
+          <section id="source">
+            <h2>Source</h2>
+            <p><cite>Twin – A Design Pattern for Modeling Multiple Inheritance</cite>, Mössenböck, 1999.</p>
+            <p>Hanspeter Mössenböck&#x27;s 1999 paper is the earliest well-known publication of the Twin pattern.</p>
+          </section>
+          
+        
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A clearing house of software design patterns.</p>
+    </div>
+  </footer>
+</body>
+</html>

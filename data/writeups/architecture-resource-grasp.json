@@ -1,0 +1,3356 @@
+[
+  {
+    "slug": "object-pool",
+    "definition": "An object pool keeps a bounded set of already-constructed instances ready for checkout instead of allocating a fresh instance for every request. Callers borrow an object, use it, and return it so the same instance can serve later work. The pool owns construction, reset, and the maximum number of live instances. The approach pays off when setup cost or scarce handles dominate the useful work.",
+    "problem": "Creating a database connection, thread, or large buffer on every request looks simple until the constructor opens sockets, authenticates, and allocates memory that teardown must unwind. Under load the process spends more time constructing and destroying than doing useful work, and the operating system hits connection or handle limits. Keeping leftover objects in an ad-hoc list without a checkout protocol leaks state from one caller to the next and never caps how many instances exist.",
+    "symptoms": [
+      "Construction of a type routinely opens a scarce operating-system or network resource.",
+      "Request latency is dominated by setup rather than the operation itself.",
+      "The process hits connection or handle limits even though most instances sit idle between requests.",
+      "Callers already treat the object as reusable if someone remembers to reset it."
+    ],
+    "warnings": [
+      "Pooled objects that retain caller-specific state will leak data across requests unless reset is mandatory and tested.",
+      "A pool that never shrinks can hold scarce resources during quiet periods.",
+      "Returning an object twice, or using it after return, produces races that are hard to reproduce.",
+      "If construction is cheap, the pool adds bookkeeping without a measurable gain."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 3: Patterns for Resource Management",
+      "authors": "Kircher, Jain",
+      "year": 2004,
+      "note": "Kircher and Jain document pooling among the POSA3 resource-management patterns that became the standard catalog treatment."
+    },
+    "diagram": {
+      "caption": "A client borrows a ready instance from the pool and returns it after use.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Calling Client",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "pool",
+          "label": "Object Pool",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "idle",
+          "label": "Idle Instances",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "busy",
+          "label": "Checked-Out Instance",
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "pool",
+          "label": "acquire"
+        },
+        {
+          "from": "pool",
+          "to": "idle",
+          "label": "select"
+        },
+        {
+          "from": "pool",
+          "to": "busy",
+          "label": "hand out"
+        },
+        {
+          "from": "client",
+          "to": "busy",
+          "label": "use"
+        },
+        {
+          "from": "busy",
+          "to": "pool",
+          "label": "release"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "raii",
+    "definition": "RAII binds a resource's lifetime to the lifetime of a stack or scoped object. Construction acquires the resource, and destruction releases it, including when control leaves the scope through an exception or early return. Callers then treat the wrapper as the owner and stop pairing every acquire with a matching release by hand. The idiom is most useful in languages that guarantee deterministic destruction.",
+    "problem": "Manual acquire and release looks orderly in the happy path, then fails as soon as a function has several exits, nested calls, or thrown errors. A missed close leaks a file, lock, or socket; a double close corrupts later work. Scattering cleanup across every return path duplicates logic and still misses the path that a later edit introduces.",
+    "symptoms": [
+      "Functions acquire a lock, file, or handle and must remember to release it on every exit.",
+      "Exception paths or early returns have already caused leaked resources in production.",
+      "Review comments repeatedly ask whether a resource was closed after a particular branch.",
+      "The language or runtime can run cleanup automatically when a scoped object goes out of life."
+    ],
+    "warnings": [
+      "RAII depends on deterministic destruction; garbage-collected languages need an explicit close or using-style construct.",
+      "Copying a wrapper that owns a unique resource can release it twice unless copy is forbidden or shared carefully.",
+      "Destructors that throw, block for a long time, or hide failures make error handling harder.",
+      "A wrapper that acquires in a method other than construction breaks the pairing the idiom relies on."
+    ],
+    "source": {
+      "title": "The Design and Evolution of C++",
+      "authors": "Bjarne Stroustrup",
+      "year": 1994,
+      "note": "Stroustrup named and explained Resource Acquisition Is Initialization while describing C++ constructor and destructor discipline."
+    },
+    "diagram": {
+      "caption": "A scoped owner acquires a resource at construction and releases it when the scope ends.",
+      "nodes": [
+        {
+          "id": "caller",
+          "label": "Caller Scope",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "owner",
+          "label": "Scoped Owner",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "resource",
+          "label": "File or Lock",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "exit",
+          "label": "Scope Exit",
+          "col": 1,
+          "row": 2,
+          "kind": "note"
+        }
+      ],
+      "edges": [
+        {
+          "from": "caller",
+          "to": "owner",
+          "label": "construct"
+        },
+        {
+          "from": "owner",
+          "to": "resource",
+          "label": "acquire"
+        },
+        {
+          "from": "caller",
+          "to": "owner",
+          "label": "use"
+        },
+        {
+          "from": "exit",
+          "to": "owner",
+          "label": "destroy"
+        },
+        {
+          "from": "owner",
+          "to": "resource",
+          "label": "release"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "blackboard",
+    "definition": "A blackboard architecture lets independent specialists read and write a shared working store until a solution takes shape. No specialist needs to know which other specialist will act next; each watches the board for a state it can improve. A control component may schedule who runs, or the specialists may fire opportunistically. The style fits problems whose next useful step depends on partial results that no single algorithm owns.",
+    "problem": "Some recognition, planning, or diagnosis tasks cannot be expressed as a fixed pipeline because the useful next step depends on incomplete evidence. Wiring specialists to call each other creates a brittle graph that must change whenever a new heuristic appears. Letting every module talk to every other module produces the same coupling without a shared place to inspect the current hypothesis.",
+    "symptoms": [
+      "Several independent heuristics contribute partial answers to one evolving solution.",
+      "The order of useful work changes with the data rather than following a fixed sequence.",
+      "Teams keep adding specialist modules and struggling to decide who should call whom.",
+      "Operators need to inspect intermediate hypotheses while the system is still working."
+    ],
+    "warnings": [
+      "A shared board becomes a contention and consistency hotspot if specialists write without a clear protocol.",
+      "Without a control policy, specialists can thrash, starve, or loop on the same partial result.",
+      "Debugging is hard when many writers mutate the same structure and no one owns the final answer.",
+      "If the steps are already a stable pipeline, a blackboard adds indirection without buying flexibility."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 1: A System of Patterns",
+      "authors": "Buschmann, Meunier, Rohnert, Sommerlad, Stal",
+      "year": 1996,
+      "note": "POSA1 is the best-known software-pattern treatment of Blackboard as an architectural style."
+    },
+    "diagram": {
+      "caption": "Specialists read and update a shared board while a controller decides who may act.",
+      "nodes": [
+        {
+          "id": "ks1",
+          "label": "Speech Specialist",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "ks2",
+          "label": "Grammar Specialist",
+          "col": 0,
+          "row": 2
+        },
+        {
+          "id": "board",
+          "label": "Shared Board",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "ctrl",
+          "label": "Board Control",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "ks3",
+          "label": "Lexicon Specialist",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "ks1",
+          "to": "board",
+          "label": "read/write"
+        },
+        {
+          "from": "ks2",
+          "to": "board",
+          "label": "read/write"
+        },
+        {
+          "from": "ks3",
+          "to": "board",
+          "label": "read/write"
+        },
+        {
+          "from": "ctrl",
+          "to": "ks1",
+          "label": "activate"
+        },
+        {
+          "from": "ctrl",
+          "to": "board",
+          "label": "inspect"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "naked-objects",
+    "definition": "Naked Objects treats domain objects as the primary user interface. The runtime inspects those objects and generates screens, menus, and persistence from their structure and behavior, so application logic stays on the objects themselves. Users act on the same types that the domain model already defines. The style is a bet that a rich object model can carry both business rules and interaction.",
+    "problem": "Most business applications grow a separate UI layer, a service layer, and a persistence mapping that all restate the same domain concepts. Every new field or rule must be edited in several places, and the screens drift from the model. Generating a thin CRUD shell over an anemic record still leaves behavior in scripts and controllers, so the duplication returns under another name.",
+    "symptoms": [
+      "The same entity fields and rules are restated in forms, services, and mapping code.",
+      "Domain experts already talk about the objects users should manipulate directly.",
+      "Internal tools need many similar screens and little custom visual design.",
+      "Behavior currently lives in UI handlers because the model is only data."
+    ],
+    "warnings": [
+      "Generated screens rarely match the workflow or visual design that a public product needs.",
+      "Exposing the domain model as the UI couples interaction choices to object structure.",
+      "Authorization, navigation, and multi-step tasks still need design beyond automatic forms.",
+      "A weak or anemic model produces a weak interface; the style cannot invent missing behavior."
+    ],
+    "source": {
+      "title": "Naked Objects",
+      "authors": "Pawson, Matthews",
+      "year": 2002,
+      "note": "Pawson and Matthews published the first book-length description of Naked Objects as an architectural style."
+    },
+    "diagram": {
+      "caption": "A generated viewer presents domain objects, and user actions invoke behavior on those objects.",
+      "nodes": [
+        {
+          "id": "user",
+          "label": "End User",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "viewer",
+          "label": "Generated Viewer",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "order",
+          "label": "Order Object",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "customer",
+          "label": "Customer Object",
+          "col": 2,
+          "row": 2
+        },
+        {
+          "id": "store",
+          "label": "Object Store",
+          "col": 3,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "user",
+          "to": "viewer",
+          "label": "acts on"
+        },
+        {
+          "from": "viewer",
+          "to": "order",
+          "label": "invoke"
+        },
+        {
+          "from": "viewer",
+          "to": "customer",
+          "label": "invoke"
+        },
+        {
+          "from": "order",
+          "to": "store",
+          "label": "persist"
+        },
+        {
+          "from": "customer",
+          "to": "store",
+          "label": "persist"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "component-configurator",
+    "definition": "Component Configurator lets an application load, initialize, suspend, resume, and unload component implementations while the process is running. A configurator reads a description of which components should be active and wires them through stable interfaces. The rest of the application keeps calling those interfaces and does not recompile when an implementation changes. The pattern is aimed at long-lived services that must be patched or retuned without a full restart.",
+    "problem": "Linking every implementation at build time forces a restart, and often a redeploy, whenever a component must be replaced or temporarily disabled. Operators then schedule outages for changes that should be local. Hand-written dynamic loading without a lifecycle protocol leaves half-initialized components, dangling callbacks, and no safe way to swap one implementation for another.",
+    "symptoms": [
+      "The service must stay up while a component implementation is replaced or patched.",
+      "Different deployments need different component sets without separate binaries.",
+      "Startup currently hard-codes which implementations are constructed.",
+      "Operators already stop the whole process to change one plugin-like module."
+    ],
+    "warnings": [
+      "Hot swap is unsafe if in-flight calls still hold the old implementation.",
+      "Dynamic loading widens the attack surface unless component origins and versions are controlled.",
+      "A configurator that exposes every internal type as replaceable makes the runtime harder to reason about.",
+      "If components never change after deploy, static linking is simpler and easier to test."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 2: Patterns for Concurrent and Networked Objects",
+      "authors": "Schmidt, Stal, Rohnert, Buschmann",
+      "year": 2000,
+      "note": "POSA2 is the standard published source for Component Configurator as a runtime linking pattern."
+    },
+    "diagram": {
+      "caption": "A configurator loads component implementations and the application calls them through stable interfaces.",
+      "nodes": [
+        {
+          "id": "config",
+          "label": "Runtime Configurator",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "repo",
+          "label": "Component Store",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "app",
+          "label": "Running Application",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "implA",
+          "label": "Codec v1",
+          "col": 0,
+          "row": 2
+        },
+        {
+          "id": "implB",
+          "label": "Codec v2",
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "config",
+          "to": "repo",
+          "label": "load"
+        },
+        {
+          "from": "config",
+          "to": "implA",
+          "label": "suspend"
+        },
+        {
+          "from": "config",
+          "to": "implB",
+          "label": "init"
+        },
+        {
+          "from": "app",
+          "to": "implB",
+          "label": "call"
+        },
+        {
+          "from": "config",
+          "to": "app",
+          "label": "rewire"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "layers",
+    "definition": "Layers partitions a system into stacked levels of abstraction. Each level offers services to the level above and uses services from the level below, so a change in one band stays local when the interfaces hold. Higher layers speak in coarser operations; lower layers deal with mechanisms such as storage, devices, or protocols. The structure is a way to keep policy, coordination, and machinery from mixing in the same code.",
+    "problem": "When presentation, business rules, and device or database access share one module, every UI tweak risks breaking persistence and every storage change ripples into screens. Teams then copy logic upward or reach downward through private details. A single undifferentiated codebase also makes it hard to replace one technology without rewriting the rest of the application.",
+    "symptoms": [
+      "UI code opens database connections or speaks a wire protocol directly.",
+      "A storage or vendor change forces edits in screens and reports.",
+      "The same business rule is reimplemented in several technical entry points.",
+      "New developers cannot tell which modules are allowed to call which others."
+    ],
+    "warnings": [
+      "Strict layering adds hops and mapping code that a small program may not need.",
+      "Layers that leak types upward, or that skip levels for convenience, lose the isolation they promised.",
+      "A layer that only forwards calls without adding policy is ceremony.",
+      "Performance-sensitive paths may need a carefully justified shortcut rather than a silent violation."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 1: A System of Patterns",
+      "authors": "Buschmann, Meunier, Rohnert, Sommerlad, Stal",
+      "year": 1996,
+      "note": "POSA1 is the best-known pattern catalog that treats Layers as a system-structuring pattern."
+    },
+    "diagram": {
+      "caption": "Each layer uses the services of the layer immediately below it.",
+      "nodes": [
+        {
+          "id": "ui",
+          "label": "Presentation Layer",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "app",
+          "label": "Application Layer",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "domain",
+          "label": "Domain Services",
+          "col": 0,
+          "row": 2
+        },
+        {
+          "id": "infra",
+          "label": "Infrastructure Layer",
+          "col": 1,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "ui",
+          "to": "app",
+          "label": "uses"
+        },
+        {
+          "from": "app",
+          "to": "domain",
+          "label": "uses"
+        },
+        {
+          "from": "domain",
+          "to": "infra",
+          "label": "uses"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "pipes-and-filters",
+    "definition": "Pipes and Filters splits a processing task into independent filters that transform a stream of data. Pipes carry the output of one filter to the input of the next, so filters need not know who produced their input or who will consume their output. Filters can often run concurrently, and a pipeline can be rearranged by reconnecting pipes. The style fits compilation, media processing, ETL, and other work that is naturally a sequence of transformations.",
+    "problem": "A single procedure that reads, parses, validates, enriches, and writes a stream becomes hard to test and impossible to reuse in parts. Changing one stage forces a retest of the whole procedure, and buffering policy gets tangled with transformation logic. Calling the next stage directly also prevents running stages at different rates or replacing one stage without touching its neighbors.",
+    "symptoms": [
+      "Data already moves through a sequence of independent transformations.",
+      "Teams want to reuse one stage in more than one pipeline.",
+      "Stages run at different speeds and need buffering between them.",
+      "A monolithic processor is hard to test because every stage shares local state."
+    ],
+    "warnings": [
+      "Shared global state between filters destroys the independence the style depends on.",
+      "Error handling and transactional rollback are awkward when work is spread across a stream.",
+      "Fine-grained filters can spend more time moving data than transforming it.",
+      "Interactive or request-response work with rich shared context is a poor fit for a one-way pipeline."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 1: A System of Patterns",
+      "authors": "Buschmann, Meunier, Rohnert, Sommerlad, Stal",
+      "year": 1996,
+      "note": "POSA1 is the best-known pattern write-up of Pipes and Filters as a software architecture."
+    },
+    "diagram": {
+      "caption": "A source feeds filters connected by pipes until a sink consumes the result.",
+      "nodes": [
+        {
+          "id": "src",
+          "label": "Data Source",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "parse",
+          "label": "Parse Filter",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "valid",
+          "label": "Validate Filter",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "enrich",
+          "label": "Enrich Filter",
+          "col": 3,
+          "row": 1
+        },
+        {
+          "id": "sink",
+          "label": "Data Sink",
+          "col": 3,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "src",
+          "to": "parse",
+          "label": "pipe"
+        },
+        {
+          "from": "parse",
+          "to": "valid",
+          "label": "pipe"
+        },
+        {
+          "from": "valid",
+          "to": "enrich",
+          "label": "pipe"
+        },
+        {
+          "from": "enrich",
+          "to": "sink",
+          "label": "pipe"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "broker",
+    "definition": "A Broker sits between distributed clients and servers so neither side must know the other's location, transport, or lifecycle details. Clients send requests to the broker; the broker locates a server, marshals the call, and returns the result. Servers register the services they offer and remain replaceable behind that registration. The pattern is the architectural form of remote invocation with location transparency.",
+    "problem": "When every client hard-codes server addresses, protocols, and failure handling, moving a service or adding a replica becomes a fleet-wide change. Clients also accumulate transport code that has nothing to do with their domain work. Direct sockets without a broker leave discovery, marshalling, and error mapping reinvented in each caller.",
+    "symptoms": [
+      "Clients embed host names, ports, or protocol details for remote services.",
+      "Servers move or scale and every caller must be updated.",
+      "Several clients reimplement the same marshalling and timeout logic.",
+      "The team needs to add servers without rewriting client call sites."
+    ],
+    "warnings": [
+      "The broker is a central dependency; if it fails, clients cannot find servers.",
+      "Hiding the network can tempt callers to treat remote calls as local and ignore latency and partial failure.",
+      "A broker that also accumulates business logic becomes a bottleneck and a change magnet.",
+      "A small system with one client and one server rarely needs this machinery."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 1: A System of Patterns",
+      "authors": "Buschmann, Meunier, Rohnert, Sommerlad, Stal",
+      "year": 1996,
+      "note": "POSA1 is the classic architectural description of Broker for distributed collaboration."
+    },
+    "diagram": {
+      "caption": "Clients and servers register with a broker that forwards requests and replies.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Client Proxy",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "broker",
+          "label": "Request Broker",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "server",
+          "label": "Server Proxy",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "svc",
+          "label": "Remote Service",
+          "col": 3,
+          "row": 1
+        },
+        {
+          "id": "reg",
+          "label": "Service Registry",
+          "col": 1,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "broker",
+          "label": "request"
+        },
+        {
+          "from": "broker",
+          "to": "reg",
+          "label": "locate"
+        },
+        {
+          "from": "broker",
+          "to": "server",
+          "label": "forward"
+        },
+        {
+          "from": "server",
+          "to": "svc",
+          "label": "invoke"
+        },
+        {
+          "from": "svc",
+          "to": "server",
+          "label": "result"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "model-view-controller",
+    "definition": "Model-View-Controller separates an interactive application into three collaborating roles: the model holds domain state and rules, views render that state, and controllers interpret user input and ask the model to change. Views observe the model so a change can refresh every presentation without the model knowing which screens exist. The split lets the same domain state appear in more than one display and keeps input handling out of the widgets themselves.",
+    "problem": "When widgets both display data and decide what a click means, the same rule is copied into every screen and a new presentation requires rewriting input handling. Domain state trapped inside a form cannot be reused by another view or by a non-UI client. A single window class that owns data, drawing, and events becomes untestable as soon as the interaction grows past a few controls.",
+    "symptoms": [
+      "The same domain data must appear in more than one view.",
+      "UI event handlers contain business rules that other screens also need.",
+      "Changing a widget layout currently risks changing application behavior.",
+      "Tests cannot exercise domain updates without driving the user interface."
+    ],
+    "warnings": [
+      "MVC variants disagree about who updates the view; mixing them in one codebase causes confusion.",
+      "A controller that grows into a dumping ground for all application logic recreates the original tangle.",
+      "Fine-grained observer updates can flood the UI unless change notifications are batched.",
+      "A static page with no evolving model does not need three collaborating roles."
+    ],
+    "source": {
+      "title": "Models-Views-Controllers",
+      "authors": "Trygve Reenskaug",
+      "year": 1979,
+      "note": "Reenskaug's Xerox PARC note is the earliest published description of Model-View-Controller."
+    },
+    "diagram": {
+      "caption": "The controller handles input, the model holds state, and the view renders and observes the model.",
+      "nodes": [
+        {
+          "id": "user",
+          "label": "End User",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "ctrl",
+          "label": "Input Controller",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "model",
+          "label": "Domain Model",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "view",
+          "label": "Display View",
+          "col": 1,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "user",
+          "to": "ctrl",
+          "label": "input"
+        },
+        {
+          "from": "ctrl",
+          "to": "model",
+          "label": "update"
+        },
+        {
+          "from": "model",
+          "to": "view",
+          "label": "notify"
+        },
+        {
+          "from": "view",
+          "to": "model",
+          "label": "query"
+        },
+        {
+          "from": "view",
+          "to": "user",
+          "label": "display"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "presentation-abstraction-control",
+    "definition": "Presentation-Abstraction-Control structures an interactive system as a tree of agents. Each agent has a presentation for its visible part, an abstraction for its data and rules, and a control that mediates between them and talks to neighboring agents. Child agents own a portion of the interface, such as a pane or a dialog, while a parent agent coordinates the whole. The hierarchy keeps local interaction local and still lets the application act as one system.",
+    "problem": "A single MVC triad for a large interactive application forces every widget change through one controller and one model. Nested views, such as a chart inside a dashboard inside a workspace, then share global state and event handling. Copying MVC at each widget without a parent-child protocol leaves the pieces unable to coordinate selection, focus, or shared data.",
+    "symptoms": [
+      "The interface is a hierarchy of panes, each with its own data and controls.",
+      "A change in one pane must update sibling panes through a parent.",
+      "One global controller has become a bottleneck for unrelated widgets.",
+      "Different parts of the UI need different interaction models at the same time."
+    ],
+    "warnings": [
+      "A deep agent tree adds many small objects and messages that a simple form does not need.",
+      "If parent and child controls both handle the same event, behavior becomes hard to trace.",
+      "PAC is heavier than MVC when the application has one main view and one model.",
+      "Poorly chosen agent boundaries split a single user task across too many coordinators."
+    ],
+    "source": {
+      "title": "PAC, an Object Oriented Model for Dialog Design",
+      "authors": "Joëlle Coutaz",
+      "year": 1987,
+      "note": "Coutaz introduced Presentation-Abstraction-Control as a hierarchical model for interactive dialog."
+    },
+    "diagram": {
+      "caption": "A parent PAC agent coordinates child agents, each with presentation, abstraction, and control.",
+      "nodes": [
+        {
+          "id": "pctrl",
+          "label": "Parent Control",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "c1",
+          "label": "Chart Agent",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "c2",
+          "label": "Table Agent",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "pres",
+          "label": "Chart View",
+          "col": 0,
+          "row": 2
+        },
+        {
+          "id": "abs",
+          "label": "Chart Data",
+          "col": 1,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "pctrl",
+          "to": "c1",
+          "label": "coordinate"
+        },
+        {
+          "from": "pctrl",
+          "to": "c2",
+          "label": "coordinate"
+        },
+        {
+          "from": "c1",
+          "to": "pres",
+          "label": "present"
+        },
+        {
+          "from": "c1",
+          "to": "abs",
+          "label": "update"
+        },
+        {
+          "from": "c1",
+          "to": "pctrl",
+          "label": "notify"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "microkernel",
+    "definition": "Microkernel keeps a small core that provides the minimum services every variant of the product needs. Extended, optional, or customer-specific features plug into that core through a defined interface. Internal servers implement the plugins; external servers or adapters may expose the core to other applications. The style lets one platform support many product shapes without compiling every feature into the core.",
+    "problem": "A product that must serve several customers or editions tends to accumulate every optional feature in one binary. The core then cannot be understood, tested, or released without the extras, and a customer-specific change risks the shared platform. Compile-time flags hide the same complexity without giving a runtime boundary between essential and optional behavior.",
+    "symptoms": [
+      "The product ships in several editions that share a common core.",
+      "Customer-specific features keep landing in the same modules as platform services.",
+      "Teams want to add a capability without rebuilding the entire application.",
+      "Optional features have clear interfaces and can fail without taking down the core."
+    ],
+    "warnings": [
+      "A core that is too small pushes essential behavior into plugins and recreates coupling through the plugin API.",
+      "Plugin versioning and compatibility become a permanent maintenance cost.",
+      "Cross-plugin workflows are awkward if the core does not provide coordination services.",
+      "A single-purpose application with no extension story gains little from a microkernel split."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 1: A System of Patterns",
+      "authors": "Buschmann, Meunier, Rohnert, Sommerlad, Stal",
+      "year": 1996,
+      "note": "POSA1 is the best-known pattern catalog treatment of Microkernel as an application architecture."
+    },
+    "diagram": {
+      "caption": "Internal plugins extend a minimal core, and an adapter exposes the core to external clients.",
+      "nodes": [
+        {
+          "id": "core",
+          "label": "Core System",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "plugA",
+          "label": "Billing Plugin",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "plugB",
+          "label": "Report Plugin",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "adapter",
+          "label": "External Adapter",
+          "col": 1,
+          "row": 2
+        },
+        {
+          "id": "client",
+          "label": "External Client",
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "plugA",
+          "to": "core",
+          "label": "extends"
+        },
+        {
+          "from": "plugB",
+          "to": "core",
+          "label": "extends"
+        },
+        {
+          "from": "client",
+          "to": "adapter",
+          "label": "request"
+        },
+        {
+          "from": "adapter",
+          "to": "core",
+          "label": "uses"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "reflection",
+    "definition": "Reflection splits a system into a base level that does the application work and a meta level that describes and can change how that work is structured. The meta level holds information such as types, connections, or configuration that the base level consults. A metaobject protocol lets authorized code inspect and alter that information so behavior can change without rewriting the base algorithms. The pattern is the architectural form of making a system self-describing.",
+    "problem": "When every structural choice is compiled into the base code, adding a type, changing a collaboration, or adapting to a new environment requires a rebuild. Tools, monitors, and serializers then reverse-engineer structure that the program already knew. Ad-hoc configuration files without a meta model drift from the running system and cannot safely change it.",
+    "symptoms": [
+      "Tools need to inspect types, wiring, or configuration of a running system.",
+      "Behavior must change with the environment without shipping a new binary for every variant.",
+      "Serialization, persistence, or UI generation currently duplicates structural knowledge.",
+      "The language or runtime already exposes metadata that the application ignores."
+    ],
+    "warnings": [
+      "A meta level that can change anything makes behavior hard to follow from the base code alone.",
+      "Reflection is slower and less statically checkable than direct calls.",
+      "Exposing a powerful metaobject protocol without access control is a security risk.",
+      "If the structure never varies, compiled knowledge is simpler and safer."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 1: A System of Patterns",
+      "authors": "Buschmann, Meunier, Rohnert, Sommerlad, Stal",
+      "year": 1996,
+      "note": "POSA1 documents Reflection as an architectural pattern with a base level and a meta level."
+    },
+    "diagram": {
+      "caption": "The base level performs work while the meta level inspects and adjusts its structure.",
+      "nodes": [
+        {
+          "id": "app",
+          "label": "Base Level",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "mop",
+          "label": "Metaobject Protocol",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "meta",
+          "label": "Meta Level",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "tool",
+          "label": "Inspector Tool",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "app",
+          "to": "mop",
+          "label": "consult"
+        },
+        {
+          "from": "mop",
+          "to": "meta",
+          "label": "read/write"
+        },
+        {
+          "from": "tool",
+          "to": "meta",
+          "label": "inspect"
+        },
+        {
+          "from": "meta",
+          "to": "app",
+          "label": "adapt"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "counted-pointer",
+    "definition": "A counted pointer is a handle that shares ownership of a dynamically allocated object by maintaining a reference count. Copying the handle increments the count; destroying a handle decrements it. When the count reaches zero, the last handle deletes the object. Callers pass handles instead of raw pointers so lifetime follows the last remaining user rather than a single designated owner.",
+    "problem": "Shared heap objects with several users have no obvious moment to delete. If every user assumes someone else will free the object, it leaks; if two users both free it, the program corrupts memory. A single owner with borrowed raw pointers works only while the ownership graph stays simple and every borrower is gone before the owner dies.",
+    "symptoms": [
+      "Several objects must share one heap instance and none of them is the clear owner.",
+      "Use-after-free or double-free bugs appear around shared structures.",
+      "Callers currently pass raw pointers and document lifetime in comments.",
+      "The language does not already provide a safe shared-ownership handle."
+    ],
+    "warnings": [
+      "Cycles of counted pointers keep the count above zero and leak unless a weak handle breaks the cycle.",
+      "Updating the count without synchronization is unsafe when handles cross threads.",
+      "Counted pointers hide ownership; casual copying can keep large graphs alive longer than intended.",
+      "If one owner is enough, unique ownership is simpler and cheaper."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 1: A System of Patterns",
+      "authors": "Buschmann, Meunier, Rohnert, Sommerlad, Stal",
+      "year": 1996,
+      "note": "POSA1 published Counted Pointer as an idiom for shared ownership of heap objects."
+    },
+    "diagram": {
+      "caption": "Two handles share one body; the body is destroyed when the last handle is released.",
+      "nodes": [
+        {
+          "id": "h1",
+          "label": "Handle A",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "h2",
+          "label": "Handle B",
+          "col": 0,
+          "row": 2
+        },
+        {
+          "id": "body",
+          "label": "Shared Body",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "count",
+          "label": "Reference Count",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "obj",
+          "label": "Heap Object",
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "h1",
+          "to": "body",
+          "label": "share"
+        },
+        {
+          "from": "h2",
+          "to": "body",
+          "label": "share"
+        },
+        {
+          "from": "body",
+          "to": "count",
+          "label": "track"
+        },
+        {
+          "from": "body",
+          "to": "obj",
+          "label": "owns"
+        },
+        {
+          "from": "count",
+          "to": "obj",
+          "label": "delete at zero"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "hexagonal-architecture",
+    "definition": "Hexagonal Architecture places the application core behind ports, which are the interfaces the core offers or requires. Adapters on the outside translate HTTP, messaging, databases, and tests into those ports. The core never names a framework, driver, or UI toolkit. The same application can then be driven by a user interface, a test harness, or another system without rewriting domain rules.",
+    "problem": "When domain code imports a web framework or an ORM, tests must boot that infrastructure and a technology change rewrites business rules. Driving the application only through the UI also makes automated tests slow and brittle. A layered stack that still lets the domain depend on infrastructure types keeps the same inversion problem under a different diagram.",
+    "symptoms": [
+      "Domain tests require a database, web server, or vendor SDK.",
+      "Replacing a persistence or messaging technology forces edits inside business rules.",
+      "The application must be driven by more than one kind of client.",
+      "Framework types appear in method signatures of core use cases."
+    ],
+    "warnings": [
+      "Ports that merely mirror a framework API do not isolate the core.",
+      "Too many tiny ports and adapters add mapping code without clarifying the domain.",
+      "Teams sometimes draw a hexagon and still let adapters leak into the core.",
+      "A throwaway script with one entry point rarely needs this boundary."
+    ],
+    "source": {
+      "title": "Hexagonal Architecture",
+      "authors": "Alistair Cockburn",
+      "year": 2005,
+      "note": "Cockburn's 2005 article is the earliest well-known description of Hexagonal Architecture, also called Ports and Adapters."
+    },
+    "diagram": {
+      "caption": "Driving adapters call inbound ports; the core uses outbound ports implemented by driven adapters.",
+      "nodes": [
+        {
+          "id": "ui",
+          "label": "UI Adapter",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "test",
+          "label": "Test Adapter",
+          "col": 0,
+          "row": 2
+        },
+        {
+          "id": "inport",
+          "label": "Inbound Port",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "core",
+          "label": "Application Core",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "outport",
+          "label": "Outbound Port",
+          "col": 3,
+          "row": 1
+        },
+        {
+          "id": "db",
+          "label": "Database Adapter",
+          "col": 3,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "ui",
+          "to": "inport",
+          "label": "drive"
+        },
+        {
+          "from": "test",
+          "to": "inport",
+          "label": "drive"
+        },
+        {
+          "from": "inport",
+          "to": "core",
+          "label": "invoke"
+        },
+        {
+          "from": "core",
+          "to": "outport",
+          "label": "require"
+        },
+        {
+          "from": "db",
+          "to": "outport",
+          "label": "implement"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "microservices",
+    "definition": "Microservices decomposes a system into independently deployable services, each organized around a business capability. A service owns its data and exposes a network API; teams can release it without coordinating a single shared binary. Collaboration happens through those APIs or through events, and failure in one service need not stop the others if callers are designed for it. The style trades in-process simplicity for independent scaling, deployment, and team ownership.",
+    "problem": "A large shared codebase with one release train forces every team to wait for every other team's changes. Scaling means scaling the whole application, including parts that are idle. Splitting the code into libraries inside one process still couples deployment, data schema, and runtime failure, so a defect in one capability can take down the rest.",
+    "symptoms": [
+      "Release coordination across teams has become the main delivery bottleneck.",
+      "Different capabilities have sharply different scaling or availability needs.",
+      "A change in one business area repeatedly destabilizes unrelated areas.",
+      "Teams already own distinct capabilities but cannot deploy them separately."
+    ],
+    "warnings": [
+      "Network calls, partial failure, and distributed data make operations much harder than a single process.",
+      "Services that share a database or a release train are microservices in name only.",
+      "Fine-grained services multiply operational cost; many teams split too early.",
+      "Without observability, tracing, and automated deployment, the style collapses under its own moving parts."
+    ],
+    "source": {
+      "title": "Microservices",
+      "authors": "Lewis, Fowler",
+      "year": 2014,
+      "note": "Lewis and Fowler's 2014 article is the best-known published definition of the microservices style."
+    },
+    "diagram": {
+      "caption": "Independently deployable services own their data and collaborate through APIs.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Client App",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "orders",
+          "label": "Order Service",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "billing",
+          "label": "Billing Service",
+          "col": 1,
+          "row": 2
+        },
+        {
+          "id": "odb",
+          "label": "Order Store",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "bdb",
+          "label": "Billing Store",
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "orders",
+          "label": "API"
+        },
+        {
+          "from": "client",
+          "to": "billing",
+          "label": "API"
+        },
+        {
+          "from": "orders",
+          "to": "billing",
+          "label": "API"
+        },
+        {
+          "from": "orders",
+          "to": "odb",
+          "label": "owns"
+        },
+        {
+          "from": "billing",
+          "to": "bdb",
+          "label": "owns"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "modular-monolith",
+    "definition": "A modular monolith ships as one deployable unit while enforcing module boundaries inside that unit. Each module owns a slice of the domain and talks to other modules through explicit interfaces rather than by reaching into their tables or private types. In-process calls stay cheap, and a single transaction can still span a use case when that is the right consistency choice. The style keeps modular design without paying the operational cost of a distributed system.",
+    "problem": "A conventional monolith often becomes a tangle in which any package can import any other package and any query can join any table. Teams then propose a service split mainly to recover boundaries they never enforced. Jumping to independently deployed services before those boundaries exist exports the tangle onto the network and adds failure modes the product did not need.",
+    "symptoms": [
+      "The codebase is one deployable, but packages already cluster around business capabilities.",
+      "Cross-module database joins and private imports make change risky.",
+      "The team wants clearer ownership without operating many services.",
+      "A proposed service split is motivated by coupling rather than by independent scaling."
+    ],
+    "warnings": [
+      "Module boundaries that are only folders, with free imports across them, will erode quickly.",
+      "A single process still shares fate: one module's memory leak or crash affects the whole unit.",
+      "If modules must scale or fail independently, a monolith cannot provide that isolation.",
+      "Shared mutable tables across modules recreate the coupling the style is meant to prevent."
+    ],
+    "source": {
+      "title": "Fundamentals of Software Architecture",
+      "authors": "Richards, Ford",
+      "year": 2020,
+      "note": "Richards and Ford popularized modular monolith as a named architecture style in mainstream architecture literature."
+    },
+    "diagram": {
+      "caption": "Modules inside one deployable unit collaborate only through published module APIs.",
+      "nodes": [
+        {
+          "id": "ui",
+          "label": "Shared UI",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "orders",
+          "label": "Orders Module",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "catalog",
+          "label": "Catalog Module",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "billing",
+          "label": "Billing Module",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "db",
+          "label": "Single Database",
+          "col": 1,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "ui",
+          "to": "orders",
+          "label": "API"
+        },
+        {
+          "from": "orders",
+          "to": "catalog",
+          "label": "API"
+        },
+        {
+          "from": "orders",
+          "to": "billing",
+          "label": "API"
+        },
+        {
+          "from": "orders",
+          "to": "db",
+          "label": "own schema"
+        },
+        {
+          "from": "catalog",
+          "to": "db",
+          "label": "own schema"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "service-oriented-architecture",
+    "definition": "Service-Oriented Architecture exposes reusable business capabilities as services with explicit contracts. Consumers discover and call those services without depending on the provider's internal design. An enterprise service bus or similar mediation layer often handles routing, transformation, and policy, though the essential idea is the contract and the capability boundary. The style aims at reuse across applications rather than at a single product's internal modules.",
+    "problem": "Large organizations accumulate applications that each reimplement customer, billing, or inventory rules behind private APIs. Point-to-point integrations then multiply, and a change in one system breaks several others. Sharing a database among applications couples their schemas and makes it unsafe for any one team to evolve its model.",
+    "symptoms": [
+      "Several applications reimplement the same business capability.",
+      "Point-to-point integrations have become a mesh that no one can inventory.",
+      "The organization needs stable contracts between independently owned systems.",
+      "Reuse is blocked because capabilities are trapped inside application silos."
+    ],
+    "warnings": [
+      "A heavy enterprise bus can become a central bottleneck and a governance chokepoint.",
+      "Services that wrap existing silos without a real capability boundary do not create reuse.",
+      "Chatty contracts and shared canonical models often recreate coupling at a larger scale.",
+      "SOA governance that is slower than product change will be bypassed by teams."
+    ],
+    "source": {
+      "title": "Service-Oriented Architecture: Concepts, Technology, and Design",
+      "authors": "Thomas Erl",
+      "year": 2005,
+      "note": "Erl's 2005 book is the best-known practitioner treatment of service-oriented architecture."
+    },
+    "diagram": {
+      "caption": "Consumers call capability services through contracts, often via a mediation layer.",
+      "nodes": [
+        {
+          "id": "crm",
+          "label": "CRM App",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "portal",
+          "label": "Customer Portal",
+          "col": 0,
+          "row": 2
+        },
+        {
+          "id": "bus",
+          "label": "Service Bus",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "cust",
+          "label": "Customer Service",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "bill",
+          "label": "Billing Service",
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "crm",
+          "to": "bus",
+          "label": "contract"
+        },
+        {
+          "from": "portal",
+          "to": "bus",
+          "label": "contract"
+        },
+        {
+          "from": "bus",
+          "to": "cust",
+          "label": "route"
+        },
+        {
+          "from": "bus",
+          "to": "bill",
+          "label": "route"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "service-based-architecture",
+    "definition": "Service-based architecture splits a system into a small number of coarse-grained domain services, often still sharing one database. Each service is separately deployable and covers a broad area such as orders or billing, rather than a tiny capability. A user interface or API layer calls those services. The style is a middle ground between a single monolith and a large fleet of microservices.",
+    "problem": "A monolith may be too large for several teams to release together, yet a fine-grained microservice split would multiply databases, deployments, and distributed transactions beyond what the product needs. Teams that jump straight to many small services often discover that most calls still need the same shared data and the same release coordination. Keeping one codebase avoids that cost but leaves the original delivery bottleneck in place.",
+    "symptoms": [
+      "A handful of domain areas already map to distinct teams or release cadences.",
+      "The product needs separate deployment without a large service mesh.",
+      "Most use cases still want transactional access to a shared database.",
+      "Microservices have been proposed even though the domain split is coarse."
+    ],
+    "warnings": [
+      "A shared database keeps services coupled at the schema even if binaries deploy separately.",
+      "Coarse services can become mini-monoliths if they are not modular inside.",
+      "If capabilities must own their data and scale independently, this style will feel like a halfway house.",
+      "Without clear service contracts, the UI layer starts querying the shared database directly."
+    ],
+    "source": {
+      "title": "Software Architecture Patterns",
+      "authors": "Mark Richards",
+      "year": 2015,
+      "note": "Richards named and described service-based architecture as a distinct style in this 2015 report."
+    },
+    "diagram": {
+      "caption": "A UI layer calls a few coarse domain services that often share one database.",
+      "nodes": [
+        {
+          "id": "ui",
+          "label": "User Interface",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "orders",
+          "label": "Order Service",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "billing",
+          "label": "Billing Service",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "db",
+          "label": "Shared Database",
+          "col": 1,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "ui",
+          "to": "orders",
+          "label": "call"
+        },
+        {
+          "from": "ui",
+          "to": "billing",
+          "label": "call"
+        },
+        {
+          "from": "orders",
+          "to": "db",
+          "label": "read/write"
+        },
+        {
+          "from": "billing",
+          "to": "db",
+          "label": "read/write"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "space-based-architecture",
+    "definition": "Space-based architecture removes the central database as the request bottleneck by keeping processing units that hold both application logic and an in-memory data grid. Incoming load is spread across those units, and the grid replicates or partitions the working set. A backing store may still persist data asynchronously, but the hot path does not wait on a shared disk database. The style targets highly variable, high-volume workloads such as ticketing or bidding.",
+    "problem": "When every request must read and write one central database, adding application servers only moves the queue to the database. Caching in front of that database helps reads and still leaves writes and consistency traffic on the same bottleneck. Scaling the database vertically eventually hits a ceiling, and the application cannot absorb a sudden spike.",
+    "symptoms": [
+      "Traffic spikes overwhelm a central database even after application servers are scaled out.",
+      "Most requests need low-latency access to a working set that can fit in memory.",
+      "The workload is bursty, such as ticket sales or auction bidding.",
+      "Read replicas have not solved write contention on the primary store."
+    ],
+    "warnings": [
+      "In-memory grids complicate consistency, failover, and operational expertise.",
+      "Data that cannot fit or partition cleanly in memory will not benefit.",
+      "Asynchronous persistence can lose recent writes if a unit fails before flush.",
+      "The style is expensive overkill for modest, steady workloads with a healthy database."
+    ],
+    "source": {
+      "title": "Software Architecture Patterns",
+      "authors": "Mark Richards",
+      "year": 2015,
+      "note": "Richards described space-based architecture as a named style in this 2015 report."
+    },
+    "diagram": {
+      "caption": "A virtualized middleware layer spreads requests across processing units that share an in-memory grid.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Incoming Clients",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "mw",
+          "label": "Virtual Middleware",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "pu1",
+          "label": "Processing Unit",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "pu2",
+          "label": "Processing Unit",
+          "col": 2,
+          "row": 2
+        },
+        {
+          "id": "grid",
+          "label": "Memory Grid",
+          "col": 3,
+          "row": 1
+        },
+        {
+          "id": "store",
+          "label": "Backing Store",
+          "col": 3,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "mw",
+          "label": "request"
+        },
+        {
+          "from": "mw",
+          "to": "pu1",
+          "label": "dispatch"
+        },
+        {
+          "from": "mw",
+          "to": "pu2",
+          "label": "dispatch"
+        },
+        {
+          "from": "pu1",
+          "to": "grid",
+          "label": "read/write"
+        },
+        {
+          "from": "grid",
+          "to": "store",
+          "label": "persist"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "event-driven-architecture",
+    "definition": "Event-driven architecture has components communicate by producing events that describe something that already happened and by reacting to events they care about. Producers do not call consumers directly; a broker, bus, or log delivers the events. Consumers can be added or replaced without changing the producer. The style fits workflows that fan out, that must absorb bursts, or that should continue when one participant is temporarily down.",
+    "problem": "When every collaborator is invoked synchronously, the caller must know every downstream system and wait for the slowest one. Adding a new reaction means editing the producer. A failure or deploy in one consumer then blocks the original request, even if that consumer's work could have happened later.",
+    "symptoms": [
+      "One business action must notify several independent downstream systems.",
+      "Producers currently hard-code calls to every consumer.",
+      "The system must absorb bursts without making callers wait for every reaction.",
+      "New consumers keep appearing after the original producer has shipped."
+    ],
+    "warnings": [
+      "Eventual consistency is harder to explain to users and to debug than a single transaction.",
+      "Events that are really commands in disguise recreate request-response coupling.",
+      "Without correlation, tracing, and idempotent consumers, duplicate or out-of-order events cause subtle bugs.",
+      "A simple linear workflow with one caller and one callee rarely needs a broker."
+    ],
+    "source": {
+      "title": "Event-Driven Architecture Overview",
+      "authors": "Brenda M. Michelson",
+      "year": 2006,
+      "note": "Michelson's 2006 overview is an early, widely cited description of event-driven architecture as a system style."
+    },
+    "diagram": {
+      "caption": "A producer emits an event to a broker, and independent consumers react.",
+      "nodes": [
+        {
+          "id": "prod",
+          "label": "Order Service",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "broker",
+          "label": "Event Broker",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "bill",
+          "label": "Billing Consumer",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "mail",
+          "label": "Email Consumer",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "audit",
+          "label": "Audit Consumer",
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "prod",
+          "to": "broker",
+          "label": "publish"
+        },
+        {
+          "from": "broker",
+          "to": "bill",
+          "label": "deliver"
+        },
+        {
+          "from": "broker",
+          "to": "mail",
+          "label": "deliver"
+        },
+        {
+          "from": "broker",
+          "to": "audit",
+          "label": "deliver"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "client-server",
+    "definition": "Client-server splits a system into requesters and providers. Clients initiate work and present results; servers wait for requests, perform shared services, and return replies. Several clients can share one server, which concentrates data, policy, or expensive computation in one place. The split is the basic shape of most networked applications, from databases to web APIs.",
+    "problem": "If every workstation keeps its own copy of shared data and rules, updates diverge and access control is unenforceable. Putting all logic on the client also forces every machine to hold credentials and business rules that should stay central. A single shared process with no request protocol cannot serve many users at once or survive a client crash.",
+    "symptoms": [
+      "Several users or programs need the same data or computation.",
+      "Clients currently embed rules or credentials that should stay central.",
+      "A shared resource must be accessed through a controlled request interface.",
+      "The team needs to upgrade server logic without replacing every client."
+    ],
+    "warnings": [
+      "The server is a capacity and availability bottleneck unless it is scaled and monitored.",
+      "Chatty client-server protocols waste latency on fine-grained calls.",
+      "A thick client that duplicates server rules will drift out of sync.",
+      "Peer workloads with no shared authority may fit poorly on a single server role."
+    ],
+    "source": {
+      "title": "The Essential Client/Server Survival Guide",
+      "authors": "Orfali, Harkey, Edwards",
+      "year": 1994,
+      "note": "Orfali, Harkey, and Edwards published an early, widely read book that treated client-server as a system architecture."
+    },
+    "diagram": {
+      "caption": "Several clients send requests to a shared server that owns the service.",
+      "nodes": [
+        {
+          "id": "c1",
+          "label": "Client A",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "c2",
+          "label": "Client B",
+          "col": 0,
+          "row": 2
+        },
+        {
+          "id": "srv",
+          "label": "Shared Server",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "data",
+          "label": "Shared Store",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "c1",
+          "to": "srv",
+          "label": "request"
+        },
+        {
+          "from": "c2",
+          "to": "srv",
+          "label": "request"
+        },
+        {
+          "from": "srv",
+          "to": "data",
+          "label": "access"
+        },
+        {
+          "from": "srv",
+          "to": "c1",
+          "label": "reply"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "peer-to-peer",
+    "definition": "Peer-to-peer lets nodes act as both clients and servers. Each peer can request work and also offer resources, and the system continues if individual peers join or leave. Discovery may use a lightweight directory, a gossip protocol, or a well-known bootstrap node, but ongoing work does not depend on one central coordinator. The style fits file sharing, collaborative editing, and other workloads where participants contribute capacity.",
+    "problem": "A central server that must relay every exchange becomes a capacity limit and a single point of failure. As the number of participants grows, the server's bandwidth and storage grow with them even though the participants themselves have unused capacity. Client-server also fails when the network is partitioned or when participants are only intermittently connected.",
+    "symptoms": [
+      "Participants can contribute storage, bandwidth, or computation.",
+      "A central relay is becoming a bottleneck or a single point of failure.",
+      "Nodes join and leave frequently and the system must keep working.",
+      "The workload is exchange among participants rather than access to one authority."
+    ],
+    "warnings": [
+      "Discovery, trust, and consistency are harder without a central authority.",
+      "Free-riding and malicious peers require incentives and verification.",
+      "Debugging and operating a fully decentralized system is more difficult than operating one server.",
+      "If one party must enforce policy or hold the system of record, pure peer-to-peer is the wrong shape."
+    ],
+    "source": {
+      "title": "Peer-to-Peer: Harnessing the Power of Disruptive Technologies",
+      "authors": "Oram",
+      "year": 2001,
+      "note": "Oram's 2001 collection is an early, widely cited treatment of peer-to-peer as a system architecture."
+    },
+    "diagram": {
+      "caption": "Each peer both requests and serves resources, with no central coordinator on the data path.",
+      "nodes": [
+        {
+          "id": "p1",
+          "label": "Peer A",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "p2",
+          "label": "Peer B",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "p3",
+          "label": "Peer C",
+          "col": 0,
+          "row": 2
+        },
+        {
+          "id": "p4",
+          "label": "Peer D",
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "p1",
+          "to": "p2",
+          "label": "exchange"
+        },
+        {
+          "from": "p2",
+          "to": "p4",
+          "label": "exchange"
+        },
+        {
+          "from": "p4",
+          "to": "p3",
+          "label": "exchange"
+        },
+        {
+          "from": "p3",
+          "to": "p1",
+          "label": "exchange"
+        },
+        {
+          "from": "p1",
+          "to": "p4",
+          "label": "exchange"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "model-view-presenter",
+    "definition": "Model-View-Presenter keeps the view passive: widgets display state and forward user gestures, and they do not contain presentation rules. A presenter reads the model, decides what the view should show, and writes user actions back to the model. The view talks to the presenter through a narrow interface, which makes the presenter testable without a real UI toolkit. The pattern is a close relative of MVC that puts more of the interaction logic in one place.",
+    "problem": "In many UI toolkits the view class both draws controls and decides how a click changes application state. Those classes are hard to unit test and easy to duplicate across screens. If the view also observes the model directly, presentation rules scatter between widgets and domain objects, and a new toolkit requires rewriting both.",
+    "symptoms": [
+      "View classes contain branching that decides what the user is allowed to do.",
+      "UI tests are the only way to exercise presentation rules.",
+      "The same screen logic must be reused with a different widget toolkit.",
+      "Widgets currently reach into the model and format data themselves."
+    ],
+    "warnings": [
+      "A presenter that knows widget types is no longer toolkit-independent.",
+      "One presenter per tiny control can explode the number of classes.",
+      "If the view is not kept passive, the split exists only on the diagram.",
+      "Data-binding frameworks may already solve the same problem with less hand-written presenter code."
+    ],
+    "source": {
+      "title": "MVP: Model-View-Presenter. The Taligent Programming Model for C++ and Java",
+      "authors": "Mike Potel",
+      "year": 1996,
+      "note": "Potel's Taligent paper is the earliest widely cited description of Model-View-Presenter."
+    },
+    "diagram": {
+      "caption": "A passive view forwards gestures to a presenter that updates the model and refreshes the view.",
+      "nodes": [
+        {
+          "id": "view",
+          "label": "Passive View",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "pres",
+          "label": "Screen Presenter",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "model",
+          "label": "Domain Model",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "user",
+          "label": "End User",
+          "col": 0,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "user",
+          "to": "view",
+          "label": "gesture"
+        },
+        {
+          "from": "view",
+          "to": "pres",
+          "label": "notify"
+        },
+        {
+          "from": "pres",
+          "to": "model",
+          "label": "update"
+        },
+        {
+          "from": "pres",
+          "to": "view",
+          "label": "render"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "model-view-viewmodel",
+    "definition": "Model-View-ViewModel binds a view to a view-model that exposes presentation state and commands. The view-model translates domain data into properties the view can display and accepts user intent as commands rather than as widget events. A binding engine keeps the view and view-model in sync, so the view-model does not hold widget references. The pattern is aimed at toolkits that support declarative binding.",
+    "problem": "Code-behind that copies values between widgets and domain objects becomes a thicket of event handlers. The view then depends on both the toolkit and the domain, and tests must construct windows. Presenters that push every change into the view by hand recreate the same synchronization bugs the binding engine was meant to remove.",
+    "symptoms": [
+      "The UI toolkit supports data binding between controls and objects.",
+      "Code-behind is full of manual widget updates after every model change.",
+      "Presentation state such as enabled buttons and validation messages has no home.",
+      "The team wants to test screen logic without launching the UI."
+    ],
+    "warnings": [
+      "A view-model that exposes domain entities directly leaks the model into the view.",
+      "Binding errors are often silent until runtime and can be hard to trace.",
+      "Without a binding toolkit, MVVM degenerates into a hand-written presenter.",
+      "Complex bindings can hide control flow that a simple event handler would make obvious."
+    ],
+    "source": {
+      "title": "Introduction to Model/View/ViewModel pattern for building WPF apps",
+      "authors": "John Gossman",
+      "year": 2005,
+      "note": "Gossman's 2005 note is the earliest well-known description of Model-View-ViewModel."
+    },
+    "diagram": {
+      "caption": "The view binds to view-model properties and commands; the view-model talks to the model.",
+      "nodes": [
+        {
+          "id": "view",
+          "label": "Bound View",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "bind",
+          "label": "Binding Engine",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "vm",
+          "label": "View Model",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "model",
+          "label": "Domain Model",
+          "col": 3,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "view",
+          "to": "bind",
+          "label": "bind"
+        },
+        {
+          "from": "bind",
+          "to": "vm",
+          "label": "sync"
+        },
+        {
+          "from": "vm",
+          "to": "model",
+          "label": "command"
+        },
+        {
+          "from": "model",
+          "to": "vm",
+          "label": "state"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "lookup",
+    "definition": "Lookup finds a resource through a lookup service instead of hard-wiring its location into the client. The client asks for a resource by name, type, or other key; the lookup service returns a handle or proxy. Providers register and unregister as they start and stop. Clients can then survive relocation, failover, and configuration changes without a rebuild.",
+    "problem": "Hard-coded host names, file paths, or object references break as soon as a resource moves, is replicated, or is replaced in a test environment. Each client then carries its own configuration, and a topology change becomes a coordinated edit. Passing raw addresses through constructors also spreads location knowledge into code that should only care about the resource's contract.",
+    "symptoms": [
+      "Clients embed addresses, paths, or connection strings for shared resources.",
+      "Resources move between hosts or environments and callers must be updated.",
+      "Tests need to substitute a fake resource without changing client code.",
+      "Several providers of the same contract appear and disappear at runtime."
+    ],
+    "warnings": [
+      "The lookup service is itself a dependency that must be available and secured.",
+      "Stringly typed names and late binding hide errors until the first lookup.",
+      "A lookup that returns a stale handle after failover can send clients to a dead resource.",
+      "A single fixed resource in a small program does not need a directory."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 3: Patterns for Resource Management",
+      "authors": "Kircher, Jain",
+      "year": 2004,
+      "note": "POSA3 documents Lookup as a resource-management pattern for locating resources without hard-wired addresses."
+    },
+    "diagram": {
+      "caption": "A client asks the lookup service for a resource that a provider has registered.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Calling Client",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "lookup",
+          "label": "Lookup Service",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "provider",
+          "label": "Resource Provider",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "res",
+          "label": "Located Resource",
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "provider",
+          "to": "lookup",
+          "label": "register"
+        },
+        {
+          "from": "client",
+          "to": "lookup",
+          "label": "find"
+        },
+        {
+          "from": "lookup",
+          "to": "client",
+          "label": "handle"
+        },
+        {
+          "from": "client",
+          "to": "res",
+          "label": "use"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "lazy-acquisition",
+    "definition": "Lazy Acquisition postpones obtaining a resource until the first moment it is actually needed. Startup and unused code paths skip the cost of opening files, connecting to servers, or allocating large buffers. The first use pays the acquisition cost and then keeps or caches the resource according to the surrounding lifecycle. The pattern is useful when many resources are declared but only some are used on a given run.",
+    "problem": "Acquiring every resource at startup makes boot slow and can fail the whole process because one unused dependency is down. Eager setup also holds connections and memory for features the current user never opens. Acquiring on every call, by contrast, repeats the cost and can exhaust limits under load, so the missing piece is acquire-on-first-use with a clear owner afterward.",
+    "symptoms": [
+      "Startup opens resources that many runs never use.",
+      "An unused dependency being down currently prevents the process from starting.",
+      "Memory or connection counts stay high even on idle feature paths.",
+      "The first use of a feature can tolerate a one-time acquisition delay."
+    ],
+    "warnings": [
+      "The first request after idle time pays a latency spike that eager setup would have hidden.",
+      "Lazy acquisition on a hot path without caching becomes repeated acquisition.",
+      "Failure is deferred to first use, which may be a worse moment for the user.",
+      "Concurrent first uses need a protocol so two threads do not acquire twice."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 3: Patterns for Resource Management",
+      "authors": "Kircher, Jain",
+      "year": 2004,
+      "note": "POSA3 documents Lazy Acquisition as a pattern for obtaining resources only when they are first needed."
+    },
+    "diagram": {
+      "caption": "The first request triggers acquisition; later requests reuse the already acquired resource.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Calling Client",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "proxy",
+          "label": "Lazy Holder",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "factory",
+          "label": "Resource Factory",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "res",
+          "label": "Acquired Resource",
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "proxy",
+          "label": "first use"
+        },
+        {
+          "from": "proxy",
+          "to": "factory",
+          "label": "acquire"
+        },
+        {
+          "from": "factory",
+          "to": "res",
+          "label": "create"
+        },
+        {
+          "from": "proxy",
+          "to": "res",
+          "label": "reuse"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "eager-acquisition",
+    "definition": "Eager Acquisition obtains resources up front, typically at startup or at the beginning of a well-defined phase, so later access is predictable. The process fails fast if a required resource cannot be obtained, and request paths do not pay acquisition latency. Pools, caches, and preloaded configuration are common forms. The pattern fits resources that every run will need and whose setup cost should not land on a user request.",
+    "problem": "If a required connection or file is opened only when the first request arrives, that request absorbs setup latency and may fail after the process has already advertised itself as ready. Partial startup also leaves the system in a half-configured state that is hard to monitor. Lazy acquisition is the wrong default when every request path needs the resource and operators need a clear ready-or-not signal.",
+    "symptoms": [
+      "Every request path needs the same resource.",
+      "Operators require the process to fail at startup if a dependency is missing.",
+      "First-request latency spikes are unacceptable.",
+      "Resource setup is expensive and should happen before traffic is accepted."
+    ],
+    "warnings": [
+      "Eager setup lengthens startup and can acquire resources the current run never uses.",
+      "A process that grabs scarce resources at boot can starve other processes during idle periods.",
+      "If an eagerly acquired resource later dies, the system still needs a reacquisition policy.",
+      "Eager acquisition of optional features wastes capacity and hides which features are actually used."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 3: Patterns for Resource Management",
+      "authors": "Kircher, Jain",
+      "year": 2004,
+      "note": "POSA3 documents Eager Acquisition as a pattern for obtaining resources before they are first used."
+    },
+    "diagram": {
+      "caption": "Startup acquires required resources before the process accepts client requests.",
+      "nodes": [
+        {
+          "id": "boot",
+          "label": "Process Startup",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "acq",
+          "label": "Eager Acquirer",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "res",
+          "label": "Ready Resource",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "client",
+          "label": "Later Request",
+          "col": 1,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "boot",
+          "to": "acq",
+          "label": "start"
+        },
+        {
+          "from": "acq",
+          "to": "res",
+          "label": "acquire"
+        },
+        {
+          "from": "client",
+          "to": "res",
+          "label": "use"
+        },
+        {
+          "from": "acq",
+          "to": "boot",
+          "label": "ready"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "partial-acquisition",
+    "definition": "Partial Acquisition obtains only the portion of a resource that is needed now, rather than the whole resource. A large file may be read in pages, a composite object may load one subgraph, or a device may be reserved for one channel. Later work can acquire further parts if they become necessary. The pattern reduces memory, lock time, and transfer cost when the full resource is large and usage is sparse.",
+    "problem": "Loading an entire document, image, or aggregate to use one field wastes memory and time, and it may lock more of a shared resource than the task requires. Streaming the whole resource still occupies buffers and bandwidth for parts that will be discarded. Callers that always fetch everything also make it harder to serve many concurrent users from a limited cache.",
+    "symptoms": [
+      "Resources are large, and typical operations touch only a small part.",
+      "Full loads cause memory spikes or long lock durations.",
+      "Network transfer of unused portions dominates request time.",
+      "The resource format already supports ranges, pages, or subgraphs."
+    ],
+    "warnings": [
+      "Partial loads add bookkeeping for which pieces are present and which are still missing.",
+      "A later access to an unloaded part pays extra latency and can fail independently.",
+      "Inconsistent snapshots appear if parts are loaded at different times without a version check.",
+      "If most uses need the whole resource, partial acquisition adds complexity for little gain."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 3: Patterns for Resource Management",
+      "authors": "Kircher, Jain",
+      "year": 2004,
+      "note": "POSA3 documents Partial Acquisition as a pattern for obtaining only the needed portion of a resource."
+    },
+    "diagram": {
+      "caption": "A client asks for one slice of a large resource and leaves the rest unloaded.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Calling Client",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "mgr",
+          "label": "Partial Loader",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "part",
+          "label": "Needed Slice",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "rest",
+          "label": "Unloaded Rest",
+          "col": 2,
+          "row": 2,
+          "kind": "note"
+        },
+        {
+          "id": "src",
+          "label": "Full Resource",
+          "col": 3,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "mgr",
+          "label": "request slice"
+        },
+        {
+          "from": "mgr",
+          "to": "src",
+          "label": "fetch part"
+        },
+        {
+          "from": "mgr",
+          "to": "part",
+          "label": "return"
+        },
+        {
+          "from": "src",
+          "to": "rest",
+          "label": "leave"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "caching",
+    "definition": "Caching keeps copies of frequently used resources close to the consumer so later accesses avoid a slow or expensive fetch. A cache also preserves identity: two lookups of the same key can return the same instance rather than two independent copies. Entries are inserted on miss, served on hit, and eventually invalidated or evicted. The pattern trades memory and consistency work for latency and load reduction.",
+    "problem": "Fetching the same remote record, computed result, or file on every request multiplies latency and load on the origin. Creating a new instance for each lookup also breaks identity, so two parts of the program mutate different copies of what should be one resource. A global variable that holds the last result is not a cache: it has no key, no eviction, and no miss path.",
+    "symptoms": [
+      "The same resource is fetched repeatedly with little change.",
+      "Origin latency or cost dominates the request path.",
+      "Callers need stable identity for a resource across lookups.",
+      "The origin can tolerate slightly stale reads, or invalidation is feasible."
+    ],
+    "warnings": [
+      "Stale cache entries serve wrong data unless invalidation or expiry is designed.",
+      "An unbounded cache becomes a memory leak.",
+      "Caching mutable shared instances without a concurrency story creates races.",
+      "A cache in front of already-fast local data adds complexity without a measurable win."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 3: Patterns for Resource Management",
+      "authors": "Kircher, Jain",
+      "year": 2004,
+      "note": "POSA3 documents Caching as a resource-management pattern for reuse and identity of frequently used resources."
+    },
+    "diagram": {
+      "caption": "A client asks the cache; hits return a local copy, and misses fetch from the origin.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Calling Client",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "cache",
+          "label": "Local Cache",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "hit",
+          "label": "Cached Copy",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "origin",
+          "label": "Origin Store",
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "cache",
+          "label": "lookup"
+        },
+        {
+          "from": "cache",
+          "to": "hit",
+          "label": "hit"
+        },
+        {
+          "from": "cache",
+          "to": "origin",
+          "label": "miss"
+        },
+        {
+          "from": "origin",
+          "to": "cache",
+          "label": "store"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "coordinator",
+    "definition": "A Coordinator manages access to resources that several participants share. Participants ask the coordinator before they use a resource, and the coordinator grants, delays, or refuses access according to a policy such as exclusion, ordering, or quorum. The coordinator may also track who currently holds which resource and recover when a participant fails. The pattern centralizes the sharing rules so each participant does not invent its own.",
+    "problem": "When several clients lock, reserve, or update the same resources independently, they deadlock, overwrite each other, or both believe they hold exclusive access. Pairwise negotiation among participants scales poorly and leaves no place to apply a global policy. A shared mutex around every resource is too crude when access involves several resources or several steps.",
+    "symptoms": [
+      "Several participants must share a limited set of resources.",
+      "Deadlocks or conflicting updates already appear under concurrent use.",
+      "Access policy depends on who else currently holds related resources.",
+      "A failed participant can leave a resource reserved forever."
+    ],
+    "warnings": [
+      "The coordinator is a bottleneck and a single point of failure unless it is made resilient.",
+      "Participants that bypass the coordinator silently break the sharing policy.",
+      "A coordinator that holds locks across slow participant work reduces throughput.",
+      "If resources are never contended, coordination adds latency for no benefit."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 3: Patterns for Resource Management",
+      "authors": "Kircher, Jain",
+      "year": 2004,
+      "note": "POSA3 documents Coordinator as a pattern for managing shared access to resources among participants."
+    },
+    "diagram": {
+      "caption": "Participants request resources from a coordinator that grants access according to policy.",
+      "nodes": [
+        {
+          "id": "p1",
+          "label": "Participant A",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "p2",
+          "label": "Participant B",
+          "col": 0,
+          "row": 2
+        },
+        {
+          "id": "coord",
+          "label": "Access Coordinator",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "r1",
+          "label": "Resource X",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "r2",
+          "label": "Resource Y",
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "p1",
+          "to": "coord",
+          "label": "request"
+        },
+        {
+          "from": "p2",
+          "to": "coord",
+          "label": "request"
+        },
+        {
+          "from": "coord",
+          "to": "r1",
+          "label": "grant"
+        },
+        {
+          "from": "coord",
+          "to": "r2",
+          "label": "grant"
+        },
+        {
+          "from": "p1",
+          "to": "r1",
+          "label": "use"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "resource-lifecycle-manager",
+    "definition": "A Resource Lifecycle Manager owns the full life of resources on behalf of users: creation, initialization, checkout, maintenance, and disposal. Users ask the manager for a resource and return it; they do not construct or destroy it themselves. The manager can enforce quotas, health checks, and orderly shutdown. The pattern is useful when resource handling is too important or too intricate to leave to every caller.",
+    "problem": "When each caller creates and destroys its own connections, threads, or sessions, policies for limits, timeouts, and cleanup scatter and drift. One caller forgets to release; another constructs a resource the process cannot afford. Ad-hoc factories that only create, without tracking live instances, cannot shut down cleanly or reclaim abandoned work.",
+    "symptoms": [
+      "Many callers construct the same kind of resource with slightly different cleanup code.",
+      "Shutdown leaves connections or threads alive because no one owns the full set.",
+      "The process needs quotas, health checks, or staged initialization for a resource type.",
+      "Abandoned resources accumulate because callers crash or forget to release."
+    ],
+    "warnings": [
+      "A lifecycle manager that hides too much makes resource cost invisible to callers.",
+      "If the manager is a global singleton, tests and multi-tenant hosts become harder.",
+      "Callers that keep using a resource after returning it create use-after-release bugs.",
+      "A simple resource with one owner does not need a separate manager."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 3: Patterns for Resource Management",
+      "authors": "Kircher, Jain",
+      "year": 2004,
+      "note": "POSA3 documents Resource Lifecycle Manager as a pattern for managing resources on behalf of users."
+    },
+    "diagram": {
+      "caption": "Users obtain and return resources through a manager that creates, maintains, and disposes them.",
+      "nodes": [
+        {
+          "id": "user",
+          "label": "Resource User",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "mgr",
+          "label": "Lifecycle Manager",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "live",
+          "label": "Live Resource",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "idle",
+          "label": "Idle Resource",
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "user",
+          "to": "mgr",
+          "label": "acquire"
+        },
+        {
+          "from": "mgr",
+          "to": "live",
+          "label": "create"
+        },
+        {
+          "from": "user",
+          "to": "live",
+          "label": "use"
+        },
+        {
+          "from": "user",
+          "to": "mgr",
+          "label": "release"
+        },
+        {
+          "from": "mgr",
+          "to": "idle",
+          "label": "dispose"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "leasing",
+    "definition": "Leasing grants time-limited access to a resource. The holder may use the resource until the lease expires, and may renew the lease while it still needs access. If the holder crashes or forgets to release, the lease ends and the resource can be reclaimed. The pattern replaces indefinite locks with a timeout that the provider can enforce.",
+    "problem": "A client that takes a lock or reservation and then crashes leaves the resource stuck until an operator intervenes. Heartbeats without a lease still require the provider to guess when silence means death. Indefinite checkout also lets a slow or abandoned client hold a scarce resource while others wait.",
+    "symptoms": [
+      "Clients crash or disconnect while holding resources.",
+      "Operators currently clear stuck locks or sessions by hand.",
+      "Scarce resources must be reclaimed without trusting every client to release them.",
+      "Access should last only as long as the client keeps proving it is alive."
+    ],
+    "warnings": [
+      "A lease that expires while the client is still working causes sudden loss of access.",
+      "Clock skew between client and provider makes expiry times unreliable.",
+      "Renewal traffic can become significant if leases are very short.",
+      "If clients are trusted, local, and always release, leasing adds protocol without need."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 3: Patterns for Resource Management",
+      "authors": "Kircher, Jain",
+      "year": 2004,
+      "note": "POSA3 documents Leasing as a pattern for time-limited resource access and automatic reclaim."
+    },
+    "diagram": {
+      "caption": "A client holds a resource only while its lease is valid and renewed.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Lease Holder",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "lessor",
+          "label": "Lease Manager",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "res",
+          "label": "Leased Resource",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "clock",
+          "label": "Expiry Clock",
+          "col": 1,
+          "row": 2,
+          "kind": "note"
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "lessor",
+          "label": "request"
+        },
+        {
+          "from": "lessor",
+          "to": "client",
+          "label": "grant lease"
+        },
+        {
+          "from": "client",
+          "to": "res",
+          "label": "use"
+        },
+        {
+          "from": "client",
+          "to": "lessor",
+          "label": "renew"
+        },
+        {
+          "from": "clock",
+          "to": "lessor",
+          "label": "expire"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "evictor",
+    "definition": "An Evictor decides when unused resources should be released and which ones to choose. It watches usage, age, or memory pressure and removes candidates according to a strategy such as least recently used or idle timeout. Eviction may return objects to a pool, close connections, or drop cache entries. The pattern keeps a cache, pool, or session table from growing without bound.",
+    "problem": "A cache or pool that only inserts and never removes will exhaust memory or connection limits. Manual cleanup depends on callers remembering to release, which they will not do under failure. Flushing everything on a timer is simple and also throws away entries that are still hot, so the system needs a policy for which unused resources to drop.",
+    "symptoms": [
+      "A cache, pool, or session table grows until the process hits a limit.",
+      "Idle resources remain allocated long after the last use.",
+      "Memory pressure appears even though many held resources are unused.",
+      "Callers cannot be trusted to release every resource they acquire."
+    ],
+    "warnings": [
+      "An aggressive evictor causes thrashing if it drops resources that are about to be used again.",
+      "Evicting a resource that is still in use produces use-after-free or broken sessions.",
+      "The eviction strategy must match the workload; one policy does not fit every cache.",
+      "If the working set always fits and resources are cheap, eviction is unnecessary machinery."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture Volume 3: Patterns for Resource Management",
+      "authors": "Kircher, Jain",
+      "year": 2004,
+      "note": "POSA3 documents Evictor as a pattern for deciding when and which unused resources to release."
+    },
+    "diagram": {
+      "caption": "An evictor inspects held resources and releases those that match its strategy.",
+      "nodes": [
+        {
+          "id": "cache",
+          "label": "Resource Store",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "evict",
+          "label": "Resource Evictor",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "hot",
+          "label": "Recently Used",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "cold",
+          "label": "Idle Candidate",
+          "col": 2,
+          "row": 2
+        },
+        {
+          "id": "free",
+          "label": "Released Slot",
+          "col": 1,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "evict",
+          "to": "cache",
+          "label": "inspect"
+        },
+        {
+          "from": "cache",
+          "to": "hot",
+          "label": "keep"
+        },
+        {
+          "from": "cache",
+          "to": "cold",
+          "label": "select"
+        },
+        {
+          "from": "evict",
+          "to": "cold",
+          "label": "release"
+        },
+        {
+          "from": "cold",
+          "to": "free",
+          "label": "reclaim"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "layered-architecture",
+    "definition": "In the domain-driven sense, layered architecture isolates the domain model from user interface, application coordination, and infrastructure. The domain layer holds business rules and does not depend on frameworks, databases, or screens. Application services orchestrate use cases and leave invariants to the domain. Infrastructure implements persistence and messaging behind interfaces the inner layers define.",
+    "problem": "When domain rules live in controllers, SQL, and UI validators, the model becomes a set of tables and the business language disappears from the code. Changing a persistence framework then rewrites rules that should have been independent of storage. A generic technical layering that still lets the domain import infrastructure types does not protect the model.",
+    "symptoms": [
+      "Business rules are scattered across UI handlers and database procedures.",
+      "Domain tests cannot run without a database or web stack.",
+      "The ubiquitous language of the domain is missing from the core modules.",
+      "Infrastructure types appear in domain method signatures."
+    ],
+    "warnings": [
+      "An anemic domain layer that only holds data does not justify the extra mapping.",
+      "Application services that absorb all rules recreate a transaction-script design.",
+      "Strict isolation can tempt teams to duplicate validation in every layer.",
+      "A small CRUD application with little domain behavior may not need this split."
+    ],
+    "source": {
+      "title": "Domain-Driven Design: Tackling Complexity in the Heart of Software",
+      "authors": "Eric Evans",
+      "year": 2003,
+      "note": "Evans described layered architecture as a way to isolate a domain model from UI, application, and infrastructure."
+    },
+    "diagram": {
+      "caption": "UI and infrastructure sit outside an application layer that uses an isolated domain model.",
+      "nodes": [
+        {
+          "id": "ui",
+          "label": "User Interface",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "app",
+          "label": "Application Layer",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "domain",
+          "label": "Domain Model",
+          "col": 0,
+          "row": 2
+        },
+        {
+          "id": "infra",
+          "label": "Infrastructure Layer",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "ui",
+          "to": "app",
+          "label": "invoke"
+        },
+        {
+          "from": "app",
+          "to": "domain",
+          "label": "use"
+        },
+        {
+          "from": "app",
+          "to": "infra",
+          "label": "persist"
+        },
+        {
+          "from": "infra",
+          "to": "domain",
+          "label": "load"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "information-expert",
+    "definition": "Information Expert assigns a responsibility to the class that already holds the information needed to fulfill it. If a total depends on line items, the object that knows those items should compute the total. The guideline keeps behavior next to the data it uses and reduces the need for other objects to pull fields out and calculate. It is a starting rule for placing methods, not a claim that every data holder must own every related operation.",
+    "problem": "When a controller or helper reads an object's fields and performs the calculation itself, the same formula is copied wherever those fields are visible. The data holder becomes a bag of properties, and a change to the rule must be hunted down in callers. Putting the operation on an object that lacks the needed data forces that object to ask several others for fields and then compute anyway.",
+    "symptoms": [
+      "Callers extract fields from an object only to compute a value the object could compute.",
+      "The same calculation appears in several services that all read the same data.",
+      "A class holds the data for a rule but exposes only getters.",
+      "Responsibility discussions stall because no one asked who already has the information."
+    ],
+    "warnings": [
+      "The expert may be the wrong owner if the operation would overload that class or couple it to unrelated concerns.",
+      "Persistence or formatting responsibilities often belong outside the information holder.",
+      "Following Expert blindly can put I/O or UI work on a domain object that merely has the data.",
+      "When the needed information is spread across many objects, a coordinator may be a better home."
+    ],
+    "source": {
+      "title": "Applying UML and Patterns",
+      "authors": "Craig Larman",
+      "year": 1997,
+      "note": "Larman's first edition of Applying UML and Patterns is the earliest book-length presentation of Information Expert among the GRASP patterns."
+    },
+    "diagram": {
+      "caption": "A sale computes its total because it already holds the line items.",
+      "nodes": [
+        {
+          "id": "reg",
+          "label": "Cash Register",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "sale",
+          "label": "Current Sale",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "line",
+          "label": "Sales Line",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "item",
+          "label": "Product Spec",
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "reg",
+          "to": "sale",
+          "label": "get total"
+        },
+        {
+          "from": "sale",
+          "to": "line",
+          "label": "ask subtotal"
+        },
+        {
+          "from": "line",
+          "to": "item",
+          "label": "ask price"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "creator",
+    "definition": "Creator assigns the job of constructing an object to a class that contains, aggregates, records, or closely uses that object. A sale that records line items is a natural creator of those lines. The guideline prefers an existing collaborator over a distant factory when the relationship is already there. Creation stays next to the object that will hold or immediately use the new instance.",
+    "problem": "If every caller constructs collaborators with new, construction knowledge spreads and a change to initialization must be repeated. A remote helper that creates objects it never holds adds coupling without a clear owner. Leaving creation to whichever class happens to need the object first produces inconsistent setup and makes aggregates responsible for children they did not construct.",
+    "symptoms": [
+      "Callers construct child objects that another class will immediately store.",
+      "Initialization of a contained object is duplicated in several places.",
+      "An aggregate's children are created outside the aggregate.",
+      "The team is unsure which class should own a simple construction."
+    ],
+    "warnings": [
+      "Creator is a poor fit when construction is complex, conditional, or needs a family of types; a factory may be clearer.",
+      "A class that merely uses an object briefly should not become its permanent factory.",
+      "Putting creation on a container can overload that class if construction has many variants.",
+      "Frameworks that require a specific factory or injector override the simple Creator choice."
+    ],
+    "source": {
+      "title": "Applying UML and Patterns",
+      "authors": "Craig Larman",
+      "year": 1997,
+      "note": "Larman's first edition of Applying UML and Patterns is the earliest book-length presentation of Creator among the GRASP patterns."
+    },
+    "diagram": {
+      "caption": "A sale creates the line item it will record, using the product description it already knows.",
+      "nodes": [
+        {
+          "id": "reg",
+          "label": "Cash Register",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "sale",
+          "label": "Current Sale",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "line",
+          "label": "Sales Line",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "desc",
+          "label": "Product Spec",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "reg",
+          "to": "sale",
+          "label": "add item"
+        },
+        {
+          "from": "sale",
+          "to": "line",
+          "label": "create"
+        },
+        {
+          "from": "sale",
+          "to": "desc",
+          "label": "lookup"
+        },
+        {
+          "from": "line",
+          "to": "desc",
+          "label": "record"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "controller",
+    "definition": "Controller gives handling of a system event to a non-UI object that represents the overall system or a use case. A window or button forwards the event; the controller coordinates the domain work and returns results for display. The UI stays a thin boundary, and the same use case can be driven by another interface. Controllers may be facades for the whole system or handlers for one scenario.",
+    "problem": "If a window class handles a button press by updating domain objects itself, presentation and application logic fuse. A second UI, a test, or a batch job cannot reuse the use case. Putting system-event handling on a domain entity also mixes workflow coordination with business rules that should stay focused.",
+    "symptoms": [
+      "UI classes contain the sequence of domain operations for a use case.",
+      "The same workflow must be invoked from more than one interface.",
+      "Tests of a use case currently require driving widgets.",
+      "Domain objects are being asked to orchestrate unrelated system events."
+    ],
+    "warnings": [
+      "A single system-wide controller becomes a bloated facade if every event lands there.",
+      "A controller that contains business rules instead of delegating them becomes a transaction script by accident.",
+      "Too many tiny controllers for trivial events add classes without clarifying design.",
+      "The GRASP controller is not a license to put every responsibility in an application service."
+    ],
+    "source": {
+      "title": "Applying UML and Patterns",
+      "authors": "Craig Larman",
+      "year": 1997,
+      "note": "Larman's first edition of Applying UML and Patterns is the earliest book-length presentation of Controller among the GRASP patterns."
+    },
+    "diagram": {
+      "caption": "A UI object forwards a system event to a use-case controller that coordinates domain objects.",
+      "nodes": [
+        {
+          "id": "ui",
+          "label": "Checkout Window",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "ctrl",
+          "label": "Sale Controller",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "sale",
+          "label": "Current Sale",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "pay",
+          "label": "Payment Record",
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "ui",
+          "to": "ctrl",
+          "label": "end sale"
+        },
+        {
+          "from": "ctrl",
+          "to": "sale",
+          "label": "complete"
+        },
+        {
+          "from": "ctrl",
+          "to": "pay",
+          "label": "authorize"
+        },
+        {
+          "from": "ctrl",
+          "to": "ui",
+          "label": "result"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "indirection",
+    "definition": "Indirection inserts an intermediate object so two other objects are not directly coupled. The intermediary may adapt an interface, look up a service, or mediate a collaboration. Each side then depends on the intermediary's contract rather than on the other's concrete type or location. The guideline is the general reason behind adapters, facades, and many other mediating designs.",
+    "problem": "Direct references from domain code to a vendor API, a remote stub, or a volatile collaborator force every client to change when that collaborator changes. Tests must construct the real dependency. Copying the vendor calls into each client spreads the coupling instead of isolating it.",
+    "symptoms": [
+      "Domain or UI code imports a concrete infrastructure or vendor type.",
+      "A change in one collaborator forces edits in many unrelated callers.",
+      "Tests cannot substitute a fake because the dependency is constructed inline.",
+      "Two subsystems know each other's internal types."
+    ],
+    "warnings": [
+      "An intermediary that only forwards calls without adapting or protecting anything is extra noise.",
+      "Too many layers of indirection make a simple call hard to follow.",
+      "The intermediary becomes a new coupling point if every client depends on its concrete class.",
+      "Indirection cannot fix a responsibility that was assigned to the wrong object in the first place."
+    ],
+    "source": {
+      "title": "Applying UML and Patterns",
+      "authors": "Craig Larman",
+      "year": 1997,
+      "note": "Larman's first edition of Applying UML and Patterns is the earliest book-length presentation of Indirection among the GRASP patterns."
+    },
+    "diagram": {
+      "caption": "A domain object talks to a tax adapter instead of depending on a vendor tax calculator.",
+      "nodes": [
+        {
+          "id": "sale",
+          "label": "Current Sale",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "adapter",
+          "label": "Tax Adapter",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "vendor",
+          "label": "Vendor Calculator",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "fake",
+          "label": "Test Double",
+          "col": 1,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "sale",
+          "to": "adapter",
+          "label": "tax for"
+        },
+        {
+          "from": "adapter",
+          "to": "vendor",
+          "label": "translate"
+        },
+        {
+          "from": "fake",
+          "to": "adapter",
+          "label": "stand in"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "low-coupling",
+    "definition": "Low Coupling assigns responsibilities so that dependencies between elements stay weak and few. A class should know as little as practical about other classes' internals, concrete types, and existence. Weaker coupling makes a change in one place less likely to force changes elsewhere. The guideline is used to compare design alternatives, not as a demand for zero dependencies.",
+    "problem": "When classes reach into each other's fields, construct concrete collaborators, and share mutable structures, a local change becomes a cascade. Reuse is blocked because a class drags a large neighborhood with it. Designs that maximize convenience in the short term often create this web, and later features pay for it.",
+    "symptoms": [
+      "A change in one class repeatedly breaks several others.",
+      "Classes depend on concrete types rather than on small interfaces.",
+      "Objects navigate long chains of associations to do simple work.",
+      "A module cannot be tested or reused without bringing most of the system with it."
+    ],
+    "warnings": [
+      "Driving coupling to zero can scatter a simple collaboration across too many intermediaries.",
+      "Low coupling is not a reason to hide necessary dependencies behind globals or service locators.",
+      "Evaluating coupling without looking at cohesion can produce many tiny, chatty classes.",
+      "Some coupling is essential; the goal is to keep it intentional and narrow."
+    ],
+    "source": {
+      "title": "Applying UML and Patterns",
+      "authors": "Craig Larman",
+      "year": 1997,
+      "note": "Larman's first edition of Applying UML and Patterns is the earliest book-length presentation of Low Coupling among the GRASP patterns."
+    },
+    "diagram": {
+      "caption": "A register depends on a payment interface rather than on several concrete payment types.",
+      "nodes": [
+        {
+          "id": "reg",
+          "label": "Cash Register",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "pay",
+          "label": "Payment Port",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "card",
+          "label": "Card Payment",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "cash",
+          "label": "Cash Payment",
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "reg",
+          "to": "pay",
+          "label": "depends on"
+        },
+        {
+          "from": "card",
+          "to": "pay",
+          "label": "implements"
+        },
+        {
+          "from": "cash",
+          "to": "pay",
+          "label": "implements"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "high-cohesion",
+    "definition": "High Cohesion keeps the responsibilities of a class or subsystem focused and related. Elements that change for the same reason stay together; unrelated duties move elsewhere. A cohesive class is easier to name, test, and reuse because its operations serve one purpose. The guideline works with Low Coupling: focused units tend to have fewer, clearer dependencies.",
+    "problem": "A class that validates input, talks to the database, formats output, and applies business rules becomes a magnet for unrelated changes. Developers cannot tell what the class is for, and tests must set up everything. Splitting by technical layer without grouping related behavior can still leave each layer internally incoherent.",
+    "symptoms": [
+      "A class has methods that serve unrelated actors or use cases.",
+      "The class name is vague because no single purpose fits.",
+      "Unrelated features keep landing in the same module because it already exists.",
+      "Tests for one behavior must construct collaborators needed only by other behaviors."
+    ],
+    "warnings": [
+      "Extreme splitting can produce classes so small that understanding a use case requires hopping through many types.",
+      "Cohesion is about related responsibilities, not about putting every method in its own class.",
+      "A cohesive class can still be badly coupled if it depends on too many others.",
+      "Temporary grouping for a spike or script is acceptable; the warning applies when the grouping becomes the lasting design."
+    ],
+    "source": {
+      "title": "Applying UML and Patterns",
+      "authors": "Craig Larman",
+      "year": 1997,
+      "note": "Larman's first edition of Applying UML and Patterns is the earliest book-length presentation of High Cohesion among the GRASP patterns."
+    },
+    "diagram": {
+      "caption": "Sale duties stay on Sale, while printing and persistence move to focused collaborators.",
+      "nodes": [
+        {
+          "id": "sale",
+          "label": "Current Sale",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "print",
+          "label": "Receipt Printer",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "store",
+          "label": "Sale Store",
+          "col": 0,
+          "row": 2
+        },
+        {
+          "id": "tax",
+          "label": "Tax Calculator",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "sale",
+          "to": "tax",
+          "label": "ask tax"
+        },
+        {
+          "from": "print",
+          "to": "sale",
+          "label": "read totals"
+        },
+        {
+          "from": "store",
+          "to": "sale",
+          "label": "persist"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "polymorphism",
+    "definition": "Polymorphism handles type-based variation with operations that different types implement, rather than with explicit branching on type codes. Callers send a message to an abstraction; the runtime selects the implementation. New variants can be added without editing every switch that listed the old types. The GRASP use of polymorphism is a responsibility-assignment tool for variation points.",
+    "problem": "A switch or if-ladder that inspects a type code and then performs variant-specific work must be edited whenever a variant appears. Those branches spread to every caller that cares about the variation. Missing a branch in one place produces silent wrong behavior, and tests must cover every combination of type and operation.",
+    "symptoms": [
+      "Several methods switch on the same type code or enumeration.",
+      "Adding a variant requires editing many call sites.",
+      "Behavior differs by kind of customer, payment, or device.",
+      "Callers know concrete subclasses only to choose an algorithm."
+    ],
+    "warnings": [
+      "Polymorphism is unnecessary when there is only one behavior and no predicted variation.",
+      "A deep hierarchy created only to avoid a two-branch switch can be harder to follow.",
+      "Callers that still downcast and branch have not actually used polymorphism.",
+      "Variation that depends on several independent axes may need composition rather than one type hierarchy."
+    ],
+    "source": {
+      "title": "Applying UML and Patterns",
+      "authors": "Craig Larman",
+      "year": 1997,
+      "note": "Larman's first edition of Applying UML and Patterns is the earliest book-length presentation of Polymorphism among the GRASP patterns."
+    },
+    "diagram": {
+      "caption": "A sale asks a payment abstraction to authorize, and each payment type supplies its own behavior.",
+      "nodes": [
+        {
+          "id": "sale",
+          "label": "Current Sale",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "pay",
+          "label": "Payment Type",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "card",
+          "label": "Card Payment",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "cash",
+          "label": "Cash Payment",
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "sale",
+          "to": "pay",
+          "label": "authorize"
+        },
+        {
+          "from": "card",
+          "to": "pay",
+          "label": "implements"
+        },
+        {
+          "from": "cash",
+          "to": "pay",
+          "label": "implements"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "protected-variations",
+    "definition": "Protected Variations wraps predicted points of change behind a stable interface so that variation on one side does not force change on the other. The interface may hide a vendor API, a data format, an algorithm, or a device. Callers depend on the stable contract; implementations absorb the change. The guideline is the design motive behind many interfaces, adapters, and plugin points.",
+    "problem": "When callers depend on a detail that is likely to change, every such change fans out. Teams then either freeze the unstable detail or accept repeated edits. Waiting until after the change to introduce a boundary is more expensive than protecting a variation that history or requirements already make likely.",
+    "symptoms": [
+      "A vendor, format, or algorithm has already changed more than once.",
+      "Callers import concrete types from an unstable dependency.",
+      "Requirements name several variants that must be supported over time.",
+      "A change in one technology currently forces edits in business code."
+    ],
+    "warnings": [
+      "Protecting every conceivable variation produces speculative interfaces that never pay off.",
+      "A stable interface that leaks the unstable details does not protect anyone.",
+      "Indirection has a cost; do not wrap a dependency that is stable and local.",
+      "The protected interface must be designed from the caller's needs, not copied from the current implementation."
+    ],
+    "source": {
+      "title": "Applying UML and Patterns",
+      "authors": "Craig Larman",
+      "year": 1997,
+      "note": "Larman's first edition of Applying UML and Patterns is the earliest book-length presentation of Protected Variations among the GRASP patterns."
+    },
+    "diagram": {
+      "caption": "Callers depend on a stable tax interface while vendor implementations absorb change.",
+      "nodes": [
+        {
+          "id": "sale",
+          "label": "Current Sale",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "iface",
+          "label": "Tax Interface",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "v1",
+          "label": "Vendor A",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "v2",
+          "label": "Vendor B",
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "sale",
+          "to": "iface",
+          "label": "stable call"
+        },
+        {
+          "from": "v1",
+          "to": "iface",
+          "label": "implements"
+        },
+        {
+          "from": "v2",
+          "to": "iface",
+          "label": "implements"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "pure-fabrication",
+    "definition": "Pure Fabrication invents a class that is not a concept from the domain when assigning a responsibility to a domain object would hurt coupling or cohesion. Persistence mappers, factories, and coordinators are typical fabrications. The class exists to serve the design, not to model a business noun. The guideline permits a departure from domain naming when a domain assignment would be worse.",
+    "problem": "If a Sale must also save itself, format a receipt, and talk to a payment gateway, it becomes coupled to infrastructure and loses cohesion. Forcing every responsibility onto a domain object because the object is 'the expert' can still be the wrong design. Leaving those duties in UI code is worse, so the missing option is a dedicated class that the domain does not name.",
+    "symptoms": [
+      "A domain class is accumulating persistence, formatting, or integration duties.",
+      "Assigning a responsibility to the information expert would couple the domain to infrastructure.",
+      "No domain concept owns a necessary technical collaboration.",
+      "Cohesion reviews keep flagging domain classes that do unrelated technical work."
+    ],
+    "warnings": [
+      "Inventing fabrications for every operation produces an anemic domain and a pile of procedural services.",
+      "A fabrication named after a technical layer can become a dumping ground if it is not kept focused.",
+      "Do not fabricate a class when a domain object can own the responsibility cleanly.",
+      "Fabrications still need clear interfaces; they are not a license for unstructured helper modules."
+    ],
+    "source": {
+      "title": "Applying UML and Patterns",
+      "authors": "Craig Larman",
+      "year": 1997,
+      "note": "Larman's first edition of Applying UML and Patterns is the earliest book-length presentation of Pure Fabrication among the GRASP patterns."
+    },
+    "diagram": {
+      "caption": "A persistence mapper, not the Sale itself, stores the sale so the domain stays free of database coupling.",
+      "nodes": [
+        {
+          "id": "sale",
+          "label": "Current Sale",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "mapper",
+          "label": "Sale Mapper",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "db",
+          "label": "Sale Database",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "svc",
+          "label": "Checkout Service",
+          "col": 1,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "svc",
+          "to": "sale",
+          "label": "complete"
+        },
+        {
+          "from": "svc",
+          "to": "mapper",
+          "label": "save"
+        },
+        {
+          "from": "mapper",
+          "to": "sale",
+          "label": "read"
+        },
+        {
+          "from": "mapper",
+          "to": "db",
+          "label": "write"
+        }
+      ]
+    }
+  }
+]

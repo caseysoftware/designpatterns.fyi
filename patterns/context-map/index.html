@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NC6Z2C8H');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Context Map · designpatterns.fyi</title>
+  <meta name="description" content="A context map is a description of the bounded contexts in play and the relationships among them. It names each context, the points of contact, and the kind of relationship, such as shared kernel, customer-supplier, or separate ways. The map is a strategic artifact for people: it shows where translation happens and where one team depends on another. Without it, integration tends to happen ad hoc and the models bleed into each other.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+  
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC6Z2C8H"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../">designpatterns.fyi</a>
+      <nav aria-label="Primary">
+        <a href="../../patterns/">Library</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    
+          <p class="kicker"><a href="../">Library</a> · <a href="../../categories/domain-modeling/">Domain modeling</a></p>
+          <h1>Context Map</h1>
+          
+          <p class="lede">Describe the relationships among bounded contexts.</p>
+          <nav class="section-nav" aria-label="On this page">
+            <a href="#definition">Definition</a>
+            <a href="#problem">Problem</a>
+            <a href="#symptoms">Symptoms</a>
+            <a href="#warnings">Warnings</a>
+            <a href="#diagram">Diagram</a>
+            <a href="#source">Source</a>
+          </nav>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/domain-modeling/">Domain modeling</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/ddd/">Domain-Driven Design</a></dd></div>
+          </dl>
+          <section id="definition">
+            <h2>Definition</h2>
+            <p>A context map is a description of the bounded contexts in play and the relationships among them. It names each context, the points of contact, and the kind of relationship, such as shared kernel, customer-supplier, or separate ways. The map is a strategic artifact for people: it shows where translation happens and where one team depends on another. Without it, integration tends to happen ad hoc and the models bleed into each other.</p>
+          </section>
+          <section id="problem">
+            <h2>Problem</h2>
+            <p>Teams can name their own modules and still have no shared picture of how those modules depend on legacy systems, vendors, and each other. Integration work then proceeds one ticket at a time, and nobody notices that a downstream team is silently conforming to an upstream schema or that two contexts are duplicating the same capability. A box-and-line architecture diagram that ignores model relationships fails because the hard problems are linguistic and organizational, not just network topology.</p>
+          </section>
+          <section id="symptoms">
+            <h2>Symptoms</h2>
+            <p>This pattern may be necessary when:</p>
+            <ul><li>Nobody can say which team owns a given term or which system is allowed to change a shared identifier.</li><li>New integrations are designed from API docs alone, with no record of upstream and downstream power.</li><li>Two contexts exchange data through a shared database, and the relationship is invisible on every architecture slide.</li><li>Planning meetings discover late that a release in one team blocks another team&#x27;s delivery.</li></ul>
+          </section>
+          <section id="warnings">
+            <h2>Warnings</h2>
+            <ul><li>A context map that is drawn once and never updated becomes fiction as soon as a new integration appears.</li><li>The map should stay at the level of models and team relationships; it is a poor substitute for a detailed interface catalog.</li><li>Drawing every possible dependency as a line hides the few relationships that actually constrain design.</li><li>A map without named relationship types records connectivity and still leaves the political and translation choices unstated.</li></ul>
+          </section>
+          <section id="diagram">
+            <h2>Diagram</h2>
+            <figure class="diagram-figure">
+              <svg class="diagram" viewBox="0 0 764 408" role="img" aria-label="A map names sales, billing, and shipping and labels how each pair relates." xmlns="http://www.w3.org/2000/svg">
+<rect width="764" height="408" fill="#f4efe4"/>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#8f3b1b"/>
+</marker>
+</defs>
+<line x1="214.0" y1="88.0" x2="544.0" y2="88.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="327.1" y="63.0" width="103.7" height="14" fill="#f4efe4"/>
+<text x="379.0" y="74.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">customer-supplier</text>
+<line x1="207.4" y1="100.0" x2="315.1" y2="185.4" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="212.5" y="119.7" width="97.6" height="14" fill="#f4efe4"/>
+<text x="261.3" y="130.7" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">published events</text>
+<line x1="568.7" y1="107.3" x2="435.7" y2="288.6" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="471.7" y="174.9" width="61.0" height="14" fill="#f4efe4"/>
+<text x="502.2" y="185.9" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">conformist</text>
+<line x1="382.0" y1="228.0" x2="382.0" y2="278.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="336.2" y="230.0" width="91.5" height="14" fill="#f4efe4"/>
+<text x="382.0" y="241.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">anti-corruption</text>
+<rect x="80.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="146.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Sales context</text>
+<rect x="552.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="618.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Billing context</text>
+<rect x="316.0" y="174.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="382.0" y="200.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Shipping context</text>
+<rect x="316.0" y="286.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="382.0" y="312.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Legacy ERP</text>
+</svg>
+              <figcaption>A map names sales, billing, and shipping and labels how each pair relates.</figcaption>
+            </figure>
+          </section>
+          <section id="source">
+            <h2>Source</h2>
+            <p><cite><a href="https://link.amazon/B0cqzXkWA" rel="sponsored noopener">Domain-Driven Design: Tackling Complexity in the Heart of Software</a></cite>, Eric Evans, 2003.</p>
+            <p>Evans presented the Context Map as the strategic view of bounded contexts and the relationships among them.</p>
+          </section>
+          <section><h2>Related patterns</h2><ul class="plain"><li><a href="../bounded-context/">Bounded Context</a></li></ul></section>
+        
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A clearing house of software design patterns.</p>
+    </div>
+  </footer>
+</body>
+</html>

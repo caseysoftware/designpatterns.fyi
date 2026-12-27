@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NC6Z2C8H');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marker Interface · designpatterns.fyi</title>
+  <meta name="description" content="A marker interface declares no methods and exists only so a type can claim membership in a role. Utilities and frameworks test for that role with an ordinary type check. Because the marker is a type, method parameters can require it and the compiler can reject unmarked arguments. The pattern is a way to attach a capability flag that participates in the type system.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+  
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC6Z2C8H"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../">designpatterns.fyi</a>
+      <nav aria-label="Primary">
+        <a href="../../patterns/">Library</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    
+          <p class="kicker"><a href="../">Library</a> · <a href="../../categories/structural/">Structural</a></p>
+          <h1>Marker Interface</h1>
+          <p class="aliases">Also known as Marker</p>
+          <p class="lede">Use an empty interface to attach metadata or a role to a class.</p>
+          <nav class="section-nav" aria-label="On this page">
+            <a href="#definition">Definition</a>
+            <a href="#problem">Problem</a>
+            <a href="#symptoms">Symptoms</a>
+            <a href="#warnings">Warnings</a>
+            <a href="#diagram">Diagram</a>
+            <a href="#source">Source</a>
+          </nav>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/structural/">Structural</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/wikipedia/">Wikipedia: Software design pattern</a></dd></div>
+          </dl>
+          <section id="definition">
+            <h2>Definition</h2>
+            <p>A marker interface declares no methods and exists only so a type can claim membership in a role. Utilities and frameworks test for that role with an ordinary type check. Because the marker is a type, method parameters can require it and the compiler can reject unmarked arguments. The pattern is a way to attach a capability flag that participates in the type system.</p>
+          </section>
+          <section id="problem">
+            <h2>Problem</h2>
+            <p>A utility sometimes needs to know that an object belongs to a category, such as serializable or remotely accessible, without requiring a shared base class or a set of methods. Encoding the category as a boolean on a common parent forces every type to carry the flag. Encoding it as a runtime annotation may skip compile-time checks. The design needs an empty type that classes can implement to opt into the category.</p>
+          </section>
+          <section id="symptoms">
+            <h2>Symptoms</h2>
+            <p>This pattern may be necessary when:</p>
+            <ul><li>A framework branches on class names or package names to decide whether an object is eligible.</li><li>Callers pass objects that fail later because a required role was only documented.</li><li>A boolean flag on a wide base type is ignored by most implementers.</li><li>Reflection looks for a naming convention instead of a declared role.</li></ul>
+          </section>
+          <section id="warnings">
+            <h2>Warnings</h2>
+            <ul><li>A marker that later needs methods forces every implementer to change, so add methods only when the role truly requires them.</li><li>Markers on classes that cannot implement interfaces, or on methods and fields, need annotations instead.</li><li>Too many markers turn the type hierarchy into a bag of flags with no behavior.</li><li>A marker that implies a contract without documenting that contract misleads implementers.</li></ul>
+          </section>
+          <section id="diagram">
+            <h2>Diagram</h2>
+            <figure class="diagram-figure">
+              <svg class="diagram" viewBox="0 0 764 296" role="img" aria-label="A utility accepts objects that implement a marker type and rejects unmarked objects at the type boundary." xmlns="http://www.w3.org/2000/svg">
+<rect width="764" height="296" fill="#f4efe4"/>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#8f3b1b"/>
+</marker>
+</defs>
+<line x1="214.0" y1="88.0" x2="308.0" y2="88.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="236.6" y="63.0" width="48.8" height="14" fill="#f4efe4"/>
+<text x="261.0" y="74.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">requires</text>
+<line x1="550.0" y1="88.0" x2="456.0" y2="88.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="472.5" y="63.0" width="61.0" height="14" fill="#f4efe4"/>
+<text x="503.0" y="74.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">implements</text>
+<line x1="212.2" y1="94.5" x2="546.0" y2="192.2" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="357.7" y="120.3" width="42.7" height="14" fill="#f4efe4"/>
+<text x="379.1" y="131.3" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">rejects</text>
+<rect x="80.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="146.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Utility</text>
+<rect x="316.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="382.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Marker Role</text>
+<rect x="552.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="618.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Marked Type</text>
+<rect x="552.0" y="174.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="618.0" y="200.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Unmarked Type</text>
+</svg>
+              <figcaption>A utility accepts objects that implement a marker type and rejects unmarked objects at the type boundary.</figcaption>
+            </figure>
+          </section>
+          <section id="source">
+            <h2>Source</h2>
+            <p><cite><a href="https://link.amazon/B0dJWB4o3" rel="sponsored noopener">Patterns in Java, Volume 1: A Catalog of Reusable Design Patterns Illustrated with UML</a></cite>, Grand, 1998.</p>
+            <p>Mark Grand&#x27;s 1998 catalog is the earliest well-known publication of Marker Interface as a named design pattern.</p>
+          </section>
+          
+        
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A clearing house of software design patterns.</p>
+    </div>
+  </footer>
+</body>
+</html>

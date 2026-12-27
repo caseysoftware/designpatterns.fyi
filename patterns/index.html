@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NC6Z2C8H');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pattern library · designpatterns.fyi</title>
+  <meta name="description" content="The library of software design patterns.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+  <script src="../js/library.js" defer></script>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC6Z2C8H"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../">designpatterns.fyi</a>
+      <nav aria-label="Primary">
+        <a href="../patterns/">Library</a>
+        <a href="../categories/">Categories</a>
+        <a href="../categories/cloud/">Cloud</a>
+        <a href="../catalogs/">Catalogs</a>
+        <a href="../about/">About</a>
+        <a href="../sitemap/">Sitemap</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    
+        <p class="kicker">Library</p>
+        <h1>Pattern library</h1>
+        <p class="lede">313 patterns gathered from the source catalogs. Search by name or alias, then filter by category or catalog. Each pattern page covers the definition, problem, symptoms, warnings, diagram, and source.</p>
+        <form class="filters" id="library-filters">
+          <label>Search <input type="search" id="q" name="q" placeholder="Name or alias"></label>
+          <label>Category
+            <select id="category">
+              <option value="">All categories</option>
+              <option value="creational">Creational</option><option value="structural">Structural</option><option value="behavioral">Behavioral</option><option value="concurrency">Concurrency</option><option value="architectural">Architectural</option><option value="enterprise">Enterprise application</option><option value="integration">Integration</option><option value="distributed">Distributed and cloud</option><option value="cloud">Cloud Design Patterns</option><option value="resource-management">Resource management</option><option value="domain-modeling">Domain modeling</option><option value="responsibility">Responsibility assignment</option>
+            </select>
+          </label>
+          <label>Catalog
+            <select id="catalog">
+              <option value="">All catalogs</option>
+              <option value="gof">Design Patterns (Gang of Four)</option><option value="wikipedia">Wikipedia: Software design pattern</option><option value="posa1">POSA Volume 1: A System of Patterns</option><option value="posa2">POSA Volume 2: Concurrent and Networked Objects</option><option value="posa3">POSA Volume 3: Resource Management</option><option value="poeaa">Patterns of Enterprise Application Architecture</option><option value="j2ee">Core J2EE Patterns</option><option value="eip">Enterprise Integration Patterns</option><option value="ms-cloud-patterns">Cloud Design Patterns (Microsoft patterns &amp; practices)</option><option value="azure">Azure Architecture Center: Cloud Design Patterns</option><option value="aws-cloud-patterns">AWS Prescriptive Guidance: Cloud Design Patterns</option><option value="medium-cloud">Cloud Design Patterns: An Overview (Medium)</option><option value="ddd">Domain-Driven Design</option><option value="grasp">GRASP</option><option value="architecture-styles">Architecture styles and patterns</option><option value="wikipedia-eav">Wikipedia: Entity–attribute–value model</option>
+            </select>
+          </label>
+        </form>
+        <p id="library-count">313 patterns</p>
+        <div class="grid two" id="library-list">
+          <article class="card" data-name="api composition" data-aliases="" data-categories="cloud distributed" data-catalogs="medium-cloud">
+                <p class="kicker">Cloud Design Patterns · Distributed and cloud</p>
+                <h2><a href="./api-composition/">API Composition</a></h2>
+                <p>Assemble a client response by calling several services and combining their results.</p>
+              </article>
+<article class="card" data-name="api gateway" data-aliases="" data-categories="distributed cloud" data-catalogs="architecture-styles medium-cloud">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./api-gateway/">API Gateway</a></h2>
+                <p>Provide a single entry point that routes, aggregates, and offloads work for clients.</p>
+              </article>
+<article class="card" data-name="abstract factory" data-aliases="" data-categories="creational" data-catalogs="gof wikipedia">
+                <p class="kicker">Creational</p>
+                <h2><a href="./abstract-factory/">Abstract Factory</a></h2>
+                <p>Create families of related objects without naming their concrete classes.</p>
+              </article>
+<article class="card" data-name="acceptor-connector" data-aliases="" data-categories="concurrency" data-catalogs="posa2">
+                <p class="kicker">Concurrency</p>
+                <h2><a href="./acceptor-connector/">Acceptor-Connector</a></h2>
+                <p>Separate connection setup from the service that runs after a connection is established.</p>
+              </article>
+<article class="card" data-name="active object" data-aliases="" data-categories="concurrency" data-catalogs="wikipedia posa2">
+                <p class="kicker">Concurrency</p>
+                <h2><a href="./active-object/">Active Object</a></h2>
+                <p>Decouple method invocation from execution by running the object on its own thread.</p>
+              </article>
+<article class="card" data-name="active record" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./active-record/">Active Record</a></h2>
+                <p>Wrap a database row in an object that carries both data and domain logic.</p>
+              </article>
+<article class="card" data-name="adapter" data-aliases="wrapper translator" data-categories="structural" data-catalogs="gof wikipedia">
+                <p class="kicker">Structural</p>
+                <h2><a href="./adapter/">Adapter</a></h2>
+                <p>Convert one interface into another that clients already expect.</p>
+              </article>
+<article class="card" data-name="aggregate" data-aliases="" data-categories="domain-modeling" data-catalogs="ddd">
+                <p class="kicker">Domain modeling</p>
+                <h2><a href="./aggregate/">Aggregate</a></h2>
+                <p>Cluster entities and value objects behind a root that enforces invariants.</p>
+              </article>
+<article class="card" data-name="aggregator" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./aggregator/">Aggregator</a></h2>
+                <p>Collect related messages and combine them into one.</p>
+              </article>
+<article class="card" data-name="ambassador" data-aliases="" data-categories="distributed cloud" data-catalogs="azure medium-cloud">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./ambassador/">Ambassador</a></h2>
+                <p>Send network requests through a helper process that handles retries, logging, or security.</p>
+              </article>
+<article class="card" data-name="anti-corruption layer" data-aliases="" data-categories="domain-modeling cloud" data-catalogs="ddd azure aws-cloud-patterns">
+                <p class="kicker">Domain modeling · Cloud Design Patterns</p>
+                <h2><a href="./anti-corruption-layer/">Anti-Corruption Layer</a></h2>
+                <p>Translate between a new model and a legacy or foreign model so the new model stays clean.</p>
+              </article>
+<article class="card" data-name="application controller" data-aliases="" data-categories="enterprise" data-catalogs="poeaa j2ee">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./application-controller/">Application Controller</a></h2>
+                <p>Centralize screen navigation and the flow of an application.</p>
+              </article>
+<article class="card" data-name="association table mapping" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./association-table-mapping/">Association Table Mapping</a></h2>
+                <p>Store a many-to-many association as a table of foreign keys.</p>
+              </article>
+<article class="card" data-name="asynchronous completion token" data-aliases="" data-categories="concurrency" data-catalogs="posa2">
+                <p class="kicker">Concurrency</p>
+                <h2><a href="./asynchronous-completion-token/">Asynchronous Completion Token</a></h2>
+                <p>Carry the state needed to finish an asynchronous operation when it later completes.</p>
+              </article>
+<article class="card" data-name="asynchronous request-reply" data-aliases="" data-categories="distributed cloud" data-catalogs="azure">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./asynchronous-request-reply/">Asynchronous Request-Reply</a></h2>
+                <p>Accept a request immediately and let the client poll or wait for the result.</p>
+              </article>
+<article class="card" data-name="backends for frontends" data-aliases="bff" data-categories="distributed cloud" data-catalogs="azure architecture-styles medium-cloud">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./backends-for-frontends/">Backends for Frontends</a></h2>
+                <p>Give each frontend its own backend tailored to that client&#x27;s needs.</p>
+              </article>
+<article class="card" data-name="balking" data-aliases="" data-categories="concurrency" data-catalogs="wikipedia">
+                <p class="kicker">Concurrency</p>
+                <h2><a href="./balking/">Balking</a></h2>
+                <p>Skip an action when the object is not in a state that can accept it.</p>
+              </article>
+<article class="card" data-name="big ball of mud" data-aliases="" data-categories="domain-modeling" data-catalogs="ddd">
+                <p class="kicker">Domain modeling</p>
+                <h2><a href="./big-ball-of-mud/">Big Ball of Mud</a></h2>
+                <p>Recognize a system with no clear boundaries so it can be contained or replaced.</p>
+              </article>
+<article class="card" data-name="binding properties" data-aliases="" data-categories="concurrency" data-catalogs="wikipedia">
+                <p class="kicker">Concurrency</p>
+                <h2><a href="./binding-properties/">Binding Properties</a></h2>
+                <p>Keep properties on different objects synchronized through coordinated observers.</p>
+              </article>
+<article class="card" data-name="blackboard" data-aliases="" data-categories="architectural" data-catalogs="wikipedia posa1">
+                <p class="kicker">Architectural</p>
+                <h2><a href="./blackboard/">Blackboard</a></h2>
+                <p>Let independent specialists contribute knowledge to a shared store until a solution emerges.</p>
+              </article>
+<article class="card" data-name="bounded context" data-aliases="" data-categories="domain-modeling" data-catalogs="ddd">
+                <p class="kicker">Domain modeling</p>
+                <h2><a href="./bounded-context/">Bounded Context</a></h2>
+                <p>Draw an explicit boundary around a model and the language that belongs to it.</p>
+              </article>
+<article class="card" data-name="bridge" data-aliases="" data-categories="structural" data-catalogs="gof wikipedia">
+                <p class="kicker">Structural</p>
+                <h2><a href="./bridge/">Bridge</a></h2>
+                <p>Split an abstraction from its implementation so each can vary independently.</p>
+              </article>
+<article class="card" data-name="broker" data-aliases="" data-categories="architectural" data-catalogs="posa1">
+                <p class="kicker">Architectural</p>
+                <h2><a href="./broker/">Broker</a></h2>
+                <p>Coordinate remote service invocation so distributed components stay decoupled.</p>
+              </article>
+<article class="card" data-name="builder" data-aliases="" data-categories="creational" data-catalogs="gof wikipedia">
+                <p class="kicker">Creational</p>
+                <h2><a href="./builder/">Builder</a></h2>
+                <p>Construct a complex object step by step, separating construction from representation.</p>
+              </article>
+<article class="card" data-name="bulkhead" data-aliases="" data-categories="distributed cloud" data-catalogs="azure medium-cloud">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./bulkhead/">Bulkhead</a></h2>
+                <p>Isolate resources into pools so a failure in one pool does not sink the rest.</p>
+              </article>
+<article class="card" data-name="business delegate" data-aliases="" data-categories="enterprise" data-catalogs="j2ee">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./business-delegate/">Business Delegate</a></h2>
+                <p>Give presentation code a local stand-in for remote business services.</p>
+              </article>
+<article class="card" data-name="business object" data-aliases="" data-categories="enterprise" data-catalogs="j2ee">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./business-object/">Business Object</a></h2>
+                <p>Model a domain concept with its data and behavior as a business-tier object.</p>
+              </article>
+<article class="card" data-name="cqrs" data-aliases="" data-categories="distributed cloud" data-catalogs="azure ms-cloud-patterns">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./cqrs/">CQRS</a></h2>
+                <p>Use different models for reading data and for updating it.</p>
+              </article>
+<article class="card" data-name="cache-aside" data-aliases="" data-categories="distributed cloud" data-catalogs="azure ms-cloud-patterns medium-cloud">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./cache-aside/">Cache-Aside</a></h2>
+                <p>Load data into a cache on demand and keep the cache and store loosely coupled.</p>
+              </article>
+<article class="card" data-name="caching" data-aliases="" data-categories="resource-management" data-catalogs="posa3">
+                <p class="kicker">Resource management</p>
+                <h2><a href="./caching/">Caching</a></h2>
+                <p>Keep frequently used resources close at hand and preserve their identity.</p>
+              </article>
+<article class="card" data-name="canonical data model" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./canonical-data-model/">Canonical Data Model</a></h2>
+                <p>Agree on one data format that every application translates to and from.</p>
+              </article>
+<article class="card" data-name="chain of responsibility" data-aliases="" data-categories="behavioral" data-catalogs="gof wikipedia">
+                <p class="kicker">Behavioral</p>
+                <h2><a href="./chain-of-responsibility/">Chain of Responsibility</a></h2>
+                <p>Pass a request along a chain of handlers until one of them handles it.</p>
+              </article>
+<article class="card" data-name="channel adapter" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./channel-adapter/">Channel Adapter</a></h2>
+                <p>Connect an application to a messaging system through an adapter.</p>
+              </article>
+<article class="card" data-name="channel purger" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./channel-purger/">Channel Purger</a></h2>
+                <p>Remove leftover messages from a channel.</p>
+              </article>
+<article class="card" data-name="chaos engineering" data-aliases="" data-categories="cloud distributed" data-catalogs="medium-cloud">
+                <p class="kicker">Cloud Design Patterns · Distributed and cloud</p>
+                <h2><a href="./chaos-engineering/">Chaos Engineering</a></h2>
+                <p>Inject controlled failures to learn how a system behaves under fault.</p>
+              </article>
+<article class="card" data-name="choreography" data-aliases="saga choreography" data-categories="distributed cloud" data-catalogs="azure aws-cloud-patterns">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./choreography/">Choreography</a></h2>
+                <p>Let each service decide the next step of a business operation without a central orchestrator.</p>
+              </article>
+<article class="card" data-name="circuit breaker" data-aliases="" data-categories="distributed cloud" data-catalogs="azure architecture-styles ms-cloud-patterns aws-cloud-patterns medium-cloud">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./circuit-breaker/">Circuit Breaker</a></h2>
+                <p>Stop calling a failing dependency for a while so it can recover and callers fail fast.</p>
+              </article>
+<article class="card" data-name="claim check" data-aliases="" data-categories="integration cloud" data-catalogs="eip azure">
+                <p class="kicker">Integration · Cloud Design Patterns</p>
+                <h2><a href="./claim-check/">Claim Check</a></h2>
+                <p>Store a large payload and send a token that can retrieve it later.</p>
+              </article>
+<article class="card" data-name="class table inheritance" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./class-table-inheritance/">Class Table Inheritance</a></h2>
+                <p>Store an inheritance hierarchy with one table per class.</p>
+              </article>
+<article class="card" data-name="client session state" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./client-session-state/">Client Session State</a></h2>
+                <p>Store session state on the client.</p>
+              </article>
+<article class="card" data-name="client-dispatcher-server" data-aliases="" data-categories="distributed" data-catalogs="posa1">
+                <p class="kicker">Distributed and cloud</p>
+                <h2><a href="./client-dispatcher-server/">Client-Dispatcher-Server</a></h2>
+                <p>Use a dispatcher to locate servers and hide connection setup from clients.</p>
+              </article>
+<article class="card" data-name="client-server" data-aliases="" data-categories="architectural" data-catalogs="architecture-styles">
+                <p class="kicker">Architectural</p>
+                <h2><a href="./client-server/">Client-Server</a></h2>
+                <p>Split requesters and providers so clients ask servers for services.</p>
+              </article>
+<article class="card" data-name="coarse-grained lock" data-aliases="" data-categories="concurrency" data-catalogs="poeaa">
+                <p class="kicker">Concurrency</p>
+                <h2><a href="./coarse-grained-lock/">Coarse-Grained Lock</a></h2>
+                <p>Lock a set of related objects with a single lock.</p>
+              </article>
+<article class="card" data-name="command" data-aliases="" data-categories="behavioral" data-catalogs="gof wikipedia">
+                <p class="kicker">Behavioral</p>
+                <h2><a href="./command/">Command</a></h2>
+                <p>Encapsulate a request as an object so it can be queued, logged, or undone.</p>
+              </article>
+<article class="card" data-name="command message" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./command-message/">Command Message</a></h2>
+                <p>Send a message whose purpose is to invoke a procedure on the receiver.</p>
+              </article>
+<article class="card" data-name="command processor" data-aliases="" data-categories="behavioral" data-catalogs="posa1">
+                <p class="kicker">Behavioral</p>
+                <h2><a href="./command-processor/">Command Processor</a></h2>
+                <p>Manage command objects, including scheduling and undo.</p>
+              </article>
+<article class="card" data-name="compensating transaction" data-aliases="" data-categories="distributed cloud" data-catalogs="azure ms-cloud-patterns">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./compensating-transaction/">Compensating Transaction</a></h2>
+                <p>Undo completed steps when a later step of an eventually consistent operation fails.</p>
+              </article>
+<article class="card" data-name="competing consumers" data-aliases="" data-categories="integration cloud" data-catalogs="eip azure architecture-styles ms-cloud-patterns">
+                <p class="kicker">Integration · Cloud Design Patterns</p>
+                <h2><a href="./competing-consumers/">Competing Consumers</a></h2>
+                <p>Let several consumers pull from the same channel so work is shared.</p>
+              </article>
+<article class="card" data-name="component configurator" data-aliases="" data-categories="architectural" data-catalogs="posa2">
+                <p class="kicker">Architectural</p>
+                <h2><a href="./component-configurator/">Component Configurator</a></h2>
+                <p>Link and unlink component implementations at runtime without rewriting the application.</p>
+              </article>
+<article class="card" data-name="composed message processor" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./composed-message-processor/">Composed Message Processor</a></h2>
+                <p>Split a message, route the parts, and reaggregate the results.</p>
+              </article>
+<article class="card" data-name="composite" data-aliases="" data-categories="structural" data-catalogs="gof wikipedia">
+                <p class="kicker">Structural</p>
+                <h2><a href="./composite/">Composite</a></h2>
+                <p>Treat individual objects and compositions of objects through the same interface.</p>
+              </article>
+<article class="card" data-name="composite entity" data-aliases="" data-categories="enterprise" data-catalogs="j2ee">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./composite-entity/">Composite Entity</a></h2>
+                <p>Represent a graph of related persistent objects as one coarse-grained entity.</p>
+              </article>
+<article class="card" data-name="composite view" data-aliases="" data-categories="enterprise" data-catalogs="j2ee">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./composite-view/">Composite View</a></h2>
+                <p>Build a page from smaller view fragments.</p>
+              </article>
+<article class="card" data-name="compute resource consolidation" data-aliases="" data-categories="distributed cloud" data-catalogs="azure ms-cloud-patterns">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./compute-resource-consolidation/">Compute Resource Consolidation</a></h2>
+                <p>Combine several tasks into one computational unit to reduce overhead.</p>
+              </article>
+<article class="card" data-name="concrete table inheritance" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./concrete-table-inheritance/">Concrete Table Inheritance</a></h2>
+                <p>Store an inheritance hierarchy with one table per concrete class.</p>
+              </article>
+<article class="card" data-name="conformist" data-aliases="" data-categories="domain-modeling" data-catalogs="ddd">
+                <p class="kicker">Domain modeling</p>
+                <h2><a href="./conformist/">Conformist</a></h2>
+                <p>Adopt the upstream model as-is when translation is not worth the cost.</p>
+              </article>
+<article class="card" data-name="content enricher" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./content-enricher/">Content Enricher</a></h2>
+                <p>Add missing data to a message before it continues.</p>
+              </article>
+<article class="card" data-name="content filter" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./content-filter/">Content Filter</a></h2>
+                <p>Remove unneeded data from a message.</p>
+              </article>
+<article class="card" data-name="content-based router" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./content-based-router/">Content-Based Router</a></h2>
+                <p>Route a message according to fields inside the message.</p>
+              </article>
+<article class="card" data-name="context map" data-aliases="" data-categories="domain-modeling" data-catalogs="ddd">
+                <p class="kicker">Domain modeling</p>
+                <h2><a href="./context-map/">Context Map</a></h2>
+                <p>Describe the relationships among bounded contexts.</p>
+              </article>
+<article class="card" data-name="context object" data-aliases="" data-categories="enterprise" data-catalogs="j2ee">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./context-object/">Context Object</a></h2>
+                <p>Carry request or protocol state in a form the rest of the application can use without depending on the container.</p>
+              </article>
+<article class="card" data-name="control bus" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./control-bus/">Control Bus</a></h2>
+                <p>Use a separate messaging path to administer and monitor the integration solution.</p>
+              </article>
+<article class="card" data-name="controller" data-aliases="" data-categories="responsibility" data-catalogs="grasp">
+                <p class="kicker">Responsibility assignment</p>
+                <h2><a href="./controller/">Controller</a></h2>
+                <p>Give system-event handling to a non-UI object that represents a use case or the system.</p>
+              </article>
+<article class="card" data-name="coordinator" data-aliases="" data-categories="resource-management" data-catalogs="posa3">
+                <p class="kicker">Resource management</p>
+                <h2><a href="./coordinator/">Coordinator</a></h2>
+                <p>Coordinate access to resources that several participants share.</p>
+              </article>
+<article class="card" data-name="core domain" data-aliases="" data-categories="domain-modeling" data-catalogs="ddd">
+                <p class="kicker">Domain modeling</p>
+                <h2><a href="./core-domain/">Core Domain</a></h2>
+                <p>Identify the part of the model that is the product&#x27;s distinctive value.</p>
+              </article>
+<article class="card" data-name="correlation identifier" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./correlation-identifier/">Correlation Identifier</a></h2>
+                <p>Mark a reply with an identifier that matches it to the original request.</p>
+              </article>
+<article class="card" data-name="counted pointer" data-aliases="" data-categories="resource-management" data-catalogs="posa1">
+                <p class="kicker">Resource management</p>
+                <h2><a href="./counted-pointer/">Counted Pointer</a></h2>
+                <p>Share a dynamically allocated object through handles that maintain a reference count.</p>
+              </article>
+<article class="card" data-name="creator" data-aliases="" data-categories="responsibility" data-catalogs="grasp">
+                <p class="kicker">Responsibility assignment</p>
+                <h2><a href="./creator/">Creator</a></h2>
+                <p>Assign creation of an object to a class that contains, records, or closely uses it.</p>
+              </article>
+<article class="card" data-name="customer-supplier" data-aliases="" data-categories="domain-modeling" data-catalogs="ddd">
+                <p class="kicker">Domain modeling</p>
+                <h2><a href="./customer-supplier/">Customer-Supplier</a></h2>
+                <p>Make the downstream team&#x27;s needs an explicit input to the upstream team&#x27;s planning.</p>
+              </article>
+<article class="card" data-name="data lake" data-aliases="" data-categories="cloud" data-catalogs="medium-cloud">
+                <p class="kicker">Cloud Design Patterns</p>
+                <h2><a href="./data-lake/">Data Lake</a></h2>
+                <p>Store large volumes of structured and unstructured data in native form for later analysis.</p>
+              </article>
+<article class="card" data-name="data mapper" data-aliases="data access object" data-categories="enterprise" data-catalogs="poeaa j2ee">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./data-mapper/">Data Mapper</a></h2>
+                <p>Move data between objects and a database while keeping each independent of the other.</p>
+              </article>
+<article class="card" data-name="data transfer object" data-aliases="transfer object" data-categories="distributed" data-catalogs="poeaa j2ee">
+                <p class="kicker">Distributed and cloud</p>
+                <h2><a href="./data-transfer-object/">Data Transfer Object</a></h2>
+                <p>Carry a bundle of data between processes in one call.</p>
+              </article>
+<article class="card" data-name="database session state" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./database-session-state/">Database Session State</a></h2>
+                <p>Store session data as committed data in the database.</p>
+              </article>
+<article class="card" data-name="datatype channel" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./datatype-channel/">Datatype Channel</a></h2>
+                <p>Use a separate channel for each data type.</p>
+              </article>
+<article class="card" data-name="dead letter channel" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./dead-letter-channel/">Dead Letter Channel</a></h2>
+                <p>Move messages that cannot be delivered to a channel for later inspection.</p>
+              </article>
+<article class="card" data-name="decorator" data-aliases="" data-categories="structural" data-catalogs="gof wikipedia">
+                <p class="kicker">Structural</p>
+                <h2><a href="./decorator/">Decorator</a></h2>
+                <p>Attach extra responsibilities to an object at runtime while keeping its interface.</p>
+              </article>
+<article class="card" data-name="delegation" data-aliases="" data-categories="structural" data-catalogs="wikipedia">
+                <p class="kicker">Structural</p>
+                <h2><a href="./delegation/">Delegation</a></h2>
+                <p>Extend behavior by forwarding work to a composed object instead of subclassing.</p>
+              </article>
+<article class="card" data-name="dependency injection" data-aliases="" data-categories="creational" data-catalogs="wikipedia">
+                <p class="kicker">Creational</p>
+                <h2><a href="./dependency-injection/">Dependency Injection</a></h2>
+                <p>Supply an object with its collaborators from the outside instead of constructing them internally.</p>
+              </article>
+<article class="card" data-name="dependent mapping" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./dependent-mapping/">Dependent Mapping</a></h2>
+                <p>Let one class perform the database mapping for a child class.</p>
+              </article>
+<article class="card" data-name="deployment stamps" data-aliases="" data-categories="distributed cloud" data-catalogs="azure">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./deployment-stamps/">Deployment Stamps</a></h2>
+                <p>Deploy independent copies of an application, including its data stores, as stamps.</p>
+              </article>
+<article class="card" data-name="detour" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./detour/">Detour</a></h2>
+                <p>Send a message through extra validation or diagnostic steps when a condition is met.</p>
+              </article>
+<article class="card" data-name="dispatcher view" data-aliases="" data-categories="enterprise" data-catalogs="j2ee">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./dispatcher-view/">Dispatcher View</a></h2>
+                <p>Let a controller dispatch to a view, with business processing deferred until view rendering.</p>
+              </article>
+<article class="card" data-name="document message" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./document-message/">Document Message</a></h2>
+                <p>Send a message whose purpose is to pass a data document.</p>
+              </article>
+<article class="card" data-name="domain event" data-aliases="" data-categories="domain-modeling" data-catalogs="ddd">
+                <p class="kicker">Domain modeling</p>
+                <h2><a href="./domain-event/">Domain Event</a></h2>
+                <p>Record something meaningful that happened in the domain.</p>
+              </article>
+<article class="card" data-name="domain model" data-aliases="" data-categories="enterprise" data-catalogs="poeaa ddd">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./domain-model/">Domain Model</a></h2>
+                <p>Represent the domain as objects that combine behavior and data.</p>
+              </article>
+<article class="card" data-name="domain service" data-aliases="service" data-categories="domain-modeling" data-catalogs="ddd">
+                <p class="kicker">Domain modeling</p>
+                <h2><a href="./domain-service/">Domain Service</a></h2>
+                <p>Place a domain operation on a standalone service when it does not belong to an entity or value object.</p>
+              </article>
+<article class="card" data-name="domain store" data-aliases="" data-categories="enterprise" data-catalogs="j2ee">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./domain-store/">Domain Store</a></h2>
+                <p>Persist a domain object model with a separate persistence mechanism.</p>
+              </article>
+<article class="card" data-name="double-checked locking" data-aliases="" data-categories="concurrency" data-catalogs="wikipedia posa2">
+                <p class="kicker">Concurrency</p>
+                <h2><a href="./double-checked-locking/">Double-Checked Locking</a></h2>
+                <p>Avoid locking on the common path by checking a condition before and after acquiring the lock.</p>
+              </article>
+<article class="card" data-name="durable subscriber" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./durable-subscriber/">Durable Subscriber</a></h2>
+                <p>Keep a subscription alive so a consumer still receives messages sent while it was offline.</p>
+              </article>
+<article class="card" data-name="dynamic router" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./dynamic-router/">Dynamic Router</a></h2>
+                <p>Let routing rules change while the system is running.</p>
+              </article>
+<article class="card" data-name="eager acquisition" data-aliases="" data-categories="resource-management" data-catalogs="posa3">
+                <p class="kicker">Resource management</p>
+                <h2><a href="./eager-acquisition/">Eager Acquisition</a></h2>
+                <p>Acquire resources up front so later access is predictable.</p>
+              </article>
+<article class="card" data-name="embedded value" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./embedded-value/">Embedded Value</a></h2>
+                <p>Map a value object onto columns of its owner&#x27;s table.</p>
+              </article>
+<article class="card" data-name="entity" data-aliases="" data-categories="domain-modeling" data-catalogs="ddd">
+                <p class="kicker">Domain modeling</p>
+                <h2><a href="./entity/">Entity</a></h2>
+                <p>Model an object whose identity stays the same even as its attributes change.</p>
+              </article>
+<article class="card" data-name="entity-attribute-value" data-aliases="eav entity–attribute–value open schema vertical database model" data-categories="enterprise" data-catalogs="wikipedia-eav">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./entity-attribute-value/">Entity-Attribute-Value</a></h2>
+                <p>Store sparse or user-defined attributes as entity, attribute, and value rows.</p>
+              </article>
+<article class="card" data-name="envelope wrapper" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./envelope-wrapper/">Envelope Wrapper</a></h2>
+                <p>Wrap a message with headers or encryption required by the next hop.</p>
+              </article>
+<article class="card" data-name="event message" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./event-message/">Event Message</a></h2>
+                <p>Send a message that announces that something happened.</p>
+              </article>
+<article class="card" data-name="event sourcing" data-aliases="" data-categories="distributed cloud" data-catalogs="azure ms-cloud-patterns aws-cloud-patterns medium-cloud">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./event-sourcing/">Event Sourcing</a></h2>
+                <p>Store every change as an event and rebuild state by replaying those events.</p>
+              </article>
+<article class="card" data-name="event-based asynchronous" data-aliases="" data-categories="concurrency" data-catalogs="wikipedia">
+                <p class="kicker">Concurrency</p>
+                <h2><a href="./event-based-asynchronous/">Event-Based Asynchronous</a></h2>
+                <p>Report completion of asynchronous work through events rather than blocking waits.</p>
+              </article>
+<article class="card" data-name="event-driven architecture" data-aliases="" data-categories="architectural" data-catalogs="architecture-styles">
+                <p class="kicker">Architectural</p>
+                <h2><a href="./event-driven-architecture/">Event-Driven Architecture</a></h2>
+                <p>Have components communicate by producing and reacting to events.</p>
+              </article>
+<article class="card" data-name="event-driven consumer" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./event-driven-consumer/">Event-Driven Consumer</a></h2>
+                <p>Have the messaging system deliver a message as soon as it arrives.</p>
+              </article>
+<article class="card" data-name="evictor" data-aliases="" data-categories="resource-management" data-catalogs="posa3">
+                <p class="kicker">Resource management</p>
+                <h2><a href="./evictor/">Evictor</a></h2>
+                <p>Decide when and which unused resources to release.</p>
+              </article>
+<article class="card" data-name="extension interface" data-aliases="" data-categories="structural" data-catalogs="posa2">
+                <p class="kicker">Structural</p>
+                <h2><a href="./extension-interface/">Extension Interface</a></h2>
+                <p>Export multiple interfaces from a component so it can grow without breaking clients.</p>
+              </article>
+<article class="card" data-name="extension object" data-aliases="" data-categories="structural" data-catalogs="wikipedia">
+                <p class="kicker">Structural</p>
+                <h2><a href="./extension-object/">Extension Object</a></h2>
+                <p>Add optional interfaces to an object without changing its core type.</p>
+              </article>
+<article class="card" data-name="external configuration store" data-aliases="" data-categories="distributed cloud" data-catalogs="azure ms-cloud-patterns medium-cloud">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./external-configuration-store/">External Configuration Store</a></h2>
+                <p>Keep configuration outside the deployment package in a central store.</p>
+              </article>
+<article class="card" data-name="facade" data-aliases="" data-categories="structural" data-catalogs="gof wikipedia">
+                <p class="kicker">Structural</p>
+                <h2><a href="./facade/">Facade</a></h2>
+                <p>Offer a simple, unified interface to a larger subsystem.</p>
+              </article>
+<article class="card" data-name="factory" data-aliases="" data-categories="creational" data-catalogs="ddd">
+                <p class="kicker">Creational</p>
+                <h2><a href="./factory/">Factory</a></h2>
+                <p>Encapsulate creation of a complex object or aggregate.</p>
+              </article>
+<article class="card" data-name="factory method" data-aliases="" data-categories="creational" data-catalogs="gof wikipedia">
+                <p class="kicker">Creational</p>
+                <h2><a href="./factory-method/">Factory Method</a></h2>
+                <p>Define a creation interface and let subclasses choose the concrete class to instantiate.</p>
+              </article>
+<article class="card" data-name="federated identity" data-aliases="" data-categories="distributed cloud" data-catalogs="azure ms-cloud-patterns">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./federated-identity/">Federated Identity</a></h2>
+                <p>Delegate authentication to an external identity provider.</p>
+              </article>
+<article class="card" data-name="file transfer" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./file-transfer/">File Transfer</a></h2>
+                <p>Have one application write a file that another application later reads.</p>
+              </article>
+<article class="card" data-name="fluent interface" data-aliases="" data-categories="behavioral" data-catalogs="wikipedia">
+                <p class="kicker">Behavioral</p>
+                <h2><a href="./fluent-interface/">Fluent Interface</a></h2>
+                <p>Design an API so method calls chain and read as a small language.</p>
+              </article>
+<article class="card" data-name="flyweight" data-aliases="" data-categories="structural" data-catalogs="gof wikipedia">
+                <p class="kicker">Structural</p>
+                <h2><a href="./flyweight/">Flyweight</a></h2>
+                <p>Share common state so a large number of similar objects stay cheap.</p>
+              </article>
+<article class="card" data-name="foreign key mapping" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./foreign-key-mapping/">Foreign Key Mapping</a></h2>
+                <p>Map an object association to a foreign key between tables.</p>
+              </article>
+<article class="card" data-name="format indicator" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./format-indicator/">Format Indicator</a></h2>
+                <p>Mark a message with the format of its data.</p>
+              </article>
+<article class="card" data-name="forwarder-receiver" data-aliases="" data-categories="integration" data-catalogs="posa1">
+                <p class="kicker">Integration</p>
+                <h2><a href="./forwarder-receiver/">Forwarder-Receiver</a></h2>
+                <p>Decouple peers from the details of sending and receiving messages.</p>
+              </article>
+<article class="card" data-name="front controller" data-aliases="" data-categories="enterprise" data-catalogs="poeaa j2ee wikipedia">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./front-controller/">Front Controller</a></h2>
+                <p>Send all requests through one handler that coordinates the response.</p>
+              </article>
+<article class="card" data-name="future" data-aliases="" data-categories="concurrency" data-catalogs="wikipedia">
+                <p class="kicker">Concurrency</p>
+                <h2><a href="./future/">Future</a></h2>
+                <p>Return a placeholder for a result that will be available later.</p>
+              </article>
+<article class="card" data-name="gatekeeper" data-aliases="" data-categories="distributed cloud" data-catalogs="azure ms-cloud-patterns">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./gatekeeper/">Gatekeeper</a></h2>
+                <p>Validate and sanitize requests on a dedicated host before they reach private backends.</p>
+              </article>
+<article class="card" data-name="gateway" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./gateway/">Gateway</a></h2>
+                <p>Encapsulate access to an external system or resource.</p>
+              </article>
+<article class="card" data-name="gateway aggregation" data-aliases="" data-categories="distributed cloud" data-catalogs="azure">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./gateway-aggregation/">Gateway Aggregation</a></h2>
+                <p>Have a gateway combine several backend calls into one client request.</p>
+              </article>
+<article class="card" data-name="gateway offloading" data-aliases="" data-categories="distributed cloud" data-catalogs="azure">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./gateway-offloading/">Gateway Offloading</a></h2>
+                <p>Move shared work such as TLS termination or authentication onto a gateway.</p>
+              </article>
+<article class="card" data-name="gateway routing" data-aliases="" data-categories="distributed cloud" data-catalogs="azure">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./gateway-routing/">Gateway Routing</a></h2>
+                <p>Expose one endpoint that routes requests to the right backend service.</p>
+              </article>
+<article class="card" data-name="generic subdomain" data-aliases="" data-categories="domain-modeling" data-catalogs="ddd">
+                <p class="kicker">Domain modeling</p>
+                <h2><a href="./generic-subdomain/">Generic Subdomain</a></h2>
+                <p>Treat supporting capabilities that are not distinctive as generic subdomains.</p>
+              </article>
+<article class="card" data-name="geo-replication" data-aliases="" data-categories="cloud distributed" data-catalogs="medium-cloud">
+                <p class="kicker">Cloud Design Patterns · Distributed and cloud</p>
+                <h2><a href="./geo-replication/">Geo-Replication</a></h2>
+                <p>Copy data across regions so reads stay local and a region failure does not lose the dataset.</p>
+              </article>
+<article class="card" data-name="geode" data-aliases="" data-categories="distributed cloud" data-catalogs="azure">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./geode/">Geode</a></h2>
+                <p>Run backend nodes in several geographies, each able to serve any client.</p>
+              </article>
+<article class="card" data-name="guaranteed delivery" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./guaranteed-delivery/">Guaranteed Delivery</a></h2>
+                <p>Persist messages so they survive a crash of the messaging system.</p>
+              </article>
+<article class="card" data-name="guarded suspension" data-aliases="" data-categories="concurrency" data-catalogs="wikipedia">
+                <p class="kicker">Concurrency</p>
+                <h2><a href="./guarded-suspension/">Guarded Suspension</a></h2>
+                <p>Wait until both a lock and a precondition are available before proceeding.</p>
+              </article>
+<article class="card" data-name="http header routing" data-aliases="" data-categories="cloud distributed" data-catalogs="aws-cloud-patterns">
+                <p class="kicker">Cloud Design Patterns · Distributed and cloud</p>
+                <h2><a href="./http-header-routing/">HTTP Header Routing</a></h2>
+                <p>Route API requests by an HTTP header rather than by hostname or path.</p>
+              </article>
+<article class="card" data-name="half-sync/half-async" data-aliases="" data-categories="concurrency" data-catalogs="posa2">
+                <p class="kicker">Concurrency</p>
+                <h2><a href="./half-sync-half-async/">Half-Sync/Half-Async</a></h2>
+                <p>Split a system into synchronous and asynchronous layers joined by a queue.</p>
+              </article>
+<article class="card" data-name="health endpoint monitoring" data-aliases="" data-categories="distributed cloud" data-catalogs="azure ms-cloud-patterns">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./health-endpoint-monitoring/">Health Endpoint Monitoring</a></h2>
+                <p>Expose endpoints that external tools can poll to check application health.</p>
+              </article>
+<article class="card" data-name="hexagonal architecture" data-aliases="ports and adapters" data-categories="architectural cloud" data-catalogs="architecture-styles aws-cloud-patterns">
+                <p class="kicker">Architectural · Cloud Design Patterns</p>
+                <h2><a href="./hexagonal-architecture/">Hexagonal Architecture</a></h2>
+                <p>Put the domain at the center and attach UI, storage, and other adapters through ports.</p>
+              </article>
+<article class="card" data-name="high cohesion" data-aliases="" data-categories="responsibility" data-catalogs="grasp">
+                <p class="kicker">Responsibility assignment</p>
+                <h2><a href="./high-cohesion/">High Cohesion</a></h2>
+                <p>Keep the responsibilities of a class or subsystem focused and related.</p>
+              </article>
+<article class="card" data-name="hostname routing" data-aliases="" data-categories="cloud distributed" data-catalogs="aws-cloud-patterns">
+                <p class="kicker">Cloud Design Patterns · Distributed and cloud</p>
+                <h2><a href="./hostname-routing/">Hostname Routing</a></h2>
+                <p>Expose each API service on its own hostname.</p>
+              </article>
+<article class="card" data-name="idempotent receiver" data-aliases="idempotent consumer" data-categories="integration cloud" data-catalogs="eip azure">
+                <p class="kicker">Integration · Cloud Design Patterns</p>
+                <h2><a href="./idempotent-receiver/">Idempotent Receiver</a></h2>
+                <p>Make repeated delivery of the same message safe.</p>
+              </article>
+<article class="card" data-name="identity field" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./identity-field/">Identity Field</a></h2>
+                <p>Store a database identity on an object so memory and row stay matched.</p>
+              </article>
+<article class="card" data-name="identity map" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./identity-map/">Identity Map</a></h2>
+                <p>Load each object once and look it up from a map on later references.</p>
+              </article>
+<article class="card" data-name="immutable infrastructure" data-aliases="" data-categories="cloud" data-catalogs="medium-cloud">
+                <p class="kicker">Cloud Design Patterns</p>
+                <h2><a href="./immutable-infrastructure/">Immutable Infrastructure</a></h2>
+                <p>Replace servers or images instead of changing them in place.</p>
+              </article>
+<article class="card" data-name="implicit lock" data-aliases="" data-categories="concurrency" data-catalogs="poeaa">
+                <p class="kicker">Concurrency</p>
+                <h2><a href="./implicit-lock/">Implicit Lock</a></h2>
+                <p>Let framework or supertype code acquire offline locks on behalf of application code.</p>
+              </article>
+<article class="card" data-name="inbox and outbox" data-aliases="transactional outbox" data-categories="distributed cloud" data-catalogs="architecture-styles aws-cloud-patterns">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./inbox-and-outbox/">Inbox and Outbox</a></h2>
+                <p>Persist incoming and outgoing messages with local state so delivery stays reliable.</p>
+              </article>
+<article class="card" data-name="index table" data-aliases="" data-categories="distributed cloud" data-catalogs="azure ms-cloud-patterns">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./index-table/">Index Table</a></h2>
+                <p>Maintain indexes over fields that queries frequently filter on.</p>
+              </article>
+<article class="card" data-name="indirection" data-aliases="" data-categories="responsibility" data-catalogs="grasp">
+                <p class="kicker">Responsibility assignment</p>
+                <h2><a href="./indirection/">Indirection</a></h2>
+                <p>Insert an intermediate object so two other objects are not directly coupled.</p>
+              </article>
+<article class="card" data-name="information expert" data-aliases="" data-categories="responsibility" data-catalogs="grasp">
+                <p class="kicker">Responsibility assignment</p>
+                <h2><a href="./information-expert/">Information Expert</a></h2>
+                <p>Assign a responsibility to the class that has the information needed to fulfill it.</p>
+              </article>
+<article class="card" data-name="inheritance mappers" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./inheritance-mappers/">Inheritance Mappers</a></h2>
+                <p>Organize mappers that persist an inheritance hierarchy.</p>
+              </article>
+<article class="card" data-name="intention-revealing interfaces" data-aliases="" data-categories="domain-modeling" data-catalogs="ddd">
+                <p class="kicker">Domain modeling</p>
+                <h2><a href="./intention-revealing-interfaces/">Intention-Revealing Interfaces</a></h2>
+                <p>Name types and operations so they say what they do in the ubiquitous language.</p>
+              </article>
+<article class="card" data-name="interceptor" data-aliases="intercepting filter" data-categories="behavioral" data-catalogs="posa2 j2ee">
+                <p class="kicker">Behavioral</p>
+                <h2><a href="./interceptor/">Interceptor</a></h2>
+                <p>Insert services transparently into a framework&#x27;s request path.</p>
+              </article>
+<article class="card" data-name="interpreter" data-aliases="" data-categories="behavioral" data-catalogs="gof wikipedia">
+                <p class="kicker">Behavioral</p>
+                <h2><a href="./interpreter/">Interpreter</a></h2>
+                <p>Represent a grammar and evaluate sentences written in that language.</p>
+              </article>
+<article class="card" data-name="invalid message channel" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./invalid-message-channel/">Invalid Message Channel</a></h2>
+                <p>Route messages a receiver cannot process onto a dedicated channel.</p>
+              </article>
+<article class="card" data-name="iterator" data-aliases="" data-categories="behavioral" data-catalogs="gof wikipedia">
+                <p class="kicker">Behavioral</p>
+                <h2><a href="./iterator/">Iterator</a></h2>
+                <p>Walk through a collection without exposing how the collection is stored.</p>
+              </article>
+<article class="card" data-name="join" data-aliases="" data-categories="concurrency" data-catalogs="wikipedia">
+                <p class="kicker">Concurrency</p>
+                <h2><a href="./join/">Join</a></h2>
+                <p>Coordinate concurrent work by waiting for a set of messages or tasks to arrive together.</p>
+              </article>
+<article class="card" data-name="layer supertype" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./layer-supertype/">Layer Supertype</a></h2>
+                <p>Give every type in a layer a common supertype.</p>
+              </article>
+<article class="card" data-name="layered architecture" data-aliases="" data-categories="architectural" data-catalogs="ddd">
+                <p class="kicker">Architectural</p>
+                <h2><a href="./layered-architecture/">Layered Architecture</a></h2>
+                <p>Isolate the domain layer from UI, application, and infrastructure concerns.</p>
+              </article>
+<article class="card" data-name="layers" data-aliases="layered architecture" data-categories="architectural" data-catalogs="posa1 architecture-styles ddd">
+                <p class="kicker">Architectural</p>
+                <h2><a href="./layers/">Layers</a></h2>
+                <p>Organize a system into levels of abstraction, each using the services of the level below.</p>
+              </article>
+<article class="card" data-name="lazy acquisition" data-aliases="" data-categories="resource-management" data-catalogs="posa3">
+                <p class="kicker">Resource management</p>
+                <h2><a href="./lazy-acquisition/">Lazy Acquisition</a></h2>
+                <p>Acquire a resource only when it is first needed.</p>
+              </article>
+<article class="card" data-name="lazy initialization" data-aliases="" data-categories="creational" data-catalogs="wikipedia">
+                <p class="kicker">Creational</p>
+                <h2><a href="./lazy-initialization/">Lazy Initialization</a></h2>
+                <p>Delay creating an object or computing a value until it is first needed.</p>
+              </article>
+<article class="card" data-name="lazy load" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./lazy-load/">Lazy Load</a></h2>
+                <p>Return an object that does not yet hold all its data, and fetch the rest when needed.</p>
+              </article>
+<article class="card" data-name="leader election" data-aliases="" data-categories="distributed cloud" data-catalogs="azure ms-cloud-patterns">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./leader-election/">Leader Election</a></h2>
+                <p>Elect one instance to coordinate work among a set of peers.</p>
+              </article>
+<article class="card" data-name="leader/followers" data-aliases="" data-categories="concurrency" data-catalogs="posa2">
+                <p class="kicker">Concurrency</p>
+                <h2><a href="./leader-followers/">Leader/Followers</a></h2>
+                <p>Let a pool of threads take turns waiting for events and promoting a new leader.</p>
+              </article>
+<article class="card" data-name="leasing" data-aliases="" data-categories="resource-management" data-catalogs="posa3">
+                <p class="kicker">Resource management</p>
+                <h2><a href="./leasing/">Leasing</a></h2>
+                <p>Grant time-limited access to a resource and reclaim it when the lease expires.</p>
+              </article>
+<article class="card" data-name="lock" data-aliases="" data-categories="concurrency" data-catalogs="wikipedia">
+                <p class="kicker">Concurrency</p>
+                <h2><a href="./lock/">Lock</a></h2>
+                <p>Give one thread exclusive access to a resource while others wait.</p>
+              </article>
+<article class="card" data-name="lookup" data-aliases="" data-categories="resource-management" data-catalogs="posa3">
+                <p class="kicker">Resource management</p>
+                <h2><a href="./lookup/">Lookup</a></h2>
+                <p>Find a resource through a lookup service instead of hard-wiring its location.</p>
+              </article>
+<article class="card" data-name="low coupling" data-aliases="" data-categories="responsibility" data-catalogs="grasp">
+                <p class="kicker">Responsibility assignment</p>
+                <h2><a href="./low-coupling/">Low Coupling</a></h2>
+                <p>Assign responsibilities so dependencies between elements stay weak.</p>
+              </article>
+<article class="card" data-name="mapper" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./mapper/">Mapper</a></h2>
+                <p>Set up communication between two independent objects.</p>
+              </article>
+<article class="card" data-name="marker interface" data-aliases="marker" data-categories="structural" data-catalogs="wikipedia">
+                <p class="kicker">Structural</p>
+                <h2><a href="./marker-interface/">Marker Interface</a></h2>
+                <p>Use an empty interface to attach metadata or a role to a class.</p>
+              </article>
+<article class="card" data-name="master-slave" data-aliases="" data-categories="behavioral" data-catalogs="posa1">
+                <p class="kicker">Behavioral</p>
+                <h2><a href="./master-slave/">Master-Slave</a></h2>
+                <p>Have a master split work among identical slaves and combine their results.</p>
+              </article>
+<article class="card" data-name="materialized view" data-aliases="" data-categories="distributed cloud" data-catalogs="azure ms-cloud-patterns">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./materialized-view/">Materialized View</a></h2>
+                <p>Keep a precomputed view of data shaped for the queries that read it.</p>
+              </article>
+<article class="card" data-name="mediator" data-aliases="" data-categories="behavioral" data-catalogs="gof wikipedia">
+                <p class="kicker">Behavioral</p>
+                <h2><a href="./mediator/">Mediator</a></h2>
+                <p>Centralize communication so colleagues do not refer to each other directly.</p>
+              </article>
+<article class="card" data-name="memento" data-aliases="" data-categories="behavioral" data-catalogs="gof wikipedia">
+                <p class="kicker">Behavioral</p>
+                <h2><a href="./memento/">Memento</a></h2>
+                <p>Capture an object&#x27;s state so it can be restored later without breaking encapsulation.</p>
+              </article>
+<article class="card" data-name="message" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./message/">Message</a></h2>
+                <p>Package data as a message that can travel through a messaging system.</p>
+              </article>
+<article class="card" data-name="message broker" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./message-broker/">Message Broker</a></h2>
+                <p>Decouple senders and receivers through a central broker.</p>
+              </article>
+<article class="card" data-name="message bus" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./message-bus/">Message Bus</a></h2>
+                <p>Give applications a shared communication backbone with a common command set.</p>
+              </article>
+<article class="card" data-name="message channel" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./message-channel/">Message Channel</a></h2>
+                <p>Connect applications through a virtual pipe that carries messages.</p>
+              </article>
+<article class="card" data-name="message dispatcher" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./message-dispatcher/">Message Dispatcher</a></h2>
+                <p>Have one consumer receive messages and hand them to a pool of performers.</p>
+              </article>
+<article class="card" data-name="message expiration" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./message-expiration/">Message Expiration</a></h2>
+                <p>Give a message a lifetime after which it should be discarded.</p>
+              </article>
+<article class="card" data-name="message filter" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./message-filter/">Message Filter</a></h2>
+                <p>Drop messages that do not match a criterion.</p>
+              </article>
+<article class="card" data-name="message history" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./message-history/">Message History</a></h2>
+                <p>Record the path a message took through the system.</p>
+              </article>
+<article class="card" data-name="message router" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./message-router/">Message Router</a></h2>
+                <p>Consume from one channel and republish to another based on conditions.</p>
+              </article>
+<article class="card" data-name="message sequence" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./message-sequence/">Message Sequence</a></h2>
+                <p>Split a large payload into a numbered sequence of messages.</p>
+              </article>
+<article class="card" data-name="message store" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./message-store/">Message Store</a></h2>
+                <p>Keep a copy of messages for later audit or replay.</p>
+              </article>
+<article class="card" data-name="message translator" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./message-translator/">Message Translator</a></h2>
+                <p>Convert a message from one format to another.</p>
+              </article>
+<article class="card" data-name="messaging" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./messaging/">Messaging</a></h2>
+                <p>Have applications communicate by sending messages through a common messaging system.</p>
+              </article>
+<article class="card" data-name="messaging bridge" data-aliases="" data-categories="integration cloud" data-catalogs="eip azure">
+                <p class="kicker">Integration · Cloud Design Patterns</p>
+                <h2><a href="./messaging-bridge/">Messaging Bridge</a></h2>
+                <p>Connect two messaging systems so messages can cross between them.</p>
+              </article>
+<article class="card" data-name="messaging endpoint" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./messaging-endpoint/">Messaging Endpoint</a></h2>
+                <p>Connect an application to a messaging channel.</p>
+              </article>
+<article class="card" data-name="messaging gateway" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./messaging-gateway/">Messaging Gateway</a></h2>
+                <p>Hide messaging behind a domain-specific interface.</p>
+              </article>
+<article class="card" data-name="messaging mapper" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./messaging-mapper/">Messaging Mapper</a></h2>
+                <p>Move data between domain objects and messages.</p>
+              </article>
+<article class="card" data-name="metadata mapping" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./metadata-mapping/">Metadata Mapping</a></h2>
+                <p>Hold object-relational mapping details in metadata rather than code.</p>
+              </article>
+<article class="card" data-name="microkernel" data-aliases="" data-categories="architectural" data-catalogs="posa1 architecture-styles">
+                <p class="kicker">Architectural</p>
+                <h2><a href="./microkernel/">Microkernel</a></h2>
+                <p>Keep a minimal core and plug extended or customer-specific services into it.</p>
+              </article>
+<article class="card" data-name="microservices" data-aliases="" data-categories="architectural cloud" data-catalogs="architecture-styles medium-cloud">
+                <p class="kicker">Architectural · Cloud Design Patterns</p>
+                <h2><a href="./microservices/">Microservices</a></h2>
+                <p>Decompose a system into independently deployable services organized around business capabilities.</p>
+              </article>
+<article class="card" data-name="model-view-controller" data-aliases="mvc" data-categories="architectural" data-catalogs="posa1 poeaa architecture-styles">
+                <p class="kicker">Architectural</p>
+                <h2><a href="./model-view-controller/">Model-View-Controller</a></h2>
+                <p>Separate domain state, presentation, and input handling in an interactive application.</p>
+              </article>
+<article class="card" data-name="model-view-presenter" data-aliases="" data-categories="architectural" data-catalogs="wikipedia">
+                <p class="kicker">Architectural</p>
+                <h2><a href="./model-view-presenter/">Model-View-Presenter</a></h2>
+                <p>Keep a passive view and put presentation logic in a presenter.</p>
+              </article>
+<article class="card" data-name="model-view-viewmodel" data-aliases="" data-categories="architectural" data-catalogs="wikipedia">
+                <p class="kicker">Architectural</p>
+                <h2><a href="./model-view-viewmodel/">Model-View-ViewModel</a></h2>
+                <p>Bind a view to a view-model that exposes presentation state and commands.</p>
+              </article>
+<article class="card" data-name="modular monolith" data-aliases="" data-categories="architectural" data-catalogs="architecture-styles">
+                <p class="kicker">Architectural</p>
+                <h2><a href="./modular-monolith/">Modular Monolith</a></h2>
+                <p>Keep one deployable unit while enforcing module boundaries inside it.</p>
+              </article>
+<article class="card" data-name="module" data-aliases="" data-categories="structural" data-catalogs="wikipedia ddd">
+                <p class="kicker">Structural</p>
+                <h2><a href="./module/">Module</a></h2>
+                <p>Group related classes and operations into one named unit with a clear boundary.</p>
+              </article>
+<article class="card" data-name="money" data-aliases="" data-categories="domain-modeling" data-catalogs="poeaa">
+                <p class="kicker">Domain modeling</p>
+                <h2><a href="./money/">Money</a></h2>
+                <p>Represent a monetary amount together with its currency.</p>
+              </article>
+<article class="card" data-name="monitor object" data-aliases="" data-categories="concurrency" data-catalogs="wikipedia posa2">
+                <p class="kicker">Concurrency</p>
+                <h2><a href="./monitor-object/">Monitor Object</a></h2>
+                <p>Allow only one thread at a time to execute an object&#x27;s synchronized methods.</p>
+              </article>
+<article class="card" data-name="multiton" data-aliases="" data-categories="creational" data-catalogs="wikipedia">
+                <p class="kicker">Creational</p>
+                <h2><a href="./multiton/">Multiton</a></h2>
+                <p>Keep a named set of instances and provide access to each by key.</p>
+              </article>
+<article class="card" data-name="naked objects" data-aliases="" data-categories="architectural" data-catalogs="wikipedia">
+                <p class="kicker">Architectural</p>
+                <h2><a href="./naked-objects/">Naked Objects</a></h2>
+                <p>Expose domain objects directly as the user interface, with behavior on the objects themselves.</p>
+              </article>
+<article class="card" data-name="normalizer" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./normalizer/">Normalizer</a></h2>
+                <p>Convert messages that arrive in different formats into one common format.</p>
+              </article>
+<article class="card" data-name="null object" data-aliases="" data-categories="behavioral" data-catalogs="wikipedia">
+                <p class="kicker">Behavioral</p>
+                <h2><a href="./null-object/">Null Object</a></h2>
+                <p>Provide a do-nothing object so callers can avoid null checks.</p>
+              </article>
+<article class="card" data-name="object pool" data-aliases="pooling" data-categories="resource-management" data-catalogs="wikipedia posa3">
+                <p class="kicker">Resource management</p>
+                <h2><a href="./object-pool/">Object Pool</a></h2>
+                <p>Reuse a set of expensive objects instead of creating and destroying them on demand.</p>
+              </article>
+<article class="card" data-name="observer" data-aliases="publish-subscribe" data-categories="behavioral" data-catalogs="gof wikipedia">
+                <p class="kicker">Behavioral</p>
+                <h2><a href="./observer/">Observer</a></h2>
+                <p>Notify dependents automatically when a subject changes.</p>
+              </article>
+<article class="card" data-name="open host service" data-aliases="" data-categories="domain-modeling" data-catalogs="ddd">
+                <p class="kicker">Domain modeling</p>
+                <h2><a href="./open-host-service/">Open Host Service</a></h2>
+                <p>Publish a protocol that other contexts can use to integrate.</p>
+              </article>
+<article class="card" data-name="optimistic offline lock" data-aliases="" data-categories="concurrency" data-catalogs="poeaa">
+                <p class="kicker">Concurrency</p>
+                <h2><a href="./optimistic-offline-lock/">Optimistic Offline Lock</a></h2>
+                <p>Detect conflicting business transactions and roll back the loser.</p>
+              </article>
+<article class="card" data-name="page controller" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./page-controller/">Page Controller</a></h2>
+                <p>Handle a request for one page or action with a dedicated controller.</p>
+              </article>
+<article class="card" data-name="partial acquisition" data-aliases="" data-categories="resource-management" data-catalogs="posa3">
+                <p class="kicker">Resource management</p>
+                <h2><a href="./partial-acquisition/">Partial Acquisition</a></h2>
+                <p>Acquire only the part of a resource that is needed now.</p>
+              </article>
+<article class="card" data-name="partnership" data-aliases="" data-categories="domain-modeling" data-catalogs="ddd">
+                <p class="kicker">Domain modeling</p>
+                <h2><a href="./partnership/">Partnership</a></h2>
+                <p>Have two teams coordinate planning so their contexts succeed or fail together.</p>
+              </article>
+<article class="card" data-name="path routing" data-aliases="" data-categories="cloud distributed" data-catalogs="aws-cloud-patterns">
+                <p class="kicker">Cloud Design Patterns · Distributed and cloud</p>
+                <h2><a href="./path-routing/">Path Routing</a></h2>
+                <p>Expose each API service as a path under a shared hostname.</p>
+              </article>
+<article class="card" data-name="peer-to-peer" data-aliases="" data-categories="architectural" data-catalogs="architecture-styles">
+                <p class="kicker">Architectural</p>
+                <h2><a href="./peer-to-peer/">Peer-to-Peer</a></h2>
+                <p>Let nodes act as both clients and servers without a central coordinator.</p>
+              </article>
+<article class="card" data-name="pessimistic offline lock" data-aliases="" data-categories="concurrency" data-catalogs="poeaa">
+                <p class="kicker">Concurrency</p>
+                <h2><a href="./pessimistic-offline-lock/">Pessimistic Offline Lock</a></h2>
+                <p>Allow only one business transaction at a time to work with a piece of data.</p>
+              </article>
+<article class="card" data-name="pipes and filters" data-aliases="" data-categories="architectural cloud" data-catalogs="posa1 eip azure architecture-styles ms-cloud-patterns">
+                <p class="kicker">Architectural · Cloud Design Patterns</p>
+                <h2><a href="./pipes-and-filters/">Pipes and Filters</a></h2>
+                <p>Process a stream of data through independent filters connected by pipes.</p>
+              </article>
+<article class="card" data-name="plugin" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./plugin/">Plugin</a></h2>
+                <p>Link implementations during configuration rather than compilation.</p>
+              </article>
+<article class="card" data-name="point-to-point channel" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./point-to-point-channel/">Point-to-Point Channel</a></h2>
+                <p>Deliver each message on a channel to exactly one receiver.</p>
+              </article>
+<article class="card" data-name="polling consumer" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./polling-consumer/">Polling Consumer</a></h2>
+                <p>Have the consumer ask for the next message when it is ready.</p>
+              </article>
+<article class="card" data-name="polymorphism" data-aliases="" data-categories="responsibility" data-catalogs="grasp">
+                <p class="kicker">Responsibility assignment</p>
+                <h2><a href="./polymorphism/">Polymorphism</a></h2>
+                <p>Handle type-based variation with polymorphic operations instead of explicit branching.</p>
+              </article>
+<article class="card" data-name="presentation-abstraction-control" data-aliases="" data-categories="architectural" data-catalogs="posa1">
+                <p class="kicker">Architectural</p>
+                <h2><a href="./presentation-abstraction-control/">Presentation-Abstraction-Control</a></h2>
+                <p>Structure an interactive system as a hierarchy of agents, each with presentation, abstraction, and control.</p>
+              </article>
+<article class="card" data-name="priority queue" data-aliases="" data-categories="distributed cloud" data-catalogs="azure ms-cloud-patterns">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./priority-queue/">Priority Queue</a></h2>
+                <p>Process higher-priority requests before lower-priority ones.</p>
+              </article>
+<article class="card" data-name="private class data" data-aliases="" data-categories="structural" data-catalogs="wikipedia">
+                <p class="kicker">Structural</p>
+                <h2><a href="./private-class-data/">Private Class Data</a></h2>
+                <p>Restrict write access to an object&#x27;s attributes by exposing them through a separate data holder.</p>
+              </article>
+<article class="card" data-name="proactor" data-aliases="" data-categories="concurrency" data-catalogs="posa2">
+                <p class="kicker">Concurrency</p>
+                <h2><a href="./proactor/">Proactor</a></h2>
+                <p>Complete asynchronous operations first, then dispatch the finished results to handlers.</p>
+              </article>
+<article class="card" data-name="process manager" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./process-manager/">Process Manager</a></h2>
+                <p>Keep the state of a multi-step process and decide the next message.</p>
+              </article>
+<article class="card" data-name="protected variations" data-aliases="" data-categories="responsibility" data-catalogs="grasp">
+                <p class="kicker">Responsibility assignment</p>
+                <h2><a href="./protected-variations/">Protected Variations</a></h2>
+                <p>Wrap predicted points of change behind a stable interface.</p>
+              </article>
+<article class="card" data-name="prototype" data-aliases="" data-categories="creational" data-catalogs="gof wikipedia">
+                <p class="kicker">Creational</p>
+                <h2><a href="./prototype/">Prototype</a></h2>
+                <p>Create new objects by copying a prototypical instance.</p>
+              </article>
+<article class="card" data-name="proxy" data-aliases="" data-categories="structural" data-catalogs="gof wikipedia posa1">
+                <p class="kicker">Structural</p>
+                <h2><a href="./proxy/">Proxy</a></h2>
+                <p>Stand in for another object to control access, defer work, or hide location.</p>
+              </article>
+<article class="card" data-name="publish-subscribe channel" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./publish-subscribe-channel/">Publish-Subscribe Channel</a></h2>
+                <p>Deliver a copy of each message to every interested subscriber.</p>
+              </article>
+<article class="card" data-name="published language" data-aliases="" data-categories="domain-modeling" data-catalogs="ddd">
+                <p class="kicker">Domain modeling</p>
+                <h2><a href="./published-language/">Published Language</a></h2>
+                <p>Use a well-documented shared language for communication between contexts.</p>
+              </article>
+<article class="card" data-name="publisher-subscriber" data-aliases="" data-categories="integration cloud" data-catalogs="posa1 azure architecture-styles aws-cloud-patterns">
+                <p class="kicker">Integration · Cloud Design Patterns</p>
+                <h2><a href="./publisher-subscriber/">Publisher-Subscriber</a></h2>
+                <p>Propagate state changes from one publisher to any number of subscribers.</p>
+              </article>
+<article class="card" data-name="pure fabrication" data-aliases="" data-categories="responsibility" data-catalogs="grasp">
+                <p class="kicker">Responsibility assignment</p>
+                <h2><a href="./pure-fabrication/">Pure Fabrication</a></h2>
+                <p>Invent a class that is not a domain concept when that assignment better serves coupling and cohesion.</p>
+              </article>
+<article class="card" data-name="quarantine" data-aliases="" data-categories="distributed cloud" data-catalogs="azure">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./quarantine/">Quarantine</a></h2>
+                <p>Hold external assets until they meet an agreed quality or security bar.</p>
+              </article>
+<article class="card" data-name="query object" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./query-object/">Query Object</a></h2>
+                <p>Represent a database query as an object.</p>
+              </article>
+<article class="card" data-name="queue-based load leveling" data-aliases="" data-categories="distributed cloud" data-catalogs="azure architecture-styles ms-cloud-patterns medium-cloud">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./queue-based-load-leveling/">Queue-Based Load Leveling</a></h2>
+                <p>Put a queue between producers and consumers to smooth bursts of load.</p>
+              </article>
+<article class="card" data-name="raii" data-aliases="resource acquisition is initialization" data-categories="resource-management" data-catalogs="wikipedia">
+                <p class="kicker">Resource management</p>
+                <h2><a href="./raii/">RAII</a></h2>
+                <p>Tie a resource&#x27;s lifetime to an object&#x27;s lifetime so acquisition and release stay paired.</p>
+              </article>
+<article class="card" data-name="rate limiting" data-aliases="" data-categories="distributed cloud" data-catalogs="azure architecture-styles">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./rate-limiting/">Rate Limiting</a></h2>
+                <p>Cap how quickly a client or service may consume a resource.</p>
+              </article>
+<article class="card" data-name="reactor" data-aliases="" data-categories="concurrency" data-catalogs="wikipedia posa2">
+                <p class="kicker">Concurrency</p>
+                <h2><a href="./reactor/">Reactor</a></h2>
+                <p>Demultiplex incoming events and dispatch them to the handlers that registered for them.</p>
+              </article>
+<article class="card" data-name="read-write lock" data-aliases="" data-categories="concurrency" data-catalogs="wikipedia">
+                <p class="kicker">Concurrency</p>
+                <h2><a href="./read-write-lock/">Read-Write Lock</a></h2>
+                <p>Allow many concurrent readers, but give writers exclusive access.</p>
+              </article>
+<article class="card" data-name="recipient list" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./recipient-list/">Recipient List</a></h2>
+                <p>Send a message to a computed list of recipients.</p>
+              </article>
+<article class="card" data-name="record set" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./record-set/">Record Set</a></h2>
+                <p>Represent tabular data in memory.</p>
+              </article>
+<article class="card" data-name="reflection" data-aliases="" data-categories="architectural" data-catalogs="posa1">
+                <p class="kicker">Architectural</p>
+                <h2><a href="./reflection/">Reflection</a></h2>
+                <p>Split a system into a base level and a meta level that can inspect and change the base.</p>
+              </article>
+<article class="card" data-name="registry" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./registry/">Registry</a></h2>
+                <p>Provide a well-known object that others use to find shared services.</p>
+              </article>
+<article class="card" data-name="remote facade" data-aliases="" data-categories="distributed" data-catalogs="poeaa">
+                <p class="kicker">Distributed and cloud</p>
+                <h2><a href="./remote-facade/">Remote Facade</a></h2>
+                <p>Offer a coarse-grained facade over fine-grained objects to cut network chatter.</p>
+              </article>
+<article class="card" data-name="remote procedure invocation" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./remote-procedure-invocation/">Remote Procedure Invocation</a></h2>
+                <p>Have one application call a procedure in another application and wait for the result.</p>
+              </article>
+<article class="card" data-name="repository" data-aliases="" data-categories="enterprise" data-catalogs="poeaa ddd">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./repository/">Repository</a></h2>
+                <p>Mediate between the domain and mapping layers with a collection-like interface.</p>
+              </article>
+<article class="card" data-name="request-reply" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./request-reply/">Request-Reply</a></h2>
+                <p>Pair a request message with a reply so the sender can receive a result.</p>
+              </article>
+<article class="card" data-name="resequencer" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./resequencer/">Resequencer</a></h2>
+                <p>Put a stream of out-of-order messages back into sequence.</p>
+              </article>
+<article class="card" data-name="resource lifecycle manager" data-aliases="" data-categories="resource-management" data-catalogs="posa3">
+                <p class="kicker">Resource management</p>
+                <h2><a href="./resource-lifecycle-manager/">Resource Lifecycle Manager</a></h2>
+                <p>Manage the full lifecycle of resources on behalf of users.</p>
+              </article>
+<article class="card" data-name="retry" data-aliases="retry with backoff" data-categories="distributed cloud" data-catalogs="azure architecture-styles ms-cloud-patterns aws-cloud-patterns medium-cloud">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./retry/">Retry</a></h2>
+                <p>Repeat a failed operation when the failure is likely to be temporary.</p>
+              </article>
+<article class="card" data-name="retry storm" data-aliases="" data-categories="cloud distributed" data-catalogs="medium-cloud">
+                <p class="kicker">Cloud Design Patterns · Distributed and cloud</p>
+                <h2><a href="./retry-storm/">Retry Storm</a></h2>
+                <p>A failure mode in which many clients retry at once and overload an already struggling service.</p>
+              </article>
+<article class="card" data-name="return address" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./return-address/">Return Address</a></h2>
+                <p>Tell the receiver where to send the reply.</p>
+              </article>
+<article class="card" data-name="routing slip" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./routing-slip/">Routing Slip</a></h2>
+                <p>Attach the route to the message so each step knows the next hop.</p>
+              </article>
+<article class="card" data-name="row data gateway" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./row-data-gateway/">Row Data Gateway</a></h2>
+                <p>Use one object as the gateway to a single record.</p>
+              </article>
+<article class="card" data-name="runtime reconfiguration" data-aliases="" data-categories="cloud distributed" data-catalogs="ms-cloud-patterns">
+                <p class="kicker">Cloud Design Patterns · Distributed and cloud</p>
+                <h2><a href="./runtime-reconfiguration/">Runtime Reconfiguration</a></h2>
+                <p>Change an application&#x27;s configuration without redeploying or restarting it.</p>
+              </article>
+<article class="card" data-name="saga" data-aliases="" data-categories="distributed cloud" data-catalogs="azure architecture-styles aws-cloud-patterns medium-cloud">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./saga/">Saga</a></h2>
+                <p>Coordinate a long-running business transaction as a sequence of local transactions.</p>
+              </article>
+<article class="card" data-name="saga orchestration" data-aliases="" data-categories="cloud distributed" data-catalogs="aws-cloud-patterns">
+                <p class="kicker">Cloud Design Patterns · Distributed and cloud</p>
+                <h2><a href="./saga-orchestration/">Saga Orchestration</a></h2>
+                <p>Use a central orchestrator to drive a saga and trigger compensation when a step fails.</p>
+              </article>
+<article class="card" data-name="scatter-gather" data-aliases="" data-categories="integration cloud" data-catalogs="eip aws-cloud-patterns">
+                <p class="kicker">Integration · Cloud Design Patterns</p>
+                <h2><a href="./scatter-gather/">Scatter-Gather</a></h2>
+                <p>Broadcast a request and aggregate the replies.</p>
+              </article>
+<article class="card" data-name="scheduler" data-aliases="" data-categories="concurrency" data-catalogs="wikipedia">
+                <p class="kicker">Concurrency</p>
+                <h2><a href="./scheduler/">Scheduler</a></h2>
+                <p>Control explicitly when threads may run a piece of work.</p>
+              </article>
+<article class="card" data-name="scheduler agent supervisor" data-aliases="" data-categories="distributed cloud" data-catalogs="azure ms-cloud-patterns">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./scheduler-agent-supervisor/">Scheduler Agent Supervisor</a></h2>
+                <p>Coordinate distributed actions with a scheduler, agents, and a supervisor.</p>
+              </article>
+<article class="card" data-name="scoped locking" data-aliases="" data-categories="concurrency" data-catalogs="posa2">
+                <p class="kicker">Concurrency</p>
+                <h2><a href="./scoped-locking/">Scoped Locking</a></h2>
+                <p>Acquire a lock on scope entry and release it automatically on scope exit.</p>
+              </article>
+<article class="card" data-name="selective consumer" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./selective-consumer/">Selective Consumer</a></h2>
+                <p>Let a consumer accept only messages that match a criterion.</p>
+              </article>
+<article class="card" data-name="separate ways" data-aliases="" data-categories="domain-modeling" data-catalogs="ddd">
+                <p class="kicker">Domain modeling</p>
+                <h2><a href="./separate-ways/">Separate Ways</a></h2>
+                <p>Keep two contexts independent when integration costs more than duplication.</p>
+              </article>
+<article class="card" data-name="separated interface" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./separated-interface/">Separated Interface</a></h2>
+                <p>Define an interface in a different package from its implementation.</p>
+              </article>
+<article class="card" data-name="sequential convoy" data-aliases="" data-categories="distributed cloud" data-catalogs="azure">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./sequential-convoy/">Sequential Convoy</a></h2>
+                <p>Process related messages in order without blocking unrelated groups.</p>
+              </article>
+<article class="card" data-name="serialized lob" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./serialized-lob/">Serialized LOB</a></h2>
+                <p>Save a graph of objects by serializing it into one large database field.</p>
+              </article>
+<article class="card" data-name="servant" data-aliases="" data-categories="behavioral" data-catalogs="wikipedia">
+                <p class="kicker">Behavioral</p>
+                <h2><a href="./servant/">Servant</a></h2>
+                <p>Put shared behavior in a helper that operates on a group of classes.</p>
+              </article>
+<article class="card" data-name="server session state" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./server-session-state/">Server Session State</a></h2>
+                <p>Keep session state on the server in serialized form.</p>
+              </article>
+<article class="card" data-name="serverless architecture" data-aliases="function as a service" data-categories="cloud architectural" data-catalogs="medium-cloud">
+                <p class="kicker">Cloud Design Patterns · Architectural</p>
+                <h2><a href="./serverless-architecture/">Serverless Architecture</a></h2>
+                <p>Run application logic as managed functions that scale with demand and hide server operations.</p>
+              </article>
+<article class="card" data-name="service activator" data-aliases="" data-categories="integration" data-catalogs="eip j2ee">
+                <p class="kicker">Integration</p>
+                <h2><a href="./service-activator/">Service Activator</a></h2>
+                <p>Invoke a service when a message arrives.</p>
+              </article>
+<article class="card" data-name="service layer" data-aliases="application service" data-categories="enterprise" data-catalogs="poeaa j2ee">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./service-layer/">Service Layer</a></h2>
+                <p>Define the application&#x27;s boundary as a set of operations that coordinate a response.</p>
+              </article>
+<article class="card" data-name="service locator" data-aliases="" data-categories="enterprise" data-catalogs="j2ee">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./service-locator/">Service Locator</a></h2>
+                <p>Hide lookup of services and components behind one locator.</p>
+              </article>
+<article class="card" data-name="service stub" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./service-stub/">Service Stub</a></h2>
+                <p>Replace a problematic service with a stub during testing.</p>
+              </article>
+<article class="card" data-name="service to worker" data-aliases="" data-categories="enterprise" data-catalogs="j2ee">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./service-to-worker/">Service to Worker</a></h2>
+                <p>Perform business processing first, then dispatch to a view.</p>
+              </article>
+<article class="card" data-name="service-based architecture" data-aliases="" data-categories="architectural" data-catalogs="architecture-styles">
+                <p class="kicker">Architectural</p>
+                <h2><a href="./service-based-architecture/">Service-Based Architecture</a></h2>
+                <p>Split a system into a handful of coarse-grained domain services, often sharing a database.</p>
+              </article>
+<article class="card" data-name="service-oriented architecture" data-aliases="" data-categories="architectural" data-catalogs="architecture-styles">
+                <p class="kicker">Architectural</p>
+                <h2><a href="./service-oriented-architecture/">Service-Oriented Architecture</a></h2>
+                <p>Expose reusable business capabilities as services with explicit contracts.</p>
+              </article>
+<article class="card" data-name="session facade" data-aliases="" data-categories="enterprise" data-catalogs="j2ee">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./session-facade/">Session Facade</a></h2>
+                <p>Expose coarse-grained business services and hide the objects behind them.</p>
+              </article>
+<article class="card" data-name="sharding" data-aliases="data sharding" data-categories="distributed cloud" data-catalogs="azure ms-cloud-patterns medium-cloud">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./sharding/">Sharding</a></h2>
+                <p>Split a data store into horizontal partitions.</p>
+              </article>
+<article class="card" data-name="shared database" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./shared-database/">Shared Database</a></h2>
+                <p>Have applications integrate by reading and writing a common database.</p>
+              </article>
+<article class="card" data-name="shared kernel" data-aliases="" data-categories="domain-modeling" data-catalogs="ddd">
+                <p class="kicker">Domain modeling</p>
+                <h2><a href="./shared-kernel/">Shared Kernel</a></h2>
+                <p>Share a small, carefully managed subset of the model between two teams.</p>
+              </article>
+<article class="card" data-name="side-effect-free functions" data-aliases="" data-categories="domain-modeling" data-catalogs="ddd">
+                <p class="kicker">Domain modeling</p>
+                <h2><a href="./side-effect-free-functions/">Side-Effect-Free Functions</a></h2>
+                <p>Put queries and calculations in operations that do not change observable state.</p>
+              </article>
+<article class="card" data-name="sidecar" data-aliases="" data-categories="distributed cloud" data-catalogs="azure medium-cloud">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./sidecar/">Sidecar</a></h2>
+                <p>Deploy a helper component beside an application to provide supporting features.</p>
+              </article>
+<article class="card" data-name="single table inheritance" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./single-table-inheritance/">Single Table Inheritance</a></h2>
+                <p>Store an inheritance hierarchy in one table with columns for every subclass field.</p>
+              </article>
+<article class="card" data-name="singleton" data-aliases="" data-categories="creational" data-catalogs="gof wikipedia">
+                <p class="kicker">Creational</p>
+                <h2><a href="./singleton/">Singleton</a></h2>
+                <p>Ensure a class has one instance and provide a well-known access point to it.</p>
+              </article>
+<article class="card" data-name="smart proxy" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./smart-proxy/">Smart Proxy</a></h2>
+                <p>Track request-reply pairs on behalf of a service that cannot store return addresses.</p>
+              </article>
+<article class="card" data-name="space-based architecture" data-aliases="" data-categories="architectural" data-catalogs="architecture-styles">
+                <p class="kicker">Architectural</p>
+                <h2><a href="./space-based-architecture/">Space-Based Architecture</a></h2>
+                <p>Remove the central database bottleneck by keeping processing and data together in memory grids.</p>
+              </article>
+<article class="card" data-name="special case" data-aliases="" data-categories="behavioral" data-catalogs="poeaa">
+                <p class="kicker">Behavioral</p>
+                <h2><a href="./special-case/">Special Case</a></h2>
+                <p>Provide a subclass with special behavior for particular cases.</p>
+              </article>
+<article class="card" data-name="specification" data-aliases="" data-categories="behavioral" data-catalogs="wikipedia">
+                <p class="kicker">Behavioral</p>
+                <h2><a href="./specification/">Specification</a></h2>
+                <p>Express business rules as combinable boolean objects.</p>
+              </article>
+<article class="card" data-name="splitter" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./splitter/">Splitter</a></h2>
+                <p>Break a composite message into a sequence of individual messages.</p>
+              </article>
+<article class="card" data-name="state" data-aliases="" data-categories="behavioral" data-catalogs="gof wikipedia">
+                <p class="kicker">Behavioral</p>
+                <h2><a href="./state/">State</a></h2>
+                <p>Let an object change its behavior when its internal state changes.</p>
+              </article>
+<article class="card" data-name="static content hosting" data-aliases="" data-categories="distributed cloud" data-catalogs="azure ms-cloud-patterns">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./static-content-hosting/">Static Content Hosting</a></h2>
+                <p>Serve static assets from storage built for direct client delivery.</p>
+              </article>
+<article class="card" data-name="strangler fig" data-aliases="strangler pattern" data-categories="distributed cloud" data-catalogs="azure architecture-styles aws-cloud-patterns medium-cloud">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./strangler-fig/">Strangler Fig</a></h2>
+                <p>Replace a legacy system gradually by routing more functionality to a new system.</p>
+              </article>
+<article class="card" data-name="strategized locking" data-aliases="" data-categories="concurrency" data-catalogs="posa2">
+                <p class="kicker">Concurrency</p>
+                <h2><a href="./strategized-locking/">Strategized Locking</a></h2>
+                <p>Parameterize a component with the locking strategy it should use.</p>
+              </article>
+<article class="card" data-name="strategy" data-aliases="" data-categories="behavioral" data-catalogs="gof wikipedia">
+                <p class="kicker">Behavioral</p>
+                <h2><a href="./strategy/">Strategy</a></h2>
+                <p>Encapsulate a family of algorithms and make them interchangeable.</p>
+              </article>
+<article class="card" data-name="table data gateway" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./table-data-gateway/">Table Data Gateway</a></h2>
+                <p>Use one object as the gateway to all rows of a database table.</p>
+              </article>
+<article class="card" data-name="table module" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./table-module/">Table Module</a></h2>
+                <p>Handle business logic for all rows of a table or view in one instance.</p>
+              </article>
+<article class="card" data-name="template method" data-aliases="" data-categories="behavioral" data-catalogs="gof wikipedia">
+                <p class="kicker">Behavioral</p>
+                <h2><a href="./template-method/">Template Method</a></h2>
+                <p>Define an algorithm skeleton and let subclasses fill in selected steps.</p>
+              </article>
+<article class="card" data-name="template view" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./template-view/">Template View</a></h2>
+                <p>Render HTML by embedding markers in a page template.</p>
+              </article>
+<article class="card" data-name="test message" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./test-message/">Test Message</a></h2>
+                <p>Inject a message that confirms a component is healthy.</p>
+              </article>
+<article class="card" data-name="thread pool" data-aliases="" data-categories="concurrency" data-catalogs="wikipedia">
+                <p class="kicker">Concurrency</p>
+                <h2><a href="./thread-pool/">Thread Pool</a></h2>
+                <p>Keep a set of worker threads that pull tasks from a queue.</p>
+              </article>
+<article class="card" data-name="thread-safe interface" data-aliases="" data-categories="concurrency" data-catalogs="posa2">
+                <p class="kicker">Concurrency</p>
+                <h2><a href="./thread-safe-interface/">Thread-Safe Interface</a></h2>
+                <p>Have public methods lock, then call unlocked implementation methods to avoid self-deadlock.</p>
+              </article>
+<article class="card" data-name="thread-specific storage" data-aliases="" data-categories="concurrency" data-catalogs="wikipedia posa2">
+                <p class="kicker">Concurrency</p>
+                <h2><a href="./thread-specific-storage/">Thread-Specific Storage</a></h2>
+                <p>Give each thread its own copy of otherwise global data.</p>
+              </article>
+<article class="card" data-name="throttling" data-aliases="" data-categories="distributed cloud" data-catalogs="azure architecture-styles ms-cloud-patterns">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./throttling/">Throttling</a></h2>
+                <p>Control resource consumption by applications, tenants, or services.</p>
+              </article>
+<article class="card" data-name="transaction script" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./transaction-script/">Transaction Script</a></h2>
+                <p>Organize business logic as procedures, one per request from the presentation.</p>
+              </article>
+<article class="card" data-name="transactional client" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./transactional-client/">Transactional Client</a></h2>
+                <p>Let a client control transactions with the messaging system.</p>
+              </article>
+<article class="card" data-name="transfer object assembler" data-aliases="" data-categories="enterprise" data-catalogs="j2ee">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./transfer-object-assembler/">Transfer Object Assembler</a></h2>
+                <p>Build a composite transfer object from several sources.</p>
+              </article>
+<article class="card" data-name="transform view" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./transform-view/">Transform View</a></h2>
+                <p>Transform domain data element by element into HTML.</p>
+              </article>
+<article class="card" data-name="twin" data-aliases="" data-categories="structural" data-catalogs="wikipedia">
+                <p class="kicker">Structural</p>
+                <h2><a href="./twin/">Twin</a></h2>
+                <p>Model multiple inheritance by pairing two cooperating objects in a language that lacks it.</p>
+              </article>
+<article class="card" data-name="two step view" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./two-step-view/">Two Step View</a></h2>
+                <p>Turn domain data into a logical page first, then render that page as HTML.</p>
+              </article>
+<article class="card" data-name="ubiquitous language" data-aliases="" data-categories="domain-modeling" data-catalogs="ddd">
+                <p class="kicker">Domain modeling</p>
+                <h2><a href="./ubiquitous-language/">Ubiquitous Language</a></h2>
+                <p>Use one shared language among domain experts and developers inside a bounded context.</p>
+              </article>
+<article class="card" data-name="unit of work" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./unit-of-work/">Unit of Work</a></h2>
+                <p>Track objects changed in a business transaction and write them out together.</p>
+              </article>
+<article class="card" data-name="valet key" data-aliases="" data-categories="distributed cloud" data-catalogs="azure ms-cloud-patterns">
+                <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
+                <h2><a href="./valet-key/">Valet Key</a></h2>
+                <p>Issue a limited token that lets a client access a specific resource directly.</p>
+              </article>
+<article class="card" data-name="value list handler" data-aliases="" data-categories="enterprise" data-catalogs="j2ee">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./value-list-handler/">Value List Handler</a></h2>
+                <p>Run a query, cache the results, and let the client page through them.</p>
+              </article>
+<article class="card" data-name="value object" data-aliases="" data-categories="domain-modeling" data-catalogs="poeaa ddd">
+                <p class="kicker">Domain modeling</p>
+                <h2><a href="./value-object/">Value Object</a></h2>
+                <p>Model a small object whose equality is based on attributes, not identity.</p>
+              </article>
+<article class="card" data-name="view handler" data-aliases="" data-categories="behavioral" data-catalogs="posa1">
+                <p class="kicker">Behavioral</p>
+                <h2><a href="./view-handler/">View Handler</a></h2>
+                <p>Open, coordinate, and dispose of the views a system presents.</p>
+              </article>
+<article class="card" data-name="view helper" data-aliases="" data-categories="enterprise" data-catalogs="j2ee">
+                <p class="kicker">Enterprise application</p>
+                <h2><a href="./view-helper/">View Helper</a></h2>
+                <p>Keep formatting and presentation helpers out of the view&#x27;s core markup.</p>
+              </article>
+<article class="card" data-name="visitor" data-aliases="" data-categories="behavioral" data-catalogs="gof wikipedia">
+                <p class="kicker">Behavioral</p>
+                <h2><a href="./visitor/">Visitor</a></h2>
+                <p>Add operations to an object structure without changing the classes of the elements.</p>
+              </article>
+<article class="card" data-name="web service broker" data-aliases="" data-categories="integration" data-catalogs="j2ee">
+                <p class="kicker">Integration</p>
+                <h2><a href="./web-service-broker/">Web Service Broker</a></h2>
+                <p>Expose services through XML web services and hide the details of invocation.</p>
+              </article>
+<article class="card" data-name="whole-part" data-aliases="" data-categories="structural" data-catalogs="posa1">
+                <p class="kicker">Structural</p>
+                <h2><a href="./whole-part/">Whole-Part</a></h2>
+                <p>Aggregate parts into a whole that presents one interface and hides the parts.</p>
+              </article>
+<article class="card" data-name="wire tap" data-aliases="" data-categories="integration" data-catalogs="eip">
+                <p class="kicker">Integration</p>
+                <h2><a href="./wire-tap/">Wire Tap</a></h2>
+                <p>Copy each message to a second channel for inspection without disturbing the main flow.</p>
+              </article>
+<article class="card" data-name="wrapper facade" data-aliases="" data-categories="structural" data-catalogs="posa2">
+                <p class="kicker">Structural</p>
+                <h2><a href="./wrapper-facade/">Wrapper Facade</a></h2>
+                <p>Wrap low-level functions and data in a concise, type-safe object interface.</p>
+              </article>
+        </div>
+      
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A clearing house of software design patterns.</p>
+    </div>
+  </footer>
+</body>
+</html>

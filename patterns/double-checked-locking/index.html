@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NC6Z2C8H');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Double-Checked Locking · designpatterns.fyi</title>
+  <meta name="description" content="A lazy initialization path first tests a condition without taking a lock, then takes the lock and tests again before creating the resource. After the resource exists, later callers skip the lock on the common path. The second check prevents two threads that both saw the empty state from both constructing it. The pattern is an optimization around a rarer locked path.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+  
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC6Z2C8H"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../">designpatterns.fyi</a>
+      <nav aria-label="Primary">
+        <a href="../../patterns/">Library</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    
+          <p class="kicker"><a href="../">Library</a> · <a href="../../categories/concurrency/">Concurrency</a></p>
+          <h1>Double-Checked Locking</h1>
+          
+          <p class="lede">Avoid locking on the common path by checking a condition before and after acquiring the lock.</p>
+          <nav class="section-nav" aria-label="On this page">
+            <a href="#definition">Definition</a>
+            <a href="#problem">Problem</a>
+            <a href="#symptoms">Symptoms</a>
+            <a href="#warnings">Warnings</a>
+            <a href="#diagram">Diagram</a>
+            <a href="#source">Source</a>
+          </nav>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/concurrency/">Concurrency</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/wikipedia/">Wikipedia: Software design pattern</a>, <a href="../../catalogs/posa2/">POSA Volume 2: Concurrent and Networked Objects</a></dd></div>
+          </dl>
+          <section id="definition">
+            <h2>Definition</h2>
+            <p>A lazy initialization path first tests a condition without taking a lock, then takes the lock and tests again before creating the resource. After the resource exists, later callers skip the lock on the common path. The second check prevents two threads that both saw the empty state from both constructing it. The pattern is an optimization around a rarer locked path.</p>
+          </section>
+          <section id="problem">
+            <h2>Problem</h2>
+            <p>Lazy singletons and caches want to avoid locking on every read after the first construction. Checking without a lock and then constructing without a second check races. Always locking serializes every reader. The design needs a cheap fast path that still constructs the resource once.</p>
+          </section>
+          <section id="symptoms">
+            <h2>Symptoms</h2>
+            <p>This pattern may be necessary when:</p>
+            <ul><li>A resource is expensive to create and is needed only after first use.</li><li>After initialization, reads are frequent and must not pay for a lock.</li><li>A naive unsynchronized lazy init has already produced duplicate instances.</li><li>Always taking the lock on the read path shows up as contention.</li></ul>
+          </section>
+          <section id="warnings">
+            <h2>Warnings</h2>
+            <ul><li>Without a correct memory model—volatile, atomic, or equivalent—the first check can see a partially constructed object.</li><li>The pattern is easy to get wrong in languages whose compilers reorder writes.</li><li>Eager initialization or a holder idiom is often simpler and just as fast.</li><li>Using it for ordinary mutable fields, not just one-time publication, invites subtle races.</li></ul>
+          </section>
+          <section id="diagram">
+            <h2>Diagram</h2>
+            <figure class="diagram-figure">
+              <svg class="diagram" viewBox="0 0 1000 296" role="img" aria-label="Callers check without locking, then lock and check again before constructing the instance." xmlns="http://www.w3.org/2000/svg">
+<rect width="1000" height="296" fill="#f4efe4"/>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#8f3b1b"/>
+</marker>
+</defs>
+<line x1="214.0" y1="88.0" x2="308.0" y2="88.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="248.8" y="63.0" width="24.4" height="14" fill="#f4efe4"/>
+<text x="261.0" y="74.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">read</text>
+<line x1="450.0" y1="88.0" x2="780.0" y2="88.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="605.9" y="63.0" width="18.3" height="14" fill="#f4efe4"/>
+<text x="615.0" y="74.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">hit</text>
+<line x1="450.0" y1="88.0" x2="544.0" y2="88.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="484.8" y="63.0" width="24.4" height="14" fill="#f4efe4"/>
+<text x="497.0" y="74.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">miss</text>
+<line x1="618.0" y1="116.0" x2="618.0" y2="166.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="596.6" y="118.0" width="42.7" height="14" fill="#f4efe4"/>
+<text x="618.0" y="129.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">recheck</text>
+<line x1="679.4" y1="188.0" x2="787.1" y2="102.6" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="715.0" y="122.3" width="36.6" height="14" fill="#f4efe4"/>
+<text x="733.3" y="133.3" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">create</text>
+<rect x="80.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="146.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Calling Thread</text>
+<rect x="316.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="382.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Unlocked Check</text>
+<rect x="552.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="618.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Init Lock</text>
+<rect x="788.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="854.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Shared Instance</text>
+<rect x="552.0" y="174.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="618.0" y="200.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Locked Check</text>
+</svg>
+              <figcaption>Callers check without locking, then lock and check again before constructing the instance.</figcaption>
+            </figure>
+          </section>
+          <section id="source">
+            <h2>Source</h2>
+            <p><cite><a href="https://link.amazon/B06vy1PEg" rel="sponsored noopener">Pattern-Oriented Software Architecture Volume 2: Patterns for Concurrent and Networked Objects</a></cite>, Schmidt, Stal, Rohnert, Buschmann, 2000.</p>
+            <p>POSA Volume 2 documents Double-Checked Locking Optimization as a concurrent initialization pattern.</p>
+          </section>
+          <section><h2>Related patterns</h2><ul class="plain"><li><a href="../singleton/">Singleton</a></li></ul></section>
+        
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A clearing house of software design patterns.</p>
+    </div>
+  </footer>
+</body>
+</html>

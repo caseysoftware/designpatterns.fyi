@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NC6Z2C8H');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web Service Broker · designpatterns.fyi</title>
+  <meta name="description" content="Clients that need a remote capability should not assemble SOAP envelopes, look up WSDL, or know which vendor implementation sits behind a URL. A Web Service Broker sits in front of those services, exposes a stable XML interface, and performs discovery, binding, and invocation on the client&#x27;s behalf. It can also translate between the client&#x27;s preferred contract and the provider&#x27;s actual operations. The broker is the integration seam: providers can be replaced or added without teaching every caller a new protocol.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+  
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC6Z2C8H"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../">designpatterns.fyi</a>
+      <nav aria-label="Primary">
+        <a href="../../patterns/">Library</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    
+          <p class="kicker"><a href="../">Library</a> · <a href="../../categories/integration/">Integration</a></p>
+          <h1>Web Service Broker</h1>
+          
+          <p class="lede">Expose services through XML web services and hide the details of invocation.</p>
+          <nav class="section-nav" aria-label="On this page">
+            <a href="#definition">Definition</a>
+            <a href="#problem">Problem</a>
+            <a href="#symptoms">Symptoms</a>
+            <a href="#warnings">Warnings</a>
+            <a href="#diagram">Diagram</a>
+            <a href="#source">Source</a>
+          </nav>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/integration/">Integration</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/j2ee/">Core J2EE Patterns</a></dd></div>
+          </dl>
+          <section id="definition">
+            <h2>Definition</h2>
+            <p>Clients that need a remote capability should not assemble SOAP envelopes, look up WSDL, or know which vendor implementation sits behind a URL. A Web Service Broker sits in front of those services, exposes a stable XML interface, and performs discovery, binding, and invocation on the client&#x27;s behalf. It can also translate between the client&#x27;s preferred contract and the provider&#x27;s actual operations. The broker is the integration seam: providers can be replaced or added without teaching every caller a new protocol.</p>
+          </section>
+          <section id="problem">
+            <h2>Problem</h2>
+            <p>Direct web-service calls scatter endpoint URLs, XML mapping, and error handling through every client. When a provider changes its schema or a second vendor is added, each client must be patched. The design problem is to give callers a single, business-shaped entry point while the broker absorbs the messy details of locating and invoking XML services.</p>
+          </section>
+          <section id="symptoms">
+            <h2>Symptoms</h2>
+            <p>This pattern may be necessary when:</p>
+            <ul><li>Client code contains hard-coded service URLs and hand-built XML request documents.</li><li>Each new consumer reimplements the same SOAP or XML binding logic.</li><li>A provider schema change breaks several independently deployed clients at once.</li><li>Callers need to choose among equivalent providers but have no shared lookup or failover path.</li></ul>
+          </section>
+          <section id="warnings">
+            <h2>Warnings</h2>
+            <ul><li>A broker that merely forwards XML without a stable client contract still couples callers to provider schemas.</li><li>Centralizing invocation creates a bottleneck and a single place where outages affect every client.</li><li>XML web-service stacks add latency and operational cost that a simple internal API may not justify.</li><li>If the broker accumulates business workflow, it becomes an accidental process engine that is hard to test.</li></ul>
+          </section>
+          <section id="diagram">
+            <h2>Diagram</h2>
+            <figure class="diagram-figure">
+              <svg class="diagram" viewBox="0 0 764 408" role="img" aria-label="Clients call a broker that discovers and invokes the XML services behind it." xmlns="http://www.w3.org/2000/svg">
+<rect width="764" height="408" fill="#f4efe4"/>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#8f3b1b"/>
+</marker>
+</defs>
+<line x1="214.0" y1="200.0" x2="308.0" y2="200.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="239.7" y="175.0" width="42.7" height="14" fill="#f4efe4"/>
+<text x="261.0" y="186.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">request</text>
+<line x1="382.0" y1="172.0" x2="382.0" y2="122.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="363.7" y="124.0" width="36.6" height="14" fill="#f4efe4"/>
+<text x="382.0" y="135.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">lookup</text>
+<line x1="443.4" y1="188.0" x2="551.1" y2="102.6" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="479.0" y="122.3" width="36.6" height="14" fill="#f4efe4"/>
+<text x="497.3" y="133.3" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">invoke</text>
+<line x1="443.4" y1="212.0" x2="551.1" y2="297.4" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="479.0" y="231.7" width="36.6" height="14" fill="#f4efe4"/>
+<text x="497.3" y="242.7" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">invoke</text>
+<rect x="80.0" y="174.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="146.0" y="200.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Service client</text>
+<rect x="316.0" y="174.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="382.0" y="200.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Service broker</text>
+<rect x="316.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="382.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Service registry</text>
+<rect x="552.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="618.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Provider A</text>
+<rect x="552.0" y="286.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="618.0" y="312.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Provider B</text>
+</svg>
+              <figcaption>Clients call a broker that discovers and invokes the XML services behind it.</figcaption>
+            </figure>
+          </section>
+          <section id="source">
+            <h2>Source</h2>
+            <p><cite><a href="https://link.amazon/B04jIVP01" rel="sponsored noopener">Core J2EE Patterns</a></cite>, Deepak Alur, John Crupi, Dan Malks, 2001.</p>
+            <p>Alur, Crupi, and Malks cataloged Web Service Broker in Core J2EE Patterns for hiding XML service invocation from clients.</p>
+          </section>
+          <section><h2>Related patterns</h2><ul class="plain"><li><a href="../broker/">Broker</a></li></ul></section>
+        
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A clearing house of software design patterns.</p>
+    </div>
+  </footer>
+</body>
+</html>

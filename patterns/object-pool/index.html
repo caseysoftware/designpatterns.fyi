@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NC6Z2C8H');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Object Pool · designpatterns.fyi</title>
+  <meta name="description" content="An object pool keeps a bounded set of already-constructed instances ready for checkout instead of allocating a fresh instance for every request. Callers borrow an object, use it, and return it so the same instance can serve later work. The pool owns construction, reset, and the maximum number of live instances. The approach pays off when setup cost or scarce handles dominate the useful work.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+  
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC6Z2C8H"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../">designpatterns.fyi</a>
+      <nav aria-label="Primary">
+        <a href="../../patterns/">Library</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    
+          <p class="kicker"><a href="../">Library</a> · <a href="../../categories/resource-management/">Resource management</a></p>
+          <h1>Object Pool</h1>
+          <p class="aliases">Also known as Pooling</p>
+          <p class="lede">Reuse a set of expensive objects instead of creating and destroying them on demand.</p>
+          <nav class="section-nav" aria-label="On this page">
+            <a href="#definition">Definition</a>
+            <a href="#problem">Problem</a>
+            <a href="#symptoms">Symptoms</a>
+            <a href="#warnings">Warnings</a>
+            <a href="#diagram">Diagram</a>
+            <a href="#source">Source</a>
+          </nav>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/resource-management/">Resource management</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/wikipedia/">Wikipedia: Software design pattern</a>, <a href="../../catalogs/posa3/">POSA Volume 3: Resource Management</a></dd></div>
+          </dl>
+          <section id="definition">
+            <h2>Definition</h2>
+            <p>An object pool keeps a bounded set of already-constructed instances ready for checkout instead of allocating a fresh instance for every request. Callers borrow an object, use it, and return it so the same instance can serve later work. The pool owns construction, reset, and the maximum number of live instances. The approach pays off when setup cost or scarce handles dominate the useful work.</p>
+          </section>
+          <section id="problem">
+            <h2>Problem</h2>
+            <p>Creating a database connection, thread, or large buffer on every request looks simple until the constructor opens sockets, authenticates, and allocates memory that teardown must unwind. Under load the process spends more time constructing and destroying than doing useful work, and the operating system hits connection or handle limits. Keeping leftover objects in an ad-hoc list without a checkout protocol leaks state from one caller to the next and never caps how many instances exist.</p>
+          </section>
+          <section id="symptoms">
+            <h2>Symptoms</h2>
+            <p>This pattern may be necessary when:</p>
+            <ul><li>Construction of a type routinely opens a scarce operating-system or network resource.</li><li>Request latency is dominated by setup rather than the operation itself.</li><li>The process hits connection or handle limits even though most instances sit idle between requests.</li><li>Callers already treat the object as reusable if someone remembers to reset it.</li></ul>
+          </section>
+          <section id="warnings">
+            <h2>Warnings</h2>
+            <ul><li>Pooled objects that retain caller-specific state will leak data across requests unless reset is mandatory and tested.</li><li>A pool that never shrinks can hold scarce resources during quiet periods.</li><li>Returning an object twice, or using it after return, produces races that are hard to reproduce.</li><li>If construction is cheap, the pool adds bookkeeping without a measurable gain.</li></ul>
+          </section>
+          <section id="diagram">
+            <h2>Diagram</h2>
+            <figure class="diagram-figure">
+              <svg class="diagram" viewBox="0 0 764 408" role="img" aria-label="A client borrows a ready instance from the pool and returns it after use." xmlns="http://www.w3.org/2000/svg">
+<rect width="764" height="408" fill="#f4efe4"/>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#8f3b1b"/>
+</marker>
+</defs>
+<line x1="214.0" y1="200.0" x2="308.0" y2="200.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="239.7" y="175.0" width="42.7" height="14" fill="#f4efe4"/>
+<text x="261.0" y="186.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">acquire</text>
+<line x1="443.4" y1="188.0" x2="551.1" y2="102.6" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="479.0" y="122.3" width="36.6" height="14" fill="#f4efe4"/>
+<text x="497.3" y="133.3" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">select</text>
+<line x1="443.4" y1="212.0" x2="551.1" y2="297.4" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="472.9" y="231.7" width="48.8" height="14" fill="#f4efe4"/>
+<text x="497.3" y="242.7" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">hand out</text>
+<line x1="212.2" y1="206.5" x2="546.0" y2="304.2" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="369.9" y="232.3" width="18.3" height="14" fill="#f4efe4"/>
+<text x="379.1" y="243.3" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">use</text>
+<line x1="556.6" y1="300.0" x2="448.9" y2="214.6" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="481.4" y="234.3" width="42.7" height="14" fill="#f4efe4"/>
+<text x="502.7" y="245.3" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">release</text>
+<rect x="80.0" y="174.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="146.0" y="200.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Calling Client</text>
+<rect x="316.0" y="174.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="382.0" y="200.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Object Pool</text>
+<rect x="552.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="618.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Idle Instances</text>
+<rect x="552.0" y="286.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="618.0" y="305.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Checked-Out</text>
+<text x="618.0" y="319.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Instance</text>
+</svg>
+              <figcaption>A client borrows a ready instance from the pool and returns it after use.</figcaption>
+            </figure>
+          </section>
+          <section id="source">
+            <h2>Source</h2>
+            <p><cite><a href="https://link.amazon/B0j3Tm71M" rel="sponsored noopener">Pattern-Oriented Software Architecture Volume 3: Patterns for Resource Management</a></cite>, Kircher, Jain, 2004.</p>
+            <p>Kircher and Jain document pooling among the POSA3 resource-management patterns that became the standard catalog treatment.</p>
+          </section>
+          <section><h2>Related patterns</h2><ul class="plain"><li><a href="../thread-pool/">Thread Pool</a></li><li><a href="../caching/">Caching</a></li></ul></section>
+        
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A clearing house of software design patterns.</p>
+    </div>
+  </footer>
+</body>
+</html>

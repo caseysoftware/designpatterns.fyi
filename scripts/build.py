@@ -1,0 +1,703 @@
+#!/usr/bin/env python3
+"""Generate the static site from data/catalog.mjs."""
+
+from __future__ import annotations
+
+import json
+import re
+import shutil
+import sys
+from html import escape
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from diagrams import render_diagram
+from writeups import assert_writeups, load_writeups
+
+ROOT = Path(__file__).resolve().parent.parent
+CATALOG_PATH = ROOT / "data" / "catalog.mjs"
+AFFILIATE_PATH = ROOT / "data" / "affiliate-books.json"
+
+
+def normalize_title(value: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", value.lower()).strip()
+
+
+def load_affiliate_index() -> dict[str, str]:
+    payload = json.loads(AFFILIATE_PATH.read_text())
+    index: dict[str, str] = {}
+    for book in payload["books"]:
+        for name in [book["title"], *book.get("aliases", [])]:
+            index[normalize_title(name)] = book["url"]
+    return index
+
+
+def affiliate_anchor(title: str, affiliates: dict[str, str]) -> str:
+    url = affiliates.get(normalize_title(title))
+    label = escape(title)
+    if not url:
+        return f"<cite>{label}</cite>"
+    return (
+        f'<cite><a href="{escape(url)}" rel="sponsored noopener">{label}</a></cite>'
+    )
+
+
+def slugify(name: str) -> str:
+    value = name.lower().replace("'", "").replace("’", "")
+    value = re.sub(r"[^a-z0-9]+", "-", value)
+    return value.strip("-")
+
+
+def parse_js_string_array(text: str) -> list[str]:
+    return re.findall(r'"([^"]*)"', text)
+
+
+def parse_catalog() -> tuple[list[dict], list[dict], list[dict]]:
+    source = CATALOG_PATH.read_text()
+
+    def extract_export_array(name: str) -> str:
+        match = re.search(rf"export const {name} = (\[[\s\S]*?\n\]);", source)
+        if not match:
+            raise SystemExit(f"Could not find export const {name}")
+        raw = match.group(1)
+        raw = re.sub(r"([{\[,]\s*)([A-Za-z_][A-Za-z0-9_]*)\s*:", r'\1"\2":', raw)
+        raw = re.sub(r",(\s*[}\]])", r"\1", raw)
+        return raw
+
+    categories = json.loads(extract_export_array("categories"))
+    catalogs = json.loads(extract_export_array("catalogs"))
+
+    patterns = []
+    call_re = re.compile(
+        r'p\(\s*"([^"]+)"\s*,\s*("([^"]+)"|\[[^\]]*\])\s*,\s*"([^"]+)"\s*,\s*(\[[^\]]*\])\s*(?:,\s*(\{[\s\S]*?\}))?\s*\)',
+    )
+    for match in call_re.finditer(source):
+        name, category_raw, category_str, summary, catalogs_raw, extra_raw = match.groups()
+        extra = {}
+        if extra_raw:
+            extra_json = re.sub(
+                r"([{\[,]\s*)([A-Za-z_][A-Za-z0-9_]*)\s*:",
+                r'\1"\2":',
+                extra_raw,
+            )
+            extra_json = re.sub(r",(\s*[}\]])", r"\1", extra_json)
+            extra = json.loads(extra_json)
+        if extra.get("categories"):
+            categories_for_pattern = extra["categories"]
+        elif category_str:
+            categories_for_pattern = [category_str]
+        else:
+            categories_for_pattern = parse_js_string_array(category_raw)
+        pattern = {
+            "slug": extra.get("slug") or slugify(name),
+            "name": name,
+            "category": categories_for_pattern[0],
+            "categories": categories_for_pattern,
+            "summary": summary,
+            "catalogs": parse_js_string_array(catalogs_raw),
+            "aliases": extra.get("aliases") or [],
+            "related": extra.get("related") or [],
+            "source": extra.get("source") or parse_js_string_array(catalogs_raw)[0],
+            "status": "cataloged",
+        }
+        patterns.append(pattern)
+    if not patterns:
+        raise SystemExit("No patterns parsed from catalog.mjs")
+    return categories, catalogs, patterns
+
+
+def assert_catalog(categories, catalogs, patterns) -> None:
+    category_slugs = {c["slug"] for c in categories}
+    catalog_slugs = {c["slug"] for c in catalogs}
+    pattern_slugs = set()
+    for pattern in patterns:
+        if pattern["slug"] in pattern_slugs:
+            raise SystemExit(f"Duplicate pattern slug: {pattern['slug']}")
+        pattern_slugs.add(pattern["slug"])
+        for category in pattern["categories"]:
+            if category not in category_slugs:
+                raise SystemExit(f"{pattern['slug']} has unknown category {category}")
+        for catalog in pattern["catalogs"]:
+            if catalog not in catalog_slugs:
+                raise SystemExit(f"{pattern['slug']} has unknown catalog {catalog}")
+        for related in pattern["related"]:
+            if related not in pattern_slugs and related not in {p["slug"] for p in patterns}:
+                raise SystemExit(f"{pattern['slug']} related slug missing: {related}")
+    missing = []
+    slugs = {p["slug"] for p in patterns}
+    for pattern in patterns:
+        for related in pattern["related"]:
+            if related not in slugs:
+                missing.append(f"{pattern['slug']} -> {related}")
+    if missing:
+        raise SystemExit("Missing related slugs:\n  " + "\n  ".join(missing))
+
+
+def page(title: str, description: str, path: str, body: str, extra_head: str = "") -> str:
+    depth = 0 if path == "/" else len([part for part in path.split("/") if part])
+    prefix = "." if depth == 0 else "/".join([".."] * depth)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':
+  new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  }})(window,document,'script','dataLayer','GTM-NC6Z2C8H');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{escape(title)}</title>
+  <meta name="description" content="{escape(description)}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{prefix}/css/site.css">
+  {extra_head}
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC6Z2C8H"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="{prefix}/">designpatterns.fyi</a>
+      <nav aria-label="Primary">
+        <a href="{prefix}/patterns/">Library</a>
+        <a href="{prefix}/categories/">Categories</a>
+        <a href="{prefix}/categories/cloud/">Cloud</a>
+        <a href="{prefix}/catalogs/">Catalogs</a>
+        <a href="{prefix}/about/">About</a>
+        <a href="{prefix}/sitemap/">Sitemap</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    {body}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A clearing house of software design patterns.</p>
+    </div>
+  </footer>
+</body>
+</html>
+"""
+
+
+def write_page(rel_path: str, html: str) -> None:
+    full = ROOT / rel_path
+    full.parent.mkdir(parents=True, exist_ok=True)
+    full.write_text(html)
+
+
+def in_category(pattern: dict, slug: str) -> bool:
+    return slug in pattern["categories"]
+
+
+def category_labels(pattern: dict, category_by_slug: dict) -> str:
+    return " · ".join(category_by_slug[slug]["name"] for slug in pattern["categories"])
+
+
+def build() -> None:
+    categories, catalogs, patterns = parse_catalog()
+    assert_catalog(categories, catalogs, patterns)
+    writeups = load_writeups()
+    assert_writeups(patterns, writeups)
+    affiliates = load_affiliate_index()
+    gof_affiliate = affiliates[normalize_title("Design Patterns")]
+
+    category_by_slug = {c["slug"]: c for c in categories}
+    catalog_by_slug = {c["slug"]: c for c in catalogs}
+    pattern_by_slug = {p["slug"]: p for p in patterns}
+
+    for rel in ["index.html", "about", "why", "categories", "patterns", "catalogs", "sitemap"]:
+        target = ROOT / rel
+        if target.is_dir():
+            shutil.rmtree(target)
+        elif target.exists():
+            target.unlink()
+
+    counts = {
+        "patterns": len(patterns),
+        "categories": len(categories),
+        "catalogs": len(catalogs),
+    }
+
+    category_cards = "\n".join(
+        f"""<article class="card">
+                  <p class="kicker">{len([p for p in patterns if in_category(p, category['slug'])])} patterns</p>
+                  <h3><a href="./categories/{category['slug']}/">{escape(category['name'])}</a></h3>
+                  <p>{escape(category['summary'])}</p>
+                </article>"""
+        for category in categories
+    )
+
+    write_page(
+        "index.html",
+        page(
+            "designpatterns.fyi",
+            "A clearing house of software design patterns.",
+            "/",
+            f"""
+        <section class="hero">
+          <p class="kicker">Library</p>
+          <h1>A clearing house of software design patterns</h1>
+          <p class="lede">Named solutions, the problems they solve, the symptoms that call for them, and the catalogs that recorded them.</p>
+          <p class="stats"><strong>{counts['patterns']}</strong> patterns · <strong>{counts['categories']}</strong> categories · <strong>{counts['catalogs']}</strong> source catalogs</p>
+          <p class="actions">
+            <a class="button" href="./patterns/">Browse the library</a>
+            <a class="button secondary" href="./sitemap/">See the sitemap</a>
+          </p>
+        </section>
+        <section>
+          <h2>Start here</h2>
+          <div class="grid three">
+            <article class="card">
+              <h3><a href="./about/">What a pattern is</a></h3>
+              <p>A reusable solution to a recurring design problem, written so it can be adapted rather than copied.</p>
+            </article>
+            <article class="card">
+              <h3><a href="./why/">Why patterns exist</a></h3>
+              <p>They give teams a shared vocabulary and a record of trade-offs that keep showing up.</p>
+            </article>
+            <article class="card">
+              <h3><a href="./categories/">Categories</a></h3>
+              <p>Twelve families, from object creation to architecture, cloud, integration, and domain modeling.</p>
+            </article>
+          </div>
+        </section>
+        <section>
+          <h2>Categories</h2>
+          <div class="grid two">
+            {category_cards}
+          </div>
+        </section>
+      """,
+        ),
+    )
+
+    write_page(
+        "about/index.html",
+        page(
+            "What is a design pattern? · designpatterns.fyi",
+            "What a software design pattern is, and how this site documents one.",
+            "/about/",
+            f"""
+        <p class="kicker">About</p>
+        <h1>What a design pattern is</h1>
+        <p class="lede">A software design pattern is a named, reusable approach to a recurring design problem. It is a description and a template, not a library you import or a block of code you paste.</p>
+        <p>Christopher Alexander used patterns to describe recurring solutions in architecture. Kent Beck and Ward Cunningham brought that idea to software in 1987. The 1994 book <cite><a href="{escape(gof_affiliate)}" rel="sponsored noopener">Design Patterns</a></cite> by Gamma, Helm, Johnson, and Vlissides made the practice widely known.</p>
+        <p>A pattern sits between an algorithm and a finished design. An algorithm lists steps. A pattern names the forces in a situation, the participants, and the shape of a solution you still have to fit to your code.</p>
+        <h2>How a pattern page reads</h2>
+        <p>Every pattern page uses the same sections:</p>
+        <ol>
+          <li>Name</li>
+          <li>Definition</li>
+          <li>Problem it solves</li>
+          <li>Symptoms that the pattern may be necessary</li>
+          <li>Warnings on when not to use it</li>
+          <li>An original diagram</li>
+          <li>The earliest or best-known source</li>
+        </ol>
+        <p>The page also records the categories and catalogs that cite the pattern, plus related patterns.</p>
+      """,
+        ),
+    )
+
+    write_page(
+        "why/index.html",
+        page(
+            "Why use design patterns? · designpatterns.fyi",
+            "Why software teams use design patterns.",
+            "/why/",
+            """
+        <p class="kicker">About</p>
+        <h1>Why we use design patterns</h1>
+        <p class="lede">Patterns earn their keep as a shared language and as a record of trade-offs that keep appearing in real systems.</p>
+        <ul>
+          <li><strong>Vocabulary.</strong> Saying “this is a Strategy” is shorter than describing interchangeable algorithms every time.</li>
+          <li><strong>Proven structure.</strong> The pattern records a shape that has already survived contact with real constraints.</li>
+          <li><strong>Trade-offs made visible.</strong> A good pattern write-up says what you gain and what you pay.</li>
+          <li><strong>Teaching.</strong> Patterns give newcomers a map of problems they have not yet met.</li>
+        </ul>
+        <p>Patterns also have costs. Applied by habit, they add indirection, ceremony, and names that hide a simpler design. Some language features make a pattern unnecessary. Each pattern page includes warnings for when not to use it.</p>
+      """,
+        ),
+    )
+
+    write_page(
+        "categories/index.html",
+        page(
+            "Categories · designpatterns.fyi",
+            "Categories of software design patterns.",
+            "/categories/",
+            f"""
+        <p class="kicker">Library</p>
+        <h1>Categories</h1>
+        <p class="lede">Catalogs do not share one taxonomy. GoF uses creational, structural, and behavioral. Fowler groups by enterprise concern. Hohpe and Woolf group by messaging role. This site uses twelve families so a reader can browse by the kind of problem, while still filtering by source catalog. A pattern may belong to more than one family.</p>
+        <div class="grid two">
+          {''.join(
+            f'''<article class="card">
+                <p class="kicker">{escape(category['scale'])} · {len([p for p in patterns if in_category(p, category['slug'])])} patterns</p>
+                <h2><a href="./{category['slug']}/">{escape(category['name'])}</a></h2>
+                <p>{escape(category['summary'])}</p>
+              </article>'''
+            for category in categories
+          )}
+        </div>
+      """,
+        ),
+    )
+
+    cloud_catalog_slugs = [
+        "ms-cloud-patterns",
+        "azure",
+        "aws-cloud-patterns",
+        "medium-cloud",
+    ]
+
+    for category in categories:
+        members = sorted(
+            [p for p in patterns if in_category(p, category["slug"])],
+            key=lambda item: item["name"],
+        )
+        cards = "\n".join(
+            f"""<article class="card">
+                  <p class="kicker">{escape(category_labels(pattern, category_by_slug))}</p>
+                  <h2><a href="../../patterns/{pattern['slug']}/">{escape(pattern['name'])}</a></h2>
+                  <p>{escape(pattern['summary'])}</p>
+                </article>"""
+            for pattern in members
+        )
+        extra = ""
+        if category["slug"] == "cloud":
+            catalog_cards = "\n".join(
+                f"""<article class="card">
+                  <p class="kicker">{catalog_by_slug[slug]['year']}</p>
+                  <h3><a href="../../catalogs/{slug}/">{escape(catalog_by_slug[slug]['name'])}</a></h3>
+                  <p>{escape(catalog_by_slug[slug]['summary'])}</p>
+                </article>"""
+                for slug in cloud_catalog_slugs
+            )
+            extra = f"""
+          <p>Cloud patterns often also belong to distributed systems, integration, or architecture. Each card lists every family the pattern sits in.</p>
+          <h2>Catalogs</h2>
+          <div class="grid two">
+            {catalog_cards}
+          </div>
+          <h2>Patterns</h2>
+            """
+        write_page(
+            f"categories/{category['slug']}/index.html",
+            page(
+                f"{category['name']} · designpatterns.fyi",
+                category["summary"],
+                f"/categories/{category['slug']}/",
+                f"""
+          <p class="kicker"><a href="../">Categories</a></p>
+          <h1>{escape(category['name'])}</h1>
+          <p class="lede">{escape(category['summary'])}</p>
+          <p>{len(members)} patterns in this family.</p>
+          {extra}
+          <div class="grid two">
+            {cards}
+          </div>
+        """,
+            ),
+        )
+
+    library = {
+        "categories": categories,
+        "catalogs": [{"slug": c["slug"], "name": c["name"]} for c in catalogs],
+        "patterns": [
+            {
+                "slug": p["slug"],
+                "name": p["name"],
+                "category": p["category"],
+                "categories": p["categories"],
+                "summary": p["summary"],
+                "catalogs": p["catalogs"],
+                "aliases": p["aliases"],
+            }
+            for p in patterns
+        ],
+    }
+    (ROOT / "data").mkdir(exist_ok=True)
+    (ROOT / "data" / "library.json").write_text(json.dumps(library, indent=2) + "\n")
+
+    library_cards = "\n".join(
+        f"""<article class="card" data-name="{escape(pattern['name'].lower())}" data-aliases="{escape(' '.join(pattern['aliases']).lower())}" data-categories="{' '.join(pattern['categories'])}" data-catalogs="{' '.join(pattern['catalogs'])}">
+                <p class="kicker">{escape(category_labels(pattern, category_by_slug))}</p>
+                <h2><a href="./{pattern['slug']}/">{escape(pattern['name'])}</a></h2>
+                <p>{escape(pattern['summary'])}</p>
+              </article>"""
+        for pattern in sorted(patterns, key=lambda item: item["name"])
+    )
+
+    write_page(
+        "patterns/index.html",
+        page(
+            "Pattern library · designpatterns.fyi",
+            "The library of software design patterns.",
+            "/patterns/",
+            f"""
+        <p class="kicker">Library</p>
+        <h1>Pattern library</h1>
+        <p class="lede">{len(patterns)} patterns gathered from the source catalogs. Search by name or alias, then filter by category or catalog. Each pattern page covers the definition, problem, symptoms, warnings, diagram, and source.</p>
+        <form class="filters" id="library-filters">
+          <label>Search <input type="search" id="q" name="q" placeholder="Name or alias"></label>
+          <label>Category
+            <select id="category">
+              <option value="">All categories</option>
+              {''.join(f'<option value="{c["slug"]}">{escape(c["name"])}</option>' for c in categories)}
+            </select>
+          </label>
+          <label>Catalog
+            <select id="catalog">
+              <option value="">All catalogs</option>
+              {''.join(f'<option value="{c["slug"]}">{escape(c["name"])}</option>' for c in catalogs)}
+            </select>
+          </label>
+        </form>
+        <p id="library-count">{len(patterns)} patterns</p>
+        <div class="grid two" id="library-list">
+          {library_cards}
+        </div>
+      """,
+            extra_head='<script src="../js/library.js" defer></script>',
+        ),
+    )
+
+    for pattern in patterns:
+        writeup = writeups[pattern["slug"]]
+        related = [pattern_by_slug[slug] for slug in pattern["related"] if slug in pattern_by_slug]
+        category_links = ", ".join(
+            f'<a href="../../categories/{slug}/">{escape(category_by_slug[slug]["name"])}</a>'
+            for slug in pattern["categories"]
+        )
+        crumb_links = " · ".join(
+            f'<a href="../../categories/{slug}/">{escape(category_by_slug[slug]["name"])}</a>'
+            for slug in pattern["categories"]
+        )
+        aliases = (
+            f"<p class=\"aliases\">Also known as {', '.join(escape(a) for a in pattern['aliases'])}</p>"
+            if pattern["aliases"]
+            else ""
+        )
+        related_html = ""
+        if related:
+            related_html = (
+                "<section><h2>Related patterns</h2><ul class=\"plain\">"
+                + "".join(
+                    f'<li><a href="../{item["slug"]}/">{escape(item["name"])}</a></li>'
+                    for item in related
+                )
+                + "</ul></section>"
+            )
+        catalog_links = ", ".join(
+            f'<a href="../../catalogs/{slug}/">{escape(catalog_by_slug[slug]["name"])}</a>'
+            for slug in pattern["catalogs"]
+        )
+        symptoms = "".join(f"<li>{escape(item)}</li>" for item in writeup["symptoms"])
+        warnings = "".join(f"<li>{escape(item)}</li>" for item in writeup["warnings"])
+        source = writeup["source"]
+        source_note = (
+            f"<p>{escape(source['note'])}</p>" if source.get("note") else ""
+        )
+        diagram_svg = render_diagram(writeup["diagram"])
+        write_page(
+            f"patterns/{pattern['slug']}/index.html",
+            page(
+                f"{pattern['name']} · designpatterns.fyi",
+                writeup["definition"],
+                f"/patterns/{pattern['slug']}/",
+                f"""
+          <p class="kicker"><a href="../">Library</a> · {crumb_links}</p>
+          <h1>{escape(pattern['name'])}</h1>
+          {aliases}
+          <p class="lede">{escape(pattern['summary'])}</p>
+          <nav class="section-nav" aria-label="On this page">
+            <a href="#definition">Definition</a>
+            <a href="#problem">Problem</a>
+            <a href="#symptoms">Symptoms</a>
+            <a href="#warnings">Warnings</a>
+            <a href="#diagram">Diagram</a>
+            <a href="#source">Source</a>
+          </nav>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd>{category_links}</dd></div>
+            <div><dt>Catalogs</dt><dd>{catalog_links}</dd></div>
+          </dl>
+          <section id="definition">
+            <h2>Definition</h2>
+            <p>{escape(writeup['definition'])}</p>
+          </section>
+          <section id="problem">
+            <h2>Problem</h2>
+            <p>{escape(writeup['problem'])}</p>
+          </section>
+          <section id="symptoms">
+            <h2>Symptoms</h2>
+            <p>This pattern may be necessary when:</p>
+            <ul>{symptoms}</ul>
+          </section>
+          <section id="warnings">
+            <h2>Warnings</h2>
+            <ul>{warnings}</ul>
+          </section>
+          <section id="diagram">
+            <h2>Diagram</h2>
+            <figure class="diagram-figure">
+              {diagram_svg}
+              <figcaption>{escape(writeup['diagram']['caption'])}</figcaption>
+            </figure>
+          </section>
+          <section id="source">
+            <h2>Source</h2>
+            <p>{affiliate_anchor(source['title'], affiliates)}, {escape(source['authors'])}, {escape(str(source['year']))}.</p>
+            {source_note}
+          </section>
+          {related_html}
+        """,
+            ),
+        )
+
+    write_page(
+        "catalogs/index.html",
+        page(
+            "Catalogs · designpatterns.fyi",
+            "Source catalogs used to build the library.",
+            "/catalogs/",
+            f"""
+        <p class="kicker">Sources</p>
+        <h1>Catalogs</h1>
+        <p class="lede">The library is a union of these catalogs, with duplicate names merged into one entry.</p>
+        <div class="grid two">
+          {''.join(
+            f'''<article class="card">
+                <p class="kicker">{catalog['year']} · {len([p for p in patterns if catalog['slug'] in p['catalogs']])} patterns on this site</p>
+                <h2><a href="./{catalog['slug']}/">{escape(catalog['name'])}</a></h2>
+                <p>{escape(catalog['summary'])}</p>
+              </article>'''
+            for catalog in catalogs
+          )}
+        </div>
+      """,
+        ),
+    )
+
+    for catalog in catalogs:
+        members = sorted(
+            [p for p in patterns if catalog["slug"] in p["catalogs"]],
+            key=lambda item: item["name"],
+        )
+        items = "\n".join(
+            f'<li><a href="../../patterns/{pattern["slug"]}/">{escape(pattern["name"])}</a> — {escape(pattern["summary"])}</li>'
+            for pattern in members
+        )
+        write_page(
+            f"catalogs/{catalog['slug']}/index.html",
+            page(
+                f"{catalog['name']} · designpatterns.fyi",
+                catalog["summary"],
+                f"/catalogs/{catalog['slug']}/",
+                f"""
+          <p class="kicker"><a href="../">Catalogs</a></p>
+          <h1>{escape(catalog['name'])}</h1>
+          <p class="lede">{escape(catalog['summary'])}</p>
+          <p>{escape(catalog['authors'])} · {catalog['year']} · <a href="{escape(catalog['url'])}"{' rel="sponsored noopener"' if catalog['url'].startswith('https://link.amazon/') else ''}>Source</a></p>
+          <p>{len(members)} patterns from this catalog appear in the library.</p>
+          <ol class="pattern-index">
+            {items}
+          </ol>
+        """,
+            ),
+        )
+
+    sitemap_sections = [
+        (
+            "Site",
+            [
+                ("/", "Home"),
+                ("/about/", "What a design pattern is"),
+                ("/why/", "Why we use patterns"),
+                ("/categories/", "Categories"),
+                ("/patterns/", "Pattern library"),
+                ("/catalogs/", "Catalogs"),
+                ("/sitemap/", "Sitemap"),
+            ],
+        ),
+        ("Categories", [(f"/categories/{c['slug']}/", c["name"]) for c in categories]),
+        ("Catalogs", [(f"/catalogs/{c['slug']}/", c["name"]) for c in catalogs]),
+    ]
+
+    def sitemap_href(href: str) -> str:
+        return "../" if href == "/" else f"..{href}"
+
+    pattern_sitemap = "\n".join(
+        f"""<h3>{escape(category['name'])}</h3>
+                <ul class="plain columns">
+                  {''.join(f'<li><a href="../patterns/{p["slug"]}/">{escape(p["name"])}</a></li>' for p in sorted([item for item in patterns if in_category(item, category['slug'])], key=lambda item: item['name']))}
+                </ul>"""
+        for category in categories
+    )
+
+    write_page(
+        "sitemap/index.html",
+        page(
+            "Sitemap · designpatterns.fyi",
+            "Sitemap for designpatterns.fyi.",
+            "/sitemap/",
+            f"""
+        <p class="kicker">Site</p>
+        <h1>Sitemap</h1>
+        <p class="lede">The map of the site. Each pattern page carries a definition, problem, symptoms, warnings, diagram, and source.</p>
+        <h2>Later work</h2>
+        <ul>
+          <li>Search by symptom and problem, not only by name</li>
+          <li>A dedicated criticism index for when a pattern is the wrong tool</li>
+        </ul>
+        {''.join(
+            f'''<section>
+              <h2>{escape(title)}</h2>
+              <ul class="plain">
+                {''.join(f'<li><a href="{sitemap_href(href)}">{escape(label)}</a></li>' for href, label in links)}
+              </ul>
+            </section>'''
+            for title, links in sitemap_sections
+        )}
+        <section>
+          <h2>Patterns</h2>
+          {pattern_sitemap}
+        </section>
+      """,
+        ),
+    )
+
+    urls = [
+        "/",
+        "/about/",
+        "/why/",
+        "/categories/",
+        "/patterns/",
+        "/catalogs/",
+        "/sitemap/",
+        *[f"/categories/{c['slug']}/" for c in categories],
+        *[f"/catalogs/{c['slug']}/" for c in catalogs],
+        *[f"/patterns/{p['slug']}/" for p in patterns],
+    ]
+    xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    xml.extend(f"  <url><loc>https://designpatterns.fyi{loc}</loc></url>" for loc in urls)
+    xml.append("</urlset>\n")
+    (ROOT / "sitemap.xml").write_text("\n".join(xml))
+
+    print(f"Built {len(patterns)} patterns, {len(categories)} categories, {len(catalogs)} catalogs.")
+
+
+if __name__ == "__main__":
+    build()

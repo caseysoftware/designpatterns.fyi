@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NC6Z2C8H');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Creator · designpatterns.fyi</title>
+  <meta name="description" content="Creator assigns the job of constructing an object to a class that contains, aggregates, records, or closely uses that object. A sale that records line items is a natural creator of those lines. The guideline prefers an existing collaborator over a distant factory when the relationship is already there. Creation stays next to the object that will hold or immediately use the new instance.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+  
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC6Z2C8H"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../">designpatterns.fyi</a>
+      <nav aria-label="Primary">
+        <a href="../../patterns/">Library</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    
+          <p class="kicker"><a href="../">Library</a> · <a href="../../categories/responsibility/">Responsibility assignment</a></p>
+          <h1>Creator</h1>
+          
+          <p class="lede">Assign creation of an object to a class that contains, records, or closely uses it.</p>
+          <nav class="section-nav" aria-label="On this page">
+            <a href="#definition">Definition</a>
+            <a href="#problem">Problem</a>
+            <a href="#symptoms">Symptoms</a>
+            <a href="#warnings">Warnings</a>
+            <a href="#diagram">Diagram</a>
+            <a href="#source">Source</a>
+          </nav>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/responsibility/">Responsibility assignment</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/grasp/">GRASP</a></dd></div>
+          </dl>
+          <section id="definition">
+            <h2>Definition</h2>
+            <p>Creator assigns the job of constructing an object to a class that contains, aggregates, records, or closely uses that object. A sale that records line items is a natural creator of those lines. The guideline prefers an existing collaborator over a distant factory when the relationship is already there. Creation stays next to the object that will hold or immediately use the new instance.</p>
+          </section>
+          <section id="problem">
+            <h2>Problem</h2>
+            <p>If every caller constructs collaborators with new, construction knowledge spreads and a change to initialization must be repeated. A remote helper that creates objects it never holds adds coupling without a clear owner. Leaving creation to whichever class happens to need the object first produces inconsistent setup and makes aggregates responsible for children they did not construct.</p>
+          </section>
+          <section id="symptoms">
+            <h2>Symptoms</h2>
+            <p>This pattern may be necessary when:</p>
+            <ul><li>Callers construct child objects that another class will immediately store.</li><li>Initialization of a contained object is duplicated in several places.</li><li>An aggregate&#x27;s children are created outside the aggregate.</li><li>The team is unsure which class should own a simple construction.</li></ul>
+          </section>
+          <section id="warnings">
+            <h2>Warnings</h2>
+            <ul><li>Creator is a poor fit when construction is complex, conditional, or needs a family of types; a factory may be clearer.</li><li>A class that merely uses an object briefly should not become its permanent factory.</li><li>Putting creation on a container can overload that class if construction has many variants.</li><li>Frameworks that require a specific factory or injector override the simple Creator choice.</li></ul>
+          </section>
+          <section id="diagram">
+            <h2>Diagram</h2>
+            <figure class="diagram-figure">
+              <svg class="diagram" viewBox="0 0 764 296" role="img" aria-label="A sale creates the line item it will record, using the product description it already knows." xmlns="http://www.w3.org/2000/svg">
+<rect width="764" height="296" fill="#f4efe4"/>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#8f3b1b"/>
+</marker>
+</defs>
+<line x1="214.0" y1="200.0" x2="308.0" y2="200.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="236.6" y="175.0" width="48.8" height="14" fill="#f4efe4"/>
+<text x="261.0" y="186.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">add item</text>
+<line x1="450.0" y1="200.0" x2="544.0" y2="200.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="478.7" y="175.0" width="36.6" height="14" fill="#f4efe4"/>
+<text x="497.0" y="186.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">create</text>
+<line x1="443.4" y1="188.0" x2="551.1" y2="102.6" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="479.0" y="122.3" width="36.6" height="14" fill="#f4efe4"/>
+<text x="497.3" y="133.3" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">lookup</text>
+<line x1="618.0" y1="172.0" x2="618.0" y2="122.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="599.7" y="124.0" width="36.6" height="14" fill="#f4efe4"/>
+<text x="618.0" y="135.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">record</text>
+<rect x="80.0" y="174.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="146.0" y="200.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Cash Register</text>
+<rect x="316.0" y="174.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="382.0" y="200.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Current Sale</text>
+<rect x="552.0" y="174.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="618.0" y="200.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Sales Line</text>
+<rect x="552.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="618.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Product Spec</text>
+</svg>
+              <figcaption>A sale creates the line item it will record, using the product description it already knows.</figcaption>
+            </figure>
+          </section>
+          <section id="source">
+            <h2>Source</h2>
+            <p><cite><a href="https://link.amazon/B0e73u2fn" rel="sponsored noopener">Applying UML and Patterns</a></cite>, Craig Larman, 1997.</p>
+            <p>Larman&#x27;s first edition of Applying UML and Patterns is the earliest book-length presentation of Creator among the GRASP patterns.</p>
+          </section>
+          <section><h2>Related patterns</h2><ul class="plain"><li><a href="../factory/">Factory</a></li><li><a href="../low-coupling/">Low Coupling</a></li></ul></section>
+        
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A clearing house of software design patterns.</p>
+    </div>
+  </footer>
+</body>
+</html>

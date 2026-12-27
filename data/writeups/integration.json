@@ -1,0 +1,4772 @@
+[
+  {
+    "slug": "forwarder-receiver",
+    "definition": "Peers that talk across a process or machine boundary still have to marshal payloads, pick a transport, and handle timeouts. Forwarder-Receiver puts a local proxy on each side of that hop so application code calls a familiar interface while the proxies own the wire protocol. The forwarder turns an outbound call into a transport message; the receiver unpacks it and invokes the real peer. The pair can be swapped when the network stack changes without rewriting the business objects that use it.",
+    "problem": "When every client and server opens sockets, encodes bytes, and retries on its own, the same protocol bugs appear in every process and a transport change becomes a fleet-wide rewrite. A naive shared library helps only if every team actually uses it and keeps the same version. The design problem is to hide send and receive mechanics behind a stable peer interface while still allowing the two sides to evolve independently.",
+    "symptoms": [
+      "Application classes open sockets or HTTP clients directly and mix protocol handling with domain logic.",
+      "A change of transport, such as moving from TCP to a message queue, forces edits in every caller.",
+      "Timeouts, retries, and marshalling rules differ between services that are supposed to speak the same protocol.",
+      "Unit tests of peer collaboration require a live network because there is no local stand-in for the remote side."
+    ],
+    "warnings": [
+      "A thin proxy that still leaks transport types into the domain interface does not actually isolate the peers.",
+      "Hiding the network can make latency and partial failure look like local method calls, which is a dangerous illusion.",
+      "Two proxies plus a protocol is extra code; a single in-process call does not need this machinery.",
+      "If the proxies become a dumping ground for business rules, they stop being replaceable transport adapters."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture, Volume 1",
+      "authors": "Frank Buschmann, Regine Meunier, Hans Rohnert, Peter Sommerlad, Michael Stal",
+      "year": 1996,
+      "note": "Buschmann and colleagues documented Forwarder-Receiver in the first POSA volume as a way to isolate peers from IPC details."
+    },
+    "diagram": {
+      "caption": "Each peer talks to a local proxy that owns marshalling and the transport hop.",
+      "nodes": [
+        {
+          "id": "peerA",
+          "label": "Peer A",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "fwd",
+          "label": "Local forwarder",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "net",
+          "label": "Network transport",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "rcv",
+          "label": "Local receiver",
+          "col": 3,
+          "row": 0
+        },
+        {
+          "id": "peerB",
+          "label": "Peer B",
+          "col": 3,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "peerA",
+          "to": "fwd",
+          "label": "call"
+        },
+        {
+          "from": "fwd",
+          "to": "net",
+          "label": "marshal"
+        },
+        {
+          "from": "net",
+          "to": "rcv",
+          "label": "bytes"
+        },
+        {
+          "from": "rcv",
+          "to": "peerB",
+          "label": "invoke"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "publisher-subscriber",
+    "definition": "A publisher announces a change of state without naming the parties that care about it. Subscribers register interest, and an event channel copies each notification to every current listener. Publishers and subscribers can start, stop, and scale independently because neither holds a direct reference to the other. The channel is the only shared contract: event shape, delivery timing, and what happens when a subscriber is down.",
+    "problem": "If a producer must call every consumer by name, adding a dashboard, an audit log, or a cache invalidator means editing the producer and coordinating deploys. Hard-wired callbacks also fail when a consumer is offline or when the set of consumers is not known at compile time. The design problem is to propagate a change to an open set of interested parties without coupling their lifecycles.",
+    "symptoms": [
+      "A producer maintains a list of concrete listeners and updates that list whenever a new consumer appears.",
+      "Adding a reporting or cache consumer requires a release of the system that owns the source of truth.",
+      "Consumers miss updates because they were not running when the producer last pushed.",
+      "The same state change is polled independently by several services that could have been notified."
+    ],
+    "warnings": [
+      "Anonymous fan-out makes it hard to know who consumed an event and whether they succeeded.",
+      "A slow or failing subscriber can stall the publisher unless delivery is asynchronous and isolated.",
+      "Event storms appear when subscribers republish in a cycle or when every tiny field change is broadcast.",
+      "If exactly one consumer must process each item, a point-to-point queue is a better fit than broadcast."
+    ],
+    "source": {
+      "title": "Pattern-Oriented Software Architecture, Volume 1",
+      "authors": "Frank Buschmann, Regine Meunier, Hans Rohnert, Peter Sommerlad, Michael Stal",
+      "year": 1996,
+      "note": "POSA1 presents Publisher-Subscriber as a distribution pattern for one-to-many change notification."
+    },
+    "diagram": {
+      "caption": "A publisher emits an event; the channel copies it to each registered subscriber.",
+      "nodes": [
+        {
+          "id": "pub",
+          "label": "Change publisher",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "ch",
+          "label": "Event channel",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "s1",
+          "label": "Subscriber A",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "s2",
+          "label": "Subscriber B",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "s3",
+          "label": "Subscriber C",
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "pub",
+          "to": "ch",
+          "label": "publish"
+        },
+        {
+          "from": "ch",
+          "to": "s1",
+          "label": "notify"
+        },
+        {
+          "from": "ch",
+          "to": "s2",
+          "label": "notify"
+        },
+        {
+          "from": "ch",
+          "to": "s3",
+          "label": "notify"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "web-service-broker",
+    "definition": "Clients that need a remote capability should not assemble SOAP envelopes, look up WSDL, or know which vendor implementation sits behind a URL. A Web Service Broker sits in front of those services, exposes a stable XML interface, and performs discovery, binding, and invocation on the client's behalf. It can also translate between the client's preferred contract and the provider's actual operations. The broker is the integration seam: providers can be replaced or added without teaching every caller a new protocol.",
+    "problem": "Direct web-service calls scatter endpoint URLs, XML mapping, and error handling through every client. When a provider changes its schema or a second vendor is added, each client must be patched. The design problem is to give callers a single, business-shaped entry point while the broker absorbs the messy details of locating and invoking XML services.",
+    "symptoms": [
+      "Client code contains hard-coded service URLs and hand-built XML request documents.",
+      "Each new consumer reimplements the same SOAP or XML binding logic.",
+      "A provider schema change breaks several independently deployed clients at once.",
+      "Callers need to choose among equivalent providers but have no shared lookup or failover path."
+    ],
+    "warnings": [
+      "A broker that merely forwards XML without a stable client contract still couples callers to provider schemas.",
+      "Centralizing invocation creates a bottleneck and a single place where outages affect every client.",
+      "XML web-service stacks add latency and operational cost that a simple internal API may not justify.",
+      "If the broker accumulates business workflow, it becomes an accidental process engine that is hard to test."
+    ],
+    "source": {
+      "title": "Core J2EE Patterns",
+      "authors": "Deepak Alur, John Crupi, Dan Malks",
+      "year": 2001,
+      "note": "Alur, Crupi, and Malks cataloged Web Service Broker in Core J2EE Patterns for hiding XML service invocation from clients."
+    },
+    "diagram": {
+      "caption": "Clients call a broker that discovers and invokes the XML services behind it.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "Service client",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "broker",
+          "label": "Service broker",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "reg",
+          "label": "Service registry",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "svcA",
+          "label": "Provider A",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "svcB",
+          "label": "Provider B",
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "broker",
+          "label": "request"
+        },
+        {
+          "from": "broker",
+          "to": "reg",
+          "label": "lookup"
+        },
+        {
+          "from": "broker",
+          "to": "svcA",
+          "label": "invoke"
+        },
+        {
+          "from": "broker",
+          "to": "svcB",
+          "label": "invoke"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "file-transfer",
+    "definition": "Two applications can share work by agreeing on a file layout, a drop location, and a schedule for pickup. The producer writes a complete file; the consumer later reads it, often after a delay measured in minutes or hours. Neither side needs a live connection to the other, which suits batch windows, partner exchanges, and systems that cannot stay online together. The file itself is the integration contract: names, encoding, checksums, and what happens to a file after it is processed.",
+    "problem": "Teams often need to exchange data when the systems cannot call each other, do not share a database, and cannot stay up on the same clock. Ad-hoc copies over shared drives without a naming and completion convention lead to half-written files, duplicate processing, and silent overwrites. The design problem is to move a bounded dataset between applications using a durable artifact both sides already know how to handle.",
+    "symptoms": [
+      "Operators copy CSV or XML dumps between systems on a nightly schedule.",
+      "A partner can only accept files over SFTP and cannot host an API.",
+      "The consumer must process a complete snapshot rather than a stream of live events.",
+      "Network partitions are common, so a live call between the two systems is unreliable."
+    ],
+    "warnings": [
+      "File exchange is a poor fit when the consumer needs a result within seconds.",
+      "Without a done marker or atomic rename, the reader can pick up a file that is still being written.",
+      "Schema drift in the file layout is easy to miss until a batch job fails in production.",
+      "Large files and frequent drops create storage, retention, and duplicate-processing problems that a queue would handle more cleanly."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf cataloged File Transfer as one of the four basic integration styles in Enterprise Integration Patterns."
+    },
+    "diagram": {
+      "caption": "The producer writes a file to a shared drop; the consumer later reads and archives it.",
+      "nodes": [
+        {
+          "id": "prod",
+          "label": "Producer app",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "drop",
+          "label": "File drop",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "cons",
+          "label": "Consumer app",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "arch",
+          "label": "Processed archive",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "prod",
+          "to": "drop",
+          "label": "write"
+        },
+        {
+          "from": "drop",
+          "to": "cons",
+          "label": "read"
+        },
+        {
+          "from": "cons",
+          "to": "arch",
+          "label": "move"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "shared-database",
+    "definition": "Applications integrate by reading and writing tables in a database they both can reach. The database becomes the meeting point: one system inserts or updates rows, another queries them, and both rely on the schema as the contract. This style gives immediate visibility of committed data and reuses existing backup, security, and query tools. It also couples every participant to the same data model and to the availability of that store.",
+    "problem": "When several applications need the same records, copying files or calling each other's APIs can lag or drift. A shared schema looks like the shortest path, but unconstrained writes from many programs produce conflicting updates, hidden coupling, and migrations that break every consumer at once. The design problem is to share current data without each application inventing its own private copy and reconciliation job.",
+    "symptoms": [
+      "Two products already query the same operational database for overlapping entities.",
+      "A nightly extract is always stale relative to what the other system just wrote.",
+      "Teams argue about column meanings because the schema is the only integration contract.",
+      "Reports and downstream apps need near-real-time access to records another system owns."
+    ],
+    "warnings": [
+      "A shared schema freezes the data model; independent evolution of each application becomes expensive.",
+      "Direct table access bypasses the owning system's invariants and validation rules.",
+      "Locking, connection limits, and long transactions in one app can stall every other participant.",
+      "If the systems belong to different owners or security domains, a shared database is usually the wrong boundary."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf described Shared Database as a core integration style alongside files, RPC, and messaging."
+    },
+    "diagram": {
+      "caption": "Two applications integrate by reading and writing the same database schema.",
+      "nodes": [
+        {
+          "id": "appA",
+          "label": "Application A",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "db",
+          "label": "Shared database",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "appB",
+          "label": "Application B",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "schema",
+          "label": "Shared schema",
+          "col": 1,
+          "row": 1,
+          "kind": "note"
+        }
+      ],
+      "edges": [
+        {
+          "from": "appA",
+          "to": "db",
+          "label": "write"
+        },
+        {
+          "from": "appB",
+          "to": "db",
+          "label": "read"
+        },
+        {
+          "from": "db",
+          "to": "schema",
+          "label": "contract"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "remote-procedure-invocation",
+    "definition": "One application invokes a procedure that runs inside another application and waits for the return value, much like a local call. The runtime marshals arguments, sends them across the network, executes the remote method, and brings the result or fault back to the caller. This style fits request-response work where the caller cannot proceed without the answer. It also imports the failure modes of the network into what looks like an ordinary function.",
+    "problem": "Developers want to reuse a remote capability without designing a message exchange, a file drop, or a shared schema. Wrapping every interaction as a blocking remote call is familiar, but it ties the caller's thread, timeout budget, and availability to the callee. The design problem is to expose a remote operation with a clear request and result while deciding how much of the network the caller is willing to wait on.",
+    "symptoms": [
+      "A user-facing request cannot complete until another system returns a price, identity, or authorization decision.",
+      "Teams wrap remote HTTP or RPC endpoints so they look like local service methods.",
+      "Callers need an immediate success or failure rather than a later callback.",
+      "The callee already exposes a stable procedure interface that matches the caller's question."
+    ],
+    "warnings": [
+      "A blocking remote call fails when the callee is slow, partitioned, or down; local-call assumptions do not hold.",
+      "Chatty sequences of remote procedures multiply latency and amplify outages.",
+      "Tight coupling to the callee's interface makes independent deploys and versioning harder.",
+      "If the caller can continue after handing off work, asynchronous messaging is usually more resilient than waiting."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf treated Remote Procedure Invocation as one of the four fundamental ways applications integrate."
+    },
+    "diagram": {
+      "caption": "The caller blocks while the remote procedure runs and the result comes back.",
+      "nodes": [
+        {
+          "id": "caller",
+          "label": "Calling app",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "stub",
+          "label": "Client stub",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "skel",
+          "label": "Server stub",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "callee",
+          "label": "Remote procedure",
+          "col": 3,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "caller",
+          "to": "stub",
+          "label": "invoke"
+        },
+        {
+          "from": "stub",
+          "to": "skel",
+          "label": "request"
+        },
+        {
+          "from": "skel",
+          "to": "callee",
+          "label": "execute"
+        },
+        {
+          "from": "callee",
+          "to": "caller",
+          "label": "result"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "messaging",
+    "definition": "Applications communicate by placing messages on a shared messaging system instead of calling each other or sharing storage. The sender hands a message to the infrastructure and can continue; the receiver takes the message when it is ready. The messaging system buffers, routes, and often persists the traffic so the two sides need not be available at the same instant. Integration then becomes a matter of agreeing on channels and message shapes rather than on process lifetimes.",
+    "problem": "Direct calls and shared databases couple availability: if the other side is down, the work stops or the data is locked. File drops loosen that coupling but are clumsy for frequent, small exchanges and for routing work to the right handler. The design problem is to let independently running applications exchange data and commands without requiring a live, synchronous conversation.",
+    "symptoms": [
+      "A producer must keep working even when a consumer is restarting or overloaded.",
+      "Several downstream systems need the same business event without the producer calling each one.",
+      "Peak load arrives in bursts that a synchronous callee cannot absorb.",
+      "Teams want to add a new consumer without changing the producer."
+    ],
+    "warnings": [
+      "Messaging adds brokers, queues, and operational monitoring that a simple request-response API may not need.",
+      "Asynchronous handoff makes it harder to give the original caller an immediate, definitive result.",
+      "Without idempotent consumers and clear retry rules, at-least-once delivery creates duplicate side effects.",
+      "A messaging backbone that every team uses without ownership quickly becomes an ungoverned integration dump."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf presented Messaging as the integration style that the rest of their pattern language builds on."
+    },
+    "diagram": {
+      "caption": "Sender and receiver exchange work through a messaging system that buffers the traffic.",
+      "nodes": [
+        {
+          "id": "send",
+          "label": "Sending app",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "bus",
+          "label": "Messaging system",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "recv",
+          "label": "Receiving app",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "send",
+          "to": "bus",
+          "label": "send"
+        },
+        {
+          "from": "bus",
+          "to": "recv",
+          "label": "deliver"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "message",
+    "definition": "A message is a self-contained packet that can travel through a messaging system: a body with the payload and headers that describe how to handle it. The packet carries identity, type, and routing hints so intermediaries can move it without understanding the business data. Senders and receivers agree on this envelope even when they do not share a process or a database. Once packaged, the same structure can be queued, logged, retried, and forwarded.",
+    "problem": "Raw bytes or ad-hoc JSON blobs on a socket leave intermediaries unable to route, trace, or reject traffic they cannot parse. If every hop invents its own framing, correlation and retries become guesswork. The design problem is to wrap the data that must move between systems in a unit the messaging infrastructure can store, address, and deliver.",
+    "symptoms": [
+      "Producers dump unstructured payloads onto a queue and consumers guess the type from context.",
+      "Operators cannot trace a unit of work because nothing carries a stable identifier.",
+      "Intermediaries need to route or expire traffic without deserializing the business body.",
+      "Retries and dead-letter handling have no consistent packet to store and replay."
+    ],
+    "warnings": [
+      "Stuffing an entire database row or file into every message wastes bandwidth and couples consumers to unused fields.",
+      "Headers that grow without a convention become a second, undocumented schema.",
+      "A message is a snapshot; treating it as a live pointer into the sender's memory will fail after the send.",
+      "If the payload is huge, sending the whole body on every hop is usually worse than a claim check."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf defined the Message as the basic unit that travels through a messaging system."
+    },
+    "diagram": {
+      "caption": "A sender packs headers and a body; the channel carries that packet to the receiver.",
+      "nodes": [
+        {
+          "id": "send",
+          "label": "Message sender",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "msg",
+          "label": "Message packet",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "ch",
+          "label": "Message channel",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "recv",
+          "label": "Message receiver",
+          "col": 3,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "send",
+          "to": "msg",
+          "label": "pack"
+        },
+        {
+          "from": "msg",
+          "to": "ch",
+          "label": "enqueue"
+        },
+        {
+          "from": "ch",
+          "to": "recv",
+          "label": "deliver"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "command-message",
+    "definition": "A command message asks the receiver to perform a specific action, such as charge a card or rebuild an index. The intent is imperative: the sender wants work done, not merely a fact recorded. The message names the operation and carries the arguments the handler needs. Because the request is a message, it can be queued, retried, and authorized independently of the caller's process.",
+    "problem": "When one system must cause another to do something, a vague data dump leaves the receiver unsure whether it should act. Embedding the action only in a synchronous RPC also fails when the callee is busy or offline. The design problem is to express an instruction as a durable packet that a handler can execute later, with a clear owner for the side effect.",
+    "symptoms": [
+      "A producer needs another service to perform a write, not just observe a state change.",
+      "Work must be queued so the caller can return before the action finishes.",
+      "Operators need to retry a failed action without reconstructing it from logs.",
+      "The receiver's API is a set of operations, and each inbound packet maps to one of them."
+    ],
+    "warnings": [
+      "A command implies a single owner; broadcasting the same instruction to many consumers invites duplicate side effects.",
+      "If the sender does not need the action to happen, an event is a weaker and safer signal.",
+      "Commands that are not idempotent become dangerous under at-least-once delivery.",
+      "Hiding a multi-step workflow inside one opaque command makes partial failure hard to recover."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf distinguished Command Message as a message whose purpose is to invoke a procedure."
+    },
+    "diagram": {
+      "caption": "A sender queues a command; one handler executes the requested action.",
+      "nodes": [
+        {
+          "id": "send",
+          "label": "Command sender",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "q",
+          "label": "Command queue",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "h",
+          "label": "Action handler",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "fx",
+          "label": "Side effect",
+          "col": 3,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "send",
+          "to": "q",
+          "label": "enqueue"
+        },
+        {
+          "from": "q",
+          "to": "h",
+          "label": "deliver"
+        },
+        {
+          "from": "h",
+          "to": "fx",
+          "label": "execute"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "document-message",
+    "definition": "A document message carries a data structure from one application to another without telling the receiver what to do with it. The payload might be an order, a customer record, or a report; the receiver decides how to store or display it. This keeps the sender from dictating the consumer's workflow. The contract is the document schema, not a remote procedure name.",
+    "problem": "Systems often need to hand over a snapshot of data rather than issue an instruction. If the sender encodes a command, every consumer is forced into the sender's idea of the next step. The design problem is to move a structured document across a boundary so each receiver can apply its own rules.",
+    "symptoms": [
+      "A producer publishes a complete record that several consumers interpret differently.",
+      "The receiver already knows its own workflow and only needs the data.",
+      "Partners exchange invoices, catalogs, or statements as self-contained payloads.",
+      "The sender should not fail if a consumer stores the document and does nothing else."
+    ],
+    "warnings": [
+      "A document that silently implies a command, such as 'here is an order, so ship it', confuses ownership of the side effect.",
+      "Large documents copied to every subscriber waste bandwidth; consider a claim check for bulky payloads.",
+      "Schema changes in a widely consumed document ripple through every reader.",
+      "If the sender must know that a specific action completed, a document alone does not provide that confirmation."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf cataloged Document Message as a message whose purpose is to pass a data structure."
+    },
+    "diagram": {
+      "caption": "The sender publishes a document; each receiver decides how to use the data.",
+      "nodes": [
+        {
+          "id": "send",
+          "label": "Document sender",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "doc",
+          "label": "Document message",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "r1",
+          "label": "Store receiver",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "r2",
+          "label": "Report receiver",
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "send",
+          "to": "doc",
+          "label": "publish"
+        },
+        {
+          "from": "doc",
+          "to": "r1",
+          "label": "deliver"
+        },
+        {
+          "from": "doc",
+          "to": "r2",
+          "label": "deliver"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "event-message",
+    "definition": "An event message announces that something already happened, such as an order being placed or a sensor crossing a threshold. The sender does not ask anyone to act; it records a fact and lets interested parties react. Timing is in the past tense: the event is a notification, not a request. Consumers can ignore it, fan it out, or start their own work without the publisher knowing who they are.",
+    "problem": "When a system issues commands to every interested party, it must know those parties and becomes responsible for their failures. Polling for changes wastes capacity and still lags. The design problem is to tell the rest of the estate that a state change occurred without coupling the source to each reaction.",
+    "symptoms": [
+      "Several downstream systems need to know that a business fact changed.",
+      "The source should not wait for, or even know about, the consumers.",
+      "Audit, cache, and notification flows all react to the same occurrence.",
+      "New reactions are added often, and the producer cannot keep taking those dependencies."
+    ],
+    "warnings": [
+      "An event that is really a disguised command leaves nobody clearly responsible for the required action.",
+      "Consumers that assume events arrive once and in order will corrupt state under retries and reordering.",
+      "Publishing an event before the source transaction commits can announce a change that later rolls back.",
+      "Fine-grained events for every field tweak create noise that subscribers cannot usefully process."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf described Event Message as a notification that something occurred, distinct from commands and documents."
+    },
+    "diagram": {
+      "caption": "A source publishes a fact; independent consumers react without being named.",
+      "nodes": [
+        {
+          "id": "src",
+          "label": "Event source",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "evt",
+          "label": "Event message",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "c1",
+          "label": "Cache updater",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "c2",
+          "label": "Audit logger",
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "src",
+          "to": "evt",
+          "label": "announce"
+        },
+        {
+          "from": "evt",
+          "to": "c1",
+          "label": "notify"
+        },
+        {
+          "from": "evt",
+          "to": "c2",
+          "label": "notify"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "request-reply",
+    "definition": "Request-Reply pairs an outbound message with an inbound message so the original sender can obtain a result. The requester sends a request on one channel and waits, or later collects, a reply on another. The two messages together form a conversation even though the transport is asynchronous. This is how messaging systems support the familiar question-and-answer shape without a live RPC connection.",
+    "problem": "Fire-and-forget messaging is enough when the sender does not need an answer, but many workflows cannot continue without a price, a reservation, or an error. Holding a socket open for that answer recouples the two processes. The design problem is to get a result back over messaging while still allowing the two sides to run independently.",
+    "symptoms": [
+      "A caller needs a result from a service that is only reachable through queues.",
+      "The callee must process work asynchronously but still return success, failure, or a payload.",
+      "Several replies may arrive later, and each must be matched to the question that caused it.",
+      "A synchronous API gateway sits in front of an asynchronous backend and must wait for completion."
+    ],
+    "warnings": [
+      "Waiting forever for a reply turns messaging back into a fragile blocking call.",
+      "Without a return address and a correlation id, replies cannot find the right waiter.",
+      "Request-Reply over queues still fails when the replier is down; timeouts and compensation are required.",
+      "If the caller does not need the answer, a one-way command or event is simpler."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf cataloged Request-Reply as the messaging conversation that returns a result to the sender."
+    },
+    "diagram": {
+      "caption": "A request travels out on one channel; the matching reply returns on another.",
+      "nodes": [
+        {
+          "id": "reqr",
+          "label": "Request sender",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "rq",
+          "label": "Request channel",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "repl",
+          "label": "Reply producer",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "rp",
+          "label": "Reply channel",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "reqr",
+          "to": "rq",
+          "label": "request"
+        },
+        {
+          "from": "rq",
+          "to": "repl",
+          "label": "deliver"
+        },
+        {
+          "from": "repl",
+          "to": "rp",
+          "label": "reply"
+        },
+        {
+          "from": "rp",
+          "to": "reqr",
+          "label": "collect"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "return-address",
+    "definition": "The requester writes into the request the channel, queue, or endpoint where the reply should be sent. The replier does not need a hard-coded destination; it reads the return address and posts the answer there. Different callers can share the same request processor while still receiving their own replies. The address is part of the conversation metadata, not of the business payload.",
+    "problem": "A shared request handler may serve many callers, each of which listens on a different reply queue. If the handler always replies to one well-known channel, answers collide or go to the wrong party. The design problem is to tell the processor where this particular conversation's result belongs.",
+    "symptoms": [
+      "One request queue is consumed by a service that must answer many independent clients.",
+      "Callers use temporary or private reply queues rather than a single shared inbox.",
+      "A gateway fans requests to a worker and must route each answer back to the waiting HTTP client.",
+      "Replies currently go to a default channel and sometimes reach the wrong consumer."
+    ],
+    "warnings": [
+      "A return address that points at a private queue must be cleaned up, or orphaned queues accumulate.",
+      "Trusting a caller-supplied address without validation can send sensitive replies to the wrong place.",
+      "If every caller shares one reply channel, a return address adds little and correlation still does the real matching.",
+      "Hard-coding reply destinations in the replier defeats the point and recouples the two sides."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf described Return Address as the request field that tells the replier where to send the answer."
+    },
+    "diagram": {
+      "caption": "The request names a reply channel; the replier sends the answer to that address.",
+      "nodes": [
+        {
+          "id": "caller",
+          "label": "Request sender",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "req",
+          "label": "Request message",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "svc",
+          "label": "Reply producer",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "inbox",
+          "label": "Reply inbox",
+          "col": 0,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "caller",
+          "to": "req",
+          "label": "set address"
+        },
+        {
+          "from": "req",
+          "to": "svc",
+          "label": "deliver"
+        },
+        {
+          "from": "svc",
+          "to": "inbox",
+          "label": "reply"
+        },
+        {
+          "from": "inbox",
+          "to": "caller",
+          "label": "collect"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "correlation-identifier",
+    "definition": "A correlation identifier is a token copied from a request onto its reply so the requester can match the two. When many conversations share a reply channel, the identifier is how a waiter recognizes its own answer. The value is opaque to the business payload; it exists only to join the conversation. Intermediaries can also use it to stitch logs and traces across hops.",
+    "problem": "Replies often arrive out of order, late, or on a channel shared by many in-flight requests. Matching by payload fields is brittle when two requests look alike. The design problem is to associate each answer with the question that caused it, even when the transport does not preserve order.",
+    "symptoms": [
+      "A client has several outstanding requests and replies arrive on one shared queue.",
+      "Asynchronous workers finish in a different order from the order requests were sent.",
+      "Support engineers cannot tell which inbound answer belongs to which outbound call.",
+      "A timeout fires and a late reply must be recognized as belonging to an abandoned request."
+    ],
+    "warnings": [
+      "Reusing identifiers, or generating ones that can collide, matches the wrong reply to a request.",
+      "Putting the correlation token only in the body forces every intermediary to parse the payload.",
+      "A correlation id does not by itself make processing idempotent; duplicates still need a separate check.",
+      "If each conversation already has a private reply channel, correlation is still useful for tracing but less critical for delivery."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf cataloged Correlation Identifier as the token that matches a reply to its request."
+    },
+    "diagram": {
+      "caption": "Each reply carries the request's identifier so the waiter can match the pair.",
+      "nodes": [
+        {
+          "id": "req",
+          "label": "Outbound request",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "svc",
+          "label": "Reply service",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "rep",
+          "label": "Matched reply",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "wait",
+          "label": "Waiting caller",
+          "col": 3,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "req",
+          "to": "svc",
+          "label": "id=42"
+        },
+        {
+          "from": "svc",
+          "to": "rep",
+          "label": "copy id"
+        },
+        {
+          "from": "rep",
+          "to": "wait",
+          "label": "match 42"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "message-sequence",
+    "definition": "When a payload is too large or too structured to send as one packet, the sender splits it into a numbered series of messages. Each fragment carries a sequence id, a position, and usually a total count or end marker. The receiver buffers the pieces and reassembles them, or processes them in order as they arrive. The sequence is the unit of completeness: missing a fragment means the whole transfer is unfinished.",
+    "problem": "Messaging systems and intermediaries often impose size limits, and a single huge message can stall a channel or exhaust memory. Sending an unordered dump of chunks leaves the receiver unable to tell when it has everything. The design problem is to move a large body as several messages that can still be recognized as one logical transfer.",
+    "symptoms": [
+      "A payload exceeds the broker's maximum message size.",
+      "A batch of related records must travel together but cannot fit in one packet.",
+      "Receivers currently drop or truncate oversized messages.",
+      "A transfer must resume or fail cleanly when one fragment is lost."
+    ],
+    "warnings": [
+      "Reassembly state must time out; otherwise incomplete sequences leak memory on the consumer.",
+      "If fragments can arrive out of order, the receiver needs a buffer and a completion rule.",
+      "Splitting without a shared sequence id makes it impossible to tell which chunks belong together.",
+      "For very large binary objects, storing the payload and sending a claim check is often simpler than fragmenting."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf described Message Sequence as splitting a large payload into numbered messages."
+    },
+    "diagram": {
+      "caption": "A large payload is sent as numbered fragments and reassembled by the receiver.",
+      "nodes": [
+        {
+          "id": "big",
+          "label": "Large payload",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "split",
+          "label": "Sequence sender",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "ch",
+          "label": "Fragment channel",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "join",
+          "label": "Sequence reassembler",
+          "col": 3,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "big",
+          "to": "split",
+          "label": "divide"
+        },
+        {
+          "from": "split",
+          "to": "ch",
+          "label": "1..n"
+        },
+        {
+          "from": "ch",
+          "to": "join",
+          "label": "collect"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "message-expiration",
+    "definition": "A message can carry a lifetime after which it is no longer worth delivering or processing. The messaging system or the consumer discards expired packets instead of acting on stale instructions. Expiration is useful for quotes, sensor readings, and commands that only make sense inside a short window. The timestamp or TTL travels with the message so every hop can apply the same rule.",
+    "problem": "Queues hold work until a consumer is free, which is usually desirable, but some messages become harmful if they sit too long. A price update from an hour ago, or a one-time passcode that has already timed out, should not be processed as if it were fresh. The design problem is to stop the system from acting on information whose useful life has ended.",
+    "symptoms": [
+      "Consumers occasionally apply updates that are older than the data they already have.",
+      "A backlog causes time-sensitive commands to run long after the user has given up.",
+      "Retry loops keep redelivering messages that can no longer succeed usefully.",
+      "Operators find stale items sitting in queues after an outage and cannot tell which are still valid."
+    ],
+    "warnings": [
+      "Expiring a message silently can hide a real outage; expired items still need monitoring.",
+      "Clock skew between producers and brokers makes absolute timestamps unreliable unless clocks are disciplined.",
+      "A command that must eventually happen should not expire; it needs retry and a dead-letter path instead.",
+      "Setting the same short TTL on every message type will drop work that was merely delayed, not stale."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf cataloged Message Expiration as giving a message a lifetime after which it should be discarded."
+    },
+    "diagram": {
+      "caption": "A message with a lifetime is delivered if still fresh and discarded once it expires.",
+      "nodes": [
+        {
+          "id": "send",
+          "label": "Message sender",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "q",
+          "label": "Timed queue",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "ok",
+          "label": "Live consumer",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "drop",
+          "label": "Expired discard",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "send",
+          "to": "q",
+          "label": "ttl"
+        },
+        {
+          "from": "q",
+          "to": "ok",
+          "label": "fresh"
+        },
+        {
+          "from": "q",
+          "to": "drop",
+          "label": "expired"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "format-indicator",
+    "definition": "A format indicator marks a message with the encoding or schema version of its data, such as a content type or a version field. Receivers and translators read that mark before they parse the body. The indicator lets one channel carry more than one representation during a migration. Without it, every consumer must guess the format from context or from trial parsing.",
+    "problem": "Payload formats change: XML gives way to JSON, a schema gains fields, a partner still sends a legacy layout. If the format is only implied by the channel or by the sender's identity, a mixed stream becomes unreadable. The design problem is to tell the next hop how to interpret the bytes that follow.",
+    "symptoms": [
+      "A channel currently carries two schema versions during a rolling upgrade.",
+      "Consumers fail with parse errors when a producer starts emitting a new encoding.",
+      "A translator must choose among several mappings based on what arrived.",
+      "Partners send the same business document in more than one wire format."
+    ],
+    "warnings": [
+      "An indicator that nobody validates is useless; consumers must reject unknown formats instead of guessing.",
+      "Encoding the format only in a file name or queue name does not help once the message is copied elsewhere.",
+      "Too many live formats at once turn every consumer into a compatibility matrix.",
+      "A format indicator does not replace a canonical model if every pair of systems still needs a private mapping."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf described Format Indicator as a design element that marks the format of a message's data."
+    },
+    "diagram": {
+      "caption": "The receiver reads the format mark, then parses the body with the matching decoder.",
+      "nodes": [
+        {
+          "id": "msg",
+          "label": "Marked message",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "ind",
+          "label": "Format indicator",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "dec",
+          "label": "Format decoder",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "app",
+          "label": "Message consumer",
+          "col": 3,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "msg",
+          "to": "ind",
+          "label": "read mark"
+        },
+        {
+          "from": "ind",
+          "to": "dec",
+          "label": "select"
+        },
+        {
+          "from": "dec",
+          "to": "app",
+          "label": "parsed data"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "message-channel",
+    "definition": "A message channel is a named virtual pipe that carries messages from senders to receivers. Applications connect to the channel rather than to each other, so they can be added or replaced without rewiring every peer. The channel may be a queue, a topic, or another broker construct; what matters is that it is the addressable path for a kind of traffic. Capacity, durability, and delivery rules are properties of the channel, not of any one client.",
+    "problem": "If every producer opens a connection to every consumer, the topology becomes a mesh that nobody can operate. Hard-coded host names also break when a consumer moves or scales out. The design problem is to give applications a stable place to put and take messages without knowing who is on the other end.",
+    "symptoms": [
+      "Producers currently hold connection strings for each downstream process.",
+      "Adding a consumer requires changing the producer.",
+      "Operators cannot inspect or throttle a flow because there is no named pipe for it.",
+      "The same kind of message is sent over several ad-hoc transports."
+    ],
+    "warnings": [
+      "A single catch-all channel mixes unrelated traffic and makes routing and security harder.",
+      "Unbounded channels hide backpressure until memory or disk is exhausted.",
+      "Treating a channel as a database, with consumers scanning history ad hoc, fights the pipe model.",
+      "Creating a new channel for every pair of applications recreates the mesh the channel was meant to avoid."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf introduced Message Channel as the virtual pipe that connects applications in a messaging system."
+    },
+    "diagram": {
+      "caption": "Senders and receivers meet at a named channel instead of connecting directly.",
+      "nodes": [
+        {
+          "id": "s",
+          "label": "Channel sender",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "ch",
+          "label": "Message channel",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "r",
+          "label": "Channel receiver",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "s",
+          "to": "ch",
+          "label": "put"
+        },
+        {
+          "from": "ch",
+          "to": "r",
+          "label": "take"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "point-to-point-channel",
+    "definition": "A point-to-point channel delivers each message to exactly one receiver, even when several consumers are listening. The channel is a queue of work: once a consumer takes a message, the others do not see it. This matches commands and jobs that must be processed once. Competing consumers can share the queue to scale throughput without duplicating side effects.",
+    "problem": "If a work item is copied to every listener, two workers may charge the same card or ship the same order. Broadcast is the wrong delivery rule when the message represents a task rather than a fact. The design problem is to hand each message to one processor while still allowing several processors to share the load.",
+    "symptoms": [
+      "A command must be executed once, not once per subscriber.",
+      "Several worker instances should share a backlog of jobs.",
+      "Duplicate processing appears because the same message was fanned out to every consumer.",
+      "The producer does not care which worker runs the job, only that one of them does."
+    ],
+    "warnings": [
+      "Point-to-point delivery does not notify other systems that the work happened; they need a separate event.",
+      "If a consumer takes a message and then crashes before finishing, the channel must redeliver or the work is lost.",
+      "A single consumer on a busy queue becomes a bottleneck; scale-out needs competing consumers and idempotent handlers.",
+      "Using a queue for facts that many readers need forces awkward polling or extra copies."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf cataloged Point-to-Point Channel as a channel that gives each message to one receiver."
+    },
+    "diagram": {
+      "caption": "Several workers listen, but the queue hands each job to only one of them.",
+      "nodes": [
+        {
+          "id": "prod",
+          "label": "Job producer",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "q",
+          "label": "Work queue",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "w1",
+          "label": "Worker A",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "w2",
+          "label": "Worker B",
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "prod",
+          "to": "q",
+          "label": "enqueue"
+        },
+        {
+          "from": "q",
+          "to": "w1",
+          "label": "one job"
+        },
+        {
+          "from": "q",
+          "to": "w2",
+          "label": "next job"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "publish-subscribe-channel",
+    "definition": "A publish-subscribe channel copies each message to every current subscriber. The publisher writes once; the channel fans the message out. Subscribers come and go without the publisher's knowledge. This is the channel shape for events and other facts that more than one party may need to observe.",
+    "problem": "A producer that must notify billing, search, and email would otherwise send three times and know all three destinations. A point-to-point queue would give the message to only one of them. The design problem is to deliver the same message to every interested consumer without turning the producer into a fan-out list.",
+    "symptoms": [
+      "Multiple independent systems must each receive a copy of the same event.",
+      "New consumers are added frequently and should not require producer changes.",
+      "A work queue is being abused by having each consumer peek without removing, which races.",
+      "Downstream caches and indexes drift because they never see the source system's updates."
+    ],
+    "warnings": [
+      "Fan-out multiplies load; a slow subscriber can accumulate a private backlog.",
+      "Publish-subscribe is the wrong tool for a command that must run once.",
+      "If a subscriber is offline and the channel is not durable, that subscriber misses the message.",
+      "Uncontrolled subscription growth can turn one publish into a thundering herd."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf described Publish-Subscribe Channel as a channel that delivers a copy to every subscriber."
+    },
+    "diagram": {
+      "caption": "One publish is copied by the topic to every current subscriber.",
+      "nodes": [
+        {
+          "id": "pub",
+          "label": "Topic publisher",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "topic",
+          "label": "Topic channel",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "a",
+          "label": "Subscriber A",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "b",
+          "label": "Subscriber B",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "c",
+          "label": "Subscriber C",
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "pub",
+          "to": "topic",
+          "label": "publish"
+        },
+        {
+          "from": "topic",
+          "to": "a",
+          "label": "copy"
+        },
+        {
+          "from": "topic",
+          "to": "b",
+          "label": "copy"
+        },
+        {
+          "from": "topic",
+          "to": "c",
+          "label": "copy"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "datatype-channel",
+    "definition": "A datatype channel carries only one kind of message, so every consumer on that channel knows the payload type without inspecting a discriminator. Orders go on the order channel; invoices go on the invoice channel. Receivers can deserialize with a single schema and apply type-specific handling. The channel name itself becomes part of the contract.",
+    "problem": "A mixed channel forces every consumer to branch on type, ignore irrelevant traffic, and keep parsers for messages it does not own. Mistakes in that branching deliver the wrong payload to the wrong handler. The design problem is to keep each stream homogeneous so consumers stay simple and type errors fail at the boundary.",
+    "symptoms": [
+      "Consumers contain large switch statements on a message-type field.",
+      "A handler occasionally deserializes the wrong payload because types share a queue.",
+      "Access control should differ by message kind, but everything shares one channel.",
+      "Monitoring cannot tell which business flow is backing up because all types share a depth metric."
+    ],
+    "warnings": [
+      "One channel per type multiplies operational objects; hundreds of rarely used channels are hard to manage.",
+      "If types share a lifecycle and are always processed together, splitting them can force awkward joins.",
+      "Datatype channels do not replace content-based routing when the destination depends on field values, not type.",
+      "A new type that is published onto an old channel silently breaks the homogeneity the pattern relies on."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf cataloged Datatype Channel as using a separate channel for each data type."
+    },
+    "diagram": {
+      "caption": "Each message type travels on its own channel to a matching consumer.",
+      "nodes": [
+        {
+          "id": "prod",
+          "label": "Typed producer",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "ord",
+          "label": "Order channel",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "inv",
+          "label": "Invoice channel",
+          "col": 1,
+          "row": 2
+        },
+        {
+          "id": "oc",
+          "label": "Order consumer",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "ic",
+          "label": "Invoice consumer",
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "prod",
+          "to": "ord",
+          "label": "orders"
+        },
+        {
+          "from": "prod",
+          "to": "inv",
+          "label": "invoices"
+        },
+        {
+          "from": "ord",
+          "to": "oc",
+          "label": "deliver"
+        },
+        {
+          "from": "inv",
+          "to": "ic",
+          "label": "deliver"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "invalid-message-channel",
+    "definition": "When a receiver gets a message it cannot parse or accept, it moves that message onto an invalid message channel instead of crashing or silently dropping it. The main flow continues with the next item. Operators or a dedicated handler inspect the rejected packets, fix the cause, and decide whether to replay. The invalid channel is a quarantine for messages that reached a consumer but failed its checks.",
+    "problem": "A poison payload on a queue can block a consumer if the only options are retry forever or discard without a trace. Logging the error and acknowledging the message loses the evidence needed to repair the producer. The design problem is to isolate messages that a receiver cannot process while keeping the rest of the stream moving.",
+    "symptoms": [
+      "A consumer loops on the same malformed message and stops processing the queue.",
+      "Parse failures are logged, then the message is acknowledged and gone.",
+      "Producers occasionally emit payloads that violate the agreed schema.",
+      "Support needs the original bytes of a rejected message to diagnose a partner feed."
+    ],
+    "warnings": [
+      "An invalid channel that nobody watches becomes a silent graveyard of lost business.",
+      "Retrying an invalid message without changing it will only fill the quarantine faster.",
+      "Do not confuse invalid messages with undeliverable ones; dead-letter handling is a different failure.",
+      "Putting invalid traffic back on the main channel without a fix recreates the poison-message loop."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf described Invalid Message Channel as the place a receiver sends messages it cannot process."
+    },
+    "diagram": {
+      "caption": "A receiver accepts valid messages and quarantines ones it cannot process.",
+      "nodes": [
+        {
+          "id": "in",
+          "label": "Inbound channel",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "rcv",
+          "label": "Checking receiver",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "ok",
+          "label": "Normal handling",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "bad",
+          "label": "Invalid channel",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "in",
+          "to": "rcv",
+          "label": "deliver"
+        },
+        {
+          "from": "rcv",
+          "to": "ok",
+          "label": "valid"
+        },
+        {
+          "from": "rcv",
+          "to": "bad",
+          "label": "reject"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "dead-letter-channel",
+    "definition": "A dead letter channel holds messages that the messaging system could not deliver to their intended destination. Causes include a missing queue, exhausted retries, or a consumer that repeatedly fails. The broker moves the message aside so the main channel is not blocked. Operators inspect the dead letters, repair the route or the consumer, and replay what is still valid.",
+    "problem": "Undeliverable messages otherwise sit at the head of a queue, bounce forever, or vanish when a retry limit is hit. None of those outcomes tells an operator what failed or preserves the payload. The design problem is to park messages that cannot be delivered so they can be diagnosed without stopping the rest of the traffic.",
+    "symptoms": [
+      "Messages disappear after a retry limit and nobody can recover the payload.",
+      "A destination queue was renamed, and producers keep sending into a void.",
+      "A consumer crash loop causes the broker to give up on delivery.",
+      "On-call engineers have no single place to look for messages the system abandoned."
+    ],
+    "warnings": [
+      "Dead letters that are not alerted on will accumulate until a business process is quietly broken.",
+      "Blindly replaying dead letters into a still-broken consumer recreates the failure.",
+      "A dead letter channel is not a substitute for fixing poison payloads; invalid messages need their own quarantine.",
+      "Retention on the dead letter store must be long enough for humans to notice and act."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf cataloged Dead Letter Channel as the destination for messages the system cannot deliver."
+    },
+    "diagram": {
+      "caption": "Failed deliveries leave the main path and land on a channel for inspection.",
+      "nodes": [
+        {
+          "id": "src",
+          "label": "Main channel",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "brk",
+          "label": "Broker delivery",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "dst",
+          "label": "Intended consumer",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "dlq",
+          "label": "Dead letter queue",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "src",
+          "to": "brk",
+          "label": "attempt"
+        },
+        {
+          "from": "brk",
+          "to": "dst",
+          "label": "success"
+        },
+        {
+          "from": "brk",
+          "to": "dlq",
+          "label": "undeliverable"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "guaranteed-delivery",
+    "definition": "Guaranteed delivery stores each message on durable media before the sender is told the send succeeded. If the broker or a consumer crashes, the message is still there after restart. The guarantee is about not losing the packet, not about processing it exactly once. Persistence, acknowledgements, and recovery together keep in-flight work from vanishing with a process.",
+    "problem": "In-memory queues are fast, but a power loss or broker restart drops every message that had not yet been consumed. For payments, orders, and other irreversible work, that loss is unacceptable. The design problem is to keep messages across failures of the messaging infrastructure itself.",
+    "symptoms": [
+      "A broker restart causes orders or payments to disappear from the queue.",
+      "Producers treat a successful send as done, but consumers never see the message after a crash.",
+      "The business requires an audit trail of accepted work even if processing is delayed.",
+      "Failover to a standby broker currently loses the in-memory backlog."
+    ],
+    "warnings": [
+      "Durable writes add latency and disk cost; not every telemetry ping needs this guarantee.",
+      "Guaranteed delivery plus at-least-once redelivery still requires idempotent consumers.",
+      "Persistence without replicated storage can still lose messages if the disk or node is destroyed.",
+      "Acknowledging a message before the consumer has committed its work undoes the guarantee at the last hop."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf described Guaranteed Delivery as persisting messages so they survive a messaging-system crash."
+    },
+    "diagram": {
+      "caption": "The broker writes the message to durable store before acknowledging the sender.",
+      "nodes": [
+        {
+          "id": "send",
+          "label": "Message sender",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "brk",
+          "label": "Durable broker",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "disk",
+          "label": "Durable store",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "rcv",
+          "label": "Message receiver",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "send",
+          "to": "brk",
+          "label": "send"
+        },
+        {
+          "from": "brk",
+          "to": "disk",
+          "label": "persist"
+        },
+        {
+          "from": "brk",
+          "to": "rcv",
+          "label": "deliver"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "channel-adapter",
+    "definition": "A channel adapter connects an application that does not speak messaging to a message channel. It watches an API, a database, a file drop, or a UI action and turns those events into messages, or it takes messages and calls the application's native interface. The application can stay unchanged while still participating in the integration. The adapter is the translator between the system's own I/O and the messaging backbone.",
+    "problem": "Packaged applications, legacy systems, and devices often have no messaging client. Rewriting them to publish and consume messages is expensive or impossible. The design problem is to attach such a system to a channel by converting between its native interface and messages.",
+    "symptoms": [
+      "A vendor product can write files or expose a database but cannot publish to the broker.",
+      "Integration code is embedded inside an application that should stay unaware of the bus.",
+      "A new channel consumer needs data that currently lives only behind a proprietary API.",
+      "Operators poll a legacy system by hand and paste results into the messaging flow."
+    ],
+    "warnings": [
+      "An adapter that polls too aggressively can overload the application it is meant to protect.",
+      "If the adapter encodes business rules, it becomes a hidden application that is hard to version.",
+      "Adapters that acknowledge messages before the target system has committed can lose work.",
+      "Screen-scraping or brittle file conventions make the adapter a frequent source of production breaks."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf cataloged Channel Adapter as the component that connects an application to a messaging system."
+    },
+    "diagram": {
+      "caption": "An adapter converts between the application's native interface and a message channel.",
+      "nodes": [
+        {
+          "id": "app",
+          "label": "Legacy app",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "adp",
+          "label": "Channel adapter",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "ch",
+          "label": "Message channel",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "bus",
+          "label": "Other consumers",
+          "col": 3,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "app",
+          "to": "adp",
+          "label": "native I/O"
+        },
+        {
+          "from": "adp",
+          "to": "ch",
+          "label": "publish"
+        },
+        {
+          "from": "ch",
+          "to": "bus",
+          "label": "deliver"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "messaging-bridge",
+    "definition": "A messaging bridge connects two messaging systems so messages can cross from one to the other. Each side keeps its own broker, protocol, and administration; the bridge consumes on one and produces on the other. It can translate headers and destinations as it copies. Organizations use a bridge when mergers, cloud migrations, or product boundaries leave more than one bus in place.",
+    "problem": "Two teams or two products may already run different brokers that cannot share a channel. Rewriting every client onto one platform is slow, and dual-writing from each producer is error-prone. The design problem is to move selected traffic between messaging systems without forcing a single broker on everyone.",
+    "symptoms": [
+      "A acquired company runs a different message broker from the parent platform.",
+      "On-premises queues must feed a cloud messaging service during a migration.",
+      "Two products need a few shared events but should not share a cluster.",
+      "Clients cannot be upgraded together, so a temporary crossing point is required."
+    ],
+    "warnings": [
+      "A bridge that copies everything creates a hidden coupling between two operational domains.",
+      "Duplicate delivery and lost acknowledgements are easy at the boundary; the bridge must define its own reliability rules.",
+      "Header and security models rarely match; naive copying can drop identity or correlation data.",
+      "A permanent bridge between two buses often becomes an accidental enterprise backbone with no owner."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf described Messaging Bridge as a connector that moves messages between two messaging systems."
+    },
+    "diagram": {
+      "caption": "A bridge consumes from one messaging system and produces onto another.",
+      "nodes": [
+        {
+          "id": "a",
+          "label": "Broker A",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "br",
+          "label": "Messaging bridge",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "b",
+          "label": "Broker B",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "map",
+          "label": "Header mapping",
+          "col": 1,
+          "row": 1,
+          "kind": "note"
+        }
+      ],
+      "edges": [
+        {
+          "from": "a",
+          "to": "br",
+          "label": "consume"
+        },
+        {
+          "from": "br",
+          "to": "b",
+          "label": "produce"
+        },
+        {
+          "from": "br",
+          "to": "map",
+          "label": "translate"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "message-bus",
+    "definition": "A message bus is a shared communication backbone that applications plug into using a common set of commands and message formats. Each application speaks the bus contract rather than a private protocol for every peer. The bus carries messages, and often provides routing and transformation, so new participants can join without a new point-to-point link. The result is a hub-and-spoke integration fabric instead of a mesh of custom connections.",
+    "problem": "As the number of applications grows, pairwise integrations multiply and each pair invents its own format. Replacing one system then means rewriting many links. The design problem is to give the estate one shared way to exchange commands and data so applications stay loosely coupled.",
+    "symptoms": [
+      "The integration map is a tangle of one-off connections between systems.",
+      "Each new application requires custom adapters to several existing peers.",
+      "There is no shared vocabulary for the commands systems send each other.",
+      "A change in one system's interface breaks several unrelated partners."
+    ],
+    "warnings": [
+      "A bus that every team writes to without governance becomes a dumping ground of incompatible messages.",
+      "The bus is shared infrastructure; an outage or a poison message can affect many applications at once.",
+      "Forcing every interaction onto the bus, including simple request-response queries, adds latency without benefit.",
+      "A canonical command set that is too coarse or too vague pushes real contracts back into undocumented payloads."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf cataloged Message Bus as a shared backbone with a common command set for participating applications."
+    },
+    "diagram": {
+      "caption": "Applications plug into a shared bus instead of connecting to each other directly.",
+      "nodes": [
+        {
+          "id": "a",
+          "label": "Application A",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "b",
+          "label": "Application B",
+          "col": 0,
+          "row": 2
+        },
+        {
+          "id": "bus",
+          "label": "Message bus",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "c",
+          "label": "Application C",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "d",
+          "label": "Application D",
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "a",
+          "to": "bus",
+          "label": "connect"
+        },
+        {
+          "from": "b",
+          "to": "bus",
+          "label": "connect"
+        },
+        {
+          "from": "bus",
+          "to": "c",
+          "label": "connect"
+        },
+        {
+          "from": "bus",
+          "to": "d",
+          "label": "connect"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "message-router",
+    "definition": "A message router consumes messages from one channel and republishes each one to another channel according to a condition. The sender does not need to know the final destination; the router decides. Conditions may look at headers, payload fields, or runtime state. Routing is kept out of the producer so destinations can change without a producer release.",
+    "problem": "If every sender chooses the destination channel, routing rules are copied into every producer and drift apart. Consumers then receive traffic they cannot handle, or producers break when a new destination appears. The design problem is to separate 'what happened' from 'where this message should go next'.",
+    "symptoms": [
+      "Producers contain destination names for several downstream systems.",
+      "A new processing path requires every sender to be updated.",
+      "Messages land on a shared channel and consumers filter by hand.",
+      "Routing rules differ between producers that are supposed to follow the same policy."
+    ],
+    "warnings": [
+      "A router that embeds too much business workflow becomes a hard-to-test process engine.",
+      "If routing conditions depend on stale external state, messages can be sent to the wrong place.",
+      "Silent default routes hide misconfigured traffic; unmatched messages need an explicit path.",
+      "Chaining many routers without tracing makes it difficult to see why a message took a given path."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf introduced Message Router as a component that consumes from one channel and republishes to another."
+    },
+    "diagram": {
+      "caption": "A router reads one inbound channel and forwards each message to a chosen destination.",
+      "nodes": [
+        {
+          "id": "in",
+          "label": "Inbound channel",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "rtr",
+          "label": "Message router",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "a",
+          "label": "Channel A",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "b",
+          "label": "Channel B",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "in",
+          "to": "rtr",
+          "label": "consume"
+        },
+        {
+          "from": "rtr",
+          "to": "a",
+          "label": "match A"
+        },
+        {
+          "from": "rtr",
+          "to": "b",
+          "label": "match B"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "content-based-router",
+    "definition": "A content-based router inspects fields inside the message and chooses the destination from those values. An order for one region goes to that region's fulfillment queue; a high-value claim goes to a specialist path. The sender publishes to one channel and stays unaware of the split. Routing policy lives in one place and can be tested against sample payloads.",
+    "problem": "Destinations often depend on data the producer already has, such as country, product line, or priority. If the producer picks the queue, every producer must know the current map of destinations. The design problem is to steer messages using their contents without spreading that map across senders.",
+    "symptoms": [
+      "The same message type must be handled by different systems depending on a field value.",
+      "Producers hard-code queue names based on region, tenant, or product.",
+      "A new destination is added for a subset of messages and every sender must change.",
+      "Consumers receive mixed traffic and discard most of it after reading the payload."
+    ],
+    "warnings": [
+      "Routing on payload fields couples the router to the message schema; a field rename breaks the policy.",
+      "Complex predicates buried in router code are hard to audit; keep the rules visible.",
+      "If the needed field is missing, the router must have an explicit failure or default path.",
+      "Content-based routing is a poor substitute for a process manager when the next step depends on conversation state."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf cataloged Content-Based Router as routing that examines fields inside the message."
+    },
+    "diagram": {
+      "caption": "The router reads message fields and sends each message to the matching channel.",
+      "nodes": [
+        {
+          "id": "in",
+          "label": "Inbound channel",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "cbr",
+          "label": "Content router",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "east",
+          "label": "East region",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "west",
+          "label": "West region",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "in",
+          "to": "cbr",
+          "label": "message"
+        },
+        {
+          "from": "cbr",
+          "to": "east",
+          "label": "region=E"
+        },
+        {
+          "from": "cbr",
+          "to": "west",
+          "label": "region=W"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "message-filter",
+    "definition": "A message filter drops messages that do not match a criterion and forwards the rest. Unwanted traffic never reaches the consumer. The test may look at headers or payload fields. Filtering at the edge keeps downstream systems from spending capacity on messages they would ignore anyway.",
+    "problem": "A channel often carries more traffic than a given consumer cares about, such as all orders when a handler only processes cancellations. If every consumer filters for itself, the same test is copied everywhere and unwanted messages still occupy the queue. The design problem is to remove irrelevant messages before they reach a component that cannot use them.",
+    "symptoms": [
+      "A consumer acknowledges most messages without doing any work.",
+      "A downstream system is overloaded by events it immediately discards.",
+      "The same ignore-rule is duplicated in several handlers.",
+      "A shared topic is convenient for publishers, but one subscriber needs only a slice of the stream."
+    ],
+    "warnings": [
+      "A filter that drops messages silently can hide producer bugs if the criterion is wrong.",
+      "Filtering is not a security boundary; unauthorized consumers still need access control.",
+      "If several consumers need different slices, one shared filter cannot serve all of them.",
+      "Dropping a message that another subscriber still needs is a routing mistake, not a filter."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf described Message Filter as a component that removes messages that fail a criterion."
+    },
+    "diagram": {
+      "caption": "The filter forwards matching messages and discards the rest before the consumer.",
+      "nodes": [
+        {
+          "id": "in",
+          "label": "Inbound channel",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "flt",
+          "label": "Message filter",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "out",
+          "label": "Downstream consumer",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "drop",
+          "label": "Dropped messages",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "in",
+          "to": "flt",
+          "label": "all traffic"
+        },
+        {
+          "from": "flt",
+          "to": "out",
+          "label": "match"
+        },
+        {
+          "from": "flt",
+          "to": "drop",
+          "label": "no match"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "dynamic-router",
+    "definition": "A dynamic router keeps its routing rules in a store that can change while the system is running. Control messages or an admin interface update the map of conditions to destinations. In-flight traffic then follows the new rules without a redeploy. This fits environments where destinations appear, drain, or move often.",
+    "problem": "Static routing tables baked into a deploy cannot follow a destination that comes online for a few hours or a tenant that is moved to a new cluster. Restarting the router to change a rule drops or delays traffic. The design problem is to let operators or the system itself revise routing policy without taking the path down.",
+    "symptoms": [
+      "Destinations are added or removed more often than the router is released.",
+      "A failover requires traffic to shift to a standby consumer within minutes.",
+      "Tenants are migrated between processing clusters while messages keep flowing.",
+      "Routing changes currently require a configuration deploy and a restart."
+    ],
+    "warnings": [
+      "A mutable rule store is a production control plane; bad updates can misroute the entire stream.",
+      "Rules that change between related messages can split a conversation across destinations.",
+      "Without an audit log of rule changes, operators cannot explain why a message went where it did.",
+      "If destinations are stable, a dynamic router adds moving parts that a static table does not need."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf cataloged Dynamic Router as a router whose rules can be updated at runtime."
+    },
+    "diagram": {
+      "caption": "A control channel updates the rule store that the router consults for each message.",
+      "nodes": [
+        {
+          "id": "in",
+          "label": "Inbound channel",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "rtr",
+          "label": "Dynamic router",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "out",
+          "label": "Chosen channel",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "ctl",
+          "label": "Control channel",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "rules",
+          "label": "Rule store",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "in",
+          "to": "rtr",
+          "label": "message"
+        },
+        {
+          "from": "rtr",
+          "to": "out",
+          "label": "forward"
+        },
+        {
+          "from": "ctl",
+          "to": "rules",
+          "label": "update"
+        },
+        {
+          "from": "rules",
+          "to": "rtr",
+          "label": "consult"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "recipient-list",
+    "definition": "A recipient list computes the set of destinations that should receive a message and sends a copy to each. Unlike a fixed publish-subscribe topic, the list can depend on the message or on current subscriptions. One inbound message may go to three partners today and to five tomorrow. The sender still publishes once; the recipient list owns the fan-out.",
+    "problem": "Sometimes the set of interested parties is not a stable topic subscription. A shipment notice might go only to the carriers involved in that shipment. Hard-coding that list in the producer, or broadcasting to everyone and hoping they filter, both fail as the set changes. The design problem is to deliver one message to a computed, variable group of recipients.",
+    "symptoms": [
+      "The destinations for a message depend on data in the message or on a lookup.",
+      "A broadcast topic would wake many consumers that must then ignore the message.",
+      "The producer currently loops over partner endpoints and sends by hand.",
+      "The recipient set changes from one message to the next."
+    ],
+    "warnings": [
+      "Partial fan-out is a real failure mode: some recipients get the message and others do not.",
+      "A recipient list that grows without bound can amplify one message into a traffic spike.",
+      "If every subscriber of a topic should always get a copy, publish-subscribe is simpler.",
+      "Computing the list from stale directory data sends messages to retired recipients."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf described Recipient List as sending a message to a computed list of recipients."
+    },
+    "diagram": {
+      "caption": "The recipient list looks up destinations and sends a copy to each one.",
+      "nodes": [
+        {
+          "id": "in",
+          "label": "Inbound message",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "lst",
+          "label": "Recipient list",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "dir",
+          "label": "Recipient lookup",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "a",
+          "label": "Recipient A",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "b",
+          "label": "Recipient B",
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "in",
+          "to": "lst",
+          "label": "arrive"
+        },
+        {
+          "from": "lst",
+          "to": "dir",
+          "label": "compute"
+        },
+        {
+          "from": "lst",
+          "to": "a",
+          "label": "copy"
+        },
+        {
+          "from": "lst",
+          "to": "b",
+          "label": "copy"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "splitter",
+    "definition": "A splitter breaks a composite message into a sequence of individual messages, one for each element the downstream path should handle separately. An order with many lines becomes one message per line; a batch file becomes one message per record. Each child message can then be routed, processed, and retried on its own. The splitter usually copies correlation data so the pieces can be joined later.",
+    "problem": "Downstream handlers often work on a single item, but producers emit batches or aggregates. Processing the whole composite in one consumer makes retries all-or-nothing and blocks parallel work. The design problem is to turn one bulky message into independently processable units without losing the identity of the parent.",
+    "symptoms": [
+      "A consumer loops over line items inside one large message and cannot retry a single line.",
+      "Batch files arrive as one payload even though each record is a separate business event.",
+      "Parallel workers sit idle because work is trapped inside composite messages.",
+      "A failure on one element forces the entire batch to be reprocessed."
+    ],
+    "warnings": [
+      "Splitting without a correlation id makes it hard to know which children belong to which parent.",
+      "A huge split can flood downstream channels; rate limits and batching still matter.",
+      "If the elements must be processed as one transaction, splitting complicates atomicity.",
+      "Losing the parent context on child messages leaves later aggregation unable to finish."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf cataloged Splitter as breaking a composite message into individual messages."
+    },
+    "diagram": {
+      "caption": "A composite message is split into item messages that continue independently.",
+      "nodes": [
+        {
+          "id": "comp",
+          "label": "Composite message",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "spl",
+          "label": "Message splitter",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "i1",
+          "label": "Item message 1",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "i2",
+          "label": "Item message 2",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "i3",
+          "label": "Item message 3",
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "comp",
+          "to": "spl",
+          "label": "arrive"
+        },
+        {
+          "from": "spl",
+          "to": "i1",
+          "label": "item"
+        },
+        {
+          "from": "spl",
+          "to": "i2",
+          "label": "item"
+        },
+        {
+          "from": "spl",
+          "to": "i3",
+          "label": "item"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "aggregator",
+    "definition": "An aggregator collects related messages until a completeness condition is met, then emits one combined message. Relatedness is usually a correlation id; completeness may be a count, a timeout, or an end marker. The aggregator holds partial state while it waits. Downstream steps then see one result instead of a scattered set of fragments.",
+    "problem": "After a split, a scatter, or a set of parallel replies, later steps often need the whole picture. Processing each fragment alone cannot compute a total, a combined document, or a go/no-go decision. The design problem is to wait for the right group of messages and publish a single aggregate without blocking unrelated traffic.",
+    "symptoms": [
+      "A later step cannot proceed until several related replies have arrived.",
+      "Split line items must be recombined into one order result.",
+      "Partial results currently overwrite each other in a shared record.",
+      "Timeouts are needed because one missing fragment would otherwise wait forever."
+    ],
+    "warnings": [
+      "Aggregator state must be durable if a crash would otherwise lose collected fragments.",
+      "A completeness rule that never fires leaks memory; timeouts and poison handling are required.",
+      "Aggregating on the wrong key mixes unrelated conversations.",
+      "Waiting for every fragment when a partial result would do adds latency for little gain."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf described Aggregator as collecting related messages and combining them into one."
+    },
+    "diagram": {
+      "caption": "Related fragments wait in the aggregator until the group is complete.",
+      "nodes": [
+        {
+          "id": "f1",
+          "label": "Fragment A",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "f2",
+          "label": "Fragment B",
+          "col": 0,
+          "row": 2
+        },
+        {
+          "id": "agg",
+          "label": "Message aggregator",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "out",
+          "label": "Combined message",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "f1",
+          "to": "agg",
+          "label": "collect"
+        },
+        {
+          "from": "f2",
+          "to": "agg",
+          "label": "collect"
+        },
+        {
+          "from": "agg",
+          "to": "out",
+          "label": "emit"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "resequencer",
+    "definition": "A resequencer buffers messages that arrive out of order and releases them in the intended sequence. Sequence numbers or timestamps tell it what 'next' means. Messages that arrive early wait; the next expected message is forwarded as soon as it appears. The pattern restores order for consumers that cannot tolerate gaps or swaps.",
+    "problem": "Parallel consumers, retries, and multiple channels scramble the order a producer intended. Some consumers, such as those applying a sequence of account updates, produce wrong state if they apply messages as they arrive. The design problem is to restore a defined order without forcing the entire path to be single-threaded.",
+    "symptoms": [
+      "Consumers apply updates in arrival order and occasionally overwrite newer state with older state.",
+      "Work is processed in parallel, but a later step requires the original sequence.",
+      "Retries cause an earlier message to appear after a later one.",
+      "A sequence number is already present, but nothing uses it to reorder the stream."
+    ],
+    "warnings": [
+      "A missing sequence number stalls the resequencer unless there is a timeout or skip policy.",
+      "Buffering for order adds latency and memory; unbounded waits are dangerous.",
+      "If the consumer is already commutative or idempotent, resequencing may be unnecessary cost.",
+      "Resequencing per key is usually required; a single global order rarely matches the business."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf cataloged Resequencer as a buffer that restores message order."
+    },
+    "diagram": {
+      "caption": "Out-of-order arrivals wait in a buffer and leave in sequence order.",
+      "nodes": [
+        {
+          "id": "in",
+          "label": "Unordered stream",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "buf",
+          "label": "Resequencer buffer",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "out",
+          "label": "Ordered stream",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "in",
+          "to": "buf",
+          "label": "3,1,2"
+        },
+        {
+          "from": "buf",
+          "to": "out",
+          "label": "1,2,3"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "composed-message-processor",
+    "definition": "A composed message processor splits a message, routes each part to the handler that owns it, and aggregates the partial results into one reply. It is the pipeline form of divide-and-conquer for a composite request. The caller still sees a single request and a single response. Internally, each piece can take a different path.",
+    "problem": "A request may contain parts that different systems must handle, such as an order with inventory, pricing, and shipping lines. Sending the whole composite to one system forces that system to know every specialty. The design problem is to process the parts independently and still return one coherent result to the caller.",
+    "symptoms": [
+      "A single request contains items that belong to different backend systems.",
+      "The caller wants one response, not a handful of partial answers.",
+      "A splitter and an aggregator already exist but are wired ad hoc for each use case.",
+      "One part of a composite request can succeed while another fails, and the caller needs a combined outcome."
+    ],
+    "warnings": [
+      "Partial failure is the hard case: the processor must define whether to compensate, retry, or return a mixed result.",
+      "The aggregator waits for the slowest part, so one lagging handler delays the whole reply.",
+      "If the parts are independent and the caller can accept separate replies, a full compose step may be unnecessary.",
+      "Losing correlation between split parts and the original request makes reassembly impossible."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf described Composed Message Processor as splitting, routing, and reaggregating a composite message."
+    },
+    "diagram": {
+      "caption": "A composite request is split, processed on separate paths, and joined into one reply.",
+      "nodes": [
+        {
+          "id": "req",
+          "label": "Composite request",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "spl",
+          "label": "Message splitter",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "h1",
+          "label": "Handler A",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "h2",
+          "label": "Handler B",
+          "col": 2,
+          "row": 2
+        },
+        {
+          "id": "agg",
+          "label": "Result aggregator",
+          "col": 3,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "req",
+          "to": "spl",
+          "label": "split"
+        },
+        {
+          "from": "spl",
+          "to": "h1",
+          "label": "part A"
+        },
+        {
+          "from": "spl",
+          "to": "h2",
+          "label": "part B"
+        },
+        {
+          "from": "h1",
+          "to": "agg",
+          "label": "result"
+        },
+        {
+          "from": "h2",
+          "to": "agg",
+          "label": "result"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "scatter-gather",
+    "definition": "Scatter-Gather broadcasts a request to several recipients and aggregates the replies into one result. Recipients may be competing vendors, shards of a search index, or specialist services. The gather step waits for a completeness rule, such as all replies or the first N within a timeout. The caller receives a combined answer rather than managing the fan-out itself.",
+    "problem": "Some questions cannot be answered by one system: a best price needs several quotes, a search needs several indexes. Asking the caller to contact each party and merge the answers duplicates timeout and partial-failure logic. The design problem is to pose one question to many recipients and assemble their answers.",
+    "symptoms": [
+      "A client currently calls several providers and merges the responses in application code.",
+      "The best or complete answer requires input from more than one recipient.",
+      "Some recipients may time out, and the caller still needs a usable partial result.",
+      "The set of recipients is known at request time and can be contacted in parallel."
+    ],
+    "warnings": [
+      "Waiting for every recipient makes latency equal to the slowest one; timeouts and partial gathers are usually required.",
+      "Broadcasting to a large set can create a thundering herd on every request.",
+      "Aggregating incompatible reply shapes needs a translation step before the gather.",
+      "If recipients must act, not merely answer, scatter-gather can cause duplicate side effects."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf cataloged Scatter-Gather as broadcasting a request and aggregating the replies."
+    },
+    "diagram": {
+      "caption": "One request is scattered to several recipients; their replies are gathered into one result.",
+      "nodes": [
+        {
+          "id": "req",
+          "label": "Original requester",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "sc",
+          "label": "Request scatter",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "r1",
+          "label": "Recipient A",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "r2",
+          "label": "Recipient B",
+          "col": 2,
+          "row": 2
+        },
+        {
+          "id": "g",
+          "label": "Reply gather",
+          "col": 3,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "req",
+          "to": "sc",
+          "label": "ask"
+        },
+        {
+          "from": "sc",
+          "to": "r1",
+          "label": "broadcast"
+        },
+        {
+          "from": "sc",
+          "to": "r2",
+          "label": "broadcast"
+        },
+        {
+          "from": "r1",
+          "to": "g",
+          "label": "reply"
+        },
+        {
+          "from": "r2",
+          "to": "g",
+          "label": "reply"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "routing-slip",
+    "definition": "A routing slip attaches the planned sequence of processing steps to the message itself. Each hop reads the slip, does its work, and forwards the message to the next named step. The path can vary per message without a central coordinator holding the conversation. The slip is the itinerary; the processors stay focused on their own step.",
+    "problem": "Some messages must visit a variable sequence of services, such as validation, enrichment, and then a partner-specific transform. Encoding that sequence in a central router creates a bottleneck and a single place that must know every path. The design problem is to carry the route with the message so each step only needs to know how to find the next hop.",
+    "symptoms": [
+      "Different messages of the same type must pass through different sequences of processors.",
+      "A central orchestrator is becoming a bottleneck for mostly linear pipelines.",
+      "The required path is known when the message is created.",
+      "Adding a step currently means changing a coordinator that every message visits."
+    ],
+    "warnings": [
+      "A routing slip is a poor fit when later steps depend on branching decisions made mid-flight; a process manager handles that better.",
+      "If a hop fails, the slip must define retry and compensation, or the itinerary is abandoned mid-route.",
+      "Slips that grow into full workflow scripts become hard to version and inspect.",
+      "Processors that ignore the slip and hard-code the next hop defeat the pattern."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf described Routing Slip as attaching the route to the message so each step knows the next hop."
+    },
+    "diagram": {
+      "caption": "The message carries its itinerary; each step forwards it to the next named hop.",
+      "nodes": [
+        {
+          "id": "msg",
+          "label": "Message plus slip",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "s1",
+          "label": "Step validate",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "s2",
+          "label": "Step enrich",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "s3",
+          "label": "Step deliver",
+          "col": 3,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "msg",
+          "to": "s1",
+          "label": "first"
+        },
+        {
+          "from": "s1",
+          "to": "s2",
+          "label": "next"
+        },
+        {
+          "from": "s2",
+          "to": "s3",
+          "label": "next"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "process-manager",
+    "definition": "A process manager holds the state of a multi-step conversation and decides which message to send next. Incoming events and replies advance the instance; the manager issues the next command. Unlike a routing slip, the path is not fixed in advance: branches, waits, and compensations are decided as the process runs. Each business conversation has its own instance and identity.",
+    "problem": "Long-running integrations, such as order fulfillment, span several systems and can take hours or days. Putting that coordination in one of the participants couples them, and a stateless router cannot remember what has already happened. The design problem is to steer a conversation across services while keeping the current step and the history in one place.",
+    "symptoms": [
+      "A business flow waits for replies from several systems before choosing the next action.",
+      "Timeouts, cancellations, and compensating steps are part of the normal path.",
+      "No single participant owns the end-to-end conversation.",
+      "Operators cannot tell which step a given order or case is currently in."
+    ],
+    "warnings": [
+      "A process manager that also implements business rules from every participant becomes a monolith.",
+      "Process state must be durable; losing it orphans in-flight conversations.",
+      "For a fixed linear pipeline, a routing slip is simpler than a stateful coordinator.",
+      "Without idempotent handling of duplicate events, a process instance can skip or repeat steps."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf cataloged Process Manager as a stateful coordinator for multi-step message flows."
+    },
+    "diagram": {
+      "caption": "The process manager stores conversation state and sends the next command after each reply.",
+      "nodes": [
+        {
+          "id": "pm",
+          "label": "Process manager",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "st",
+          "label": "Process state",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "a",
+          "label": "Service A",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "b",
+          "label": "Service B",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "c",
+          "label": "Service C",
+          "col": 1,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "pm",
+          "to": "st",
+          "label": "persist"
+        },
+        {
+          "from": "pm",
+          "to": "a",
+          "label": "command"
+        },
+        {
+          "from": "a",
+          "to": "pm",
+          "label": "reply"
+        },
+        {
+          "from": "pm",
+          "to": "b",
+          "label": "command"
+        },
+        {
+          "from": "b",
+          "to": "pm",
+          "label": "reply"
+        },
+        {
+          "from": "pm",
+          "to": "c",
+          "label": "command"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "message-broker",
+    "definition": "A message broker sits between senders and receivers and takes responsibility for routing, transforming, and delivering messages. Applications connect to the broker instead of to each other. The broker can apply routing rules, convert formats, and fan messages out. Senders and receivers can be replaced or scaled without rewriting every peer, because the broker is the shared intermediary.",
+    "problem": "Direct connections force every application to know every partner's address, protocol, and availability. As the number of systems grows, that mesh becomes unmanageable. The design problem is to insert a central intermediary that decouples senders from receivers and concentrates the integration logic.",
+    "symptoms": [
+      "Each application holds connection details for several other applications.",
+      "A new consumer requires changes in every producer that should feed it.",
+      "Format conversion and routing rules are copied into many endpoints.",
+      "Operators cannot see or control message flow because there is no central hop."
+    ],
+    "warnings": [
+      "A broker is shared infrastructure; its outage or misconfiguration affects every connected application.",
+      "Putting too much business logic in the broker turns it into an untestable hub.",
+      "For two systems with a simple, stable contract, a broker may be more machinery than the problem needs.",
+      "A broker that only forwards bytes without a clear routing and ownership model becomes an opaque bottleneck."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf described Message Broker as a central intermediary that decouples senders and receivers."
+    },
+    "diagram": {
+      "caption": "Senders and receivers meet at a broker that routes and transforms the traffic.",
+      "nodes": [
+        {
+          "id": "s1",
+          "label": "Sender A",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "s2",
+          "label": "Sender B",
+          "col": 0,
+          "row": 2
+        },
+        {
+          "id": "brk",
+          "label": "Message broker",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "r1",
+          "label": "Receiver A",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "r2",
+          "label": "Receiver B",
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "s1",
+          "to": "brk",
+          "label": "send"
+        },
+        {
+          "from": "s2",
+          "to": "brk",
+          "label": "send"
+        },
+        {
+          "from": "brk",
+          "to": "r1",
+          "label": "route"
+        },
+        {
+          "from": "brk",
+          "to": "r2",
+          "label": "route"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "message-translator",
+    "definition": "A message translator converts a message from one format or schema into another. The sender keeps its native representation; the receiver gets the shape it understands. Translation may rename fields, change encodings, or map codes from one vocabulary to another. The translator is a dedicated hop so neither endpoint has to absorb the other's model.",
+    "problem": "Independently built systems rarely share a data format. If every consumer translates for itself, the same mapping is copied and drifts. If the producer must emit every consumer's format, it becomes coupled to all of them. The design problem is to convert messages at the boundary so each side can keep its own model.",
+    "symptoms": [
+      "A consumer rejects messages because field names or encodings do not match its schema.",
+      "The same mapping from a partner format is reimplemented in several services.",
+      "A producer would otherwise have to emit a different payload for each downstream system.",
+      "Integration failures cluster around parse errors rather than business rule failures."
+    ],
+    "warnings": [
+      "A translator that silently drops unknown fields can hide data the receiver actually needed.",
+      "Bidirectional mappings that are not inverses of each other corrupt round trips.",
+      "Translation logic that embeds business decisions becomes a hidden application.",
+      "If every pair of systems needs a private translator, a canonical model may reduce the mapping count."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf cataloged Message Translator as converting a message from one data format to another."
+    },
+    "diagram": {
+      "caption": "The translator maps the sender's format into the format the receiver expects.",
+      "nodes": [
+        {
+          "id": "src",
+          "label": "Source format",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "tr",
+          "label": "Format translator",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "dst",
+          "label": "Target format",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "map",
+          "label": "Field mapping",
+          "col": 1,
+          "row": 1,
+          "kind": "note"
+        }
+      ],
+      "edges": [
+        {
+          "from": "src",
+          "to": "tr",
+          "label": "inbound"
+        },
+        {
+          "from": "tr",
+          "to": "dst",
+          "label": "outbound"
+        },
+        {
+          "from": "tr",
+          "to": "map",
+          "label": "apply"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "envelope-wrapper",
+    "definition": "An envelope wrapper adds headers, security tokens, or encryption that the next hop requires, without changing the business payload. On the far side, an unwrap step removes that packaging and restores the original message. The inner document stays stable while transport or partner requirements vary. Wrapping is how a message survives a hop whose rules the original producer should not have to know.",
+    "problem": "Some channels demand extra packaging: a SOAP envelope, a signed header, or encryption for an untrusted hop. If every producer adds that packaging, they all couple to the hop's rules. The design problem is to add and later remove the extra wrapper at the boundary so the business message stays clean.",
+    "symptoms": [
+      "A partner or gateway rejects messages that lack required headers or signatures.",
+      "Producers currently embed transport-specific wrapping in business code.",
+      "The same payload must travel over hops with different security requirements.",
+      "Consumers have to strip partner envelopes before they can read the actual document."
+    ],
+    "warnings": [
+      "Forgetting to unwrap leaves downstream systems parsing the envelope instead of the payload.",
+      "Wrapping that mutates the inner document makes later verification and replay harder.",
+      "Encryption without a key-rotation plan turns archived messages into unreadable blobs.",
+      "If the next hop already accepts the native message, an extra envelope is needless complexity."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf described Envelope Wrapper as packaging a message with the headers or protection the next hop requires."
+    },
+    "diagram": {
+      "caption": "The wrapper adds hop-specific packaging; the far side unwraps the original message.",
+      "nodes": [
+        {
+          "id": "raw",
+          "label": "Plain message",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "wrap",
+          "label": "Envelope wrapper",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "hop",
+          "label": "Protected hop",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "unw",
+          "label": "Envelope unwrapper",
+          "col": 3,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "raw",
+          "to": "wrap",
+          "label": "pack"
+        },
+        {
+          "from": "wrap",
+          "to": "hop",
+          "label": "send"
+        },
+        {
+          "from": "hop",
+          "to": "unw",
+          "label": "receive"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "content-enricher",
+    "definition": "A content enricher adds missing data to a message before it continues. The inbound packet may carry only an identifier; the enricher looks up the customer name, price, or address and writes those fields into the message. Downstream steps then have what they need without each one repeating the lookup. The enricher is a dedicated hop with access to the reference data.",
+    "problem": "Producers often send a thin message to stay small or because they do not own the extra fields. Consumers then each call the same lookup, or they fail because a required field is absent. The design problem is to complete the message once, at a known point, so later steps see a self-contained payload.",
+    "symptoms": [
+      "Several consumers perform the same lookup to fill in fields the producer omitted.",
+      "A downstream step fails because the message lacks a name, price, or address.",
+      "Producers send only identifiers to keep messages small.",
+      "Reference data lives in a system that the producer should not have to call."
+    ],
+    "warnings": [
+      "Enrichment against stale reference data writes outdated values into the message.",
+      "If the lookup fails, the enricher must decide whether to wait, skip, or reject; silent blanks are dangerous.",
+      "Adding every available field bloats the message and couples consumers to unused data.",
+      "An enricher that also changes business meaning is no longer a lookup; it is a hidden processor."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf cataloged Content Enricher as adding missing information to a message from an external source."
+    },
+    "diagram": {
+      "caption": "The enricher looks up missing fields and writes them into the outbound message.",
+      "nodes": [
+        {
+          "id": "in",
+          "label": "Thin message",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "enr",
+          "label": "Content enricher",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "ref",
+          "label": "Reference data",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "out",
+          "label": "Full message",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "in",
+          "to": "enr",
+          "label": "id only"
+        },
+        {
+          "from": "enr",
+          "to": "ref",
+          "label": "lookup"
+        },
+        {
+          "from": "enr",
+          "to": "out",
+          "label": "enriched"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "content-filter",
+    "definition": "A content filter removes fields from a message that the next consumer does not need. The outbound packet keeps the identity and the relevant data, and drops the rest. This shrinks payloads, hides sensitive fields, and simplifies the consumer's contract. Filtering is about the contents of one message, not about dropping the message itself.",
+    "problem": "Producers often emit a wide document because several consumers share it. A given consumer may need only a few fields, and some fields may be confidential. Passing the whole document everywhere wastes bandwidth and leaks data. The design problem is to trim a message to what the next hop is allowed and required to see.",
+    "symptoms": [
+      "Consumers receive large payloads and ignore most of the fields.",
+      "A downstream partner must not see internal prices, notes, or personal data.",
+      "Schema changes in unused fields keep breaking a consumer that never reads them.",
+      "Bandwidth or storage costs are driven by fields that only one of several consumers needs."
+    ],
+    "warnings": [
+      "Removing a field that a later hop still needs causes failures far from the filter.",
+      "Content filtering is not access control by itself; unauthorized readers of the unfiltered channel still see everything.",
+      "Over-filtering can strip correlation ids or type marks that intermediaries require.",
+      "If the consumer needs the full document, a filter only adds a hop and a mapping to maintain."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf described Content Filter as removing unneeded data from a message."
+    },
+    "diagram": {
+      "caption": "The filter drops unused or sensitive fields and forwards a slimmer message.",
+      "nodes": [
+        {
+          "id": "wide",
+          "label": "Wide message",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "flt",
+          "label": "Content filter",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "slim",
+          "label": "Trimmed message",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "drop",
+          "label": "Removed fields",
+          "col": 1,
+          "row": 1,
+          "kind": "note"
+        }
+      ],
+      "edges": [
+        {
+          "from": "wide",
+          "to": "flt",
+          "label": "all fields"
+        },
+        {
+          "from": "flt",
+          "to": "slim",
+          "label": "keep subset"
+        },
+        {
+          "from": "flt",
+          "to": "drop",
+          "label": "discard"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "claim-check",
+    "definition": "A claim check stores a large payload in a data store and sends only a token through the messaging path. Later steps that need the body present the token and retrieve the payload. Intermediaries that only route or log the message never carry the bulky data. The token is the claim; the store holds the goods.",
+    "problem": "Large documents, images, and batch extracts overwhelm queues and routers that are built for small messages. Copying the full body to every hop wastes bandwidth and memory. The design problem is to keep the messaging path light while still letting authorized steps recover the full payload when they need it.",
+    "symptoms": [
+      "Messages regularly approach or exceed the broker's size limit.",
+      "Routers and loggers copy large bodies they never inspect.",
+      "Only the final consumer needs the full payload; intermediate steps need identifiers.",
+      "Storing blobs in the queue is causing disk pressure or slow delivery."
+    ],
+    "warnings": [
+      "If the store entry expires or is deleted before a late consumer retrieves it, the claim cannot be honored.",
+      "The token must be unguessable or access-controlled, or anyone who sees a message can fetch the payload.",
+      "Claim check adds a store and a retrieval hop; small messages do not need it.",
+      "Losing the mapping between token and payload orphans both the message and the stored body."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf cataloged Claim Check as storing a large payload and sending a retrieval token instead."
+    },
+    "diagram": {
+      "caption": "The payload is stored; only a token travels the channel until a consumer claims it.",
+      "nodes": [
+        {
+          "id": "prod",
+          "label": "Payload producer",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "store",
+          "label": "Payload store",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "ch",
+          "label": "Token channel",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "cons",
+          "label": "Payload consumer",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "prod",
+          "to": "store",
+          "label": "put body"
+        },
+        {
+          "from": "prod",
+          "to": "ch",
+          "label": "send token"
+        },
+        {
+          "from": "ch",
+          "to": "cons",
+          "label": "token"
+        },
+        {
+          "from": "cons",
+          "to": "store",
+          "label": "retrieve"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "normalizer",
+    "definition": "A normalizer accepts messages that arrive in different formats and converts each one into a single common format. Routers detect the incoming type, send it through the matching translator, and emit the canonical shape. Downstream steps then see one schema regardless of which partner or legacy system produced the data. The normalizer is the funnel that makes a mixed inbound stream uniform.",
+    "problem": "Several producers may describe the same business fact in different layouts. If every consumer handles every inbound format, the compatibility matrix explodes. The design problem is to convert a heterogeneous inbound stream into one format before the rest of the integration has to care.",
+    "symptoms": [
+      "The same business event arrives as XML from one partner and JSON from another.",
+      "Consumers contain branches for each inbound format.",
+      "A new producer with yet another layout would otherwise force every consumer to change.",
+      "Routing and enrichment cannot run until the payload is in a known shape."
+    ],
+    "warnings": [
+      "A normalizer that maps distinct meanings onto the same field creates false uniformity.",
+      "Unknown inbound formats must be rejected or quarantined, not guessed.",
+      "If only one producer exists, a normalizer is an extra hop with no mixed input to justify it.",
+      "The common format still needs versioning; normalizing onto an unstable schema just moves the pain downstream."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf described Normalizer as routing different inbound formats through translators into one common format."
+    },
+    "diagram": {
+      "caption": "Different inbound formats pass through matching translators and leave as one common shape.",
+      "nodes": [
+        {
+          "id": "xml",
+          "label": "XML inbound",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "csv",
+          "label": "CSV inbound",
+          "col": 0,
+          "row": 2
+        },
+        {
+          "id": "tx",
+          "label": "XML translator",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "tc",
+          "label": "CSV translator",
+          "col": 1,
+          "row": 2
+        },
+        {
+          "id": "out",
+          "label": "Common format",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "xml",
+          "to": "tx",
+          "label": "route"
+        },
+        {
+          "from": "csv",
+          "to": "tc",
+          "label": "route"
+        },
+        {
+          "from": "tx",
+          "to": "out",
+          "label": "normalize"
+        },
+        {
+          "from": "tc",
+          "to": "out",
+          "label": "normalize"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "canonical-data-model",
+    "definition": "A canonical data model is a shared format that every application translates to and from when it exchanges data. Applications keep their private models internally. On the integration boundary they map to the canonical shape, and the other side maps from that shape into its own model. The number of translators grows with the number of applications, not with the number of pairs.",
+    "problem": "Point-to-point mappings multiply as systems are added: each new application needs a translator for every existing partner. Those private mappings drift and duplicate field meanings. The design problem is to agree on one interchange model so each application maintains only two mappings, inbound and outbound.",
+    "symptoms": [
+      "The integration estate has a growing set of pairwise format converters.",
+      "The same business field has a different name and type in every private mapping.",
+      "Adding one application requires translators to several existing systems.",
+      "Teams argue about whose internal schema should be the interchange format."
+    ],
+    "warnings": [
+      "A canonical model that tries to include every application's quirks becomes a bloated union nobody likes.",
+      "Forcing a canonical hop on a simple two-system exchange adds mapping cost with little payoff.",
+      "If the canonical schema changes often, every application pays the migration cost at once.",
+      "A canonical model does not remove the need for semantic agreement; identical field names can still mean different things."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf cataloged Canonical Data Model as a shared interchange format that each application maps to and from."
+    },
+    "diagram": {
+      "caption": "Each application maps to the canonical model instead of mapping to every peer.",
+      "nodes": [
+        {
+          "id": "a",
+          "label": "App A model",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "can",
+          "label": "Canonical model",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "b",
+          "label": "App B model",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "c",
+          "label": "App C model",
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "a",
+          "to": "can",
+          "label": "map"
+        },
+        {
+          "from": "can",
+          "to": "b",
+          "label": "map"
+        },
+        {
+          "from": "can",
+          "to": "c",
+          "label": "map"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "messaging-endpoint",
+    "definition": "A messaging endpoint is the code that connects an application to a message channel. It sends, receives, and acknowledges messages, and it hides broker APIs from the rest of the application. Endpoints may poll or wait for events, and they own connection, transaction, and error handling for that channel. The application talks to the endpoint; the endpoint talks to the messaging system.",
+    "problem": "Broker client libraries are detailed and easy to misuse: acknowledgement timing, prefetch, and reconnect logic leak into business code. If every handler opens its own connection, operational policy is inconsistent. The design problem is to give the application a clear send and receive boundary while the endpoint owns the messaging mechanics.",
+    "symptoms": [
+      "Business handlers contain broker-specific connection and acknowledgement code.",
+      "Different modules use different retry and prefetch settings against the same broker.",
+      "A broker client upgrade forces edits throughout the application.",
+      "Tests of domain logic require a live messaging connection."
+    ],
+    "warnings": [
+      "An endpoint that swallows errors and acknowledges anyway loses messages.",
+      "Leaking broker types through the endpoint interface recouples the application to the messaging product.",
+      "One endpoint shared by unrelated channels makes configuration and failure isolation harder.",
+      "If the application is already a thin messaging worker, an extra endpoint layer may add little."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf described Messaging Endpoint as the application-side connection to a message channel."
+    },
+    "diagram": {
+      "caption": "The application uses an endpoint that owns the connection to the channel.",
+      "nodes": [
+        {
+          "id": "app",
+          "label": "Host application",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "ep",
+          "label": "Messaging endpoint",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "ch",
+          "label": "Message channel",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "app",
+          "to": "ep",
+          "label": "send/receive"
+        },
+        {
+          "from": "ep",
+          "to": "ch",
+          "label": "broker I/O"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "messaging-gateway",
+    "definition": "A messaging gateway hides messaging behind a domain-specific interface. Callers invoke methods such as placeOrder or requestQuote; the gateway turns those calls into messages and, when needed, waits for replies. The rest of the application never sees channels, correlation ids, or broker APIs. Messaging becomes an implementation detail of the gateway.",
+    "problem": "If domain code constructs messages and waits on queues, messaging concerns spread through the application. Replacing the broker or changing the conversation pattern then touches business logic. The design problem is to offer a familiar application interface while the gateway owns the messaging conversation.",
+    "symptoms": [
+      "Domain services build message headers and wait on reply queues.",
+      "Switching from request-reply to fire-and-forget would currently require edits across callers.",
+      "Unit tests of business logic must stub a messaging API.",
+      "Several modules duplicate the same send-and-wait sequence."
+    ],
+    "warnings": [
+      "A gateway that blocks for a reply still exposes callers to messaging timeouts and partial failure.",
+      "Hiding messaging too well can make latency and asynchrony invisible until production.",
+      "A gateway that accumulates business rules becomes a second domain layer.",
+      "If callers need streaming or fine-grained channel control, a coarse gateway method may be the wrong abstraction."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf cataloged Messaging Gateway as a domain interface that encapsulates access to the messaging system."
+    },
+    "diagram": {
+      "caption": "Domain code calls a gateway method; the gateway performs the messaging conversation.",
+      "nodes": [
+        {
+          "id": "dom",
+          "label": "Domain caller",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "gw",
+          "label": "Messaging gateway",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "ch",
+          "label": "Message channels",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "svc",
+          "label": "Remote service",
+          "col": 3,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "dom",
+          "to": "gw",
+          "label": "domain call"
+        },
+        {
+          "from": "gw",
+          "to": "ch",
+          "label": "messages"
+        },
+        {
+          "from": "ch",
+          "to": "svc",
+          "label": "deliver"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "messaging-mapper",
+    "definition": "A messaging mapper moves data between domain objects and messages. On the way out it reads the object model and builds the payload; on the way in it parses the message and updates or creates domain objects. Mapping stays out of both the domain and the messaging endpoint. Either side can change its shape without forcing the other to adopt that shape.",
+    "problem": "Domain objects and message schemas evolve for different reasons. If handlers copy fields by hand in every send and receive path, mappings drift and domain types leak onto the wire. The design problem is to isolate the translation between the application's objects and the messages it exchanges.",
+    "symptoms": [
+      "Send and receive handlers contain long field-by-field copy code.",
+      "A domain rename forces a message schema change, or the reverse.",
+      "Different handlers map the same object to slightly different payloads.",
+      "Message consumers construct domain objects with incomplete or inconsistent field sets."
+    ],
+    "warnings": [
+      "A mapper that also enforces business rules mixes translation with policy.",
+      "Blindly mapping every domain field onto the message leaks internal structure to other systems.",
+      "Generated mappings that nobody reviews can drop fields during a schema change.",
+      "If the domain model and the message schema are already identical, a separate mapper may be ceremony."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf described Messaging Mapper as translating between domain objects and messages."
+    },
+    "diagram": {
+      "caption": "The mapper converts domain objects to messages and messages back to domain objects.",
+      "nodes": [
+        {
+          "id": "obj",
+          "label": "Domain object",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "map",
+          "label": "Messaging mapper",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "msg",
+          "label": "Wire message",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "ep",
+          "label": "Messaging endpoint",
+          "col": 3,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "obj",
+          "to": "map",
+          "label": "outbound"
+        },
+        {
+          "from": "map",
+          "to": "msg",
+          "label": "build"
+        },
+        {
+          "from": "msg",
+          "to": "ep",
+          "label": "send"
+        },
+        {
+          "from": "ep",
+          "to": "map",
+          "label": "inbound"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "transactional-client",
+    "definition": "A transactional client controls transactions that span messaging operations, and sometimes a local database as well. It can send or receive several messages as one unit, or commit a database write together with a message send. If the transaction rolls back, the messages are not left half-applied. The client, not the broker alone, decides the boundary of atomic work.",
+    "problem": "A consumer that writes to a database and then acknowledges a message can crash between the two steps, leaving a duplicate or a lost update. Sending two related messages without a transaction can deliver one and not the other. The design problem is to group messaging actions, and often a local resource update, into a single commit or rollback.",
+    "symptoms": [
+      "A crash between a database write and a message acknowledgement causes duplicates or lost work.",
+      "Two related messages must both be sent or neither should be visible.",
+      "Consumers currently acknowledge before their local transaction commits.",
+      "Operators replay messages and cannot tell whether the side effect already happened."
+    ],
+    "warnings": [
+      "Distributed transactions across a broker and a database are operationally heavy and not always available.",
+      "Holding a messaging transaction open during a slow remote call ties up broker resources.",
+      "A transactional client does not make the consumer idempotent; retries after an uncertain commit still happen.",
+      "If the work is naturally idempotent and cheap to repeat, a full transaction may be unnecessary cost."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf cataloged Transactional Client as letting a client control transactions with the messaging system."
+    },
+    "diagram": {
+      "caption": "The client commits the database write and the messaging operation as one unit.",
+      "nodes": [
+        {
+          "id": "cli",
+          "label": "Transactional client",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "db",
+          "label": "Local database",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "ch",
+          "label": "Message channel",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "tx",
+          "label": "Commit boundary",
+          "col": 2,
+          "row": 0,
+          "kind": "note"
+        }
+      ],
+      "edges": [
+        {
+          "from": "cli",
+          "to": "db",
+          "label": "write"
+        },
+        {
+          "from": "cli",
+          "to": "ch",
+          "label": "send/ack"
+        },
+        {
+          "from": "cli",
+          "to": "tx",
+          "label": "commit"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "polling-consumer",
+    "definition": "A polling consumer asks the channel for the next message when it is ready to work. The consumer controls the pace: it receives, processes, and only then asks again. This fits batch workers, rate-limited handlers, and systems that must not be interrupted mid-job. The channel holds the backlog until the consumer pulls.",
+    "problem": "Some consumers cannot accept a push at an arbitrary moment: they may be single-threaded, busy with a previous item, or running on a schedule. If the messaging system delivers whenever a message arrives, the consumer is forced to buffer or reject work. The design problem is to let the consumer decide when to take the next message.",
+    "symptoms": [
+      "The consumer must finish one unit of work before it can accept another.",
+      "Processing runs on a schedule rather than continuously.",
+      "A push delivery would overwhelm a handler that has no internal queue.",
+      "The application wants explicit control over receive timeouts and batch size."
+    ],
+    "warnings": [
+      "A long poll interval adds latency even when the consumer is idle.",
+      "Busy polling wastes CPU and broker connections; the wait should block or sleep.",
+      "If the consumer crashes after receive but before acknowledgement, the message must become available again.",
+      "Polling is a poor fit when the consumer must react within milliseconds of arrival."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf described Polling Consumer as a receiver that asks for the next message when it is ready."
+    },
+    "diagram": {
+      "caption": "The consumer pulls the next message only when it is ready to process.",
+      "nodes": [
+        {
+          "id": "ch",
+          "label": "Message channel",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "poll",
+          "label": "Polling consumer",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "work",
+          "label": "Work handler",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "poll",
+          "to": "ch",
+          "label": "receive"
+        },
+        {
+          "from": "ch",
+          "to": "poll",
+          "label": "message"
+        },
+        {
+          "from": "poll",
+          "to": "work",
+          "label": "process"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "event-driven-consumer",
+    "definition": "An event-driven consumer is invoked by the messaging system as soon as a message arrives. The consumer registers a callback or listener; the broker pushes the message and the handler runs. Latency is low because the consumer does not wait for a poll cycle. The messaging client owns the delivery thread and calls into application code.",
+    "problem": "Polling adds delay and wasted checks when messages are infrequent, and it reacts slowly when they are frequent. Interactive and near-real-time flows need the handler to start as soon as work appears. The design problem is to have the messaging system deliver a message to a waiting consumer without the consumer asking.",
+    "symptoms": [
+      "Users or downstream systems notice delay that matches the poll interval.",
+      "The consumer is idle most of the time and should wake only when a message arrives.",
+      "The handler can accept work on a client thread provided by the messaging library.",
+      "Throughput is limited by how often the consumer asks, not by how fast it processes."
+    ],
+    "warnings": [
+      "A push consumer that cannot keep up needs prefetch limits and backpressure, or it will be flooded.",
+      "Handler exceptions on the delivery thread can stall the listener if they are not isolated.",
+      "Event-driven delivery still requires explicit acknowledgement rules; a callback return is not always a commit.",
+      "If the consumer must control its own schedule, polling is the better match."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf cataloged Event-Driven Consumer as a receiver that the messaging system invokes when a message arrives."
+    },
+    "diagram": {
+      "caption": "The channel pushes a message to a registered listener as soon as it arrives.",
+      "nodes": [
+        {
+          "id": "ch",
+          "label": "Message channel",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "lst",
+          "label": "Event listener",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "h",
+          "label": "Work handler",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "ch",
+          "to": "lst",
+          "label": "push"
+        },
+        {
+          "from": "lst",
+          "to": "h",
+          "label": "invoke"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "competing-consumers",
+    "definition": "Competing consumers are several receivers on the same point-to-point channel. Each message is delivered to only one of them, so they share the load. Adding a consumer increases throughput; removing one leaves the others to continue. The producer does not choose a worker; the channel distributes the work.",
+    "problem": "A single consumer becomes a bottleneck when the arrival rate exceeds what one process can handle. Scaling by copying the message to every instance would duplicate side effects. The design problem is to share one queue among several workers so each message is processed once and capacity can grow horizontally.",
+    "symptoms": [
+      "Queue depth grows because one consumer cannot keep up.",
+      "The work is independent per message and can run in parallel.",
+      "Operators want to add worker instances without changing the producer.",
+      "A single-threaded handler is idle on some cores while the backlog grows."
+    ],
+    "warnings": [
+      "Competing consumers destroy arrival order unless a resequencer or partitioning restores it.",
+      "Handlers must be idempotent because a crashed worker's message will be redelivered to another.",
+      "Too many consumers on a small queue add contention without adding useful parallelism.",
+      "If every consumer must see every message, this is the wrong delivery model."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf described Competing Consumers as multiple receivers sharing one point-to-point channel."
+    },
+    "diagram": {
+      "caption": "Several consumers pull from one queue; each message goes to only one worker.",
+      "nodes": [
+        {
+          "id": "q",
+          "label": "Shared queue",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "c1",
+          "label": "Consumer A",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "c2",
+          "label": "Consumer B",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "c3",
+          "label": "Consumer C",
+          "col": 1,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "q",
+          "to": "c1",
+          "label": "job"
+        },
+        {
+          "from": "q",
+          "to": "c2",
+          "label": "job"
+        },
+        {
+          "from": "q",
+          "to": "c3",
+          "label": "job"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "message-dispatcher",
+    "definition": "A message dispatcher is a single consumer that receives messages and hands each one to a performer from a pool. The dispatcher owns the channel connection; the performers do the work. This separates delivery from execution and lets the pool size be tuned independently of the broker subscription. The dispatcher can also choose a performer based on load or message type.",
+    "problem": "Giving every worker its own channel connection can exhaust broker resources, and a single-threaded consumer cannot use spare CPU. Competing consumers solve scale-out at the process level, but inside one process the receive loop and the work still need to be split. The design problem is to receive on one connection and distribute messages to a pool of performers.",
+    "symptoms": [
+      "One process must handle many messages concurrently without opening many broker connections.",
+      "Receive logic and business handling are tangled in the same thread.",
+      "The team wants a bounded worker pool with a single subscription.",
+      "Slow handlers block the receive loop and stall the channel."
+    ],
+    "warnings": [
+      "If the dispatcher acknowledges before a performer finishes, a crash can lose work.",
+      "An unbounded performer pool recreates the overload the dispatcher was meant to prevent.",
+      "Dispatching without regard to message keys can break per-key ordering.",
+      "Across machines, competing consumers are usually a better scale-out tool than one dispatcher process."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf cataloged Message Dispatcher as one consumer that hands messages to a pool of performers."
+    },
+    "diagram": {
+      "caption": "One dispatcher receives from the channel and assigns each message to a performer.",
+      "nodes": [
+        {
+          "id": "ch",
+          "label": "Inbound channel",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "dsp",
+          "label": "Message dispatcher",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "p1",
+          "label": "Performer A",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "p2",
+          "label": "Performer B",
+          "col": 2,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "ch",
+          "to": "dsp",
+          "label": "receive"
+        },
+        {
+          "from": "dsp",
+          "to": "p1",
+          "label": "assign"
+        },
+        {
+          "from": "dsp",
+          "to": "p2",
+          "label": "assign"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "selective-consumer",
+    "definition": "A selective consumer accepts only messages that match a criterion and leaves the rest for other consumers. The selection may use a broker selector, a header filter, or an equivalent subscription rule. Several consumers can share a channel while each takes a different slice. The producer still publishes to one destination.",
+    "problem": "A shared channel may carry several kinds of work, but a given consumer should handle only one kind. Creating a separate channel for every slice is not always possible, especially with an existing producer. The design problem is to let a consumer pick the messages it owns without requiring the producer to split the stream.",
+    "symptoms": [
+      "A consumer currently receives every message and discards most of them after inspection.",
+      "Several handlers share a queue but each owns a different subset of the traffic.",
+      "The broker supports selectors or filters that the application is not using.",
+      "Splitting into datatype channels would require a producer change that cannot be made yet."
+    ],
+    "warnings": [
+      "If no consumer's selector matches a message, that message can sit unconsumed.",
+      "Selectors that run after the message is delivered still waste bandwidth and handler time.",
+      "Overlapping selectors cause two consumers to believe they own the same message, or the broker to pick arbitrarily.",
+      "When the producer can publish to separate channels, datatype channels are usually clearer than selectors."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf described Selective Consumer as a receiver that filters messages by a criterion."
+    },
+    "diagram": {
+      "caption": "Each selective consumer takes only the messages that match its criterion.",
+      "nodes": [
+        {
+          "id": "ch",
+          "label": "Shared channel",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "a",
+          "label": "Priority consumer",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "b",
+          "label": "Standard consumer",
+          "col": 1,
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "ch",
+          "to": "a",
+          "label": "priority"
+        },
+        {
+          "from": "ch",
+          "to": "b",
+          "label": "standard"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "durable-subscriber",
+    "definition": "A durable subscriber keeps its subscription alive while the consumer is offline. Messages published during the outage are stored and delivered when the subscriber reconnects. The subscription has an identity that survives process restarts. This is how a publish-subscribe consumer avoids missing events just because it was down.",
+    "problem": "Ordinary topic subscriptions often deliver only to consumers that are connected at publish time. A restart, deploy, or crash then creates a silent gap in that consumer's view of the world. The design problem is to remember the subscriber and hold its messages until it returns.",
+    "symptoms": [
+      "A subscriber misses events whenever it is restarted or deployed.",
+      "Catch-up currently requires a manual replay or a database rebuild.",
+      "The consumer must see every event, not only those published while it is online.",
+      "Several subscribers share a topic, but one of them cannot tolerate gaps."
+    ],
+    "warnings": [
+      "Durable subscriptions accumulate backlog while a consumer is down; disk and retention limits still apply.",
+      "An abandoned durable subscription that nobody consumes will grow until it is deleted.",
+      "Durability does not preserve processing exactly once; the consumer still needs idempotency.",
+      "If missing a few events is acceptable, a non-durable subscription is simpler and cheaper."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf cataloged Durable Subscriber as a subscription that retains messages while the consumer is offline."
+    },
+    "diagram": {
+      "caption": "The topic stores messages for a named subscription until the consumer reconnects.",
+      "nodes": [
+        {
+          "id": "pub",
+          "label": "Event publisher",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "top",
+          "label": "Event topic",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "sub",
+          "label": "Durable subscription",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "cons",
+          "label": "Offline consumer",
+          "col": 3,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "pub",
+          "to": "top",
+          "label": "publish"
+        },
+        {
+          "from": "top",
+          "to": "sub",
+          "label": "retain"
+        },
+        {
+          "from": "sub",
+          "to": "cons",
+          "label": "catch up"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "idempotent-receiver",
+    "definition": "An idempotent receiver makes repeated delivery of the same message safe. It records which message identities it has already processed and ignores or harmlessly repeats duplicates. At-least-once messaging, retries, and crash recovery all produce duplicates; the receiver is the last line of defense. The business effect happens once even if the packet arrives twice.",
+    "problem": "Messaging systems commonly redeliver a message when an acknowledgement is lost or a consumer crashes after doing the work. A naive handler then charges twice, ships twice, or inserts a duplicate row. The design problem is to make the receiver's outcome the same whether a given message is processed once or several times.",
+    "symptoms": [
+      "Duplicate rows or double charges appear after consumer restarts.",
+      "The broker is configured for at-least-once delivery.",
+      "Handlers assume each message will be seen exactly once.",
+      "Retries after a timeout succeed even though the first attempt already committed."
+    ],
+    "warnings": [
+      "Idempotency keys must be stable; generating a new id on retry defeats the check.",
+      "The duplicate store itself must be durable, or a crash forgets what was already done.",
+      "Some operations are not naturally idempotent and need an explicit dedupe table or a unique constraint.",
+      "Idempotent receivers do not remove the need to handle out-of-order delivery."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf described Idempotent Receiver as a consumer that can safely handle duplicate messages."
+    },
+    "diagram": {
+      "caption": "The receiver checks a processed-id store and skips a message it has already applied.",
+      "nodes": [
+        {
+          "id": "msg",
+          "label": "Redelivered message",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "rcv",
+          "label": "Idempotent receiver",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "ids",
+          "label": "Processed ids",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "fx",
+          "label": "Side effect",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "msg",
+          "to": "rcv",
+          "label": "deliver"
+        },
+        {
+          "from": "rcv",
+          "to": "ids",
+          "label": "check"
+        },
+        {
+          "from": "rcv",
+          "to": "fx",
+          "label": "apply once"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "service-activator",
+    "definition": "A service activator invokes an application service when a message arrives. The activator receives the message, extracts the arguments, and calls the service method. The service itself can stay unaware of channels and brokers. Messaging becomes a way to trigger existing application operations rather than a new programming model inside the domain.",
+    "problem": "Application services are often written as ordinary methods, while the integration layer speaks messages. If every service also contains receive loops and acknowledgement code, domain logic and messaging mix. The design problem is to connect a channel to a service invocation without rewriting the service as a messaging client.",
+    "symptoms": [
+      "A domain service already implements the operation, but work arrives on a queue.",
+      "Handlers duplicate argument extraction and error mapping for each service call.",
+      "The same service must be reachable from both a synchronous API and a message channel.",
+      "Messaging client code has leaked into classes that should only contain business operations."
+    ],
+    "warnings": [
+      "An activator that maps every failure to a retry can loop forever on a permanent business error.",
+      "Blocking a messaging thread on a slow service call reduces consumer throughput.",
+      "If the service method is not idempotent, redelivery through the activator repeats the side effect.",
+      "An activator is a thin adapter; putting workflow or routing inside it hides those concerns."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf cataloged Service Activator as invoking a service in response to a received message."
+    },
+    "diagram": {
+      "caption": "An inbound message is received by the activator, which calls the application service.",
+      "nodes": [
+        {
+          "id": "ch",
+          "label": "Inbound channel",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "act",
+          "label": "Service activator",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "svc",
+          "label": "App service",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "ch",
+          "to": "act",
+          "label": "message"
+        },
+        {
+          "from": "act",
+          "to": "svc",
+          "label": "invoke"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "control-bus",
+    "definition": "A control bus is a separate messaging path used to administer and monitor the integration solution. Operators and management tools send commands to start, stop, or reconfigure components, and components publish health and metrics back. The control traffic stays off the business channels. The same messaging infrastructure can carry both, but the destinations and permissions differ.",
+    "problem": "Once an integration has many adapters, routers, and consumers, operators need a way to inspect and steer them without logging into each host. Mixing admin commands with business messages risks accidental processing and weak access control. The design problem is to manage the integration through its own channel rather than through ad-hoc host access.",
+    "symptoms": [
+      "Operators SSH to individual hosts to restart adapters or change log levels.",
+      "There is no central view of which integration components are healthy.",
+      "Configuration changes require redeploying each component by hand.",
+      "Business queues are being used to carry admin commands."
+    ],
+    "warnings": [
+      "A control bus with weak authentication is a remote administration back door.",
+      "If control messages share business channels, a misrouted command can be processed as work.",
+      "Monitoring that depends on the same failing component it is meant to observe will go dark in an outage.",
+      "A small integration with two adapters may not need a dedicated control plane."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf described Control Bus as a separate messaging path for administering the integration solution."
+    },
+    "diagram": {
+      "caption": "Management tools use a control bus to command and monitor integration components.",
+      "nodes": [
+        {
+          "id": "ops",
+          "label": "Management tool",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "ctl",
+          "label": "Control bus",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "adp",
+          "label": "Channel adapter",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "rtr",
+          "label": "Message router",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "ops",
+          "to": "ctl",
+          "label": "command"
+        },
+        {
+          "from": "ctl",
+          "to": "adp",
+          "label": "admin"
+        },
+        {
+          "from": "ctl",
+          "to": "rtr",
+          "label": "admin"
+        },
+        {
+          "from": "adp",
+          "to": "ctl",
+          "label": "health"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "detour",
+    "definition": "A detour sends a message through extra validation or diagnostic steps when a condition is met, then returns it to the main path. Messages that do not match the condition skip the extra hops. The detour can be switched on for a tenant, a time window, or a suspect payload. The main route stays simple while still allowing temporary extra checks.",
+    "problem": "Sometimes only a subset of messages needs extra scrutiny, such as a new partner feed or a suspected fraud pattern. Permanently inserting those steps slows every message. Leaving them out entirely means the risky traffic is never inspected. The design problem is to divert selected messages through additional processing without rebuilding the main pipeline.",
+    "symptoms": [
+      "A new validation step should apply only to some messages or only during a trial.",
+      "Operators need to inspect a slice of traffic without changing every consumer.",
+      "A permanent extra hop would add latency to the common path.",
+      "Suspect messages currently bypass checks that exist only in a side tool."
+    ],
+    "warnings": [
+      "A detour that is left on forever becomes an accidental permanent hop with extra failure modes.",
+      "If the detour drops or delays messages, the main path's timing assumptions may break.",
+      "Conditions that are too broad send ordinary traffic through expensive diagnostics.",
+      "Detours that mutate the message must document how the main path interprets the changed payload."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf cataloged Detour as routing selected messages through extra steps before they rejoin the main path."
+    },
+    "diagram": {
+      "caption": "Matching messages take a side path through extra checks, then rejoin the main route.",
+      "nodes": [
+        {
+          "id": "in",
+          "label": "Main inbound",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "sw",
+          "label": "Detour switch",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "chk",
+          "label": "Extra validation",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "out",
+          "label": "Main outbound",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "in",
+          "to": "sw",
+          "label": "arrive"
+        },
+        {
+          "from": "sw",
+          "to": "out",
+          "label": "skip"
+        },
+        {
+          "from": "sw",
+          "to": "chk",
+          "label": "divert"
+        },
+        {
+          "from": "chk",
+          "to": "out",
+          "label": "rejoin"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "wire-tap",
+    "definition": "A wire tap copies each message to a second channel for inspection without disturbing the main flow. The primary consumer still receives the original message. The tap feeds a logger, an auditor, or a diagnostic tool. Because the copy is a side path, tapping can be added without changing the business consumer.",
+    "problem": "Operators and auditors need to see the traffic that passes a hop, but inserting a consumer on the main channel would steal or delay the message. Logging inside each component produces inconsistent records. The design problem is to observe messages in flight without changing who processes them or whether they continue.",
+    "symptoms": [
+      "Support cannot see the payload that passed between two components.",
+      "Adding a logger currently requires changing the producer or the consumer.",
+      "Audit needs a copy of each message while the business flow continues unchanged.",
+      "A diagnostic consumer on the main queue is competing with the real handler."
+    ],
+    "warnings": [
+      "A wire tap that copies sensitive payloads into a loosely protected channel is a data leak.",
+      "If the tap destination is slow and the copy is synchronous, the main path stalls.",
+      "Tapping every hop without retention limits creates a second, unmanaged archive.",
+      "A tap observes; it should not become a hidden place where business decisions are made."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf described Wire Tap as copying messages to a secondary channel for inspection."
+    },
+    "diagram": {
+      "caption": "The main flow continues to the consumer while a tap copies each message aside.",
+      "nodes": [
+        {
+          "id": "in",
+          "label": "Main channel",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "tap",
+          "label": "Wire tap",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "cons",
+          "label": "Primary consumer",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "insp",
+          "label": "Inspection channel",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "in",
+          "to": "tap",
+          "label": "pass"
+        },
+        {
+          "from": "tap",
+          "to": "cons",
+          "label": "forward"
+        },
+        {
+          "from": "tap",
+          "to": "insp",
+          "label": "copy"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "message-history",
+    "definition": "Message history records the path a message took through the system. Each hop appends its identity, and often a timestamp, to a list carried on the message. When something goes wrong, the history shows which components handled the packet and in what order. The record travels with the message, so it is available wherever the message ends up.",
+    "problem": "In a pipeline of routers, translators, and adapters, a failed message does not by itself say where it has been. Reconstructing the path from scattered logs is slow and incomplete. The design problem is to attach a compact itinerary to the message so operators can see the hops it already visited.",
+    "symptoms": [
+      "A failed message cannot be traced through the integration hops it visited.",
+      "Logs from different components cannot be joined because they lack a shared path record.",
+      "Messages loop between routers and nobody can see the cycle.",
+      "Support asks which translator or enricher last touched a given payload."
+    ],
+    "warnings": [
+      "History that grows without a cap bloats every message on a long path.",
+      "If hops forget to append themselves, the history gives a false sense of completeness.",
+      "Message history is not a substitute for centralized tracing when payloads must not carry operational detail.",
+      "Recording history on a high-volume telemetry stream may cost more than the diagnostic value."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf cataloged Message History as recording the path a message took on the message itself."
+    },
+    "diagram": {
+      "caption": "Each hop appends itself to the history list carried on the message.",
+      "nodes": [
+        {
+          "id": "h1",
+          "label": "Hop adapter",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "h2",
+          "label": "Hop router",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "h3",
+          "label": "Hop translator",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "hist",
+          "label": "Path history",
+          "col": 1,
+          "row": 1,
+          "kind": "note"
+        }
+      ],
+      "edges": [
+        {
+          "from": "h1",
+          "to": "h2",
+          "label": "append"
+        },
+        {
+          "from": "h2",
+          "to": "h3",
+          "label": "append"
+        },
+        {
+          "from": "h2",
+          "to": "hist",
+          "label": "record"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "message-store",
+    "definition": "A message store keeps a copy of messages for later audit, replay, or analysis. The live flow continues; the store is a durable archive keyed so operators can find a message again. Stores may capture every message or a selected subset. Replay from the store can rebuild a consumer's state or reprocess a failed batch.",
+    "problem": "Once a message is consumed, the broker often deletes it. If a consumer bug is found later, or an auditor asks what was sent, the evidence is gone. The design problem is to retain messages independently of the live delivery path so they can be inspected or replayed.",
+    "symptoms": [
+      "After a consumer bug, the original messages are no longer available to reprocess.",
+      "Auditors ask for the payload that was sent on a given day and nobody can produce it.",
+      "A new consumer needs to catch up from historical traffic, not only from now on.",
+      "Dead-letter queues hold failures, but successful messages leave no record."
+    ],
+    "warnings": [
+      "A message store that keeps payloads forever becomes a retention and privacy liability.",
+      "Replaying stored messages into a live consumer can duplicate side effects unless the consumer is idempotent.",
+      "Storing every message on a high-volume channel is expensive; sampling or selective capture may be enough.",
+      "A store that is not indexed by business keys is hard to use when an auditor asks for one order."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf described Message Store as keeping copies of messages for audit or replay."
+    },
+    "diagram": {
+      "caption": "Live delivery continues while a store keeps copies for audit and replay.",
+      "nodes": [
+        {
+          "id": "ch",
+          "label": "Live channel",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "cons",
+          "label": "Live consumer",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "st",
+          "label": "Message store",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "aud",
+          "label": "Audit replay",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "ch",
+          "to": "cons",
+          "label": "deliver"
+        },
+        {
+          "from": "ch",
+          "to": "st",
+          "label": "copy"
+        },
+        {
+          "from": "st",
+          "to": "aud",
+          "label": "replay"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "smart-proxy",
+    "definition": "A smart proxy tracks request-reply pairs on behalf of a service that cannot store return addresses. The proxy records where each request came from, forwards a simplified request to the service, and uses the stored address to send the reply back. The service sees a simple request and a simple reply channel. Conversation metadata stays in the proxy.",
+    "problem": "Some services, especially packaged or legacy ones, can process a request but cannot copy a return address or correlation id onto the reply. Callers that depend on those fields then cannot match answers. The design problem is to keep the conversation metadata outside the limited service and restore it on the way back.",
+    "symptoms": [
+      "A backend can accept a request but always replies to a fixed channel without correlation data.",
+      "Callers use request-reply, but the service drops the return address.",
+      "Several clients share a backend that was built for a single caller.",
+      "Replies currently arrive without the identifiers needed to match them to requests."
+    ],
+    "warnings": [
+      "The proxy's conversation store must expire, or abandoned requests leak memory.",
+      "If the service can emit more than one reply per request, the proxy needs a clear completion rule.",
+      "A proxy that becomes unavailable loses the mapping and strands in-flight replies.",
+      "When the service can already honor return addresses and correlation ids, a smart proxy is unnecessary."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf cataloged Smart Proxy as tracking return addresses for a service that cannot store them."
+    },
+    "diagram": {
+      "caption": "The proxy stores the return address, calls the limited service, and routes the reply back.",
+      "nodes": [
+        {
+          "id": "cli",
+          "label": "Original requester",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "prx",
+          "label": "Smart proxy",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "svc",
+          "label": "Limited service",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "map",
+          "label": "Reply map",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "cli",
+          "to": "prx",
+          "label": "request"
+        },
+        {
+          "from": "prx",
+          "to": "map",
+          "label": "store address"
+        },
+        {
+          "from": "prx",
+          "to": "svc",
+          "label": "forward"
+        },
+        {
+          "from": "svc",
+          "to": "prx",
+          "label": "reply"
+        },
+        {
+          "from": "prx",
+          "to": "cli",
+          "label": "matched reply"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "test-message",
+    "definition": "A test message is an injected packet that confirms a component is healthy. The component recognizes the test, performs its normal processing or a safe subset of it, and emits a result that a monitor can check. Test messages travel the same path as production traffic, so they exercise the real wiring. They must be distinguishable so they do not create real business side effects.",
+    "problem": "A component can be running and still be unable to process messages because a channel, mapping, or dependency is broken. Host-level health checks do not prove that the integration path works. The design problem is to send a probe through the live path and observe whether the component still does its job.",
+    "symptoms": [
+      "A consumer process is up, but messages are not being handled correctly.",
+      "Health checks ping the host and miss a broken channel subscription.",
+      "After a deploy, operators have no automatic proof that the pipeline still works.",
+      "Failures are discovered only when a real business message is lost."
+    ],
+    "warnings": [
+      "A test message that is not marked as a test can create real orders, charges, or emails.",
+      "Probes that skip the real handler do not prove the component can process production traffic.",
+      "Too-frequent test messages add load and noise to metrics and stores.",
+      "If the monitor cannot distinguish a missing reply from a slow one, test messages produce false alarms."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf described Test Message as injecting a probe that confirms a component is working."
+    },
+    "diagram": {
+      "caption": "A monitor injects a test message and checks the component's reply.",
+      "nodes": [
+        {
+          "id": "mon",
+          "label": "Health monitor",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "in",
+          "label": "Inbound channel",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "cmp",
+          "label": "Target component",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "out",
+          "label": "Result channel",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "mon",
+          "to": "in",
+          "label": "inject"
+        },
+        {
+          "from": "in",
+          "to": "cmp",
+          "label": "probe"
+        },
+        {
+          "from": "cmp",
+          "to": "out",
+          "label": "result"
+        },
+        {
+          "from": "out",
+          "to": "mon",
+          "label": "check"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "channel-purger",
+    "definition": "A channel purger removes leftover messages from a channel. Operators use it after a test, a failed deploy, or a poison backlog that should not be processed. Purging clears the pipe so the next run starts from a known empty state. The action is deliberate and destructive: purged messages are gone unless they were stored elsewhere.",
+    "problem": "Channels accumulate messages that are no longer wanted: test leftovers, messages from a cancelled batch, or a backlog that is cheaper to drop than to drain. Consuming them one by one is slow and may trigger unwanted side effects. The design problem is to empty a channel on purpose without dismantling the messaging infrastructure.",
+    "symptoms": [
+      "A test run left messages on a queue that the next test will consume by mistake.",
+      "A cancelled batch is still sitting in a channel and would be processed if a consumer starts.",
+      "A poison backlog is cheaper to discard than to repair message by message.",
+      "Operators currently delete and recreate queues just to clear leftover traffic."
+    ],
+    "warnings": [
+      "Purging a production channel destroys business messages that may still be needed.",
+      "A purge during active consumption races with in-flight deliveries and acknowledgements.",
+      "If messages were never copied to a store, a purge is irreversible.",
+      "Using purge as routine error handling hides producer or consumer defects that should be fixed."
+    ],
+    "source": {
+      "title": "Enterprise Integration Patterns",
+      "authors": "Gregor Hohpe, Bobby Woolf",
+      "year": 2003,
+      "note": "Hohpe and Woolf cataloged Channel Purger as removing leftover messages from a channel."
+    },
+    "diagram": {
+      "caption": "An operator purges leftover messages so the channel starts empty.",
+      "nodes": [
+        {
+          "id": "ops",
+          "label": "Queue operator",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "prg",
+          "label": "Channel purger",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "ch",
+          "label": "Dirty channel",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "empty",
+          "label": "Empty channel",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "ops",
+          "to": "prg",
+          "label": "purge"
+        },
+        {
+          "from": "prg",
+          "to": "ch",
+          "label": "remove"
+        },
+        {
+          "from": "ch",
+          "to": "empty",
+          "label": "cleared"
+        }
+      ]
+    }
+  }
+]

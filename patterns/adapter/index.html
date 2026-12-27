@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NC6Z2C8H');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adapter · designpatterns.fyi</title>
+  <meta name="description" content="An adapter sits between a client and an existing type whose interface does not match what the client already calls. The adapter implements the expected interface and translates each call into the operations the existing type actually provides. Clients keep their current contracts while the adapted type stays unchanged. The pattern is the usual way to reuse a library, a legacy module, or a vendor SDK behind a local interface.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+  
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC6Z2C8H"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../">designpatterns.fyi</a>
+      <nav aria-label="Primary">
+        <a href="../../patterns/">Library</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    
+          <p class="kicker"><a href="../">Library</a> · <a href="../../categories/structural/">Structural</a></p>
+          <h1>Adapter</h1>
+          <p class="aliases">Also known as Wrapper, Translator</p>
+          <p class="lede">Convert one interface into another that clients already expect.</p>
+          <nav class="section-nav" aria-label="On this page">
+            <a href="#definition">Definition</a>
+            <a href="#problem">Problem</a>
+            <a href="#symptoms">Symptoms</a>
+            <a href="#warnings">Warnings</a>
+            <a href="#diagram">Diagram</a>
+            <a href="#source">Source</a>
+          </nav>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/structural/">Structural</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/gof/">Design Patterns (Gang of Four)</a>, <a href="../../catalogs/wikipedia/">Wikipedia: Software design pattern</a></dd></div>
+          </dl>
+          <section id="definition">
+            <h2>Definition</h2>
+            <p>An adapter sits between a client and an existing type whose interface does not match what the client already calls. The adapter implements the expected interface and translates each call into the operations the existing type actually provides. Clients keep their current contracts while the adapted type stays unchanged. The pattern is the usual way to reuse a library, a legacy module, or a vendor SDK behind a local interface.</p>
+          </section>
+          <section id="problem">
+            <h2>Problem</h2>
+            <p>A client is written against one interface, but the only available implementation speaks a different set of method names, argument shapes, or error conventions. Editing the client to match the foreign API spreads that vendor&#x27;s vocabulary through the application. Editing the foreign type is often impossible. The design needs a thin translator that presents the client&#x27;s interface and forwards work to the existing implementation.</p>
+          </section>
+          <section id="symptoms">
+            <h2>Symptoms</h2>
+            <p>This pattern may be necessary when:</p>
+            <ul><li>A useful class cannot be passed where the client expects a different interface.</li><li>Call sites wrap the same third-party object with repeated conversion code.</li><li>A library upgrade changes method names and forces edits across the application.</li><li>Tests cannot substitute a fake because production code depends on a concrete foreign type.</li></ul>
+          </section>
+          <section id="warnings">
+            <h2>Warnings</h2>
+            <ul><li>An adapter that adds new behavior is doing decorator or facade work under the wrong name.</li><li>Leaky adapters that expose the adaptee&#x27;s types pull the foreign API back into clients.</li><li>Deep translation of error models and units can hide failures the client still needs to see.</li><li>If both sides can change, agreeing on one interface is simpler than keeping a permanent translator.</li></ul>
+          </section>
+          <section id="diagram">
+            <h2>Diagram</h2>
+            <figure class="diagram-figure">
+              <svg class="diagram" viewBox="0 0 1000 184" role="img" aria-label="The client calls the target interface; the adapter translates those calls into the adaptee&#x27;s operations." xmlns="http://www.w3.org/2000/svg">
+<rect width="1000" height="184" fill="#f4efe4"/>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#8f3b1b"/>
+</marker>
+</defs>
+<line x1="214.0" y1="88.0" x2="308.0" y2="88.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="245.8" y="63.0" width="30.5" height="14" fill="#f4efe4"/>
+<text x="261.0" y="74.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">calls</text>
+<line x1="550.0" y1="88.0" x2="456.0" y2="88.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="472.5" y="63.0" width="61.0" height="14" fill="#f4efe4"/>
+<text x="503.0" y="74.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">implements</text>
+<line x1="686.0" y1="88.0" x2="780.0" y2="88.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="702.5" y="63.0" width="61.0" height="14" fill="#f4efe4"/>
+<text x="733.0" y="74.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">translates</text>
+<rect x="80.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="146.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Client</text>
+<rect x="316.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="382.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Target Port</text>
+<rect x="552.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="618.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Adapter</text>
+<rect x="788.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="854.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Adaptee</text>
+</svg>
+              <figcaption>The client calls the target interface; the adapter translates those calls into the adaptee&#x27;s operations.</figcaption>
+            </figure>
+          </section>
+          <section id="source">
+            <h2>Source</h2>
+            <p><cite><a href="https://link.amazon/B06cSIwkA" rel="sponsored noopener">Design Patterns: Elements of Reusable Object-Oriented Software</a></cite>, Gamma, Helm, Johnson, Vlissides, 1994.</p>
+            <p>The 1994 Design Patterns catalog is the earliest well-known publication of Adapter.</p>
+          </section>
+          <section><h2>Related patterns</h2><ul class="plain"><li><a href="../facade/">Facade</a></li><li><a href="../bridge/">Bridge</a></li><li><a href="../anti-corruption-layer/">Anti-Corruption Layer</a></li></ul></section>
+        
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A clearing house of software design patterns.</p>
+    </div>
+  </footer>
+</body>
+</html>

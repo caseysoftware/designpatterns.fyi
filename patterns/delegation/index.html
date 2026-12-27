@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NC6Z2C8H');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delegation · designpatterns.fyi</title>
+  <meta name="description" content="Delegation lets an object extend its behavior by forwarding a request to a composed helper instead of inheriting that behavior from a parent class. The receiver keeps its own identity and state, and the helper performs a well-defined piece of work. Helpers can be replaced at runtime, which inheritance cannot do after construction. The pattern is the practical form of favoring composition when reuse is about behavior rather than type.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+  
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC6Z2C8H"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../">designpatterns.fyi</a>
+      <nav aria-label="Primary">
+        <a href="../../patterns/">Library</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    
+          <p class="kicker"><a href="../">Library</a> · <a href="../../categories/structural/">Structural</a></p>
+          <h1>Delegation</h1>
+          
+          <p class="lede">Extend behavior by forwarding work to a composed object instead of subclassing.</p>
+          <nav class="section-nav" aria-label="On this page">
+            <a href="#definition">Definition</a>
+            <a href="#problem">Problem</a>
+            <a href="#symptoms">Symptoms</a>
+            <a href="#warnings">Warnings</a>
+            <a href="#diagram">Diagram</a>
+            <a href="#source">Source</a>
+          </nav>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/structural/">Structural</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/wikipedia/">Wikipedia: Software design pattern</a></dd></div>
+          </dl>
+          <section id="definition">
+            <h2>Definition</h2>
+            <p>Delegation lets an object extend its behavior by forwarding a request to a composed helper instead of inheriting that behavior from a parent class. The receiver keeps its own identity and state, and the helper performs a well-defined piece of work. Helpers can be replaced at runtime, which inheritance cannot do after construction. The pattern is the practical form of favoring composition when reuse is about behavior rather than type.</p>
+          </section>
+          <section id="problem">
+            <h2>Problem</h2>
+            <p>Subclassing to reuse a few methods pulls in the parent&#x27;s entire contract, lifecycle, and protected state. Deep hierarchies become brittle: a change in the parent ripples into every child, and a child cannot switch the reused behavior after it is created. Copying the methods into each class duplicates bugs. The design needs a receiver that owns a helper and forwards selected requests to it.</p>
+          </section>
+          <section id="symptoms">
+            <h2>Symptoms</h2>
+            <p>This pattern may be necessary when:</p>
+            <ul><li>A subclass exists only to reuse a handful of methods from an unrelated parent.</li><li>Runtime needs require swapping an algorithm that inheritance fixed at construction.</li><li>Parent-class changes break children that never used most of the inherited surface.</li><li>Two types share behavior but cannot share a parent without a strained taxonomy.</li></ul>
+          </section>
+          <section id="warnings">
+            <h2>Warnings</h2>
+            <ul><li>Forwarding every method by hand is tedious and drifts when the helper interface grows.</li><li>A delegate that calls back into the receiver can create cycles that are hard to follow.</li><li>Delegation without a clear interface becomes an informal grab bag of helpers.</li><li>Languages with strong inheritance tools still need discipline so delegates do not become hidden globals.</li></ul>
+          </section>
+          <section id="diagram">
+            <h2>Diagram</h2>
+            <figure class="diagram-figure">
+              <svg class="diagram" viewBox="0 0 764 184" role="img" aria-label="A client calls the receiver; the receiver handles some work itself and forwards the rest to a delegate." xmlns="http://www.w3.org/2000/svg">
+<rect width="764" height="184" fill="#f4efe4"/>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#8f3b1b"/>
+</marker>
+</defs>
+<line x1="214.0" y1="88.0" x2="308.0" y2="88.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="236.6" y="63.0" width="48.8" height="14" fill="#f4efe4"/>
+<text x="261.0" y="74.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">requests</text>
+<line x1="450.0" y1="88.0" x2="544.0" y2="88.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="472.6" y="63.0" width="48.8" height="14" fill="#f4efe4"/>
+<text x="497.0" y="74.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">forwards</text>
+<rect x="80.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="146.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Client</text>
+<rect x="316.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="382.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Receiver</text>
+<rect x="552.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="618.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Delegate</text>
+</svg>
+              <figcaption>A client calls the receiver; the receiver handles some work itself and forwards the rest to a delegate.</figcaption>
+            </figure>
+          </section>
+          <section id="source">
+            <h2>Source</h2>
+            <p><cite>Using Prototypical Objects to Implement Shared Behavior in Object-Oriented Systems</cite>, Lieberman, 1986.</p>
+            <p>Henry Lieberman&#x27;s 1986 OOPSLA paper is the earliest well-known publication of delegation as a reuse mechanism.</p>
+          </section>
+          <section><h2>Related patterns</h2><ul class="plain"><li><a href="../decorator/">Decorator</a></li><li><a href="../strategy/">Strategy</a></li></ul></section>
+        
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A clearing house of software design patterns.</p>
+    </div>
+  </footer>
+</body>
+</html>

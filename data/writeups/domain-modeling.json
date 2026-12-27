@@ -1,0 +1,831 @@
+[
+  {
+    "slug": "value-object",
+    "definition": "A value object is a small domain type whose meaning lives entirely in its attributes. Two instances with the same fields are interchangeable, so callers compare, hash, and replace them by content. Because the object has no independent life cycle, it is usually immutable: a change produces a new instance rather than mutating a shared one. Dates, ranges, quantities, and addresses are typical candidates when the business cares about what they contain rather than which copy is in hand.",
+    "problem": "Teams often store domain quantities as loose primitives or as mutable records with accidental identity. Two dates that should be equal then fail a reference check, a shared address is edited in one place and silently changes another, and arithmetic or validation rules scatter across every caller. Treating those concepts as ordinary entities also invites needless identifiers and persistence rows for things the business never tracks as individuals.",
+    "symptoms": [
+      "Equality checks on dates, amounts, or addresses fail because the code compares object identity instead of the fields that matter.",
+      "A shared instance is mutated in one workflow and unexpectedly changes another workflow that held the same reference.",
+      "Validation for a range, coordinate, or quantity is copied into several services because no type owns those rules.",
+      "The database has surrogate keys for concepts that users never look up or discuss as distinct things."
+    ],
+    "warnings": [
+      "Do not give a value object a durable identity just to make persistence or ORM mapping easier.",
+      "Mutable value objects recreate aliasing bugs; prefer replacement over in-place edits.",
+      "A large graph with its own life cycle is usually an entity or an aggregate, even if some of its fields look like values.",
+      "Over-wrapping every string and number adds noise when the primitive already carries the full meaning."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler named Value Object in PoEAA in 2002; Eric Evans later treated the same idea as a domain-model building block in Domain-Driven Design (2003)."
+    },
+    "diagram": {
+      "caption": "An order holds a date range and a money amount; each is compared by its fields.",
+      "nodes": [
+        {"id": "order", "label": "Sales order", "col": 1, "row": 0},
+        {"id": "range", "label": "Date range", "col": 0, "row": 1},
+        {"id": "money", "label": "Money amount", "col": 2, "row": 1},
+        {"id": "eq", "label": "Equal by fields", "col": 1, "row": 2, "kind": "note"}
+      ],
+      "edges": [
+        {"from": "order", "to": "range", "label": "holds"},
+        {"from": "order", "to": "money", "label": "holds"},
+        {"from": "range", "to": "eq", "label": "compares"},
+        {"from": "money", "to": "eq", "label": "compares"}
+      ]
+    }
+  },
+  {
+    "slug": "money",
+    "definition": "Money is a dedicated type that pairs a numeric amount with the currency it is denominated in. Arithmetic, comparison, allocation, and rounding live on that type so callers cannot combine incompatible units or drop a fraction of the smallest currency unit. Two amounts are equal when both the figure and the currency match, which makes Money a specialized value object. Conversion, if allowed at all, is an explicit operation that takes a rate rather than an implicit cast.",
+    "problem": "Financial code that stores prices as floats or bare decimals eventually adds dollars to yen, rounds at the wrong step, or loses a cent when splitting a total across line items. Each team invents its own scale and rounding mode, so reports disagree even when they start from the same inputs. A naive decimal field also cannot refuse a currency mismatch, so the error appears later as a reconciliation failure instead of at the calculation that caused it.",
+    "symptoms": [
+      "Totals drift by a cent after tax, discount, or allocation because rounding happens in several places with different rules.",
+      "A report adds amounts from more than one currency without an explicit conversion step.",
+      "Price, fee, and balance fields are plain numbers, and currency lives in a comment or a nearby column that callers forget to check.",
+      "Splitting an invoice across payees leaves a remainder that nobody's code is responsible for placing."
+    ],
+    "warnings": [
+      "A Money type does not remove the need for an agreed rounding policy; it only gives that policy one home.",
+      "Do not hide foreign-exchange conversion inside ordinary addition or comparison.",
+      "Floating-point storage still loses precision even if a Money class wraps the value at the edges.",
+      "Currency-specific cash rounding, tax rules, and ledger posting often need more than a generic amount-plus-code pair."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler published Money as an enterprise pattern in 2002, a year before Evans discussed money as a typical value object in Domain-Driven Design."
+    },
+    "diagram": {
+      "caption": "An invoice asks a Money amount to add and round; the amount refuses a currency mismatch.",
+      "nodes": [
+        {"id": "invoice", "label": "Customer invoice", "col": 0, "row": 1},
+        {"id": "money", "label": "Money amount", "col": 1, "row": 1},
+        {"id": "currency", "label": "Currency code", "col": 2, "row": 0},
+        {"id": "round", "label": "Rounding rule", "col": 2, "row": 2}
+      ],
+      "edges": [
+        {"from": "invoice", "to": "money", "label": "charges"},
+        {"from": "money", "to": "currency", "label": "denominated in"},
+        {"from": "money", "to": "round", "label": "applies"}
+      ]
+    }
+  },
+  {
+    "slug": "anti-corruption-layer",
+    "definition": "An anti-corruption layer is a translation boundary between a model you control and a foreign or legacy model. Incoming concepts are mapped into the local language, and outgoing calls are mapped back into the other system's terms. The layer exists so the local model can keep its own invariants, names, and structure even when the other system uses different shapes and rules. It is an integration design that isolates contamination, and it still requires ongoing maintenance as either side changes.",
+    "problem": "When a new model talks directly to a legacy database, a vendor API, or another team's types, foreign identifiers, status codes, and partial records leak inward. Local code then starts speaking the other system's vocabulary, invariants weaken, and every upstream change forces edits throughout the new design. A thin pass-through adapter that only renames fields fails because the mismatch is usually conceptual, not just syntactic.",
+    "symptoms": [
+      "Local domain objects carry legacy status codes, table names, or vendor field names that domain experts do not use.",
+      "A change in an external API forces edits in core business rules rather than in one translation module.",
+      "Developers copy records from another system and then patch missing invariants after the fact.",
+      "Tests of the new model need the foreign schema or a live dependency just to construct a valid local object."
+    ],
+    "warnings": [
+      "A translation layer adds latency, mapping code, and a second model of the same facts; skip it when the other model is already a good fit.",
+      "If the layer becomes a dumping ground for business rules, the local model stays anemic and the corruption simply moves.",
+      "Conformist adoption can be cheaper when you have no leverage and the foreign model is stable enough to live with.",
+      "The layer must be versioned with both sides; an unowned mapping module rots as quickly as the integration it was meant to protect."
+    ],
+    "source": {
+      "title": "Domain-Driven Design: Tackling Complexity in the Heart of Software",
+      "authors": "Eric Evans",
+      "year": 2003,
+      "note": "Evans named the Anti-Corruption Layer as a strategic integration pattern in Domain-Driven Design."
+    },
+    "diagram": {
+      "caption": "The local model talks only to a translator, which maps calls and records to the legacy system.",
+      "nodes": [
+        {"id": "local", "label": "Local model", "col": 0, "row": 1},
+        {"id": "acl", "label": "Translation layer", "col": 1, "row": 1},
+        {"id": "legacy", "label": "Legacy system", "col": 2, "row": 1},
+        {"id": "map", "label": "Foreign terms stay out", "col": 1, "row": 0, "kind": "note"}
+      ],
+      "edges": [
+        {"from": "local", "to": "acl", "label": "asks"},
+        {"from": "acl", "to": "legacy", "label": "translates"},
+        {"from": "acl", "to": "map", "label": "protects"}
+      ]
+    }
+  },
+  {
+    "slug": "entity",
+    "definition": "An entity is a domain object whose continuity is defined by identity. Attributes may change over the object's life, and the system still treats it as the same person, order, account, or other tracked thing. Identity is usually an explicit identifier that survives persistence, renaming, and relocation. Equality therefore follows that identifier, while the current fields describe the entity's state at a moment in time.",
+    "problem": "If the model treats every object as a bag of current fields, the business cannot tell whether two records are the same customer after a name change, a move, or a merge of contact details. Using mutable attributes as the key also breaks history: yesterday's order still belongs to the same buyer even though the buyer's address is different today. A naive row-equals-row comparison confuses a snapshot of data with the thing the snapshot describes.",
+    "symptoms": [
+      "Users ask whether two records are the same person or account even after names, emails, or addresses have changed.",
+      "A rename or status update is implemented as delete-and-insert, and related history loses its owner.",
+      "Equality in code uses every field, so a legitimate update makes an object unequal to its earlier self.",
+      "Audit and support workflows need a stable handle that outlives any one version of the attributes."
+    ],
+    "warnings": [
+      "Do not invent entities for concepts that have no continuity; many of those are value objects.",
+      "Identity should come from the domain when possible, because a database surrogate key is a poor substitute for a business identifier people actually use.",
+      "An entity that exposes every field for outside mutation cannot protect its own rules.",
+      "Tracking identity across systems still needs an explicit mapping; sharing a primary key is not the same as sharing a model."
+    ],
+    "source": {
+      "title": "Domain-Driven Design: Tackling Complexity in the Heart of Software",
+      "authors": "Eric Evans",
+      "year": 2003,
+      "note": "Evans presented Entity as a core building block of a domain model in Domain-Driven Design."
+    },
+    "diagram": {
+      "caption": "A customer keeps one identity while name and address change over time.",
+      "nodes": [
+        {"id": "id", "label": "Customer identity", "col": 1, "row": 0},
+        {"id": "now", "label": "Current attributes", "col": 0, "row": 1},
+        {"id": "later", "label": "Later attributes", "col": 2, "row": 1},
+        {"id": "same", "label": "Still the same customer", "col": 1, "row": 2, "kind": "note"}
+      ],
+      "edges": [
+        {"from": "id", "to": "now", "label": "describes"},
+        {"from": "id", "to": "later", "label": "describes"},
+        {"from": "now", "to": "same", "label": "updates to"},
+        {"from": "later", "to": "same", "label": "still"}
+      ]
+    }
+  },
+  {
+    "slug": "aggregate",
+    "definition": "An aggregate is a cluster of related entities and value objects treated as one consistency boundary. One entity acts as the root: outside code talks to the root, and the root keeps the cluster's invariants true. References from outside the cluster should point at the root rather than at internal members. The boundary also defines what is typically loaded, saved, and locked together when a change is committed.",
+    "problem": "When every table or object can be edited independently, rules that span several records are enforced only by hopeful application code. Two concurrent updates can leave an order whose lines no longer match its total, or a shipment that refers to a cancelled reservation. Loading the entire object graph to protect those rules does not scale, and locking unrelated data creates contention. Without a named boundary, nobody can say which objects must stay consistent in one transaction.",
+    "symptoms": [
+      "Invariants that span parent and child records are checked in UI or service code after the data has already been written.",
+      "Callers hold references to internal line items or nested entities and change them without going through the owner.",
+      "A single user action updates several tables, and partial failure leaves the business data in an impossible state.",
+      "Repositories return large graphs because nobody has decided which objects must be consistent together."
+    ],
+    "warnings": [
+      "An aggregate that is too large becomes a contention hotspot and a slow load; keep the boundary around true invariants.",
+      "Cross-aggregate rules usually need eventual consistency, a process manager, or a domain event rather than a giant transaction.",
+      "Exposing internal collections for outside mutation defeats the root's job.",
+      "Do not treat every parent-child database relationship as an aggregate if the children have independent life cycles."
+    ],
+    "source": {
+      "title": "Domain-Driven Design: Tackling Complexity in the Heart of Software",
+      "authors": "Eric Evans",
+      "year": 2003,
+      "note": "Evans defined Aggregate as a consistency and access boundary around a cluster of domain objects."
+    },
+    "diagram": {
+      "caption": "Outside code talks only to the order root, which owns line items and the shipping address.",
+      "nodes": [
+        {"id": "client", "label": "Application caller", "col": 0, "row": 0},
+        {"id": "root", "label": "Order root", "col": 1, "row": 0},
+        {"id": "line", "label": "Line item", "col": 0, "row": 1},
+        {"id": "ship", "label": "Shipping address", "col": 2, "row": 1},
+        {"id": "rule", "label": "Total must match", "col": 1, "row": 2, "kind": "note"}
+      ],
+      "edges": [
+        {"from": "client", "to": "root", "label": "commands"},
+        {"from": "root", "to": "line", "label": "owns"},
+        {"from": "root", "to": "ship", "label": "owns"},
+        {"from": "root", "to": "rule", "label": "enforces"}
+      ]
+    }
+  },
+  {
+    "slug": "domain-event",
+    "definition": "A domain event is an immutable record that something of business interest has already happened. It names the fact in the domain language, carries the data needed to understand it, and can be stored, published, or replayed. Other parts of the system react to the fact without the originating model needing to know every consumer. The event describes a completed change, which is why its name is usually in the past tense.",
+    "problem": "When a model method both changes state and directly calls every interested party, the originator becomes coupled to email, billing, search indexing, and whatever else appears next. Failures in a side effect can roll back a business change that already succeeded, or the side effect can be skipped with no record that it was owed. Reconstructing why a balance or status changed is hard if the system stored only the latest snapshot and never named the occurrence that produced it.",
+    "symptoms": [
+      "A single domain operation has grown a list of follow-up calls to unrelated modules.",
+      "Support staff cannot explain a state change because the system kept the new value and discarded the occurrence.",
+      "Downstream work such as notification or projection is skipped when a later step fails, and there is no durable fact to retry from.",
+      "Teams argue about whether a status flag means a request, a command, or something that already took place."
+    ],
+    "warnings": [
+      "An event is a statement of fact; using it as a disguised command hides who is responsible for accepting or rejecting the work.",
+      "Publishing events without a clear owner, schema, and delivery story creates silent consumers and duplicate reactions.",
+      "Not every field change deserves an event; noise events bury the occurrences the business actually cares about.",
+      "Event storage and replay add operational cost, so do not adopt a full event-sourced design just to notify one listener."
+    ],
+    "source": {
+      "title": "Domain Event",
+      "authors": "Martin Fowler",
+      "year": 2005,
+      "note": "Fowler published Domain Event in 2005 as a named enterprise pattern; later Domain-Driven Design practice adopted the same idea for facts that cross aggregate and context boundaries."
+    },
+    "diagram": {
+      "caption": "An order records that it was placed; a log stores the fact and a handler reacts.",
+      "nodes": [
+        {"id": "order", "label": "Sales order", "col": 0, "row": 1},
+        {"id": "event", "label": "Order placed", "col": 1, "row": 1},
+        {"id": "log", "label": "Event log", "col": 2, "row": 0},
+        {"id": "handler", "label": "Billing handler", "col": 2, "row": 2}
+      ],
+      "edges": [
+        {"from": "order", "to": "event", "label": "emits"},
+        {"from": "event", "to": "log", "label": "stored in"},
+        {"from": "event", "to": "handler", "label": "triggers"}
+      ]
+    }
+  },
+  {
+    "slug": "domain-service",
+    "definition": "A domain service holds a domain operation that does not naturally belong to one entity or value object. The operation still speaks the ubiquitous language and encodes business rules, but it coordinates several objects or depends on information none of them owns. The service is typically stateless with respect to the domain. It is a home for behavior, not a substitute for a rich model or a place to hide application workflow.",
+    "problem": "Some rules involve two aggregates, a pricing policy, or a calculation that no single object can perform without reaching into another's internals. Forcing that behavior onto one entity distorts its responsibility and creates awkward dependencies. Putting the same logic in an application service mixes business decisions with transactions, authorization, and I/O. A grab-bag helper module then becomes the real model, while the entities shrink to data holders.",
+    "symptoms": [
+      "A business operation needs two or more aggregates, and neither one can own the rule without loading the other.",
+      "Entity methods have grown parameters for repositories, clocks, or other objects they should not know about.",
+      "The same multi-object calculation is copied into several application services.",
+      "Domain experts describe a named activity, such as transferring funds or scoring a bid, that is not a property of one noun in the model."
+    ],
+    "warnings": [
+      "A domain service that only forwards getters and setters is a sign the model has become anemic.",
+      "Keep infrastructure, transactions, and user-session concerns in application services rather than in the domain service.",
+      "If one entity clearly owns the data and the rule, put the operation there instead of inventing a service.",
+      "Stateless does not mean free of dependencies; injected policies and repositories still need a narrow, explicit interface."
+    ],
+    "source": {
+      "title": "Domain-Driven Design: Tackling Complexity in the Heart of Software",
+      "authors": "Eric Evans",
+      "year": 2003,
+      "note": "Evans described domain Services as stateless operations that belong to the domain layer when no entity or value object is the natural owner."
+    },
+    "diagram": {
+      "caption": "A transfer service moves funds between two accounts because neither account owns the whole rule.",
+      "nodes": [
+        {"id": "svc", "label": "Transfer service", "col": 1, "row": 0},
+        {"id": "from", "label": "Source account", "col": 0, "row": 1},
+        {"id": "to", "label": "Target account", "col": 2, "row": 1},
+        {"id": "rule", "label": "Funds must cover", "col": 1, "row": 2, "kind": "note"}
+      ],
+      "edges": [
+        {"from": "svc", "to": "from", "label": "debits"},
+        {"from": "svc", "to": "to", "label": "credits"},
+        {"from": "svc", "to": "rule", "label": "checks"}
+      ]
+    }
+  },
+  {
+    "slug": "bounded-context",
+    "definition": "A bounded context is an explicit boundary inside which a particular model and its language stay consistent. The same everyday word can mean different things on either side of the boundary, and that is acceptable once the boundary is named and respected. A team, module, or deployable system can own a context. Crossing the boundary requires translation rather than an assumption that the enterprise shares one model.",
+    "problem": "Organizations often try to force sales, billing, shipping, and support onto a single customer or product type. Fields accumulate for every department, invariants conflict, and a change that is correct in one workflow breaks another. Informal module splits fail when the same class is reused across those splits and quietly carries the wrong meaning. Without a named boundary, integration happens by shared tables and shared types, and the models blur.",
+    "symptoms": [
+      "The same term, such as customer or product, means different things in two departments and the code still uses one class for both.",
+      "A model change requested by one team is blocked because another team depends on unrelated fields of the same type.",
+      "Integration bugs appear as mismatched statuses or identifiers even though both sides believe they share a schema.",
+      "A large shared library is the only place two applications can agree, and every release needs cross-team negotiation."
+    ],
+    "warnings": [
+      "A bounded context is a model boundary, which is not automatically the same thing as a microservice or a repository.",
+      "Drawing too many tiny contexts multiplies translation work without buying clearer language.",
+      "A context that still shares mutable tables with its neighbors is bounded in name only.",
+      "The boundary needs an owner; an unowned context drifts back into a shared enterprise model."
+    ],
+    "source": {
+      "title": "Domain-Driven Design: Tackling Complexity in the Heart of Software",
+      "authors": "Eric Evans",
+      "year": 2003,
+      "note": "Evans introduced Bounded Context as the strategic boundary around a model and its ubiquitous language."
+    },
+    "diagram": {
+      "caption": "Sales and billing each keep their own customer model and translate at the boundary.",
+      "nodes": [
+        {"id": "sales", "label": "Sales context", "col": 0, "row": 1},
+        {"id": "bill", "label": "Billing context", "col": 2, "row": 1},
+        {"id": "sales-c", "label": "Sales customer", "col": 0, "row": 0},
+        {"id": "bill-c", "label": "Billing account", "col": 2, "row": 0},
+        {"id": "xlat", "label": "Boundary mapping", "col": 1, "row": 1}
+      ],
+      "edges": [
+        {"from": "sales", "to": "sales-c", "label": "owns"},
+        {"from": "bill", "to": "bill-c", "label": "owns"},
+        {"from": "sales", "to": "xlat", "label": "exports"},
+        {"from": "xlat", "to": "bill", "label": "imports"}
+      ]
+    }
+  },
+  {
+    "slug": "context-map",
+    "definition": "A context map is a description of the bounded contexts in play and the relationships among them. It names each context, the points of contact, and the kind of relationship, such as shared kernel, customer-supplier, or separate ways. The map is a strategic artifact for people: it shows where translation happens and where one team depends on another. Without it, integration tends to happen ad hoc and the models bleed into each other.",
+    "problem": "Teams can name their own modules and still have no shared picture of how those modules depend on legacy systems, vendors, and each other. Integration work then proceeds one ticket at a time, and nobody notices that a downstream team is silently conforming to an upstream schema or that two contexts are duplicating the same capability. A box-and-line architecture diagram that ignores model relationships fails because the hard problems are linguistic and organizational, not just network topology.",
+    "symptoms": [
+      "Nobody can say which team owns a given term or which system is allowed to change a shared identifier.",
+      "New integrations are designed from API docs alone, with no record of upstream and downstream power.",
+      "Two contexts exchange data through a shared database, and the relationship is invisible on every architecture slide.",
+      "Planning meetings discover late that a release in one team blocks another team's delivery."
+    ],
+    "warnings": [
+      "A context map that is drawn once and never updated becomes fiction as soon as a new integration appears.",
+      "The map should stay at the level of models and team relationships; it is a poor substitute for a detailed interface catalog.",
+      "Drawing every possible dependency as a line hides the few relationships that actually constrain design.",
+      "A map without named relationship types records connectivity and still leaves the political and translation choices unstated."
+    ],
+    "source": {
+      "title": "Domain-Driven Design: Tackling Complexity in the Heart of Software",
+      "authors": "Eric Evans",
+      "year": 2003,
+      "note": "Evans presented the Context Map as the strategic view of bounded contexts and the relationships among them."
+    },
+    "diagram": {
+      "caption": "A map names sales, billing, and shipping and labels how each pair relates.",
+      "nodes": [
+        {"id": "sales", "label": "Sales context", "col": 0, "row": 0},
+        {"id": "bill", "label": "Billing context", "col": 2, "row": 0},
+        {"id": "ship", "label": "Shipping context", "col": 1, "row": 1},
+        {"id": "legacy", "label": "Legacy ERP", "col": 1, "row": 2}
+      ],
+      "edges": [
+        {"from": "sales", "to": "bill", "label": "customer-supplier"},
+        {"from": "sales", "to": "ship", "label": "published events"},
+        {"from": "bill", "to": "legacy", "label": "conformist"},
+        {"from": "ship", "to": "legacy", "label": "anti-corruption"}
+      ]
+    }
+  },
+  {
+    "slug": "shared-kernel",
+    "definition": "A shared kernel is a small, jointly owned subset of a model that two teams agree to share. Changes to that subset require coordination, because both sides depend on the same types and rules. Everything outside the kernel remains private to each context. The pattern is a deliberate coupling, useful when duplication of a tightly related core would be worse than shared ownership.",
+    "problem": "Two contexts sometimes need the same few concepts, such as a money type or a product identifier scheme, and copying them independently causes silent drift. Merging the two models entirely is worse: each team then waits on the other for unrelated changes. An informal shared library with no owners grows until it is a third system. The design problem is how to share a little without sharing everything.",
+    "symptoms": [
+      "Two teams keep nearly identical copies of a small set of types and spend time reconciling accidental differences.",
+      "A change to a shared identifier or money rule breaks both applications in the same release.",
+      "A common library has started to absorb context-specific behavior because sharing had no size limit.",
+      "Integration tests fail when one team deploys a kernel change the other team has not yet adopted."
+    ],
+    "warnings": [
+      "A shared kernel that keeps growing becomes a de facto enterprise model and erases the context boundary.",
+      "Both teams must be able to veto kernel changes; a library owned by one side is just an upstream dependency.",
+      "If the shared part is only a data format, a published language may be enough without sharing code.",
+      "Continuous coordination has a cost; separate copies can be cheaper when the overlap is small and stable."
+    ],
+    "source": {
+      "title": "Domain-Driven Design: Tackling Complexity in the Heart of Software",
+      "authors": "Eric Evans",
+      "year": 2003,
+      "note": "Evans named Shared Kernel as a context-mapping relationship in which two teams jointly own a limited part of the model."
+    },
+    "diagram": {
+      "caption": "Two teams keep private models and jointly change a small shared kernel.",
+      "nodes": [
+        {"id": "team-a", "label": "Catalog team", "col": 0, "row": 0},
+        {"id": "team-b", "label": "Pricing team", "col": 2, "row": 0},
+        {"id": "kernel", "label": "Shared kernel", "col": 1, "row": 1},
+        {"id": "private-a", "label": "Catalog model", "col": 0, "row": 2},
+        {"id": "private-b", "label": "Pricing model", "col": 2, "row": 2}
+      ],
+      "edges": [
+        {"from": "team-a", "to": "kernel", "label": "co-owns"},
+        {"from": "team-b", "to": "kernel", "label": "co-owns"},
+        {"from": "team-a", "to": "private-a", "label": "owns"},
+        {"from": "team-b", "to": "private-b", "label": "owns"}
+      ]
+    }
+  },
+  {
+    "slug": "customer-supplier",
+    "definition": "Customer-supplier is a relationship in which a downstream team depends on an upstream team's model or services, and the upstream team treats the downstream team's needs as planning input. The downstream side is the customer; the upstream side is the supplier. Negotiation happens through explicit interfaces and release planning rather than through silent breakage. The supplier still owns its model, and it does not ignore the customer's schedule and requirements.",
+    "problem": "When an upstream team ships whatever is convenient, downstream teams absorb breaking changes, invent workarounds, and miss their own commitments. The reverse failure is also common: a downstream team demands that the supplier adopt its internal model, and the supplier's design is pulled in two directions. Informal hallway agreements fail once staffing or priorities change. The relationship needs a named customer, a named supplier, and a way to plan the interface.",
+    "symptoms": [
+      "A downstream release regularly slips because an upstream API changed without notice.",
+      "The upstream backlog contains no items that exist only because a dependent team needs them.",
+      "Downstream developers keep a private fork or adapter because they cannot get the supplier to schedule needed fields.",
+      "Acceptance of an upstream change is decided without the team that will have to consume it."
+    ],
+    "warnings": [
+      "Customer-supplier requires some upstream willingness to negotiate; if that willingness is absent, conformist or an anti-corruption layer may be the honest choice.",
+      "The customer should not dictate the supplier's internal model, only the published interface and the timing of change.",
+      "A supplier with many customers cannot treat every request as equally urgent; the relationship still needs prioritization.",
+      "If both teams fail together when either delivery slips, partnership is a closer description than a one-way supply relationship."
+    ],
+    "source": {
+      "title": "Domain-Driven Design: Tackling Complexity in the Heart of Software",
+      "authors": "Eric Evans",
+      "year": 2003,
+      "note": "Evans described Customer-Supplier as an upstream-downstream relationship in which the supplier plans with the downstream team's needs in view."
+    },
+    "diagram": {
+      "caption": "The billing supplier plans interface changes with the sales customer before release.",
+      "nodes": [
+        {"id": "supplier", "label": "Billing supplier", "col": 0, "row": 1},
+        {"id": "iface", "label": "Published interface", "col": 1, "row": 1},
+        {"id": "customer", "label": "Sales customer", "col": 2, "row": 1},
+        {"id": "plan", "label": "Joint release plan", "col": 1, "row": 0, "kind": "note"}
+      ],
+      "edges": [
+        {"from": "supplier", "to": "iface", "label": "provides"},
+        {"from": "customer", "to": "iface", "label": "consumes"},
+        {"from": "customer", "to": "plan", "label": "requests"},
+        {"from": "plan", "to": "supplier", "label": "schedules"}
+      ]
+    }
+  },
+  {
+    "slug": "conformist",
+    "definition": "Conformist means the downstream context adopts the upstream model as-is, without building a translation layer. This is a pragmatic choice when the upstream team will not accommodate the downstream team and a full anti-corruption layer is too expensive. The downstream model then follows the upstream vocabulary and structure. Local design is constrained by someone else's model, and that constraint should be an explicit decision rather than an accident.",
+    "problem": "A downstream team often depends on a vendor, a corporate platform, or a more powerful internal system that will not change for them. Building a complete translation layer takes time the team may not have, and pretending the foreign model is local produces a half-translated design that is hard to maintain. Copying upstream types into the downstream codebase without admitting the dependence leaves developers unsure which rules they are allowed to change. Conformist names the choice to follow the upstream model on purpose.",
+    "symptoms": [
+      "The upstream team rejects requests to change names, fields, or workflows for downstream convenience.",
+      "Downstream code already uses the vendor's or platform's types throughout, and a translation layer was never funded.",
+      "Local ubiquitous language has started to pick up upstream jargon because the integration surface dominates daily work.",
+      "Estimates for an anti-corruption layer exceed the value of keeping a distinct downstream model."
+    ],
+    "warnings": [
+      "Conformist is a poor choice when the upstream model would corrupt a core domain that is the product's distinctive value.",
+      "Adopting the upstream model does not remove the need to isolate infrastructure details such as transport and authentication.",
+      "If the upstream model is unstable, conforming couples the downstream release cycle to someone else's churn.",
+      "Revisit the choice when the downstream context grows enough leverage or complexity to justify translation."
+    ],
+    "source": {
+      "title": "Domain-Driven Design: Tackling Complexity in the Heart of Software",
+      "authors": "Eric Evans",
+      "year": 2003,
+      "note": "Evans named Conformist as the downstream choice to adopt an upstream model when translation is not worth the cost."
+    },
+    "diagram": {
+      "caption": "The downstream context uses the upstream model directly instead of translating it.",
+      "nodes": [
+        {"id": "up", "label": "Upstream model", "col": 0, "row": 1},
+        {"id": "down", "label": "Downstream context", "col": 2, "row": 1},
+        {"id": "copy", "label": "Same types and terms", "col": 1, "row": 0, "kind": "note"},
+        {"id": "skip", "label": "No translator", "col": 1, "row": 2, "kind": "note"}
+      ],
+      "edges": [
+        {"from": "up", "to": "down", "label": "adopted by"},
+        {"from": "down", "to": "copy", "label": "speaks"},
+        {"from": "down", "to": "skip", "label": "accepts"}
+      ]
+    }
+  },
+  {
+    "slug": "open-host-service",
+    "definition": "An open host service is a published protocol that a context offers so other contexts can integrate without each one inventing a private adapter into the host's internals. The host defines a coherent set of operations and keeps that protocol more stable than its internal model. Consumers program against the protocol. The pattern is useful when many parties need access and one-off integrations would multiply.",
+    "problem": "A popular system that exposes its internal objects or tables forces every consumer to understand the host's private design. Each new client then gets a custom extract, and the host cannot change internals without breaking someone. Point-to-point adapters also drift apart, so two consumers of the same capability see different shapes. The host needs one integration surface that is designed for outsiders.",
+    "symptoms": [
+      "Each new consumer receives a custom query, file drop, or internal API tailored to that consumer alone.",
+      "Internal refactors in the host break several clients because those clients depended on private types.",
+      "Support staff cannot describe a single integration contract; they describe a pile of special cases.",
+      "A growing number of teams need the same capability, and the cost of bespoke adapters is rising with each one."
+    ],
+    "warnings": [
+      "An open host service is wasted effort when there is only one consumer and no prospect of more.",
+      "The protocol must be versioned; an unpublished internal API with a public URL is still a private model.",
+      "Do not leak host invariants into the protocol in a way that freezes the internal design forever.",
+      "Consumers still need their own mapping if their models differ; the host protocol is a shared door, not a shared domain model."
+    ],
+    "source": {
+      "title": "Domain-Driven Design: Tackling Complexity in the Heart of Software",
+      "authors": "Eric Evans",
+      "year": 2003,
+      "note": "Evans described Open Host Service as a published protocol that lets many contexts integrate with one host."
+    },
+    "diagram": {
+      "caption": "Several clients call one host protocol instead of reaching into the host's internals.",
+      "nodes": [
+        {"id": "c1", "label": "Storefront client", "col": 0, "row": 0},
+        {"id": "c2", "label": "Partner app", "col": 0, "row": 2},
+        {"id": "host-api", "label": "Host protocol", "col": 1, "row": 1},
+        {"id": "host", "label": "Catalog host", "col": 2, "row": 1}
+      ],
+      "edges": [
+        {"from": "c1", "to": "host-api", "label": "calls"},
+        {"from": "c2", "to": "host-api", "label": "calls"},
+        {"from": "host-api", "to": "host", "label": "fronts"}
+      ]
+    }
+  },
+  {
+    "slug": "published-language",
+    "definition": "A published language is a well-documented shared medium for communication between contexts, such as a schema, interchange format, or vocabulary. Parties translate their internal models to and from that language rather than sharing implementation types. The language needs versioning and documentation because it is a contract. It often accompanies an open host service, and it can also stand alone as the format of files, events, or messages.",
+    "problem": "When two contexts exchange objects from one side's codebase, the receiver inherits the sender's design decisions and release cycle. Ad hoc JSON or XML with undocumented fields produces the same coupling in a looser form: every consumer reverse-engineers meaning from examples. Without a named language, versioning is guesswork and a field rename becomes a production incident. Integration needs a medium that neither side treats as its private model.",
+    "symptoms": [
+      "Consumers deserialize the producer's internal classes or copy its database column names into their own model.",
+      "Message fields are explained only in chat threads or in one developer's memory.",
+      "A producer change breaks clients because there is no published version of the exchange format.",
+      "Two teams argue about meaning because the payload uses overloaded names with no glossary."
+    ],
+    "warnings": [
+      "A published language that nobody documents or versions is just another implicit coupling.",
+      "Do not let the interchange format become the internal model of every consumer; each side should still translate.",
+      "A language that tries to satisfy every context's private distinctions becomes an enterprise canonical model and satisfies none of them well.",
+      "Publishing a language has a maintenance cost; a single pair of contexts with a tiny payload may not need a formal schema."
+    ],
+    "source": {
+      "title": "Domain-Driven Design: Tackling Complexity in the Heart of Software",
+      "authors": "Eric Evans",
+      "year": 2003,
+      "note": "Evans named Published Language as a documented shared medium that contexts use when they communicate."
+    },
+    "diagram": {
+      "caption": "Each context translates to and from a documented exchange schema.",
+      "nodes": [
+        {"id": "a", "label": "Sales model", "col": 0, "row": 1},
+        {"id": "lang", "label": "Order schema", "col": 1, "row": 1},
+        {"id": "b", "label": "Warehouse model", "col": 2, "row": 1},
+        {"id": "doc", "label": "Versioned glossary", "col": 1, "row": 0, "kind": "note"}
+      ],
+      "edges": [
+        {"from": "a", "to": "lang", "label": "translates to"},
+        {"from": "lang", "to": "b", "label": "translates from"},
+        {"from": "lang", "to": "doc", "label": "defined by"}
+      ]
+    }
+  },
+  {
+    "slug": "separate-ways",
+    "definition": "Separate ways means two contexts choose not to integrate. Each keeps its own model, even if that means some duplicated data or parallel processes. The choice is justified when the cost of translation, coordination, and ongoing coupling exceeds the cost of living with independence. It is a strategic decision that should be recorded, because accidental non-integration looks the same until someone tries to join the data later.",
+    "problem": "Teams often assume every pair of systems must be connected. The resulting integration then costs more than the duplicated fields or manual reconciliation it was meant to avoid, especially when the models barely overlap. A forced shared identifier or nightly sync can also couple release cycles that had no real dependency. Sometimes the cheaper design is to leave the contexts apart and accept a bounded amount of duplication.",
+    "symptoms": [
+      "An integration project spends more effort mapping concepts than either side spends using the exchanged data.",
+      "The two contexts share only a few fields, and those fields can be re-entered or copied without harming the business.",
+      "A proposed sync would couple two release trains that currently ship independently.",
+      "Users already work around the missing link with a simple export, and a live interface would add little."
+    ],
+    "warnings": [
+      "Separate ways is a poor choice when duplicated data must stay strictly consistent for money, safety, or legal reasons.",
+      "Record the decision; otherwise a later team will treat the gap as an oversight and build a brittle join.",
+      "Duplication still needs an owner, or the two copies will drift in ways users notice.",
+      "If the business later requires a single view, the cost of remaining separate can rise quickly."
+    ],
+    "source": {
+      "title": "Domain-Driven Design: Tackling Complexity in the Heart of Software",
+      "authors": "Eric Evans",
+      "year": 2003,
+      "note": "Evans named Separate Ways as the context-mapping choice to keep two models independent when integration costs more than duplication."
+    },
+    "diagram": {
+      "caption": "Marketing and warehouse keep separate customer records and do not exchange a live model.",
+      "nodes": [
+        {"id": "mkt", "label": "Marketing context", "col": 0, "row": 1},
+        {"id": "wh", "label": "Warehouse context", "col": 2, "row": 1},
+        {"id": "mkt-c", "label": "Campaign contact", "col": 0, "row": 0},
+        {"id": "wh-c", "label": "Ship-to party", "col": 2, "row": 0},
+        {"id": "gap", "label": "No integration", "col": 1, "row": 1, "kind": "note"}
+      ],
+      "edges": [
+        {"from": "mkt", "to": "mkt-c", "label": "owns"},
+        {"from": "wh", "to": "wh-c", "label": "owns"},
+        {"from": "mkt", "to": "gap", "label": "stays apart"},
+        {"from": "wh", "to": "gap", "label": "stays apart"}
+      ]
+    }
+  },
+  {
+    "slug": "partnership",
+    "definition": "Partnership applies when two contexts are mutually dependent: failure of either delivery causes both to fail. The teams coordinate planning, evolve interfaces together, and schedule interdependent work for the same release. Neither side can treat the other as a disposable supplier. The relationship is expensive, so it belongs where the mutual dependence is real.",
+    "problem": "Some pairs of systems only create value together: an ordering context without fulfillment, or a pricing engine without the catalog that feeds it. If each team plans in isolation, one side ships a feature the other cannot use, and both deliveries miss. Treating the relationship as ordinary customer-supplier hides the fact that the upstream team also fails when the downstream team fails. The work needs joint planning rather than a one-way request queue.",
+    "symptoms": [
+      "A feature is worthless unless both contexts ship their half in the same release.",
+      "Each team's success metric depends on the other team's delivery date.",
+      "Interface changes cannot be staged independently because neither side can run without the new contract.",
+      "Planning meetings already happen jointly, but the dependency is still described as a simple upstream API."
+    ],
+    "warnings": [
+      "Partnership has a high coordination cost; do not use it for ordinary one-way consumption.",
+      "If the mutual dependence can be removed by redesign, that is usually cheaper than a permanent partnership.",
+      "Joint planning fails when one team lacks authority to commit dates or interface changes.",
+      "A partnership that continues after the mutual dependence is gone becomes ceremony and slows both teams."
+    ],
+    "source": {
+      "title": "Domain-Driven Design Reference: Definitions and Pattern Summaries",
+      "authors": "Eric Evans",
+      "year": 2015,
+      "note": "Evans added Partnership in the DDD Reference as a later context-mapping pattern for mutually dependent teams; it was not part of the 2003 book."
+    },
+    "diagram": {
+      "caption": "Ordering and fulfillment plan together because either missed delivery fails both.",
+      "nodes": [
+        {"id": "order", "label": "Ordering team", "col": 0, "row": 1},
+        {"id": "fulfill", "label": "Fulfillment team", "col": 2, "row": 1},
+        {"id": "plan", "label": "Joint planning", "col": 1, "row": 0},
+        {"id": "release", "label": "Same release", "col": 1, "row": 2}
+      ],
+      "edges": [
+        {"from": "order", "to": "plan", "label": "commits"},
+        {"from": "fulfill", "to": "plan", "label": "commits"},
+        {"from": "plan", "to": "release", "label": "schedules"},
+        {"from": "order", "to": "fulfill", "label": "depends on"}
+      ]
+    }
+  },
+  {
+    "slug": "core-domain",
+    "definition": "The core domain is the part of the model that carries the product's distinctive value. It is where the organization should spend its best design effort, because a packaged substitute cannot easily replace it. Identifying the core keeps attention on the rules that differentiate the business. Supporting and generic work should be judged by how well it serves that core.",
+    "problem": "Teams often spend their strongest people on authentication, reporting frameworks, or other necessary but ordinary machinery, while the rules that actually win customers stay in scripts and tribal knowledge. A uniform modeling effort across the whole system also hides priority: everything looks equally important, so nothing gets the depth the business needs. Without a named core, architecture debates drift toward technology fashion instead of the decisions that change outcomes.",
+    "symptoms": [
+      "The rules that sales or operations treat as the company's advantage live in spreadsheets or in one person's head.",
+      "Senior developers are fully occupied with generic infrastructure while the distinctive workflow remains crude.",
+      "Roadmaps give equal modeling depth to billing exports and to the decision engine that sets the product apart.",
+      "New hires can learn the frameworks quickly and still cannot explain how the business actually makes its key decisions."
+    ],
+    "warnings": [
+      "Calling everything core is the same as calling nothing core; the label has to exclude most of the system.",
+      "The core can move as the product strategy changes, so the designation needs periodic review.",
+      "A core domain still needs boring supporting pieces; starving those pieces will eventually stall the core.",
+      "Do not use the label to justify unbounded custom development when a bought component would do."
+    ],
+    "source": {
+      "title": "Domain-Driven Design: Tackling Complexity in the Heart of Software",
+      "authors": "Eric Evans",
+      "year": 2003,
+      "note": "Evans introduced Core Domain as the part of the model that deserves the deepest design investment."
+    },
+    "diagram": {
+      "caption": "Design effort concentrates on pricing strategy, while supporting and generic work serve it.",
+      "nodes": [
+        {"id": "core", "label": "Pricing strategy", "col": 1, "row": 0},
+        {"id": "support", "label": "Order capture", "col": 0, "row": 1},
+        {"id": "generic", "label": "Identity service", "col": 2, "row": 1},
+        {"id": "effort", "label": "Best design effort", "col": 1, "row": 2, "kind": "note"}
+      ],
+      "edges": [
+        {"from": "support", "to": "core", "label": "feeds"},
+        {"from": "generic", "to": "core", "label": "enables"},
+        {"from": "effort", "to": "core", "label": "focuses on"}
+      ]
+    }
+  },
+  {
+    "slug": "generic-subdomain",
+    "definition": "A generic subdomain is a capability the business needs that is not distinctive: accounting, authentication, document storage, and similar concerns. The model here can often be bought, adopted from a standard, or implemented with less custom design. Treating it as generic frees skilled people for the core. The work still has to be correct; it simply does not need to be a source of competitive difference.",
+    "problem": "Organizations routinely rebuild commodity capabilities because the team is good at building software and the existing package looks imperfect. That custom work then consumes the same design attention as the core, and the distinctive model stays thin. The opposite error is also common: a team buys a package and then tries to force the core domain into the package's generic model. Generic subdomains need a deliberate buy, adopt, or simplify decision.",
+    "symptoms": [
+      "The team is writing a custom identity, notification, or ledger system that several vendors already sell.",
+      "Core features wait while engineers polish a supporting capability that customers never chose the product for.",
+      "A packaged tool is rejected because it does not match internal taste, even though the business rules there are ordinary.",
+      "Documentation and tests for commodity workflows are as elaborate as those for the differentiating model."
+    ],
+    "warnings": [
+      "Generic does not mean unimportant; a failed login or a wrong ledger posting can still sink the product.",
+      "A package that forces its model into the core domain is a bad trade, even if the package is strong in its own subdomain.",
+      "Some capabilities look generic until the business differentiates on them; reassess when strategy changes.",
+      "Outsourcing a generic subdomain still needs a clear interface, or the vendor model will leak into the core."
+    ],
+    "source": {
+      "title": "Domain-Driven Design: Tackling Complexity in the Heart of Software",
+      "authors": "Eric Evans",
+      "year": 2003,
+      "note": "Evans described generic subdomains as necessary capabilities that are not the product's distinctive core."
+    },
+    "diagram": {
+      "caption": "A bought identity package serves the core underwriting model through a narrow interface.",
+      "nodes": [
+        {"id": "core", "label": "Underwriting core", "col": 1, "row": 0},
+        {"id": "iface", "label": "Auth interface", "col": 1, "row": 1},
+        {"id": "pkg", "label": "Identity package", "col": 1, "row": 2},
+        {"id": "note", "label": "Not distinctive", "col": 2, "row": 2, "kind": "note"}
+      ],
+      "edges": [
+        {"from": "core", "to": "iface", "label": "uses"},
+        {"from": "iface", "to": "pkg", "label": "delegates"},
+        {"from": "pkg", "to": "note", "label": "treated as"}
+      ]
+    }
+  },
+  {
+    "slug": "intention-revealing-interfaces",
+    "definition": "Intention-revealing interfaces name types and operations so that a reader can tell what they do in the domain language without reading the implementation. A method called reserve or closeAccount communicates purpose. The names should match the ubiquitous language used with domain experts. This is a design discipline for the public surface of the model, applied when the operation is named rather than after the code is finished.",
+    "problem": "Models often expose setters, flags, and generic update methods that hide the business action the caller actually wants. Readers then reconstruct intent from sequences of mutations, and two callers can perform the same business change in incompatible ways. Domain experts cannot review an interface that does not use their words. The naive approach of documenting the hidden meaning in comments fails as soon as the comments drift from the code.",
+    "symptoms": [
+      "Callers set several flags in a particular order to achieve a business result that has no named operation.",
+      "Method names describe mechanics, such as updateStatus or processData, rather than the domain action.",
+      "Domain experts cannot recognize their own procedures in the public API of the model.",
+      "Code review spends most of its time explaining what a call is supposed to mean."
+    ],
+    "warnings": [
+      "A revealing name cannot rescue an operation that does the wrong thing; the implementation still has to match the promise.",
+      "Do not invent cute names that domain experts do not use; the language has to be shared.",
+      "Overloading one intention-revealing method with unrelated side effects makes the name a lie.",
+      "Internal helpers can stay mechanical; the discipline matters most on the surface other developers and tests call."
+    ],
+    "source": {
+      "title": "Domain-Driven Design: Tackling Complexity in the Heart of Software",
+      "authors": "Eric Evans",
+      "year": 2003,
+      "note": "Evans presented Intention-Revealing Interfaces as a way to make domain operations speak the ubiquitous language."
+    },
+    "diagram": {
+      "caption": "A caller invokes reserve on inventory; the name states the business action.",
+      "nodes": [
+        {"id": "caller", "label": "Checkout flow", "col": 0, "row": 1},
+        {"id": "op", "label": "reserve stock", "col": 1, "row": 1},
+        {"id": "inv", "label": "Stock inventory", "col": 2, "row": 1},
+        {"id": "lang", "label": "Domain term", "col": 1, "row": 0, "kind": "note"}
+      ],
+      "edges": [
+        {"from": "caller", "to": "op", "label": "invokes"},
+        {"from": "op", "to": "inv", "label": "changes"},
+        {"from": "op", "to": "lang", "label": "named in"}
+      ]
+    }
+  },
+  {
+    "slug": "side-effect-free-functions",
+    "definition": "Side-effect-free functions are operations that compute a result without changing observable state. Queries, calculations, and derivations belong here so callers can reason about them, cache them, and combine them safely. Commands that change the model stay separate. Value objects are a natural home for many of these functions, because a calculation on immutable data can return a new value and leave the original intact.",
+    "problem": "When a getter or calculation also writes a field, updates a cache, or sends a message, callers cannot predict the cost or the consequences of asking a question. Tests become order-dependent, and a second call returns a different answer because the first call changed the world. Mixing query and command in one operation also makes it hard to retry safely. The naive habit of doing a little extra work inside a read method accumulates until nobody trusts the model.",
+    "symptoms": [
+      "Calling a getter twice produces different results or writes to the database.",
+      "A pricing or eligibility calculation also updates status, so reports cannot reuse it safely.",
+      "Tests must run in a fixed order because earlier queries mutated shared fixtures.",
+      "Developers avoid calling a method from a read-only screen because it has hidden writes."
+    ],
+    "warnings": [
+      "Some operations must change state; forcing every command to look like a query hides the real effect.",
+      "A function that is free of domain side effects may still log or allocate; the important promise is that observable business state stays the same.",
+      "Returning a mutable internal collection from a query lets callers create side effects later.",
+      "Do not duplicate a calculation in a command just to keep the query pure if both paths can share one side-effect-free function."
+    ],
+    "source": {
+      "title": "Domain-Driven Design: Tackling Complexity in the Heart of Software",
+      "authors": "Eric Evans",
+      "year": 2003,
+      "note": "Evans recommended Side-Effect-Free Functions so queries and calculations can be combined without changing observable state."
+    },
+    "diagram": {
+      "caption": "A quote query computes a price from the order and leaves the order unchanged.",
+      "nodes": [
+        {"id": "ui", "label": "Quote screen", "col": 0, "row": 1},
+        {"id": "fn", "label": "Price calculation", "col": 1, "row": 1},
+        {"id": "order", "label": "Order state", "col": 2, "row": 0},
+        {"id": "price", "label": "Quoted price", "col": 2, "row": 2}
+      ],
+      "edges": [
+        {"from": "ui", "to": "fn", "label": "asks"},
+        {"from": "fn", "to": "order", "label": "reads"},
+        {"from": "fn", "to": "price", "label": "returns"}
+      ]
+    }
+  },
+  {
+    "slug": "ubiquitous-language",
+    "definition": "Ubiquitous language is the shared vocabulary used by domain experts and developers inside one bounded context. The same terms appear in conversation, documents, and code, so a change in meaning is a change in the model. The language is bounded: it does not have to match the language of another context. When experts and code use different words for the same idea, translation errors accumulate in every requirement and every bug report.",
+    "problem": "Developers often keep a technical dialect of tables, DTOs, and status integers while experts speak of holds, releases, and settlements. Requirements then get translated twice, once into tickets and again into code, and each translation drops a distinction the business cares about. A glossary that lives only in a wiki fails because the running system still uses the old names. The model needs one language that both sides can speak and that the code actually uses.",
+    "symptoms": [
+      "Meetings stall while people map expert terms onto class names that mean something else.",
+      "Bug reports use business words that do not appear anywhere in the code or the database.",
+      "Two developers implement the same expert phrase as different operations because the code never adopted the phrase.",
+      "A status code has a comment explaining the real business meaning, and the comment is the only place that meaning lives."
+    ],
+    "warnings": [
+      "A ubiquitous language belongs to one bounded context; forcing one enterprise glossary usually papers over real differences.",
+      "The language has to change when the model changes; a frozen glossary becomes another translation layer.",
+      "Jargon that experts do not actually use is not ubiquitous, even if it sounds domain-like.",
+      "Shared words are not enough if the code structure still follows a technical model that experts cannot discuss."
+    ],
+    "source": {
+      "title": "Domain-Driven Design: Tackling Complexity in the Heart of Software",
+      "authors": "Eric Evans",
+      "year": 2003,
+      "note": "Evans made Ubiquitous Language a central practice: experts and developers share one vocabulary inside a bounded context."
+    },
+    "diagram": {
+      "caption": "Experts, developers, and code all use the same term for a hold on inventory.",
+      "nodes": [
+        {"id": "expert", "label": "Domain expert", "col": 0, "row": 0},
+        {"id": "dev", "label": "Software developer", "col": 2, "row": 0},
+        {"id": "term", "label": "Hold stock", "col": 1, "row": 1},
+        {"id": "code", "label": "Hold operation", "col": 1, "row": 2}
+      ],
+      "edges": [
+        {"from": "expert", "to": "term", "label": "says"},
+        {"from": "dev", "to": "term", "label": "says"},
+        {"from": "term", "to": "code", "label": "appears as"}
+      ]
+    }
+  },
+  {
+    "slug": "big-ball-of-mud",
+    "definition": "A big ball of mud is a system whose structure is dictated by expediency rather than by clear boundaries. Modules share data freely, responsibilities overlap, and changes ripple unpredictably. Recognizing the condition is the first step: you can contain it, isolate new work behind a boundary, or plan a replacement. The name is a diagnosis of the architecture that actually shipped, which is often more useful than a diagram of the architecture someone once intended.",
+    "problem": "Many production systems grow by patches, shared tables, and copy-paste, because delivery pressure rewards the next fix more than a lasting structure. After enough cycles, nobody can say which module owns a rule, and a small change requires reading most of the codebase. Pretending the system still matches an old layered diagram makes estimates optimistic and repairs more dangerous. The design problem is to see the mud clearly enough to stop it from spreading.",
+    "symptoms": [
+      "A change in one feature regularly breaks unrelated features that share tables, globals, or utility modules.",
+      "New developers cannot find a boundary that matches the boxes on the architecture slide.",
+      "Business rules are duplicated in UI, batch jobs, and stored procedures, and the copies have drifted.",
+      "The safest way to add behavior is to append another special case rather than to extend a named model."
+    ],
+    "warnings": [
+      "Calling a system a big ball of mud is a diagnosis, not a license to rewrite everything at once.",
+      "A rewrite that copies the same missing boundaries will recreate the mud in a new language.",
+      "Some expedient systems are still the right economic choice for a short-lived or low-change product.",
+      "Containment needs a real boundary, such as an anti-corruption layer around new work; a new folder name is not enough."
+    ],
+    "source": {
+      "title": "Big Ball of Mud",
+      "authors": "Brian Foote and Joseph Yoder",
+      "year": 1997,
+      "note": "Foote and Yoder presented Big Ball of Mud at PLoP in 1997; Evans later used the same name when discussing systems that lack a maintained model boundary."
+    },
+    "diagram": {
+      "caption": "Shared tables and tangled modules surround a new context that is kept behind a boundary.",
+      "nodes": [
+        {"id": "ui", "label": "UI patches", "col": 0, "row": 0},
+        {"id": "jobs", "label": "Batch jobs", "col": 2, "row": 0},
+        {"id": "db", "label": "Shared tables", "col": 1, "row": 1},
+        {"id": "util", "label": "Utility tangle", "col": 0, "row": 2},
+        {"id": "new", "label": "New context", "col": 2, "row": 2}
+      ],
+      "edges": [
+        {"from": "ui", "to": "db", "label": "writes"},
+        {"from": "jobs", "to": "db", "label": "writes"},
+        {"from": "util", "to": "db", "label": "reads"},
+        {"from": "new", "to": "db", "label": "isolated from"}
+      ]
+    }
+  }
+]

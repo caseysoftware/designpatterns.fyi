@@ -1,0 +1,4436 @@
+{
+  "categories": [
+    {
+      "slug": "creational",
+      "name": "Creational",
+      "scale": "design",
+      "summary": "Patterns that decide how objects, aggregates, and families of objects come into existence."
+    },
+    {
+      "slug": "structural",
+      "name": "Structural",
+      "scale": "design",
+      "summary": "Patterns that compose classes and objects into larger structures while keeping those structures flexible."
+    },
+    {
+      "slug": "behavioral",
+      "name": "Behavioral",
+      "scale": "design",
+      "summary": "Patterns that assign responsibilities and describe how objects collaborate."
+    },
+    {
+      "slug": "concurrency",
+      "name": "Concurrency",
+      "scale": "design",
+      "summary": "Patterns for threads, locks, asynchronous work, and safe sharing of mutable state."
+    },
+    {
+      "slug": "architectural",
+      "name": "Architectural",
+      "scale": "architecture",
+      "summary": "System-level structures and styles: layers, pipelines, brokers, and the overall shape of an application."
+    },
+    {
+      "slug": "enterprise",
+      "name": "Enterprise application",
+      "scale": "architecture",
+      "summary": "Patterns for data-rich business applications: domain logic, persistence, web presentation, and session state."
+    },
+    {
+      "slug": "integration",
+      "name": "Integration",
+      "scale": "architecture",
+      "summary": "Patterns for connecting independent applications, especially through asynchronous messaging."
+    },
+    {
+      "slug": "distributed",
+      "name": "Distributed and cloud",
+      "scale": "architecture",
+      "summary": "Patterns for remote calls, partial failure, scaling, and coordination across machines."
+    },
+    {
+      "slug": "cloud",
+      "name": "Cloud Design Patterns",
+      "scale": "architecture",
+      "summary": "Patterns for applications that run on cloud platforms: elasticity, tenancy, managed services, and the failures those environments make routine."
+    },
+    {
+      "slug": "resource-management",
+      "name": "Resource management",
+      "scale": "design",
+      "summary": "Patterns for acquiring, sharing, caching, pooling, and releasing scarce resources."
+    },
+    {
+      "slug": "domain-modeling",
+      "name": "Domain modeling",
+      "scale": "design",
+      "summary": "Patterns for expressing a domain model and for drawing boundaries between models."
+    },
+    {
+      "slug": "responsibility",
+      "name": "Responsibility assignment",
+      "scale": "design",
+      "summary": "GRASP principles for deciding which object should own a given responsibility."
+    }
+  ],
+  "catalogs": [
+    {
+      "slug": "gof",
+      "name": "Design Patterns (Gang of Four)"
+    },
+    {
+      "slug": "wikipedia",
+      "name": "Wikipedia: Software design pattern"
+    },
+    {
+      "slug": "posa1",
+      "name": "POSA Volume 1: A System of Patterns"
+    },
+    {
+      "slug": "posa2",
+      "name": "POSA Volume 2: Concurrent and Networked Objects"
+    },
+    {
+      "slug": "posa3",
+      "name": "POSA Volume 3: Resource Management"
+    },
+    {
+      "slug": "poeaa",
+      "name": "Patterns of Enterprise Application Architecture"
+    },
+    {
+      "slug": "j2ee",
+      "name": "Core J2EE Patterns"
+    },
+    {
+      "slug": "eip",
+      "name": "Enterprise Integration Patterns"
+    },
+    {
+      "slug": "ms-cloud-patterns",
+      "name": "Cloud Design Patterns (Microsoft patterns & practices)"
+    },
+    {
+      "slug": "azure",
+      "name": "Azure Architecture Center: Cloud Design Patterns"
+    },
+    {
+      "slug": "aws-cloud-patterns",
+      "name": "AWS Prescriptive Guidance: Cloud Design Patterns"
+    },
+    {
+      "slug": "medium-cloud",
+      "name": "Cloud Design Patterns: An Overview (Medium)"
+    },
+    {
+      "slug": "ddd",
+      "name": "Domain-Driven Design"
+    },
+    {
+      "slug": "grasp",
+      "name": "GRASP"
+    },
+    {
+      "slug": "architecture-styles",
+      "name": "Architecture styles and patterns"
+    },
+    {
+      "slug": "wikipedia-eav",
+      "name": "Wikipedia: Entity\u2013attribute\u2013value model"
+    }
+  ],
+  "patterns": [
+    {
+      "slug": "abstract-factory",
+      "name": "Abstract Factory",
+      "category": "creational",
+      "categories": [
+        "creational"
+      ],
+      "summary": "Create families of related objects without naming their concrete classes.",
+      "catalogs": [
+        "gof",
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "builder",
+      "name": "Builder",
+      "category": "creational",
+      "categories": [
+        "creational"
+      ],
+      "summary": "Construct a complex object step by step, separating construction from representation.",
+      "catalogs": [
+        "gof",
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "factory-method",
+      "name": "Factory Method",
+      "category": "creational",
+      "categories": [
+        "creational"
+      ],
+      "summary": "Define a creation interface and let subclasses choose the concrete class to instantiate.",
+      "catalogs": [
+        "gof",
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "prototype",
+      "name": "Prototype",
+      "category": "creational",
+      "categories": [
+        "creational"
+      ],
+      "summary": "Create new objects by copying a prototypical instance.",
+      "catalogs": [
+        "gof",
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "singleton",
+      "name": "Singleton",
+      "category": "creational",
+      "categories": [
+        "creational"
+      ],
+      "summary": "Ensure a class has one instance and provide a well-known access point to it.",
+      "catalogs": [
+        "gof",
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "dependency-injection",
+      "name": "Dependency Injection",
+      "category": "creational",
+      "categories": [
+        "creational"
+      ],
+      "summary": "Supply an object with its collaborators from the outside instead of constructing them internally.",
+      "catalogs": [
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "lazy-initialization",
+      "name": "Lazy Initialization",
+      "category": "creational",
+      "categories": [
+        "creational"
+      ],
+      "summary": "Delay creating an object or computing a value until it is first needed.",
+      "catalogs": [
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "multiton",
+      "name": "Multiton",
+      "category": "creational",
+      "categories": [
+        "creational"
+      ],
+      "summary": "Keep a named set of instances and provide access to each by key.",
+      "catalogs": [
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "object-pool",
+      "name": "Object Pool",
+      "category": "resource-management",
+      "categories": [
+        "resource-management"
+      ],
+      "summary": "Reuse a set of expensive objects instead of creating and destroying them on demand.",
+      "catalogs": [
+        "wikipedia",
+        "posa3"
+      ],
+      "aliases": [
+        "Pooling"
+      ]
+    },
+    {
+      "slug": "raii",
+      "name": "RAII",
+      "category": "resource-management",
+      "categories": [
+        "resource-management"
+      ],
+      "summary": "Tie a resource's lifetime to an object's lifetime so acquisition and release stay paired.",
+      "catalogs": [
+        "wikipedia"
+      ],
+      "aliases": [
+        "Resource Acquisition Is Initialization"
+      ]
+    },
+    {
+      "slug": "adapter",
+      "name": "Adapter",
+      "category": "structural",
+      "categories": [
+        "structural"
+      ],
+      "summary": "Convert one interface into another that clients already expect.",
+      "catalogs": [
+        "gof",
+        "wikipedia"
+      ],
+      "aliases": [
+        "Wrapper",
+        "Translator"
+      ]
+    },
+    {
+      "slug": "bridge",
+      "name": "Bridge",
+      "category": "structural",
+      "categories": [
+        "structural"
+      ],
+      "summary": "Split an abstraction from its implementation so each can vary independently.",
+      "catalogs": [
+        "gof",
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "composite",
+      "name": "Composite",
+      "category": "structural",
+      "categories": [
+        "structural"
+      ],
+      "summary": "Treat individual objects and compositions of objects through the same interface.",
+      "catalogs": [
+        "gof",
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "decorator",
+      "name": "Decorator",
+      "category": "structural",
+      "categories": [
+        "structural"
+      ],
+      "summary": "Attach extra responsibilities to an object at runtime while keeping its interface.",
+      "catalogs": [
+        "gof",
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "facade",
+      "name": "Facade",
+      "category": "structural",
+      "categories": [
+        "structural"
+      ],
+      "summary": "Offer a simple, unified interface to a larger subsystem.",
+      "catalogs": [
+        "gof",
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "flyweight",
+      "name": "Flyweight",
+      "category": "structural",
+      "categories": [
+        "structural"
+      ],
+      "summary": "Share common state so a large number of similar objects stay cheap.",
+      "catalogs": [
+        "gof",
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "proxy",
+      "name": "Proxy",
+      "category": "structural",
+      "categories": [
+        "structural"
+      ],
+      "summary": "Stand in for another object to control access, defer work, or hide location.",
+      "catalogs": [
+        "gof",
+        "wikipedia",
+        "posa1"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "delegation",
+      "name": "Delegation",
+      "category": "structural",
+      "categories": [
+        "structural"
+      ],
+      "summary": "Extend behavior by forwarding work to a composed object instead of subclassing.",
+      "catalogs": [
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "extension-object",
+      "name": "Extension Object",
+      "category": "structural",
+      "categories": [
+        "structural"
+      ],
+      "summary": "Add optional interfaces to an object without changing its core type.",
+      "catalogs": [
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "marker-interface",
+      "name": "Marker Interface",
+      "category": "structural",
+      "categories": [
+        "structural"
+      ],
+      "summary": "Use an empty interface to attach metadata or a role to a class.",
+      "catalogs": [
+        "wikipedia"
+      ],
+      "aliases": [
+        "Marker"
+      ]
+    },
+    {
+      "slug": "module",
+      "name": "Module",
+      "category": "structural",
+      "categories": [
+        "structural"
+      ],
+      "summary": "Group related classes and operations into one named unit with a clear boundary.",
+      "catalogs": [
+        "wikipedia",
+        "ddd"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "twin",
+      "name": "Twin",
+      "category": "structural",
+      "categories": [
+        "structural"
+      ],
+      "summary": "Model multiple inheritance by pairing two cooperating objects in a language that lacks it.",
+      "catalogs": [
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "private-class-data",
+      "name": "Private Class Data",
+      "category": "structural",
+      "categories": [
+        "structural"
+      ],
+      "summary": "Restrict write access to an object's attributes by exposing them through a separate data holder.",
+      "catalogs": [
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "chain-of-responsibility",
+      "name": "Chain of Responsibility",
+      "category": "behavioral",
+      "categories": [
+        "behavioral"
+      ],
+      "summary": "Pass a request along a chain of handlers until one of them handles it.",
+      "catalogs": [
+        "gof",
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "command",
+      "name": "Command",
+      "category": "behavioral",
+      "categories": [
+        "behavioral"
+      ],
+      "summary": "Encapsulate a request as an object so it can be queued, logged, or undone.",
+      "catalogs": [
+        "gof",
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "interpreter",
+      "name": "Interpreter",
+      "category": "behavioral",
+      "categories": [
+        "behavioral"
+      ],
+      "summary": "Represent a grammar and evaluate sentences written in that language.",
+      "catalogs": [
+        "gof",
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "iterator",
+      "name": "Iterator",
+      "category": "behavioral",
+      "categories": [
+        "behavioral"
+      ],
+      "summary": "Walk through a collection without exposing how the collection is stored.",
+      "catalogs": [
+        "gof",
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "mediator",
+      "name": "Mediator",
+      "category": "behavioral",
+      "categories": [
+        "behavioral"
+      ],
+      "summary": "Centralize communication so colleagues do not refer to each other directly.",
+      "catalogs": [
+        "gof",
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "memento",
+      "name": "Memento",
+      "category": "behavioral",
+      "categories": [
+        "behavioral"
+      ],
+      "summary": "Capture an object's state so it can be restored later without breaking encapsulation.",
+      "catalogs": [
+        "gof",
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "observer",
+      "name": "Observer",
+      "category": "behavioral",
+      "categories": [
+        "behavioral"
+      ],
+      "summary": "Notify dependents automatically when a subject changes.",
+      "catalogs": [
+        "gof",
+        "wikipedia"
+      ],
+      "aliases": [
+        "Publish-subscribe"
+      ]
+    },
+    {
+      "slug": "state",
+      "name": "State",
+      "category": "behavioral",
+      "categories": [
+        "behavioral"
+      ],
+      "summary": "Let an object change its behavior when its internal state changes.",
+      "catalogs": [
+        "gof",
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "strategy",
+      "name": "Strategy",
+      "category": "behavioral",
+      "categories": [
+        "behavioral"
+      ],
+      "summary": "Encapsulate a family of algorithms and make them interchangeable.",
+      "catalogs": [
+        "gof",
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "template-method",
+      "name": "Template Method",
+      "category": "behavioral",
+      "categories": [
+        "behavioral"
+      ],
+      "summary": "Define an algorithm skeleton and let subclasses fill in selected steps.",
+      "catalogs": [
+        "gof",
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "visitor",
+      "name": "Visitor",
+      "category": "behavioral",
+      "categories": [
+        "behavioral"
+      ],
+      "summary": "Add operations to an object structure without changing the classes of the elements.",
+      "catalogs": [
+        "gof",
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "blackboard",
+      "name": "Blackboard",
+      "category": "architectural",
+      "categories": [
+        "architectural"
+      ],
+      "summary": "Let independent specialists contribute knowledge to a shared store until a solution emerges.",
+      "catalogs": [
+        "wikipedia",
+        "posa1"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "fluent-interface",
+      "name": "Fluent Interface",
+      "category": "behavioral",
+      "categories": [
+        "behavioral"
+      ],
+      "summary": "Design an API so method calls chain and read as a small language.",
+      "catalogs": [
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "null-object",
+      "name": "Null Object",
+      "category": "behavioral",
+      "categories": [
+        "behavioral"
+      ],
+      "summary": "Provide a do-nothing object so callers can avoid null checks.",
+      "catalogs": [
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "servant",
+      "name": "Servant",
+      "category": "behavioral",
+      "categories": [
+        "behavioral"
+      ],
+      "summary": "Put shared behavior in a helper that operates on a group of classes.",
+      "catalogs": [
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "specification",
+      "name": "Specification",
+      "category": "behavioral",
+      "categories": [
+        "behavioral"
+      ],
+      "summary": "Express business rules as combinable boolean objects.",
+      "catalogs": [
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "naked-objects",
+      "name": "Naked Objects",
+      "category": "architectural",
+      "categories": [
+        "architectural"
+      ],
+      "summary": "Expose domain objects directly as the user interface, with behavior on the objects themselves.",
+      "catalogs": [
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "active-object",
+      "name": "Active Object",
+      "category": "concurrency",
+      "categories": [
+        "concurrency"
+      ],
+      "summary": "Decouple method invocation from execution by running the object on its own thread.",
+      "catalogs": [
+        "wikipedia",
+        "posa2"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "balking",
+      "name": "Balking",
+      "category": "concurrency",
+      "categories": [
+        "concurrency"
+      ],
+      "summary": "Skip an action when the object is not in a state that can accept it.",
+      "catalogs": [
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "binding-properties",
+      "name": "Binding Properties",
+      "category": "concurrency",
+      "categories": [
+        "concurrency"
+      ],
+      "summary": "Keep properties on different objects synchronized through coordinated observers.",
+      "catalogs": [
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "double-checked-locking",
+      "name": "Double-Checked Locking",
+      "category": "concurrency",
+      "categories": [
+        "concurrency"
+      ],
+      "summary": "Avoid locking on the common path by checking a condition before and after acquiring the lock.",
+      "catalogs": [
+        "wikipedia",
+        "posa2"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "event-based-asynchronous",
+      "name": "Event-Based Asynchronous",
+      "category": "concurrency",
+      "categories": [
+        "concurrency"
+      ],
+      "summary": "Report completion of asynchronous work through events rather than blocking waits.",
+      "catalogs": [
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "guarded-suspension",
+      "name": "Guarded Suspension",
+      "category": "concurrency",
+      "categories": [
+        "concurrency"
+      ],
+      "summary": "Wait until both a lock and a precondition are available before proceeding.",
+      "catalogs": [
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "join",
+      "name": "Join",
+      "category": "concurrency",
+      "categories": [
+        "concurrency"
+      ],
+      "summary": "Coordinate concurrent work by waiting for a set of messages or tasks to arrive together.",
+      "catalogs": [
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "lock",
+      "name": "Lock",
+      "category": "concurrency",
+      "categories": [
+        "concurrency"
+      ],
+      "summary": "Give one thread exclusive access to a resource while others wait.",
+      "catalogs": [
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "monitor-object",
+      "name": "Monitor Object",
+      "category": "concurrency",
+      "categories": [
+        "concurrency"
+      ],
+      "summary": "Allow only one thread at a time to execute an object's synchronized methods.",
+      "catalogs": [
+        "wikipedia",
+        "posa2"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "reactor",
+      "name": "Reactor",
+      "category": "concurrency",
+      "categories": [
+        "concurrency"
+      ],
+      "summary": "Demultiplex incoming events and dispatch them to the handlers that registered for them.",
+      "catalogs": [
+        "wikipedia",
+        "posa2"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "proactor",
+      "name": "Proactor",
+      "category": "concurrency",
+      "categories": [
+        "concurrency"
+      ],
+      "summary": "Complete asynchronous operations first, then dispatch the finished results to handlers.",
+      "catalogs": [
+        "posa2"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "read-write-lock",
+      "name": "Read-Write Lock",
+      "category": "concurrency",
+      "categories": [
+        "concurrency"
+      ],
+      "summary": "Allow many concurrent readers, but give writers exclusive access.",
+      "catalogs": [
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "scheduler",
+      "name": "Scheduler",
+      "category": "concurrency",
+      "categories": [
+        "concurrency"
+      ],
+      "summary": "Control explicitly when threads may run a piece of work.",
+      "catalogs": [
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "thread-pool",
+      "name": "Thread Pool",
+      "category": "concurrency",
+      "categories": [
+        "concurrency"
+      ],
+      "summary": "Keep a set of worker threads that pull tasks from a queue.",
+      "catalogs": [
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "thread-specific-storage",
+      "name": "Thread-Specific Storage",
+      "category": "concurrency",
+      "categories": [
+        "concurrency"
+      ],
+      "summary": "Give each thread its own copy of otherwise global data.",
+      "catalogs": [
+        "wikipedia",
+        "posa2"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "scoped-locking",
+      "name": "Scoped Locking",
+      "category": "concurrency",
+      "categories": [
+        "concurrency"
+      ],
+      "summary": "Acquire a lock on scope entry and release it automatically on scope exit.",
+      "catalogs": [
+        "posa2"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "strategized-locking",
+      "name": "Strategized Locking",
+      "category": "concurrency",
+      "categories": [
+        "concurrency"
+      ],
+      "summary": "Parameterize a component with the locking strategy it should use.",
+      "catalogs": [
+        "posa2"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "thread-safe-interface",
+      "name": "Thread-Safe Interface",
+      "category": "concurrency",
+      "categories": [
+        "concurrency"
+      ],
+      "summary": "Have public methods lock, then call unlocked implementation methods to avoid self-deadlock.",
+      "catalogs": [
+        "posa2"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "half-sync-half-async",
+      "name": "Half-Sync/Half-Async",
+      "category": "concurrency",
+      "categories": [
+        "concurrency"
+      ],
+      "summary": "Split a system into synchronous and asynchronous layers joined by a queue.",
+      "catalogs": [
+        "posa2"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "leader-followers",
+      "name": "Leader/Followers",
+      "category": "concurrency",
+      "categories": [
+        "concurrency"
+      ],
+      "summary": "Let a pool of threads take turns waiting for events and promoting a new leader.",
+      "catalogs": [
+        "posa2"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "asynchronous-completion-token",
+      "name": "Asynchronous Completion Token",
+      "category": "concurrency",
+      "categories": [
+        "concurrency"
+      ],
+      "summary": "Carry the state needed to finish an asynchronous operation when it later completes.",
+      "catalogs": [
+        "posa2"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "acceptor-connector",
+      "name": "Acceptor-Connector",
+      "category": "concurrency",
+      "categories": [
+        "concurrency"
+      ],
+      "summary": "Separate connection setup from the service that runs after a connection is established.",
+      "catalogs": [
+        "posa2"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "wrapper-facade",
+      "name": "Wrapper Facade",
+      "category": "structural",
+      "categories": [
+        "structural"
+      ],
+      "summary": "Wrap low-level functions and data in a concise, type-safe object interface.",
+      "catalogs": [
+        "posa2"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "component-configurator",
+      "name": "Component Configurator",
+      "category": "architectural",
+      "categories": [
+        "architectural"
+      ],
+      "summary": "Link and unlink component implementations at runtime without rewriting the application.",
+      "catalogs": [
+        "posa2"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "interceptor",
+      "name": "Interceptor",
+      "category": "behavioral",
+      "categories": [
+        "behavioral"
+      ],
+      "summary": "Insert services transparently into a framework's request path.",
+      "catalogs": [
+        "posa2",
+        "j2ee"
+      ],
+      "aliases": [
+        "Intercepting Filter"
+      ]
+    },
+    {
+      "slug": "extension-interface",
+      "name": "Extension Interface",
+      "category": "structural",
+      "categories": [
+        "structural"
+      ],
+      "summary": "Export multiple interfaces from a component so it can grow without breaking clients.",
+      "catalogs": [
+        "posa2"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "future",
+      "name": "Future",
+      "category": "concurrency",
+      "categories": [
+        "concurrency"
+      ],
+      "summary": "Return a placeholder for a result that will be available later.",
+      "catalogs": [
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "layers",
+      "name": "Layers",
+      "category": "architectural",
+      "categories": [
+        "architectural"
+      ],
+      "summary": "Organize a system into levels of abstraction, each using the services of the level below.",
+      "catalogs": [
+        "posa1",
+        "architecture-styles",
+        "ddd"
+      ],
+      "aliases": [
+        "Layered architecture"
+      ]
+    },
+    {
+      "slug": "pipes-and-filters",
+      "name": "Pipes and Filters",
+      "category": "architectural",
+      "categories": [
+        "architectural",
+        "cloud"
+      ],
+      "summary": "Process a stream of data through independent filters connected by pipes.",
+      "catalogs": [
+        "posa1",
+        "eip",
+        "azure",
+        "architecture-styles",
+        "ms-cloud-patterns"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "broker",
+      "name": "Broker",
+      "category": "architectural",
+      "categories": [
+        "architectural"
+      ],
+      "summary": "Coordinate remote service invocation so distributed components stay decoupled.",
+      "catalogs": [
+        "posa1"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "model-view-controller",
+      "name": "Model-View-Controller",
+      "category": "architectural",
+      "categories": [
+        "architectural"
+      ],
+      "summary": "Separate domain state, presentation, and input handling in an interactive application.",
+      "catalogs": [
+        "posa1",
+        "poeaa",
+        "architecture-styles"
+      ],
+      "aliases": [
+        "MVC"
+      ]
+    },
+    {
+      "slug": "presentation-abstraction-control",
+      "name": "Presentation-Abstraction-Control",
+      "category": "architectural",
+      "categories": [
+        "architectural"
+      ],
+      "summary": "Structure an interactive system as a hierarchy of agents, each with presentation, abstraction, and control.",
+      "catalogs": [
+        "posa1"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "microkernel",
+      "name": "Microkernel",
+      "category": "architectural",
+      "categories": [
+        "architectural"
+      ],
+      "summary": "Keep a minimal core and plug extended or customer-specific services into it.",
+      "catalogs": [
+        "posa1",
+        "architecture-styles"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "reflection",
+      "name": "Reflection",
+      "category": "architectural",
+      "categories": [
+        "architectural"
+      ],
+      "summary": "Split a system into a base level and a meta level that can inspect and change the base.",
+      "catalogs": [
+        "posa1"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "whole-part",
+      "name": "Whole-Part",
+      "category": "structural",
+      "categories": [
+        "structural"
+      ],
+      "summary": "Aggregate parts into a whole that presents one interface and hides the parts.",
+      "catalogs": [
+        "posa1"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "master-slave",
+      "name": "Master-Slave",
+      "category": "behavioral",
+      "categories": [
+        "behavioral"
+      ],
+      "summary": "Have a master split work among identical slaves and combine their results.",
+      "catalogs": [
+        "posa1"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "command-processor",
+      "name": "Command Processor",
+      "category": "behavioral",
+      "categories": [
+        "behavioral"
+      ],
+      "summary": "Manage command objects, including scheduling and undo.",
+      "catalogs": [
+        "posa1"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "view-handler",
+      "name": "View Handler",
+      "category": "behavioral",
+      "categories": [
+        "behavioral"
+      ],
+      "summary": "Open, coordinate, and dispose of the views a system presents.",
+      "catalogs": [
+        "posa1"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "forwarder-receiver",
+      "name": "Forwarder-Receiver",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Decouple peers from the details of sending and receiving messages.",
+      "catalogs": [
+        "posa1"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "client-dispatcher-server",
+      "name": "Client-Dispatcher-Server",
+      "category": "distributed",
+      "categories": [
+        "distributed"
+      ],
+      "summary": "Use a dispatcher to locate servers and hide connection setup from clients.",
+      "catalogs": [
+        "posa1"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "publisher-subscriber",
+      "name": "Publisher-Subscriber",
+      "category": "integration",
+      "categories": [
+        "integration",
+        "cloud"
+      ],
+      "summary": "Propagate state changes from one publisher to any number of subscribers.",
+      "catalogs": [
+        "posa1",
+        "azure",
+        "architecture-styles",
+        "aws-cloud-patterns"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "counted-pointer",
+      "name": "Counted Pointer",
+      "category": "resource-management",
+      "categories": [
+        "resource-management"
+      ],
+      "summary": "Share a dynamically allocated object through handles that maintain a reference count.",
+      "catalogs": [
+        "posa1"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "hexagonal-architecture",
+      "name": "Hexagonal Architecture",
+      "category": "architectural",
+      "categories": [
+        "architectural",
+        "cloud"
+      ],
+      "summary": "Put the domain at the center and attach UI, storage, and other adapters through ports.",
+      "catalogs": [
+        "architecture-styles",
+        "aws-cloud-patterns"
+      ],
+      "aliases": [
+        "Ports and Adapters"
+      ]
+    },
+    {
+      "slug": "microservices",
+      "name": "Microservices",
+      "category": "architectural",
+      "categories": [
+        "architectural",
+        "cloud"
+      ],
+      "summary": "Decompose a system into independently deployable services organized around business capabilities.",
+      "catalogs": [
+        "architecture-styles",
+        "medium-cloud"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "modular-monolith",
+      "name": "Modular Monolith",
+      "category": "architectural",
+      "categories": [
+        "architectural"
+      ],
+      "summary": "Keep one deployable unit while enforcing module boundaries inside it.",
+      "catalogs": [
+        "architecture-styles"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "service-oriented-architecture",
+      "name": "Service-Oriented Architecture",
+      "category": "architectural",
+      "categories": [
+        "architectural"
+      ],
+      "summary": "Expose reusable business capabilities as services with explicit contracts.",
+      "catalogs": [
+        "architecture-styles"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "service-based-architecture",
+      "name": "Service-Based Architecture",
+      "category": "architectural",
+      "categories": [
+        "architectural"
+      ],
+      "summary": "Split a system into a handful of coarse-grained domain services, often sharing a database.",
+      "catalogs": [
+        "architecture-styles"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "space-based-architecture",
+      "name": "Space-Based Architecture",
+      "category": "architectural",
+      "categories": [
+        "architectural"
+      ],
+      "summary": "Remove the central database bottleneck by keeping processing and data together in memory grids.",
+      "catalogs": [
+        "architecture-styles"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "event-driven-architecture",
+      "name": "Event-Driven Architecture",
+      "category": "architectural",
+      "categories": [
+        "architectural"
+      ],
+      "summary": "Have components communicate by producing and reacting to events.",
+      "catalogs": [
+        "architecture-styles"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "client-server",
+      "name": "Client-Server",
+      "category": "architectural",
+      "categories": [
+        "architectural"
+      ],
+      "summary": "Split requesters and providers so clients ask servers for services.",
+      "catalogs": [
+        "architecture-styles"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "peer-to-peer",
+      "name": "Peer-to-Peer",
+      "category": "architectural",
+      "categories": [
+        "architectural"
+      ],
+      "summary": "Let nodes act as both clients and servers without a central coordinator.",
+      "catalogs": [
+        "architecture-styles"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "model-view-presenter",
+      "name": "Model-View-Presenter",
+      "category": "architectural",
+      "categories": [
+        "architectural"
+      ],
+      "summary": "Keep a passive view and put presentation logic in a presenter.",
+      "catalogs": [
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "model-view-viewmodel",
+      "name": "Model-View-ViewModel",
+      "category": "architectural",
+      "categories": [
+        "architectural"
+      ],
+      "summary": "Bind a view to a view-model that exposes presentation state and commands.",
+      "catalogs": [
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "transaction-script",
+      "name": "Transaction Script",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Organize business logic as procedures, one per request from the presentation.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "domain-model",
+      "name": "Domain Model",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Represent the domain as objects that combine behavior and data.",
+      "catalogs": [
+        "poeaa",
+        "ddd"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "table-module",
+      "name": "Table Module",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Handle business logic for all rows of a table or view in one instance.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "service-layer",
+      "name": "Service Layer",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Define the application's boundary as a set of operations that coordinate a response.",
+      "catalogs": [
+        "poeaa",
+        "j2ee"
+      ],
+      "aliases": [
+        "Application Service"
+      ]
+    },
+    {
+      "slug": "table-data-gateway",
+      "name": "Table Data Gateway",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Use one object as the gateway to all rows of a database table.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "row-data-gateway",
+      "name": "Row Data Gateway",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Use one object as the gateway to a single record.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "active-record",
+      "name": "Active Record",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Wrap a database row in an object that carries both data and domain logic.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "data-mapper",
+      "name": "Data Mapper",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Move data between objects and a database while keeping each independent of the other.",
+      "catalogs": [
+        "poeaa",
+        "j2ee"
+      ],
+      "aliases": [
+        "Data Access Object"
+      ]
+    },
+    {
+      "slug": "unit-of-work",
+      "name": "Unit of Work",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Track objects changed in a business transaction and write them out together.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "identity-map",
+      "name": "Identity Map",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Load each object once and look it up from a map on later references.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "lazy-load",
+      "name": "Lazy Load",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Return an object that does not yet hold all its data, and fetch the rest when needed.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "identity-field",
+      "name": "Identity Field",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Store a database identity on an object so memory and row stay matched.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "foreign-key-mapping",
+      "name": "Foreign Key Mapping",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Map an object association to a foreign key between tables.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "association-table-mapping",
+      "name": "Association Table Mapping",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Store a many-to-many association as a table of foreign keys.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "dependent-mapping",
+      "name": "Dependent Mapping",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Let one class perform the database mapping for a child class.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "embedded-value",
+      "name": "Embedded Value",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Map a value object onto columns of its owner's table.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "serialized-lob",
+      "name": "Serialized LOB",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Save a graph of objects by serializing it into one large database field.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "single-table-inheritance",
+      "name": "Single Table Inheritance",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Store an inheritance hierarchy in one table with columns for every subclass field.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "class-table-inheritance",
+      "name": "Class Table Inheritance",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Store an inheritance hierarchy with one table per class.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "concrete-table-inheritance",
+      "name": "Concrete Table Inheritance",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Store an inheritance hierarchy with one table per concrete class.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "inheritance-mappers",
+      "name": "Inheritance Mappers",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Organize mappers that persist an inheritance hierarchy.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "metadata-mapping",
+      "name": "Metadata Mapping",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Hold object-relational mapping details in metadata rather than code.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "query-object",
+      "name": "Query Object",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Represent a database query as an object.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "repository",
+      "name": "Repository",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Mediate between the domain and mapping layers with a collection-like interface.",
+      "catalogs": [
+        "poeaa",
+        "ddd"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "page-controller",
+      "name": "Page Controller",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Handle a request for one page or action with a dedicated controller.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "front-controller",
+      "name": "Front Controller",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Send all requests through one handler that coordinates the response.",
+      "catalogs": [
+        "poeaa",
+        "j2ee",
+        "wikipedia"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "template-view",
+      "name": "Template View",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Render HTML by embedding markers in a page template.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "transform-view",
+      "name": "Transform View",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Transform domain data element by element into HTML.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "two-step-view",
+      "name": "Two Step View",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Turn domain data into a logical page first, then render that page as HTML.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "application-controller",
+      "name": "Application Controller",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Centralize screen navigation and the flow of an application.",
+      "catalogs": [
+        "poeaa",
+        "j2ee"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "view-helper",
+      "name": "View Helper",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Keep formatting and presentation helpers out of the view's core markup.",
+      "catalogs": [
+        "j2ee"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "composite-view",
+      "name": "Composite View",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Build a page from smaller view fragments.",
+      "catalogs": [
+        "j2ee"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "context-object",
+      "name": "Context Object",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Carry request or protocol state in a form the rest of the application can use without depending on the container.",
+      "catalogs": [
+        "j2ee"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "remote-facade",
+      "name": "Remote Facade",
+      "category": "distributed",
+      "categories": [
+        "distributed"
+      ],
+      "summary": "Offer a coarse-grained facade over fine-grained objects to cut network chatter.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "data-transfer-object",
+      "name": "Data Transfer Object",
+      "category": "distributed",
+      "categories": [
+        "distributed"
+      ],
+      "summary": "Carry a bundle of data between processes in one call.",
+      "catalogs": [
+        "poeaa",
+        "j2ee"
+      ],
+      "aliases": [
+        "Transfer Object"
+      ]
+    },
+    {
+      "slug": "optimistic-offline-lock",
+      "name": "Optimistic Offline Lock",
+      "category": "concurrency",
+      "categories": [
+        "concurrency"
+      ],
+      "summary": "Detect conflicting business transactions and roll back the loser.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "pessimistic-offline-lock",
+      "name": "Pessimistic Offline Lock",
+      "category": "concurrency",
+      "categories": [
+        "concurrency"
+      ],
+      "summary": "Allow only one business transaction at a time to work with a piece of data.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "coarse-grained-lock",
+      "name": "Coarse-Grained Lock",
+      "category": "concurrency",
+      "categories": [
+        "concurrency"
+      ],
+      "summary": "Lock a set of related objects with a single lock.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "implicit-lock",
+      "name": "Implicit Lock",
+      "category": "concurrency",
+      "categories": [
+        "concurrency"
+      ],
+      "summary": "Let framework or supertype code acquire offline locks on behalf of application code.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "client-session-state",
+      "name": "Client Session State",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Store session state on the client.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "server-session-state",
+      "name": "Server Session State",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Keep session state on the server in serialized form.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "database-session-state",
+      "name": "Database Session State",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Store session data as committed data in the database.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "gateway",
+      "name": "Gateway",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Encapsulate access to an external system or resource.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "service-stub",
+      "name": "Service Stub",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Replace a problematic service with a stub during testing.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "record-set",
+      "name": "Record Set",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Represent tabular data in memory.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "mapper",
+      "name": "Mapper",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Set up communication between two independent objects.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "layer-supertype",
+      "name": "Layer Supertype",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Give every type in a layer a common supertype.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "separated-interface",
+      "name": "Separated Interface",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Define an interface in a different package from its implementation.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "registry",
+      "name": "Registry",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Provide a well-known object that others use to find shared services.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "value-object",
+      "name": "Value Object",
+      "category": "domain-modeling",
+      "categories": [
+        "domain-modeling"
+      ],
+      "summary": "Model a small object whose equality is based on attributes, not identity.",
+      "catalogs": [
+        "poeaa",
+        "ddd"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "money",
+      "name": "Money",
+      "category": "domain-modeling",
+      "categories": [
+        "domain-modeling"
+      ],
+      "summary": "Represent a monetary amount together with its currency.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "special-case",
+      "name": "Special Case",
+      "category": "behavioral",
+      "categories": [
+        "behavioral"
+      ],
+      "summary": "Provide a subclass with special behavior for particular cases.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "plugin",
+      "name": "Plugin",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Link implementations during configuration rather than compilation.",
+      "catalogs": [
+        "poeaa"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "business-delegate",
+      "name": "Business Delegate",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Give presentation code a local stand-in for remote business services.",
+      "catalogs": [
+        "j2ee"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "service-locator",
+      "name": "Service Locator",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Hide lookup of services and components behind one locator.",
+      "catalogs": [
+        "j2ee"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "session-facade",
+      "name": "Session Facade",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Expose coarse-grained business services and hide the objects behind them.",
+      "catalogs": [
+        "j2ee"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "business-object",
+      "name": "Business Object",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Model a domain concept with its data and behavior as a business-tier object.",
+      "catalogs": [
+        "j2ee"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "composite-entity",
+      "name": "Composite Entity",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Represent a graph of related persistent objects as one coarse-grained entity.",
+      "catalogs": [
+        "j2ee"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "transfer-object-assembler",
+      "name": "Transfer Object Assembler",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Build a composite transfer object from several sources.",
+      "catalogs": [
+        "j2ee"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "value-list-handler",
+      "name": "Value List Handler",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Run a query, cache the results, and let the client page through them.",
+      "catalogs": [
+        "j2ee"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "domain-store",
+      "name": "Domain Store",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Persist a domain object model with a separate persistence mechanism.",
+      "catalogs": [
+        "j2ee"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "web-service-broker",
+      "name": "Web Service Broker",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Expose services through XML web services and hide the details of invocation.",
+      "catalogs": [
+        "j2ee"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "dispatcher-view",
+      "name": "Dispatcher View",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Let a controller dispatch to a view, with business processing deferred until view rendering.",
+      "catalogs": [
+        "j2ee"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "service-to-worker",
+      "name": "Service to Worker",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Perform business processing first, then dispatch to a view.",
+      "catalogs": [
+        "j2ee"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "file-transfer",
+      "name": "File Transfer",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Have one application write a file that another application later reads.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "shared-database",
+      "name": "Shared Database",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Have applications integrate by reading and writing a common database.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "remote-procedure-invocation",
+      "name": "Remote Procedure Invocation",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Have one application call a procedure in another application and wait for the result.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "messaging",
+      "name": "Messaging",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Have applications communicate by sending messages through a common messaging system.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "message",
+      "name": "Message",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Package data as a message that can travel through a messaging system.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "command-message",
+      "name": "Command Message",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Send a message whose purpose is to invoke a procedure on the receiver.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "document-message",
+      "name": "Document Message",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Send a message whose purpose is to pass a data document.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "event-message",
+      "name": "Event Message",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Send a message that announces that something happened.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "request-reply",
+      "name": "Request-Reply",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Pair a request message with a reply so the sender can receive a result.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "return-address",
+      "name": "Return Address",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Tell the receiver where to send the reply.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "correlation-identifier",
+      "name": "Correlation Identifier",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Mark a reply with an identifier that matches it to the original request.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "message-sequence",
+      "name": "Message Sequence",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Split a large payload into a numbered sequence of messages.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "message-expiration",
+      "name": "Message Expiration",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Give a message a lifetime after which it should be discarded.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "format-indicator",
+      "name": "Format Indicator",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Mark a message with the format of its data.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "message-channel",
+      "name": "Message Channel",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Connect applications through a virtual pipe that carries messages.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "point-to-point-channel",
+      "name": "Point-to-Point Channel",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Deliver each message on a channel to exactly one receiver.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "publish-subscribe-channel",
+      "name": "Publish-Subscribe Channel",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Deliver a copy of each message to every interested subscriber.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "datatype-channel",
+      "name": "Datatype Channel",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Use a separate channel for each data type.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "invalid-message-channel",
+      "name": "Invalid Message Channel",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Route messages a receiver cannot process onto a dedicated channel.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "dead-letter-channel",
+      "name": "Dead Letter Channel",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Move messages that cannot be delivered to a channel for later inspection.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "guaranteed-delivery",
+      "name": "Guaranteed Delivery",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Persist messages so they survive a crash of the messaging system.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "channel-adapter",
+      "name": "Channel Adapter",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Connect an application to a messaging system through an adapter.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "messaging-bridge",
+      "name": "Messaging Bridge",
+      "category": "integration",
+      "categories": [
+        "integration",
+        "cloud"
+      ],
+      "summary": "Connect two messaging systems so messages can cross between them.",
+      "catalogs": [
+        "eip",
+        "azure"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "message-bus",
+      "name": "Message Bus",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Give applications a shared communication backbone with a common command set.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "message-router",
+      "name": "Message Router",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Consume from one channel and republish to another based on conditions.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "content-based-router",
+      "name": "Content-Based Router",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Route a message according to fields inside the message.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "message-filter",
+      "name": "Message Filter",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Drop messages that do not match a criterion.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "dynamic-router",
+      "name": "Dynamic Router",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Let routing rules change while the system is running.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "recipient-list",
+      "name": "Recipient List",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Send a message to a computed list of recipients.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "splitter",
+      "name": "Splitter",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Break a composite message into a sequence of individual messages.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "aggregator",
+      "name": "Aggregator",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Collect related messages and combine them into one.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "resequencer",
+      "name": "Resequencer",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Put a stream of out-of-order messages back into sequence.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "composed-message-processor",
+      "name": "Composed Message Processor",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Split a message, route the parts, and reaggregate the results.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "scatter-gather",
+      "name": "Scatter-Gather",
+      "category": "integration",
+      "categories": [
+        "integration",
+        "cloud"
+      ],
+      "summary": "Broadcast a request and aggregate the replies.",
+      "catalogs": [
+        "eip",
+        "aws-cloud-patterns"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "routing-slip",
+      "name": "Routing Slip",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Attach the route to the message so each step knows the next hop.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "process-manager",
+      "name": "Process Manager",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Keep the state of a multi-step process and decide the next message.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "message-broker",
+      "name": "Message Broker",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Decouple senders and receivers through a central broker.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "message-translator",
+      "name": "Message Translator",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Convert a message from one format to another.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "envelope-wrapper",
+      "name": "Envelope Wrapper",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Wrap a message with headers or encryption required by the next hop.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "content-enricher",
+      "name": "Content Enricher",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Add missing data to a message before it continues.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "content-filter",
+      "name": "Content Filter",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Remove unneeded data from a message.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "claim-check",
+      "name": "Claim Check",
+      "category": "integration",
+      "categories": [
+        "integration",
+        "cloud"
+      ],
+      "summary": "Store a large payload and send a token that can retrieve it later.",
+      "catalogs": [
+        "eip",
+        "azure"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "normalizer",
+      "name": "Normalizer",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Convert messages that arrive in different formats into one common format.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "canonical-data-model",
+      "name": "Canonical Data Model",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Agree on one data format that every application translates to and from.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "messaging-endpoint",
+      "name": "Messaging Endpoint",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Connect an application to a messaging channel.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "messaging-gateway",
+      "name": "Messaging Gateway",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Hide messaging behind a domain-specific interface.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "messaging-mapper",
+      "name": "Messaging Mapper",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Move data between domain objects and messages.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "transactional-client",
+      "name": "Transactional Client",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Let a client control transactions with the messaging system.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "polling-consumer",
+      "name": "Polling Consumer",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Have the consumer ask for the next message when it is ready.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "event-driven-consumer",
+      "name": "Event-Driven Consumer",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Have the messaging system deliver a message as soon as it arrives.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "competing-consumers",
+      "name": "Competing Consumers",
+      "category": "integration",
+      "categories": [
+        "integration",
+        "cloud"
+      ],
+      "summary": "Let several consumers pull from the same channel so work is shared.",
+      "catalogs": [
+        "eip",
+        "azure",
+        "architecture-styles",
+        "ms-cloud-patterns"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "message-dispatcher",
+      "name": "Message Dispatcher",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Have one consumer receive messages and hand them to a pool of performers.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "selective-consumer",
+      "name": "Selective Consumer",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Let a consumer accept only messages that match a criterion.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "durable-subscriber",
+      "name": "Durable Subscriber",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Keep a subscription alive so a consumer still receives messages sent while it was offline.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "idempotent-receiver",
+      "name": "Idempotent Receiver",
+      "category": "integration",
+      "categories": [
+        "integration",
+        "cloud"
+      ],
+      "summary": "Make repeated delivery of the same message safe.",
+      "catalogs": [
+        "eip",
+        "azure"
+      ],
+      "aliases": [
+        "Idempotent Consumer"
+      ]
+    },
+    {
+      "slug": "service-activator",
+      "name": "Service Activator",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Invoke a service when a message arrives.",
+      "catalogs": [
+        "eip",
+        "j2ee"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "control-bus",
+      "name": "Control Bus",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Use a separate messaging path to administer and monitor the integration solution.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "detour",
+      "name": "Detour",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Send a message through extra validation or diagnostic steps when a condition is met.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "wire-tap",
+      "name": "Wire Tap",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Copy each message to a second channel for inspection without disturbing the main flow.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "message-history",
+      "name": "Message History",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Record the path a message took through the system.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "message-store",
+      "name": "Message Store",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Keep a copy of messages for later audit or replay.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "smart-proxy",
+      "name": "Smart Proxy",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Track request-reply pairs on behalf of a service that cannot store return addresses.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "test-message",
+      "name": "Test Message",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Inject a message that confirms a component is healthy.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "channel-purger",
+      "name": "Channel Purger",
+      "category": "integration",
+      "categories": [
+        "integration"
+      ],
+      "summary": "Remove leftover messages from a channel.",
+      "catalogs": [
+        "eip"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "ambassador",
+      "name": "Ambassador",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Send network requests through a helper process that handles retries, logging, or security.",
+      "catalogs": [
+        "azure",
+        "medium-cloud"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "anti-corruption-layer",
+      "name": "Anti-Corruption Layer",
+      "category": "domain-modeling",
+      "categories": [
+        "domain-modeling",
+        "cloud"
+      ],
+      "summary": "Translate between a new model and a legacy or foreign model so the new model stays clean.",
+      "catalogs": [
+        "ddd",
+        "azure",
+        "aws-cloud-patterns"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "asynchronous-request-reply",
+      "name": "Asynchronous Request-Reply",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Accept a request immediately and let the client poll or wait for the result.",
+      "catalogs": [
+        "azure"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "backends-for-frontends",
+      "name": "Backends for Frontends",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Give each frontend its own backend tailored to that client's needs.",
+      "catalogs": [
+        "azure",
+        "architecture-styles",
+        "medium-cloud"
+      ],
+      "aliases": [
+        "BFF"
+      ]
+    },
+    {
+      "slug": "bulkhead",
+      "name": "Bulkhead",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Isolate resources into pools so a failure in one pool does not sink the rest.",
+      "catalogs": [
+        "azure",
+        "medium-cloud"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "cache-aside",
+      "name": "Cache-Aside",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Load data into a cache on demand and keep the cache and store loosely coupled.",
+      "catalogs": [
+        "azure",
+        "ms-cloud-patterns",
+        "medium-cloud"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "choreography",
+      "name": "Choreography",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Let each service decide the next step of a business operation without a central orchestrator.",
+      "catalogs": [
+        "azure",
+        "aws-cloud-patterns"
+      ],
+      "aliases": [
+        "Saga Choreography"
+      ]
+    },
+    {
+      "slug": "circuit-breaker",
+      "name": "Circuit Breaker",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Stop calling a failing dependency for a while so it can recover and callers fail fast.",
+      "catalogs": [
+        "azure",
+        "architecture-styles",
+        "ms-cloud-patterns",
+        "aws-cloud-patterns",
+        "medium-cloud"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "compensating-transaction",
+      "name": "Compensating Transaction",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Undo completed steps when a later step of an eventually consistent operation fails.",
+      "catalogs": [
+        "azure",
+        "ms-cloud-patterns"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "compute-resource-consolidation",
+      "name": "Compute Resource Consolidation",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Combine several tasks into one computational unit to reduce overhead.",
+      "catalogs": [
+        "azure",
+        "ms-cloud-patterns"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "cqrs",
+      "name": "CQRS",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Use different models for reading data and for updating it.",
+      "catalogs": [
+        "azure",
+        "ms-cloud-patterns"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "deployment-stamps",
+      "name": "Deployment Stamps",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Deploy independent copies of an application, including its data stores, as stamps.",
+      "catalogs": [
+        "azure"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "event-sourcing",
+      "name": "Event Sourcing",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Store every change as an event and rebuild state by replaying those events.",
+      "catalogs": [
+        "azure",
+        "ms-cloud-patterns",
+        "aws-cloud-patterns",
+        "medium-cloud"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "external-configuration-store",
+      "name": "External Configuration Store",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Keep configuration outside the deployment package in a central store.",
+      "catalogs": [
+        "azure",
+        "ms-cloud-patterns",
+        "medium-cloud"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "federated-identity",
+      "name": "Federated Identity",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Delegate authentication to an external identity provider.",
+      "catalogs": [
+        "azure",
+        "ms-cloud-patterns"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "gatekeeper",
+      "name": "Gatekeeper",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Validate and sanitize requests on a dedicated host before they reach private backends.",
+      "catalogs": [
+        "azure",
+        "ms-cloud-patterns"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "gateway-aggregation",
+      "name": "Gateway Aggregation",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Have a gateway combine several backend calls into one client request.",
+      "catalogs": [
+        "azure"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "gateway-offloading",
+      "name": "Gateway Offloading",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Move shared work such as TLS termination or authentication onto a gateway.",
+      "catalogs": [
+        "azure"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "gateway-routing",
+      "name": "Gateway Routing",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Expose one endpoint that routes requests to the right backend service.",
+      "catalogs": [
+        "azure"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "api-gateway",
+      "name": "API Gateway",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Provide a single entry point that routes, aggregates, and offloads work for clients.",
+      "catalogs": [
+        "architecture-styles",
+        "medium-cloud"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "geode",
+      "name": "Geode",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Run backend nodes in several geographies, each able to serve any client.",
+      "catalogs": [
+        "azure"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "health-endpoint-monitoring",
+      "name": "Health Endpoint Monitoring",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Expose endpoints that external tools can poll to check application health.",
+      "catalogs": [
+        "azure",
+        "ms-cloud-patterns"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "index-table",
+      "name": "Index Table",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Maintain indexes over fields that queries frequently filter on.",
+      "catalogs": [
+        "azure",
+        "ms-cloud-patterns"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "leader-election",
+      "name": "Leader Election",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Elect one instance to coordinate work among a set of peers.",
+      "catalogs": [
+        "azure",
+        "ms-cloud-patterns"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "materialized-view",
+      "name": "Materialized View",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Keep a precomputed view of data shaped for the queries that read it.",
+      "catalogs": [
+        "azure",
+        "ms-cloud-patterns"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "priority-queue",
+      "name": "Priority Queue",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Process higher-priority requests before lower-priority ones.",
+      "catalogs": [
+        "azure",
+        "ms-cloud-patterns"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "queue-based-load-leveling",
+      "name": "Queue-Based Load Leveling",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Put a queue between producers and consumers to smooth bursts of load.",
+      "catalogs": [
+        "azure",
+        "architecture-styles",
+        "ms-cloud-patterns",
+        "medium-cloud"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "quarantine",
+      "name": "Quarantine",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Hold external assets until they meet an agreed quality or security bar.",
+      "catalogs": [
+        "azure"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "rate-limiting",
+      "name": "Rate Limiting",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Cap how quickly a client or service may consume a resource.",
+      "catalogs": [
+        "azure",
+        "architecture-styles"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "retry",
+      "name": "Retry",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Repeat a failed operation when the failure is likely to be temporary.",
+      "catalogs": [
+        "azure",
+        "architecture-styles",
+        "ms-cloud-patterns",
+        "aws-cloud-patterns",
+        "medium-cloud"
+      ],
+      "aliases": [
+        "Retry with Backoff"
+      ]
+    },
+    {
+      "slug": "saga",
+      "name": "Saga",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Coordinate a long-running business transaction as a sequence of local transactions.",
+      "catalogs": [
+        "azure",
+        "architecture-styles",
+        "aws-cloud-patterns",
+        "medium-cloud"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "scheduler-agent-supervisor",
+      "name": "Scheduler Agent Supervisor",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Coordinate distributed actions with a scheduler, agents, and a supervisor.",
+      "catalogs": [
+        "azure",
+        "ms-cloud-patterns"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "sequential-convoy",
+      "name": "Sequential Convoy",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Process related messages in order without blocking unrelated groups.",
+      "catalogs": [
+        "azure"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "sharding",
+      "name": "Sharding",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Split a data store into horizontal partitions.",
+      "catalogs": [
+        "azure",
+        "ms-cloud-patterns",
+        "medium-cloud"
+      ],
+      "aliases": [
+        "Data Sharding"
+      ]
+    },
+    {
+      "slug": "sidecar",
+      "name": "Sidecar",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Deploy a helper component beside an application to provide supporting features.",
+      "catalogs": [
+        "azure",
+        "medium-cloud"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "static-content-hosting",
+      "name": "Static Content Hosting",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Serve static assets from storage built for direct client delivery.",
+      "catalogs": [
+        "azure",
+        "ms-cloud-patterns"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "strangler-fig",
+      "name": "Strangler Fig",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Replace a legacy system gradually by routing more functionality to a new system.",
+      "catalogs": [
+        "azure",
+        "architecture-styles",
+        "aws-cloud-patterns",
+        "medium-cloud"
+      ],
+      "aliases": [
+        "Strangler Pattern"
+      ]
+    },
+    {
+      "slug": "throttling",
+      "name": "Throttling",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Control resource consumption by applications, tenants, or services.",
+      "catalogs": [
+        "azure",
+        "architecture-styles",
+        "ms-cloud-patterns"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "valet-key",
+      "name": "Valet Key",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Issue a limited token that lets a client access a specific resource directly.",
+      "catalogs": [
+        "azure",
+        "ms-cloud-patterns"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "inbox-and-outbox",
+      "name": "Inbox and Outbox",
+      "category": "distributed",
+      "categories": [
+        "distributed",
+        "cloud"
+      ],
+      "summary": "Persist incoming and outgoing messages with local state so delivery stays reliable.",
+      "catalogs": [
+        "architecture-styles",
+        "aws-cloud-patterns"
+      ],
+      "aliases": [
+        "Transactional Outbox"
+      ]
+    },
+    {
+      "slug": "lookup",
+      "name": "Lookup",
+      "category": "resource-management",
+      "categories": [
+        "resource-management"
+      ],
+      "summary": "Find a resource through a lookup service instead of hard-wiring its location.",
+      "catalogs": [
+        "posa3"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "lazy-acquisition",
+      "name": "Lazy Acquisition",
+      "category": "resource-management",
+      "categories": [
+        "resource-management"
+      ],
+      "summary": "Acquire a resource only when it is first needed.",
+      "catalogs": [
+        "posa3"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "eager-acquisition",
+      "name": "Eager Acquisition",
+      "category": "resource-management",
+      "categories": [
+        "resource-management"
+      ],
+      "summary": "Acquire resources up front so later access is predictable.",
+      "catalogs": [
+        "posa3"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "partial-acquisition",
+      "name": "Partial Acquisition",
+      "category": "resource-management",
+      "categories": [
+        "resource-management"
+      ],
+      "summary": "Acquire only the part of a resource that is needed now.",
+      "catalogs": [
+        "posa3"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "caching",
+      "name": "Caching",
+      "category": "resource-management",
+      "categories": [
+        "resource-management"
+      ],
+      "summary": "Keep frequently used resources close at hand and preserve their identity.",
+      "catalogs": [
+        "posa3"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "coordinator",
+      "name": "Coordinator",
+      "category": "resource-management",
+      "categories": [
+        "resource-management"
+      ],
+      "summary": "Coordinate access to resources that several participants share.",
+      "catalogs": [
+        "posa3"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "resource-lifecycle-manager",
+      "name": "Resource Lifecycle Manager",
+      "category": "resource-management",
+      "categories": [
+        "resource-management"
+      ],
+      "summary": "Manage the full lifecycle of resources on behalf of users.",
+      "catalogs": [
+        "posa3"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "leasing",
+      "name": "Leasing",
+      "category": "resource-management",
+      "categories": [
+        "resource-management"
+      ],
+      "summary": "Grant time-limited access to a resource and reclaim it when the lease expires.",
+      "catalogs": [
+        "posa3"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "evictor",
+      "name": "Evictor",
+      "category": "resource-management",
+      "categories": [
+        "resource-management"
+      ],
+      "summary": "Decide when and which unused resources to release.",
+      "catalogs": [
+        "posa3"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "entity",
+      "name": "Entity",
+      "category": "domain-modeling",
+      "categories": [
+        "domain-modeling"
+      ],
+      "summary": "Model an object whose identity stays the same even as its attributes change.",
+      "catalogs": [
+        "ddd"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "aggregate",
+      "name": "Aggregate",
+      "category": "domain-modeling",
+      "categories": [
+        "domain-modeling"
+      ],
+      "summary": "Cluster entities and value objects behind a root that enforces invariants.",
+      "catalogs": [
+        "ddd"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "domain-event",
+      "name": "Domain Event",
+      "category": "domain-modeling",
+      "categories": [
+        "domain-modeling"
+      ],
+      "summary": "Record something meaningful that happened in the domain.",
+      "catalogs": [
+        "ddd"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "domain-service",
+      "name": "Domain Service",
+      "category": "domain-modeling",
+      "categories": [
+        "domain-modeling"
+      ],
+      "summary": "Place a domain operation on a standalone service when it does not belong to an entity or value object.",
+      "catalogs": [
+        "ddd"
+      ],
+      "aliases": [
+        "Service"
+      ]
+    },
+    {
+      "slug": "factory",
+      "name": "Factory",
+      "category": "creational",
+      "categories": [
+        "creational"
+      ],
+      "summary": "Encapsulate creation of a complex object or aggregate.",
+      "catalogs": [
+        "ddd"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "bounded-context",
+      "name": "Bounded Context",
+      "category": "domain-modeling",
+      "categories": [
+        "domain-modeling"
+      ],
+      "summary": "Draw an explicit boundary around a model and the language that belongs to it.",
+      "catalogs": [
+        "ddd"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "context-map",
+      "name": "Context Map",
+      "category": "domain-modeling",
+      "categories": [
+        "domain-modeling"
+      ],
+      "summary": "Describe the relationships among bounded contexts.",
+      "catalogs": [
+        "ddd"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "shared-kernel",
+      "name": "Shared Kernel",
+      "category": "domain-modeling",
+      "categories": [
+        "domain-modeling"
+      ],
+      "summary": "Share a small, carefully managed subset of the model between two teams.",
+      "catalogs": [
+        "ddd"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "customer-supplier",
+      "name": "Customer-Supplier",
+      "category": "domain-modeling",
+      "categories": [
+        "domain-modeling"
+      ],
+      "summary": "Make the downstream team's needs an explicit input to the upstream team's planning.",
+      "catalogs": [
+        "ddd"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "conformist",
+      "name": "Conformist",
+      "category": "domain-modeling",
+      "categories": [
+        "domain-modeling"
+      ],
+      "summary": "Adopt the upstream model as-is when translation is not worth the cost.",
+      "catalogs": [
+        "ddd"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "open-host-service",
+      "name": "Open Host Service",
+      "category": "domain-modeling",
+      "categories": [
+        "domain-modeling"
+      ],
+      "summary": "Publish a protocol that other contexts can use to integrate.",
+      "catalogs": [
+        "ddd"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "published-language",
+      "name": "Published Language",
+      "category": "domain-modeling",
+      "categories": [
+        "domain-modeling"
+      ],
+      "summary": "Use a well-documented shared language for communication between contexts.",
+      "catalogs": [
+        "ddd"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "separate-ways",
+      "name": "Separate Ways",
+      "category": "domain-modeling",
+      "categories": [
+        "domain-modeling"
+      ],
+      "summary": "Keep two contexts independent when integration costs more than duplication.",
+      "catalogs": [
+        "ddd"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "partnership",
+      "name": "Partnership",
+      "category": "domain-modeling",
+      "categories": [
+        "domain-modeling"
+      ],
+      "summary": "Have two teams coordinate planning so their contexts succeed or fail together.",
+      "catalogs": [
+        "ddd"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "core-domain",
+      "name": "Core Domain",
+      "category": "domain-modeling",
+      "categories": [
+        "domain-modeling"
+      ],
+      "summary": "Identify the part of the model that is the product's distinctive value.",
+      "catalogs": [
+        "ddd"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "generic-subdomain",
+      "name": "Generic Subdomain",
+      "category": "domain-modeling",
+      "categories": [
+        "domain-modeling"
+      ],
+      "summary": "Treat supporting capabilities that are not distinctive as generic subdomains.",
+      "catalogs": [
+        "ddd"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "intention-revealing-interfaces",
+      "name": "Intention-Revealing Interfaces",
+      "category": "domain-modeling",
+      "categories": [
+        "domain-modeling"
+      ],
+      "summary": "Name types and operations so they say what they do in the ubiquitous language.",
+      "catalogs": [
+        "ddd"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "side-effect-free-functions",
+      "name": "Side-Effect-Free Functions",
+      "category": "domain-modeling",
+      "categories": [
+        "domain-modeling"
+      ],
+      "summary": "Put queries and calculations in operations that do not change observable state.",
+      "catalogs": [
+        "ddd"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "ubiquitous-language",
+      "name": "Ubiquitous Language",
+      "category": "domain-modeling",
+      "categories": [
+        "domain-modeling"
+      ],
+      "summary": "Use one shared language among domain experts and developers inside a bounded context.",
+      "catalogs": [
+        "ddd"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "layered-architecture",
+      "name": "Layered Architecture",
+      "category": "architectural",
+      "categories": [
+        "architectural"
+      ],
+      "summary": "Isolate the domain layer from UI, application, and infrastructure concerns.",
+      "catalogs": [
+        "ddd"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "big-ball-of-mud",
+      "name": "Big Ball of Mud",
+      "category": "domain-modeling",
+      "categories": [
+        "domain-modeling"
+      ],
+      "summary": "Recognize a system with no clear boundaries so it can be contained or replaced.",
+      "catalogs": [
+        "ddd"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "information-expert",
+      "name": "Information Expert",
+      "category": "responsibility",
+      "categories": [
+        "responsibility"
+      ],
+      "summary": "Assign a responsibility to the class that has the information needed to fulfill it.",
+      "catalogs": [
+        "grasp"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "creator",
+      "name": "Creator",
+      "category": "responsibility",
+      "categories": [
+        "responsibility"
+      ],
+      "summary": "Assign creation of an object to a class that contains, records, or closely uses it.",
+      "catalogs": [
+        "grasp"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "controller",
+      "name": "Controller",
+      "category": "responsibility",
+      "categories": [
+        "responsibility"
+      ],
+      "summary": "Give system-event handling to a non-UI object that represents a use case or the system.",
+      "catalogs": [
+        "grasp"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "indirection",
+      "name": "Indirection",
+      "category": "responsibility",
+      "categories": [
+        "responsibility"
+      ],
+      "summary": "Insert an intermediate object so two other objects are not directly coupled.",
+      "catalogs": [
+        "grasp"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "low-coupling",
+      "name": "Low Coupling",
+      "category": "responsibility",
+      "categories": [
+        "responsibility"
+      ],
+      "summary": "Assign responsibilities so dependencies between elements stay weak.",
+      "catalogs": [
+        "grasp"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "high-cohesion",
+      "name": "High Cohesion",
+      "category": "responsibility",
+      "categories": [
+        "responsibility"
+      ],
+      "summary": "Keep the responsibilities of a class or subsystem focused and related.",
+      "catalogs": [
+        "grasp"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "polymorphism",
+      "name": "Polymorphism",
+      "category": "responsibility",
+      "categories": [
+        "responsibility"
+      ],
+      "summary": "Handle type-based variation with polymorphic operations instead of explicit branching.",
+      "catalogs": [
+        "grasp"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "protected-variations",
+      "name": "Protected Variations",
+      "category": "responsibility",
+      "categories": [
+        "responsibility"
+      ],
+      "summary": "Wrap predicted points of change behind a stable interface.",
+      "catalogs": [
+        "grasp"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "pure-fabrication",
+      "name": "Pure Fabrication",
+      "category": "responsibility",
+      "categories": [
+        "responsibility"
+      ],
+      "summary": "Invent a class that is not a domain concept when that assignment better serves coupling and cohesion.",
+      "catalogs": [
+        "grasp"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "runtime-reconfiguration",
+      "name": "Runtime Reconfiguration",
+      "category": "cloud",
+      "categories": [
+        "cloud",
+        "distributed"
+      ],
+      "summary": "Change an application's configuration without redeploying or restarting it.",
+      "catalogs": [
+        "ms-cloud-patterns"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "hostname-routing",
+      "name": "Hostname Routing",
+      "category": "cloud",
+      "categories": [
+        "cloud",
+        "distributed"
+      ],
+      "summary": "Expose each API service on its own hostname.",
+      "catalogs": [
+        "aws-cloud-patterns"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "path-routing",
+      "name": "Path Routing",
+      "category": "cloud",
+      "categories": [
+        "cloud",
+        "distributed"
+      ],
+      "summary": "Expose each API service as a path under a shared hostname.",
+      "catalogs": [
+        "aws-cloud-patterns"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "http-header-routing",
+      "name": "HTTP Header Routing",
+      "category": "cloud",
+      "categories": [
+        "cloud",
+        "distributed"
+      ],
+      "summary": "Route API requests by an HTTP header rather than by hostname or path.",
+      "catalogs": [
+        "aws-cloud-patterns"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "saga-orchestration",
+      "name": "Saga Orchestration",
+      "category": "cloud",
+      "categories": [
+        "cloud",
+        "distributed"
+      ],
+      "summary": "Use a central orchestrator to drive a saga and trigger compensation when a step fails.",
+      "catalogs": [
+        "aws-cloud-patterns"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "api-composition",
+      "name": "API Composition",
+      "category": "cloud",
+      "categories": [
+        "cloud",
+        "distributed"
+      ],
+      "summary": "Assemble a client response by calling several services and combining their results.",
+      "catalogs": [
+        "medium-cloud"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "data-lake",
+      "name": "Data Lake",
+      "category": "cloud",
+      "categories": [
+        "cloud"
+      ],
+      "summary": "Store large volumes of structured and unstructured data in native form for later analysis.",
+      "catalogs": [
+        "medium-cloud"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "serverless-architecture",
+      "name": "Serverless Architecture",
+      "category": "cloud",
+      "categories": [
+        "cloud",
+        "architectural"
+      ],
+      "summary": "Run application logic as managed functions that scale with demand and hide server operations.",
+      "catalogs": [
+        "medium-cloud"
+      ],
+      "aliases": [
+        "Function as a Service"
+      ]
+    },
+    {
+      "slug": "geo-replication",
+      "name": "Geo-Replication",
+      "category": "cloud",
+      "categories": [
+        "cloud",
+        "distributed"
+      ],
+      "summary": "Copy data across regions so reads stay local and a region failure does not lose the dataset.",
+      "catalogs": [
+        "medium-cloud"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "chaos-engineering",
+      "name": "Chaos Engineering",
+      "category": "cloud",
+      "categories": [
+        "cloud",
+        "distributed"
+      ],
+      "summary": "Inject controlled failures to learn how a system behaves under fault.",
+      "catalogs": [
+        "medium-cloud"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "retry-storm",
+      "name": "Retry Storm",
+      "category": "cloud",
+      "categories": [
+        "cloud",
+        "distributed"
+      ],
+      "summary": "A failure mode in which many clients retry at once and overload an already struggling service.",
+      "catalogs": [
+        "medium-cloud"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "immutable-infrastructure",
+      "name": "Immutable Infrastructure",
+      "category": "cloud",
+      "categories": [
+        "cloud"
+      ],
+      "summary": "Replace servers or images instead of changing them in place.",
+      "catalogs": [
+        "medium-cloud"
+      ],
+      "aliases": []
+    },
+    {
+      "slug": "entity-attribute-value",
+      "name": "Entity-Attribute-Value",
+      "category": "enterprise",
+      "categories": [
+        "enterprise"
+      ],
+      "summary": "Store sparse or user-defined attributes as entity, attribute, and value rows.",
+      "catalogs": [
+        "wikipedia-eav"
+      ],
+      "aliases": [
+        "EAV",
+        "Entity\u2013attribute\u2013value",
+        "Open schema",
+        "Vertical database model"
+      ]
+    }
+  ]
+}

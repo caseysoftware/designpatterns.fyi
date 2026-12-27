@@ -1,0 +1,3995 @@
+[
+  {
+    "slug": "transaction-script",
+    "definition": "Transaction Script places each user-facing operation in its own procedure. The procedure reads inputs, applies the rules for that request, and writes the results, usually against a simple data gateway. There is little shared domain structure; the script is the unit of design. It fits applications whose rules stay close to the screens and reports that invoke them.",
+    "problem": "When business rules live inside page handlers or SQL batches, the same calculation gets copied into every screen that needs it, and a change to a discount or tax rule requires hunting through presentation code. A naive split that dumps every rule into one giant module still leaves no clear owner for a given request, so tests and reviews cannot isolate a single operation. Transaction Script gives each request a named procedure so the flow is visible without inventing a rich object model the problem does not yet need.",
+    "symptoms": [
+      "The same validation or pricing rule appears in several controllers with small, drifting differences.",
+      "A new screen requires copying an existing handler and editing the SQL in place.",
+      "Developers cannot point to one procedure that owns a given user action from start to finish.",
+      "The domain is mostly CRUD with a few calculations, and a full object model would be unused ceremony."
+    ],
+    "warnings": [
+      "Scripts grow tangled once rules start depending on each other across requests; at that point a domain model usually pays for itself.",
+      "Putting SQL, authorization, and presentation formatting in the same procedure recreates the mess the pattern was meant to avoid.",
+      "Shared helper functions that quietly mutate global state make scripts hard to test in isolation.",
+      "Do not force Transaction Script onto a domain whose invariants span many entities and must stay consistent together."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler catalogued Transaction Script as a domain-logic organization for request-oriented enterprise applications."
+    },
+    "diagram": {
+      "caption": "A page controller hands one request to a script, which reads and writes through a data gateway.",
+      "nodes": [
+        {
+          "id": "ui",
+          "label": "Page handler",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "script",
+          "label": "Transaction script",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "gw",
+          "label": "Data gateway",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "db",
+          "label": "Orders database",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "ui",
+          "to": "script",
+          "label": "invokes"
+        },
+        {
+          "from": "script",
+          "to": "gw",
+          "label": "reads/writes"
+        },
+        {
+          "from": "gw",
+          "to": "db",
+          "label": "SQL"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "domain-model",
+    "definition": "A Domain Model represents business concepts as objects that hold both state and the behavior that protects that state. Rules live next to the data they constrain, so an order can refuse an illegal status change without asking a controller to remember the rule. Application services still coordinate transactions and persistence, but they do not own the core invariants. The model is worth the extra types when the same concepts appear in many use cases with nontrivial behavior.",
+    "problem": "If every screen and batch job reimplements the rules that govern orders, invoices, or inventory, those rules diverge and bugs hide in the gaps. Scattering logic across scripts works until the same entity must behave consistently in several places, at which point no single object can answer whether a change is legal. A Domain Model concentrates that behavior so callers ask the object to do work rather than poking fields and hoping the invariants still hold.",
+    "symptoms": [
+      "The same entity is updated from several use cases, and each path applies a slightly different set of rules.",
+      "Controllers contain long chains of if-statements that inspect and mutate the same cluster of fields.",
+      "A business invariant, such as a credit limit or a status machine, is easy to violate from a new code path.",
+      "Developers talk about the domain in nouns and verbs that do not appear as types in the codebase."
+    ],
+    "warnings": [
+      "A Domain Model is costly when the application is mostly data entry with little behavior beyond persistence.",
+      "Anemic objects that only expose getters and setters leave the real rules in services and gain none of the model's benefits.",
+      "Loading a large object graph for a simple query can be slower than a purpose-built read model.",
+      "Persistence mapping, lazy loading, and identity management add complexity that a script-based design can postpone."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler described Domain Model as the object-oriented way to organize complex enterprise domain logic."
+    },
+    "diagram": {
+      "caption": "An application service asks domain objects to enforce rules, then persists the changed graph.",
+      "nodes": [
+        {
+          "id": "svc",
+          "label": "Application service",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "order",
+          "label": "Order object",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "line",
+          "label": "Order line",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "cust",
+          "label": "Customer object",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "map",
+          "label": "Persistence layer",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "svc",
+          "to": "order",
+          "label": "commands"
+        },
+        {
+          "from": "order",
+          "to": "line",
+          "label": "owns"
+        },
+        {
+          "from": "order",
+          "to": "cust",
+          "label": "checks"
+        },
+        {
+          "from": "svc",
+          "to": "map",
+          "label": "saves"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "table-module",
+    "definition": "Table Module puts the business logic for an entire table or view into one class whose methods operate on record sets rather than on a single row object. Callers pass tabular data in, and the module applies calculations, validations, and derived fields across those rows. It sits between Transaction Script and Domain Model: there is a type per table, but not an object per row. The style matches platforms whose data APIs already speak in tables and datasets.",
+    "problem": "Row-oriented objects are awkward when the surrounding stack already returns tables, and Transaction Scripts scatter the same table-level rules across many procedures. A naive approach either wraps every row in a class the UI never uses, or leaves calculations in report code that cannot be reused. Table Module gives each table a home for its rules while staying aligned with record-set APIs.",
+    "symptoms": [
+      "Business calculations are written against datasets or data tables rather than against individual entities.",
+      "The same column derivation is copied into several reports and screens that all bind to the same table.",
+      "The platform's data-binding tools expect tabular results, and per-row objects fight that model.",
+      "Rules apply to many rows at once, such as allocating a total across a result set."
+    ],
+    "warnings": [
+      "Table Module is a poor fit when behavior is naturally per-instance, such as an order with a rich lifecycle.",
+      "Record sets leak column names and types into domain logic, which makes refactoring the schema expensive.",
+      "Without discipline, table modules become dumping grounds for unrelated procedures that happen to touch the same table.",
+      "Object-relational mappers and domain models usually replace this style once the application leaves a dataset-centric stack."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler documented Table Module for applications that organize logic around record sets rather than row objects."
+    },
+    "diagram": {
+      "caption": "A caller passes a record set into a table module, which applies rules and returns the updated table.",
+      "nodes": [
+        {
+          "id": "ui",
+          "label": "Screen or report",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "mod",
+          "label": "Table module",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "rs",
+          "label": "Record set",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "db",
+          "label": "Database table",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "ui",
+          "to": "mod",
+          "label": "calls"
+        },
+        {
+          "from": "mod",
+          "to": "rs",
+          "label": "operates on"
+        },
+        {
+          "from": "mod",
+          "to": "db",
+          "label": "loads"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "service-layer",
+    "definition": "Service Layer defines the application's boundary as a set of operations that a client can invoke. Each operation coordinates domain objects, persistence, and outbound calls, then returns a result the presentation can use. The layer is the place for transaction demarcation, authorization checks that belong to the use case, and orchestration that should not leak into the UI. Domain objects still hold their own invariants; the service decides which of those objects participate in a given request.",
+    "problem": "When controllers talk directly to repositories, mappers, and remote systems, every client—web, API, batch—reimplements the same sequence of steps and transaction boundaries. A naive facade that only forwards calls does not establish a stable application API, so presentation code still knows too much about persistence. Service Layer names the operations the application actually offers and keeps that choreography in one place.",
+    "symptoms": [
+      "Web controllers, API handlers, and batch jobs each contain the same multi-step workflow with small variations.",
+      "Transaction begin and commit calls appear in presentation code.",
+      "A use case needs several aggregates or gateways, and no single domain object should own that coordination.",
+      "Clients of the application cannot list the operations it supports without reading UI code."
+    ],
+    "warnings": [
+      "A Service Layer that absorbs all domain rules becomes a procedural script with extra types.",
+      "Too many tiny services, one per repository method, add indirection without a real application boundary.",
+      "Remote clients should not call a chatty service API designed for in-process use; a coarser facade may be needed.",
+      "Authorization that belongs to a domain invariant should stay in the model, not only in the service method."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler named Service Layer as the application boundary that coordinates domain work for each client request."
+    },
+    "diagram": {
+      "caption": "Clients call a service operation, which coordinates the domain model and persistence inside one transaction.",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "UI or API",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "svc",
+          "label": "Service layer",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "domain",
+          "label": "Domain model",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "repo",
+          "label": "Order repository",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "tx",
+          "label": "Unit transaction",
+          "col": 1,
+          "row": 1,
+          "kind": "note"
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "svc",
+          "label": "invokes"
+        },
+        {
+          "from": "svc",
+          "to": "domain",
+          "label": "coordinates"
+        },
+        {
+          "from": "svc",
+          "to": "repo",
+          "label": "loads/saves"
+        },
+        {
+          "from": "svc",
+          "to": "tx",
+          "label": "bounds"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "table-data-gateway",
+    "definition": "Table Data Gateway is a single object that holds all SQL for one table or view. Callers ask it to find, insert, update, or delete rows and receive record sets or simple data structures, not domain objects with behavior. The gateway owns connection handling and statement text so the rest of the application does not embed SQL. It pairs naturally with Transaction Script and Table Module, where the unit of work is tabular rather than a rich object graph.",
+    "problem": "SQL sprinkled through scripts and screens makes schema changes expensive and prevents reuse of the same query. A naive helper that concatenates SQL from caller-supplied fragments still leaves the table's access patterns undocumented. Table Data Gateway gathers those statements behind one type so the table has a clear data API.",
+    "symptoms": [
+      "The same SELECT or UPDATE for a table is copied into several procedures with small WHERE-clause differences.",
+      "A column rename requires searching the whole codebase for SQL strings.",
+      "Callers want record sets, and introducing a mapper plus domain objects would be unused weight.",
+      "Connection and statement handling is duplicated next to every query."
+    ],
+    "warnings": [
+      "A gateway that returns raw record sets pushes mapping and null-handling back onto every caller.",
+      "One gateway per table can become a grab bag of unrelated queries if finders are added without a use-case boundary.",
+      "The pattern does not isolate a domain model from the database; that job belongs to a Data Mapper.",
+      "Dynamic SQL built from untrusted input inside the gateway is still an injection risk."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler catalogued Table Data Gateway as a table-wide SQL facade for record-oriented application logic."
+    },
+    "diagram": {
+      "caption": "Scripts call one gateway object, which issues all SQL for a single table.",
+      "nodes": [
+        {
+          "id": "script",
+          "label": "Transaction script",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "gw",
+          "label": "Table gateway",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "sql",
+          "label": "SQL statements",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "table",
+          "label": "Orders table",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "script",
+          "to": "gw",
+          "label": "find/update"
+        },
+        {
+          "from": "gw",
+          "to": "sql",
+          "label": "owns"
+        },
+        {
+          "from": "sql",
+          "to": "table",
+          "label": "runs against"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "row-data-gateway",
+    "definition": "Row Data Gateway wraps one database row in an object that knows how to load, insert, update, and delete that row. The object holds the row's fields and the persistence operations, but it does not contain domain behavior beyond what is needed to keep the record consistent. Callers treat it as a live handle on a record. It is a stepping stone toward Active Record when the row later needs real business rules.",
+    "problem": "Passing around disconnected field bags forces every caller to remember which table and keys belong together, and to write the same insert and update SQL. A naive DTO plus a separate gateway works, but then two objects must stay in sync for every change. Row Data Gateway keeps the record and its persistence operations together so a loaded row can save itself.",
+    "symptoms": [
+      "Code loads a row into loose variables, mutates them, and later reconstructs an UPDATE by hand.",
+      "Insert versus update decisions are duplicated wherever a record is saved.",
+      "The application thinks in records rather than in a domain model, but still wants an object per row.",
+      "Primary-key handling and dirty-field tracking are reimplemented in several screens."
+    ],
+    "warnings": [
+      "Adding substantial business rules to a Row Data Gateway turns it into Active Record without an explicit design choice.",
+      "The object is coupled to the table shape, so schema changes ripple through every consumer of the gateway.",
+      "In-memory collections of gateways do not provide identity mapping unless something else tracks loaded rows.",
+      "Do not use this pattern when the domain model must stay independent of persistence."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler described Row Data Gateway as an object that acts as a gateway to a single database record."
+    },
+    "diagram": {
+      "caption": "A finder creates a row gateway for one record; the gateway later writes that same row back.",
+      "nodes": [
+        {
+          "id": "finder",
+          "label": "Row finder",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "row",
+          "label": "Row gateway",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "fields",
+          "label": "Record fields",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "table",
+          "label": "Database row",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "finder",
+          "to": "row",
+          "label": "creates"
+        },
+        {
+          "from": "row",
+          "to": "fields",
+          "label": "holds"
+        },
+        {
+          "from": "row",
+          "to": "table",
+          "label": "loads/saves"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "active-record",
+    "definition": "Active Record wraps a database row in an object that carries both the row's data and the domain logic that belongs to that record. The same type can find rows, enforce simple rules, and save itself. Persistence and behavior share a class, which keeps the design small when the object model and the schema are nearly the same shape. Frameworks that generate these types from tables make the pattern especially common in CRUD-heavy applications.",
+    "problem": "Separating a rich domain model from persistence is wasted effort when each business object maps cleanly onto one table and the rules are modest. A naive split still requires mappers, identity maps, and unit-of-work machinery for a schema that is already the model. Active Record keeps one object per row so developers can load, change, and save without a second mapping layer.",
+    "symptoms": [
+      "Each important table already corresponds to one business concept with a handful of methods.",
+      "Developers spend more time on mapping configuration than on the rules the objects should enforce.",
+      "CRUD screens dominate, and joins are simple enough that a row object can load its own associations.",
+      "The team wants to save an object with a single call rather than coordinating a mapper and a unit of work."
+    ],
+    "warnings": [
+      "Active Record couples the domain to the schema, so a normalized redesign forces changes through business types.",
+      "Complex graphs, inheritance, and many-to-many associations quickly outgrow a one-row-one-object model.",
+      "Business logic that spans several records tends to leak into controllers because no aggregate owns it.",
+      "Testing domain rules often requires a database unless persistence is stubbed at a seam the pattern does not naturally provide."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler catalogued Active Record as a row object that combines data access with domain logic."
+    },
+    "diagram": {
+      "caption": "An Active Record object holds row data and rules, and talks to its table for find and save.",
+      "nodes": [
+        {
+          "id": "app",
+          "label": "Application code",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "ar",
+          "label": "Active Record",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "logic",
+          "label": "Domain rules",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "table",
+          "label": "Matching table",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "app",
+          "to": "ar",
+          "label": "uses"
+        },
+        {
+          "from": "ar",
+          "to": "logic",
+          "label": "enforces"
+        },
+        {
+          "from": "ar",
+          "to": "table",
+          "label": "find/save"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "data-mapper",
+    "definition": "Data Mapper moves data between in-memory objects and a database while keeping each side ignorant of the other. Domain types do not contain SQL, and the mapper does not contain business rules. The mapper knows how to load an object graph, translate associations, and write changes back. This split lets the domain evolve on its own schedule and lets persistence be tested or replaced without rewriting business logic.",
+    "problem": "When domain objects issue their own SQL, every schema change and every persistence optimization leaks into business code. A naive Active Record design is simpler, but it forces the object model to follow the tables even when the two should diverge. Data Mapper inserts a translator so objects can be designed for behavior and tables can be designed for storage.",
+    "symptoms": [
+      "Domain classes contain connection objects, SQL strings, or ORM annotations that dominate the type.",
+      "The object model needs inheritance or value objects that do not match table layout.",
+      "Unit tests of business rules currently require a live database.",
+      "The same objects must be persisted to more than one store or loaded from a legacy schema."
+    ],
+    "warnings": [
+      "Hand-written mappers are expensive; for simple CRUD, Active Record or a gateway may be enough.",
+      "A mapper that returns half-initialized objects forces callers to know about lazy-loading internals.",
+      "Mapping code that also enforces business rules recreates the coupling the pattern was meant to remove.",
+      "Without identity mapping and a unit of work, repeated loads of the same row produce duplicate in-memory objects."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler described Data Mapper as a layer that transfers data between objects and a database while keeping them independent."
+    },
+    "diagram": {
+      "caption": "Domain objects stay free of SQL; the mapper loads and stores them against the database.",
+      "nodes": [
+        {
+          "id": "domain",
+          "label": "Domain object",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "mapper",
+          "label": "Data mapper",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "sql",
+          "label": "SQL and schema",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "db",
+          "label": "Relational database",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "mapper",
+          "to": "domain",
+          "label": "builds"
+        },
+        {
+          "from": "mapper",
+          "to": "sql",
+          "label": "issues"
+        },
+        {
+          "from": "sql",
+          "to": "db",
+          "label": "reads/writes"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "unit-of-work",
+    "definition": "Unit of Work tracks every object that a business transaction loads or changes, then writes those changes to the database in one coordinated flush. Callers register new, dirty, and removed objects instead of issuing SQL at each mutation. At commit time the unit of work orders inserts, updates, and deletes so foreign keys stay valid. It also gives the application a single place to decide whether the whole set of changes succeeds or rolls back.",
+    "problem": "If each object saves itself as soon as it changes, a use case that touches several records can leave the database half-updated when a later step fails. A naive transaction around scattered save calls still issues redundant writes and can persist objects the business later decides to discard. Unit of Work collects the intended changes and commits them together.",
+    "symptoms": [
+      "A single request updates several related objects, and partial saves have already caused inconsistent data.",
+      "The same row is written multiple times during one request because each setter persists immediately.",
+      "Delete and insert order matters because of foreign keys, and callers currently manage that order by hand.",
+      "The application needs one commit point after all domain work finishes."
+    ],
+    "warnings": [
+      "A Unit of Work that stays open across user think-time holds locks or stale state far too long.",
+      "Registering every loaded object as dirty produces unnecessary writes and lock contention.",
+      "Long-running units of work accumulate large graphs in memory and make conflict detection harder.",
+      "The pattern does not replace database transactions; it coordinates what gets written inside one."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler catalogued Unit of Work as the object that tracks changes during a business transaction and writes them out together."
+    },
+    "diagram": {
+      "caption": "Domain work registers changed objects; at commit the unit of work writes them in dependency order.",
+      "nodes": [
+        {
+          "id": "svc",
+          "label": "Business transaction",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "uow",
+          "label": "Unit of Work",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "new",
+          "label": "New objects",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "dirty",
+          "label": "Dirty objects",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "db",
+          "label": "Target database",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "svc",
+          "to": "uow",
+          "label": "registers"
+        },
+        {
+          "from": "uow",
+          "to": "new",
+          "label": "tracks"
+        },
+        {
+          "from": "uow",
+          "to": "dirty",
+          "label": "tracks"
+        },
+        {
+          "from": "uow",
+          "to": "db",
+          "label": "commits"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "identity-map",
+    "definition": "Identity Map keeps a record of every object loaded from the database during a session, keyed by type and identity. Later lookups for the same row return the existing instance instead of constructing a second copy. That single instance is what Unit of Work and domain code mutate, so changes are not lost on a duplicate. The map is usually scoped to one request or one unit of work, not to the whole process.",
+    "problem": "Without a map, two queries that touch the same row produce two objects with the same identity. Changes to one copy are invisible to the other, and a later save can overwrite newer data with stale fields. A naive cache keyed only by query text does not help, because different queries can still return the same row. Identity Map makes identity, not the query, the lookup key.",
+    "symptoms": [
+      "The same customer object appears twice in memory with different field values after two loads.",
+      "A unit of work saves one instance while the UI still displays another instance of the same row.",
+      "Association loading creates duplicate objects for a parent that was already in the session.",
+      "Equality checks based on object identity fail even though the database keys match."
+    ],
+    "warnings": [
+      "A process-wide Identity Map becomes a stale cache and a memory leak unless entries are expired or scoped.",
+      "The map must use the same identity the database uses; a missing or mutable key breaks lookups.",
+      "Read-only reporting queries that never reuse objects may not need the overhead of registration.",
+      "Clearing the map mid-request while objects are still in use recreates the duplicate-instance problem."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler described Identity Map as a session-scoped lookup that ensures each database row is loaded once."
+    },
+    "diagram": {
+      "caption": "A second load of the same key returns the instance already held in the identity map.",
+      "nodes": [
+        {
+          "id": "q1",
+          "label": "First query",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "map",
+          "label": "Identity Map",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "obj",
+          "label": "Loaded object",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "q2",
+          "label": "Later lookup",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "db",
+          "label": "Database row",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "q1",
+          "to": "map",
+          "label": "misses"
+        },
+        {
+          "from": "map",
+          "to": "db",
+          "label": "loads"
+        },
+        {
+          "from": "map",
+          "to": "obj",
+          "label": "stores"
+        },
+        {
+          "from": "q2",
+          "to": "map",
+          "label": "hits"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "lazy-load",
+    "definition": "Lazy Load returns an object that does not yet contain all of its data, and fetches the missing parts only when a caller actually needs them. The placeholder may be a virtual proxy, a value holder, or a ghost whose fields fill in on first access. The goal is to avoid loading a large graph when a use case only needs a few fields or associations. Callers usually program against the same interface they would use for a fully loaded object.",
+    "problem": "Eagerly loading every association of an aggregate can pull in far more rows than a request uses, which wastes memory and database time. A naive alternative that never loads associations forces every caller to know which extra queries to run. Lazy Load defers those queries until a property is touched, so unused parts of the graph stay on disk.",
+    "symptoms": [
+      "A list screen loads full object graphs even though it only displays names and identifiers.",
+      "Opening one aggregate triggers dozens of follow-on queries for collections the use case never reads.",
+      "Callers currently pass flags such as includeOrders to every finder to control load depth.",
+      "Memory use spikes because unused associations are materialized up front."
+    ],
+    "warnings": [
+      "Lazy Load can produce the N+1 query problem when a loop touches an association on every item.",
+      "Accessing a lazy field after the session or connection has closed fails in ways that are hard to diagnose.",
+      "Serialization and remote transfer of a lazy graph can trigger unexpected loads or incomplete data.",
+      "Hiding expensive loads behind ordinary property access makes performance costs invisible until production."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler catalogued Lazy Load as deferred fetching of object data that a caller has not yet requested."
+    },
+    "diagram": {
+      "caption": "The caller receives a placeholder; the first access to an unloaded association triggers the real query.",
+      "nodes": [
+        {
+          "id": "caller",
+          "label": "Calling code",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "proxy",
+          "label": "Lazy placeholder",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "loader",
+          "label": "Deferred loader",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "db",
+          "label": "Source database",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "caller",
+          "to": "proxy",
+          "label": "reads field"
+        },
+        {
+          "from": "proxy",
+          "to": "loader",
+          "label": "on miss"
+        },
+        {
+          "from": "loader",
+          "to": "db",
+          "label": "fetches"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "identity-field",
+    "definition": "Identity Field stores the database primary key on the in-memory object so the application can match that object back to its row. The field may be a single column or a compound key, and it may be meaningful to the business or purely surrogate. Mappers, identity maps, and foreign-key associations all depend on this value remaining stable for the life of the object. Without it, updates cannot target the correct row and relationships cannot be reconstructed.",
+    "problem": "Objects that omit the database key cannot be updated safely, because the mapper has no reliable way to find the row again. A naive approach that matches on business attributes fails when those attributes change or are not unique. Identity Field keeps the row's key on the object so persistence and associations have a stable handle.",
+    "symptoms": [
+      "Updates locate rows by name or other mutable attributes and occasionally hit the wrong record.",
+      "After a save, newly inserted objects have no key, so later associations cannot be written.",
+      "An identity map cannot register objects because they carry no database identifier.",
+      "Foreign-key mapping has nothing to store on the referencing object."
+    ],
+    "warnings": [
+      "Exposing a surrogate key as a business identifier couples clients to persistence details.",
+      "Compound keys that leak into every association make mapping and APIs harder than a single surrogate.",
+      "Changing an identity field after insert breaks identity maps and foreign keys that already point at the old value.",
+      "Natural keys that the business can edit are a poor choice for the identity field unless the schema is built for that."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler documented Identity Field as the practice of keeping a database key on the corresponding in-memory object."
+    },
+    "diagram": {
+      "caption": "The in-memory object carries the same key as its row, which mappers and associations use to stay aligned.",
+      "nodes": [
+        {
+          "id": "obj",
+          "label": "Domain object",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "id",
+          "label": "Identity field",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "row",
+          "label": "Database row",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "fk",
+          "label": "Foreign key",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "obj",
+          "to": "id",
+          "label": "stores"
+        },
+        {
+          "from": "id",
+          "to": "row",
+          "label": "matches"
+        },
+        {
+          "from": "fk",
+          "to": "id",
+          "label": "references"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "foreign-key-mapping",
+    "definition": "Foreign Key Mapping stores an object association by writing the related object's identity into a foreign-key column. When a mapper loads the owner, it reads that key and either loads the target or installs a lazy reference. Single-valued associations, such as an order pointing at a customer, fit this shape directly. Collections can also use it when the foreign key lives on the child table and points back at the parent.",
+    "problem": "In-memory associations are object references, but a relational database stores keys. A naive serializer that dumps nested objects into the parent row cannot support shared targets or independent queries. Foreign Key Mapping keeps the association as a key so both sides can be loaded, joined, and updated with ordinary SQL.",
+    "symptoms": [
+      "An object holds a reference to another object, and the schema already has a foreign-key column for that link.",
+      "Saving a parent currently embeds child data instead of storing the child's identity.",
+      "Queries need to join two tables that correspond to associated objects.",
+      "A child row must point back at its parent so a collection can be reconstructed."
+    ],
+    "warnings": [
+      "Many-to-many associations do not fit a single foreign key on either side; they need an association table.",
+      "Updating a foreign key without updating the in-memory reference leaves the object graph and the database out of sync.",
+      "Cascading deletes through foreign keys can remove more data than the domain intended.",
+      "Bidirectional associations require a clear owner of the key, or both sides will try to write it."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler catalogued Foreign Key Mapping as the way to persist an object reference as a relational foreign key."
+    },
+    "diagram": {
+      "caption": "An order object points at a customer; the mapper stores that link as a customer key on the order row.",
+      "nodes": [
+        {
+          "id": "order",
+          "label": "Order object",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "cust",
+          "label": "Customer object",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "orow",
+          "label": "Order row",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "crow",
+          "label": "Customer row",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "map",
+          "label": "Object mapper",
+          "col": 1,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "order",
+          "to": "cust",
+          "label": "references"
+        },
+        {
+          "from": "map",
+          "to": "order",
+          "label": "reads"
+        },
+        {
+          "from": "map",
+          "to": "orow",
+          "label": "writes key"
+        },
+        {
+          "from": "orow",
+          "to": "crow",
+          "label": "FK"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "association-table-mapping",
+    "definition": "Association Table Mapping persists a many-to-many link as its own table whose rows are pairs of foreign keys. Neither participant table needs a column for the other side. The mapper reads that link table to rebuild collections on one or both objects, and writes inserts or deletes there when the association changes. Extra columns on the link table can hold attributes of the relationship itself, such as a role or a start date.",
+    "problem": "A many-to-many association cannot be stored as a single foreign key on either participant without duplicating rows or limiting cardinality. A naive comma-separated list of identifiers in one column cannot be queried, constrained, or updated safely. Association Table Mapping gives the relationship a first-class table that the database can index and enforce.",
+    "symptoms": [
+      "Objects on both sides hold collections of the other type, and the schema has no place for those links.",
+      "Developers store related identifiers in a delimited string or a serialized blob.",
+      "Queries need to find all parents of a child and all children of a parent with ordinary joins.",
+      "The relationship itself has attributes that belong to neither participant alone."
+    ],
+    "warnings": [
+      "Updating a many-to-many collection by deleting all links and reinserting them can break concurrent editors and audit history.",
+      "Loading both sides of the association without care creates cycles and duplicate objects.",
+      "A link table with no primary key or uniqueness constraint allows duplicate pairs that confuse the mapper.",
+      "If the relationship has become an entity with its own lifecycle, model it as a class rather than a hidden join."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler described Association Table Mapping as storing a many-to-many object association in a dedicated link table."
+    },
+    "diagram": {
+      "caption": "Employees and skills stay in their own tables; a link table holds each many-to-many pair.",
+      "nodes": [
+        {
+          "id": "emp",
+          "label": "Employee object",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "skill",
+          "label": "Skill object",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "map",
+          "label": "Association mapper",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "link",
+          "label": "Link table",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "et",
+          "label": "Employee table",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "emp",
+          "to": "skill",
+          "label": "has many"
+        },
+        {
+          "from": "map",
+          "to": "emp",
+          "label": "reads"
+        },
+        {
+          "from": "map",
+          "to": "link",
+          "label": "writes pairs"
+        },
+        {
+          "from": "link",
+          "to": "et",
+          "label": "FK"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "dependent-mapping",
+    "definition": "Dependent Mapping lets one class own the database mapping for a child class whose instances cannot exist without their owner. The owner loads, inserts, updates, and deletes the dependents as part of its own persistence cycle. Dependents typically have no independent finder and no identity that other aggregates reference. The pattern keeps mapping code for a tightly owned collection in one place.",
+    "problem": "Some child objects, such as order lines, are never loaded or saved except through their parent. Giving those children their own full mapper and repository invites callers to treat them as independent aggregates and to leave orphans in the database. Dependent Mapping keeps persistence of the children inside the owner's mapper so the lifecycle stays aligned.",
+    "symptoms": [
+      "Child rows are always inserted, updated, and deleted together with a parent row.",
+      "No use case looks up a child except by first loading its owner.",
+      "A separate mapper for the child is only ever called from the parent's mapper.",
+      "Deleting a parent currently leaves child rows behind because nothing else owns them."
+    ],
+    "warnings": [
+      "If another aggregate needs to reference the child by identity, the child is no longer a dependent.",
+      "Dependent Mapping that silently deletes children on every parent save can destroy data the domain meant to keep.",
+      "Large dependent collections still need careful loading; ownership does not make eager loads free.",
+      "Do not hide a true entity with its own lifecycle inside a dependent mapping just to reduce mapper count."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler catalogued Dependent Mapping for child objects whose database mapping is performed by their owner."
+    },
+    "diagram": {
+      "caption": "The order mapper loads and saves line items; lines have no independent persistence entry point.",
+      "nodes": [
+        {
+          "id": "order",
+          "label": "Order aggregate",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "line",
+          "label": "Order line",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "omap",
+          "label": "Order mapper",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "ot",
+          "label": "Orders table",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "lt",
+          "label": "Lines table",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "order",
+          "to": "line",
+          "label": "owns"
+        },
+        {
+          "from": "omap",
+          "to": "order",
+          "label": "maps"
+        },
+        {
+          "from": "omap",
+          "to": "ot",
+          "label": "writes"
+        },
+        {
+          "from": "omap",
+          "to": "lt",
+          "label": "writes lines"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "embedded-value",
+    "definition": "Embedded Value maps a value object onto columns of its owner's table instead of giving the value its own table. A money amount, date range, or address can live as several columns on the order or customer row. The mapper reconstructs the value object when it loads the owner and writes the columns back when the owner is saved. Because the value has no identity of its own, sharing it across owners means copying the fields.",
+    "problem": "Small value objects do not need independent rows, yet storing them as unstructured strings loses type and queryability. A naive extra table for every value object adds joins and identity management for data that is never shared. Embedded Value keeps the fields on the owner row while still presenting a typed object in memory.",
+    "symptoms": [
+      "A domain type is a value object whose fields always travel with one owner.",
+      "The schema already stores those fields as columns on the owner's table.",
+      "Queries filter on parts of the value, such as currency or postal code, so a blob is a poor fit.",
+      "Creating a separate table for the value would add joins without any independent lifecycle."
+    ],
+    "warnings": [
+      "Embedding a large or rarely used value widens the owner table and loads unused columns on every read.",
+      "If two owners must share one value instance with identity, Embedded Value is the wrong mapping.",
+      "Changing the value object's shape requires a schema change on every owner table that embeds it.",
+      "Null handling for a multi-column value needs a clear rule, or partial values will be reconstructed incorrectly."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler described Embedded Value as mapping a value object onto columns of the owning object's table."
+    },
+    "diagram": {
+      "caption": "A money value object is stored as amount and currency columns on the order row.",
+      "nodes": [
+        {
+          "id": "order",
+          "label": "Order object",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "money",
+          "label": "Money value",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "map",
+          "label": "Value mapper",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "row",
+          "label": "Order row",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "cols",
+          "label": "Amount columns",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "order",
+          "to": "money",
+          "label": "holds"
+        },
+        {
+          "from": "map",
+          "to": "order",
+          "label": "loads"
+        },
+        {
+          "from": "map",
+          "to": "row",
+          "label": "writes"
+        },
+        {
+          "from": "row",
+          "to": "cols",
+          "label": "embeds"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "serialized-lob",
+    "definition": "Serialized LOB saves a graph of objects by serializing it into a single large database field. The mapper writes a blob or character large object and later reconstitutes the graph from that payload. The database treats the field as opaque, so it cannot query or constrain the inner structure. The pattern is useful for snapshots, documents, or configuration graphs that are always loaded as a whole.",
+    "problem": "Some object graphs are awkward to normalize: they change shape often, are never queried by inner fields, and are always read and written together. A naive full relational mapping produces many tables and joins for data the application treats as one document. Serialized LOB stores that document in one column so persistence stays simple.",
+    "symptoms": [
+      "The application always loads and saves an entire graph and never queries inside it.",
+      "The inner structure varies enough that a stable set of child tables is hard to maintain.",
+      "A snapshot or audit record must freeze a graph as it existed at one moment.",
+      "Reporting tools do not need relational access to the nested fields."
+    ],
+    "warnings": [
+      "Once data lives in a LOB, SQL cannot filter, join, or index the nested fields without extra extraction.",
+      "Serialized formats and class versions drift; old blobs may fail to deserialize after a model change.",
+      "Concurrent updates replace the whole blob, so two editors of different inner parts will overwrite each other.",
+      "Large LOBs bloat backups and row reads even when the caller only needed a sibling column."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler catalogued Serialized LOB as persisting an object graph by serializing it into one database large object."
+    },
+    "diagram": {
+      "caption": "The mapper serializes a nested graph into one LOB column and later rebuilds the graph from that payload.",
+      "nodes": [
+        {
+          "id": "graph",
+          "label": "Object graph",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "map",
+          "label": "LOB mapper",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "ser",
+          "label": "Graph serializer",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "lob",
+          "label": "LOB column",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "map",
+          "to": "graph",
+          "label": "walks"
+        },
+        {
+          "from": "map",
+          "to": "ser",
+          "label": "encodes"
+        },
+        {
+          "from": "ser",
+          "to": "lob",
+          "label": "stores"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "single-table-inheritance",
+    "definition": "Single Table Inheritance stores an entire class hierarchy in one table. Shared fields occupy shared columns, subclass fields occupy extra columns that stay null for other types, and a discriminator column records which class each row represents. Loading a row means reading the discriminator and constructing the matching subclass. The design favors simple queries and easy refactoring of the hierarchy over strict normalization.",
+    "problem": "Relational schemas have no built-in inheritance, so a class hierarchy must be flattened or split somehow. Separate tables per class make polymorphic queries join or union several relations. Single Table Inheritance keeps every instance in one table so a query for the base type is a single select, at the cost of nullable subclass columns.",
+    "symptoms": [
+      "Queries frequently load mixed subclasses of one hierarchy and need a simple polymorphic result.",
+      "The subclasses add only a few fields beyond the shared base.",
+      "Joining several inheritance tables has become the dominant cost of listing the hierarchy.",
+      "The team wants to add a subclass without creating a new table and mapper."
+    ],
+    "warnings": [
+      "Many subclasses with many exclusive fields produce a wide table full of nulls.",
+      "NOT NULL constraints cannot be applied to subclass columns that other types leave empty.",
+      "A discriminator value that does not match any class leaves the mapper unable to construct an object.",
+      "Unrelated hierarchies should not share one table just because Single Table Inheritance is convenient."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler documented Single Table Inheritance as storing a class hierarchy in one table with a type discriminator."
+    },
+    "diagram": {
+      "caption": "Players of several subclasses share one table; a type column tells the mapper which class to build.",
+      "nodes": [
+        {
+          "id": "base",
+          "label": "Player base",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "bowl",
+          "label": "Bowler subclass",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "bat",
+          "label": "Batter subclass",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "map",
+          "label": "Hierarchy mapper",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "table",
+          "label": "Players table",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "bowl",
+          "to": "base",
+          "label": "extends"
+        },
+        {
+          "from": "bat",
+          "to": "base",
+          "label": "extends"
+        },
+        {
+          "from": "map",
+          "to": "base",
+          "label": "loads"
+        },
+        {
+          "from": "map",
+          "to": "table",
+          "label": "reads type"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "class-table-inheritance",
+    "definition": "Class Table Inheritance gives each class in a hierarchy its own table. The base table holds shared columns and the identity; each subclass table holds that subclass's extra columns and a foreign key back to the base row. Loading a subclass joins the tables along the inheritance path. The schema stays normalized, and subclass columns can carry real constraints.",
+    "problem": "Flattening a deep or wide hierarchy into one table produces sparse rows and weak constraints. Concrete tables per leaf class duplicate shared columns and complicate queries against the base type. Class Table Inheritance mirrors the class structure in the schema so each class owns its fields without duplication.",
+    "symptoms": [
+      "Subclasses add substantial fields that would leave a single table sparse.",
+      "Subclass columns need NOT NULL or uniqueness constraints that a shared table cannot enforce.",
+      "The hierarchy is queried both polymorphically and by concrete type.",
+      "Adding a subclass should not require altering a wide shared table."
+    ],
+    "warnings": [
+      "Loading a subclass requires joins across every level of the hierarchy, which can be costly.",
+      "Inserts and updates must write several tables in the right order inside one transaction.",
+      "Ad hoc SQL against the hierarchy is harder because data is split across tables.",
+      "A missing subclass row for a base identity leaves the mapper with an incomplete object."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler catalogued Class Table Inheritance as one table per class in an inheritance hierarchy."
+    },
+    "diagram": {
+      "caption": "Shared player fields live in a base table; bowler and batter tables join back for subclass columns.",
+      "nodes": [
+        {
+          "id": "base",
+          "label": "Players table",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "bowl",
+          "label": "Bowlers table",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "bat",
+          "label": "Batters table",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "map",
+          "label": "Join mapper",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "bowl",
+          "to": "base",
+          "label": "joins"
+        },
+        {
+          "from": "bat",
+          "to": "base",
+          "label": "joins"
+        },
+        {
+          "from": "map",
+          "to": "base",
+          "label": "loads"
+        },
+        {
+          "from": "map",
+          "to": "bowl",
+          "label": "joins"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "concrete-table-inheritance",
+    "definition": "Concrete Table Inheritance stores each concrete class in its own table, and that table contains both inherited and subclass fields. There is no shared base table. A query for one concrete type hits a single table; a polymorphic query must union the concrete tables. Shared columns are duplicated in the schema, which is acceptable when instances are almost always handled as their concrete type.",
+    "problem": "When applications rarely query the base type and each subclass is stored and loaded on its own, joins through a class table add cost without benefit. A single table, meanwhile, mixes unrelated subclass columns. Concrete Table Inheritance gives each leaf class a self-contained table that matches how the application actually uses the types.",
+    "symptoms": [
+      "Most queries and screens deal with one concrete subclass at a time.",
+      "Polymorphic queries against the whole hierarchy are rare.",
+      "Joins required by Class Table Inheritance dominate load time for a concrete type.",
+      "Each subclass has a distinct set of fields and its own access path."
+    ],
+    "warnings": [
+      "Duplicated base columns can drift if a shared field is added to one concrete table and not the others.",
+      "A query for all instances of the base type needs a UNION and a common projection.",
+      "Foreign keys that should point at the base type have no single table to reference.",
+      "Refactoring a field from a subclass up to the base requires altering every concrete table."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler described Concrete Table Inheritance as one table per concrete class, including inherited fields."
+    },
+    "diagram": {
+      "caption": "Bowlers and batters each have a complete table; a polymorphic list unions the two.",
+      "nodes": [
+        {
+          "id": "bowl",
+          "label": "Bowler class",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "bat",
+          "label": "Batter class",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "bt",
+          "label": "Bowlers table",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "at",
+          "label": "Batters table",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "map",
+          "label": "Union mapper",
+          "col": 1,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "map",
+          "to": "bowl",
+          "label": "builds"
+        },
+        {
+          "from": "map",
+          "to": "bt",
+          "label": "reads"
+        },
+        {
+          "from": "map",
+          "to": "at",
+          "label": "unions"
+        },
+        {
+          "from": "bat",
+          "to": "at",
+          "label": "stored in"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "inheritance-mappers",
+    "definition": "Inheritance Mappers organize the persistence code that loads and saves an inheritance hierarchy. A mapper structure parallels the class structure: a base mapper handles shared fields, and subclass mappers handle extra fields and type-specific SQL. The arrangement depends on which inheritance mapping the schema uses, but the goal is the same: keep polymorphic load and save logic out of the domain classes. Callers ask for a base type and receive the correct subclass instance.",
+    "problem": "Once a hierarchy is stored with single-table, class-table, or concrete-table mapping, someone still has to decide which class to construct and which tables to touch. A naive switch statement in every finder duplicates that decision and drifts as subclasses are added. Inheritance Mappers concentrate type dispatch and shared field mapping in one coordinated set of mappers.",
+    "symptoms": [
+      "Finders contain growing switch statements on a discriminator or table name.",
+      "Shared field mapping is copied into each subclass mapper.",
+      "Saving a subclass writes the wrong tables because each caller implements persistence differently.",
+      "Adding a subclass requires editing several unrelated load methods."
+    ],
+    "warnings": [
+      "Inheritance Mappers add structure that is wasted on a hierarchy with one concrete class.",
+      "A mapper hierarchy that diverges from the domain hierarchy becomes harder to follow than a single mapper.",
+      "Polymorphic save must still choose the correct concrete mapper; a missing registration fails at runtime.",
+      "Do not put business rules into the mappers just because they already switch on type."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler catalogued Inheritance Mappers as the mapper structure that persists an object inheritance hierarchy."
+    },
+    "diagram": {
+      "caption": "A base mapper dispatches to subclass mappers, which load shared and specific fields for the right type.",
+      "nodes": [
+        {
+          "id": "caller",
+          "label": "Load finder",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "base",
+          "label": "Base mapper",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "sub",
+          "label": "Subclass mapper",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "obj",
+          "label": "Typed instance",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "db",
+          "label": "Hierarchy tables",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "caller",
+          "to": "base",
+          "label": "asks"
+        },
+        {
+          "from": "base",
+          "to": "sub",
+          "label": "dispatches"
+        },
+        {
+          "from": "sub",
+          "to": "db",
+          "label": "reads"
+        },
+        {
+          "from": "sub",
+          "to": "obj",
+          "label": "builds"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "metadata-mapping",
+    "definition": "Metadata Mapping stores the correspondence between object fields and database columns in metadata rather than in hand-written mapping code. The metadata may live in attributes, XML, YAML, or a fluent configuration API. A generic mapper reads that description at runtime or code-generation time and performs the load and save. The approach pays off when many types follow the same mapping conventions.",
+    "problem": "Hand-written mappers repeat the same field-to-column assignments for every type, and each schema tweak requires editing that boilerplate. A naive code generator still leaves the mapping rules scattered unless the generator itself is driven by metadata. Metadata Mapping makes the correspondence explicit and lets one engine apply it everywhere.",
+    "symptoms": [
+      "Dozens of mappers contain nearly identical load and save loops that differ only by field names.",
+      "A column rename requires editing both the schema and a long list of mapping methods.",
+      "The team wants conventions such as matching property names to column names unless overridden.",
+      "New types are added often, and writing a full mapper for each one slows delivery."
+    ],
+    "warnings": [
+      "Metadata that is harder to read than the code it replaces slows debugging of mapping bugs.",
+      "A fully generic mapper struggles with unusual associations, inheritance, and legacy schemas.",
+      "Runtime reflection or interpretation can cost more than a simple hand-written mapper for a hot path.",
+      "Hiding mapping in attributes on domain classes can recouple the model to persistence."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler described Metadata Mapping as holding object-relational mapping details in metadata consumed by a generic mapper."
+    },
+    "diagram": {
+      "caption": "A generic mapper reads field-to-column metadata and uses it to move data between objects and tables.",
+      "nodes": [
+        {
+          "id": "meta",
+          "label": "Mapping metadata",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "engine",
+          "label": "Generic mapper",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "obj",
+          "label": "Domain object",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "table",
+          "label": "Database table",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "engine",
+          "to": "meta",
+          "label": "reads"
+        },
+        {
+          "from": "engine",
+          "to": "obj",
+          "label": "fills"
+        },
+        {
+          "from": "engine",
+          "to": "table",
+          "label": "queries"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "query-object",
+    "definition": "Query Object represents a database query as an object that can be built, combined, and executed without embedding SQL in domain or application code. Callers add criteria, ordering, and limits in the language of the model, and the query object translates that description into a statement the database understands. Repositories and mappers can accept a query object instead of a growing list of finder methods. The object can also be logged, tested, and reused.",
+    "problem": "As search screens gain optional filters, finder methods multiply into combinations that no one can name cleanly. A naive approach concatenates SQL from request parameters, which is both unsafe and tied to one database dialect. Query Object captures the intent of the query as data so the translation to SQL happens in one place.",
+    "symptoms": [
+      "A repository has a long list of findBy methods that differ only by optional filters.",
+      "Screens build WHERE clauses by concatenating strings from form fields.",
+      "The same criteria must run against more than one store or dialect.",
+      "Tests cannot assert on query intent without parsing SQL text."
+    ],
+    "warnings": [
+      "A Query Object API that can express any SQL becomes a second, weaker query language.",
+      "Criteria objects that leak table and column names undo the isolation a repository is meant to provide.",
+      "Complex queries with vendor-specific hints may still need handwritten SQL behind a named finder.",
+      "Building a query object does not by itself prevent injection; the translator must still bind parameters."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler catalogued Query Object as representing a database query as an object rather than as embedded SQL."
+    },
+    "diagram": {
+      "caption": "A caller assembles criteria on a query object; the interpreter turns that object into SQL and returns results.",
+      "nodes": [
+        {
+          "id": "caller",
+          "label": "Search screen",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "qo",
+          "label": "Query Object",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "crit",
+          "label": "Filter criteria",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "interp",
+          "label": "SQL interpreter",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "db",
+          "label": "Query database",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "caller",
+          "to": "qo",
+          "label": "builds"
+        },
+        {
+          "from": "qo",
+          "to": "crit",
+          "label": "holds"
+        },
+        {
+          "from": "qo",
+          "to": "interp",
+          "label": "executes"
+        },
+        {
+          "from": "interp",
+          "to": "db",
+          "label": "runs SQL"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "repository",
+    "definition": "Repository presents a collection-like interface for obtaining and storing domain objects. Callers add, remove, and find instances without knowing whether the objects came from a database, a cache, or an in-memory list. Behind that interface, mappers and query objects do the actual persistence work. The domain talks about aggregates and identities; the repository hides the mapping layer.",
+    "problem": "If domain and application code call mappers or SQL directly, persistence details leak into every use case and tests need a real database. A naive generic data-access class that returns tables still forces callers to reconstruct objects. Repository gives the domain a collection of aggregates so persistence can change without rewriting business logic.",
+    "symptoms": [
+      "Use-case code constructs SQL or mapper calls in order to obtain domain objects.",
+      "The same finder logic is duplicated in several services.",
+      "Unit tests of domain workflows currently require a database because there is no collection seam.",
+      "The team wants to swap an in-memory store for a database without changing domain code."
+    ],
+    "warnings": [
+      "A repository that exposes query-builder internals or returns record sets is a gateway with a different name.",
+      "One repository per table, rather than per aggregate, encourages loading incomplete graphs.",
+      "Generic repositories with unrestricted query methods become a back door around the domain model.",
+      "Putting business rules inside repository methods hides invariants that belong on the aggregate."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler catalogued Repository as a collection-like mediator between the domain and the data mapping layers."
+    },
+    "diagram": {
+      "caption": "Domain code asks a repository for aggregates; the repository uses a mapper to load and store them.",
+      "nodes": [
+        {
+          "id": "domain",
+          "label": "Domain service",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "repo",
+          "label": "Order repository",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "mapper",
+          "label": "Data mapper",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "db",
+          "label": "Mapped database",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "domain",
+          "to": "repo",
+          "label": "finds"
+        },
+        {
+          "from": "repo",
+          "to": "mapper",
+          "label": "loads"
+        },
+        {
+          "from": "mapper",
+          "to": "db",
+          "label": "queries"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "page-controller",
+    "definition": "Page Controller assigns one controller to each page or action in a web application. That controller decodes the request, invokes the right application logic, and chooses the view that renders the response. Shared behavior such as authentication can still live in filters or a base class, but the page-specific flow stays local. The design matches sites whose pages are mostly independent.",
+    "problem": "When request handling is mixed into templates or duplicated across servlets, each page reinvents decoding, validation, and navigation. A single global controller can be more machinery than a modest site needs. Page Controller gives each page a clear owner without requiring a full front-controller framework.",
+    "symptoms": [
+      "Each URL or form post has a distinct flow that does not share much logic with other pages.",
+      "Templates currently contain request parsing and database calls.",
+      "A small site is growing page by page, and a central dispatcher would be premature.",
+      "Developers can name the handler for a page, but that handler is currently the template itself."
+    ],
+    "warnings": [
+      "Cross-cutting concerns such as authentication get copied into every page controller unless a shared layer exists.",
+      "As the number of pages grows, duplicated request handling becomes harder to change than a Front Controller.",
+      "Page controllers that also contain business rules recreate a fat UI.",
+      "Deep, configurable navigation flows usually need an Application Controller rather than more page handlers."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler described Page Controller as a dedicated handler for each page or action of a web application."
+    },
+    "diagram": {
+      "caption": "Each request URL maps to its own page controller, which runs the action and selects a view.",
+      "nodes": [
+        {
+          "id": "req",
+          "label": "HTTP request",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "pc",
+          "label": "Page controller",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "model",
+          "label": "Application logic",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "view",
+          "label": "Page view",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "req",
+          "to": "pc",
+          "label": "routes to"
+        },
+        {
+          "from": "pc",
+          "to": "model",
+          "label": "invokes"
+        },
+        {
+          "from": "pc",
+          "to": "view",
+          "label": "renders"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "front-controller",
+    "definition": "Front Controller routes every request through one handler that performs shared work and then dispatches to the specific action. The shared handler can enforce security, decode the request, choose a command, and select a view. Individual actions stay focused on one use case. Frameworks often implement this pattern so application code plugs in commands rather than owning the HTTP entry point.",
+    "problem": "When each page is its own entry point, authentication, logging, and error handling are copied or forgotten. A naive base class helps, but clients can still hit pages that skip it. Front Controller makes one object the only door into the application so shared policy always runs.",
+    "symptoms": [
+      "Some pages enforce login and others forget, because each handler is independent.",
+      "Request decoding, locale selection, and error pages are duplicated across controllers.",
+      "The team wants to add a cross-cutting step without editing every action.",
+      "URLs should map to commands through configuration rather than through one class per URL."
+    ],
+    "warnings": [
+      "A Front Controller that also contains business logic becomes a bottleneck and a god object.",
+      "Over-configurable dispatch can make it hard to see which code handles a given URL.",
+      "Simple sites with a handful of pages may not need a central dispatcher.",
+      "The controller must still fail closed on security checks; a missed dispatch path is an open door."
+    ],
+    "source": {
+      "title": "Core J2EE Patterns",
+      "authors": "Deepak Alur, John Crupi, Dan Malks",
+      "year": 2001,
+      "note": "Alur, Crupi, and Malks published Front Controller in the first Core J2EE Patterns catalog, a year before Fowler's enterprise write-up."
+    },
+    "diagram": {
+      "caption": "All requests enter one front controller, which applies shared policy and dispatches to an action and view.",
+      "nodes": [
+        {
+          "id": "req",
+          "label": "HTTP request",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "fc",
+          "label": "Front controller",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "auth",
+          "label": "Shared policy",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "cmd",
+          "label": "Action command",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "view",
+          "label": "Chosen view",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "req",
+          "to": "fc",
+          "label": "enters"
+        },
+        {
+          "from": "fc",
+          "to": "auth",
+          "label": "checks"
+        },
+        {
+          "from": "fc",
+          "to": "cmd",
+          "label": "dispatches"
+        },
+        {
+          "from": "cmd",
+          "to": "view",
+          "label": "selects"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "template-view",
+    "definition": "Template View renders a response by starting from a page template and filling in markers with dynamic values. The static structure of the page lives in the template; code supplies the data and simple substitutions. Designers can edit layout without changing application logic, and developers can change data without rewriting HTML. Helpers and tags keep nontrivial formatting out of the markup when the template language allows it.",
+    "problem": "Generating an entire HTML page from print statements or string concatenation makes layout changes expensive and error-prone. A naive split that still builds large HTML fragments in code leaves designers unable to see the page. Template View keeps the page skeleton in a template and limits code to supplying values.",
+    "symptoms": [
+      "HTML is assembled in application code with long string concatenations.",
+      "A visual change to a page requires a developer to edit business or controller classes.",
+      "The same page layout is copied across handlers with small dynamic differences.",
+      "Designers and developers need to work on the same screens without sharing one source file of mixed concerns."
+    ],
+    "warnings": [
+      "Templates that contain loops, queries, and business rules become programs that are hard to test.",
+      "Unescaped substitution of user data into a template is a cross-site scripting risk.",
+      "Deeply nested custom tags can be harder to follow than a small amount of view code.",
+      "Template View is a poor fit when the output is not a document with a stable structure, such as a binary download."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler catalogued Template View as rendering HTML from a template with embedded markers for dynamic data."
+    },
+    "diagram": {
+      "caption": "A controller supplies a model to a template; the template engine fills markers and writes HTML.",
+      "nodes": [
+        {
+          "id": "ctrl",
+          "label": "Page controller",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "model",
+          "label": "View model",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "tpl",
+          "label": "Page template",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "eng",
+          "label": "Template engine",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "html",
+          "label": "HTML response",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "ctrl",
+          "to": "tpl",
+          "label": "selects"
+        },
+        {
+          "from": "ctrl",
+          "to": "model",
+          "label": "builds"
+        },
+        {
+          "from": "eng",
+          "to": "tpl",
+          "label": "reads"
+        },
+        {
+          "from": "eng",
+          "to": "html",
+          "label": "writes"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "transform-view",
+    "definition": "Transform View produces a response by walking domain or view data and emitting markup element by element. Each transformation step knows how to turn one kind of data into output, often using XSLT or a similar tree walk. There is no page-shaped template; the structure of the output follows the structure of the transform. The style fits data that is already a tree and must be projected into HTML or another markup language.",
+    "problem": "When the source data is a document tree, forcing it into a page template can mean awkward loops and duplicated structure. A naive print of the tree produces output that designers cannot restyle. Transform View applies a declarative or programmatic transform so the same data can be projected into different presentations.",
+    "symptoms": [
+      "The input to rendering is already XML or another tree, and the output is a projection of that tree.",
+      "Several output formats must be produced from the same source data.",
+      "Page templates fight the nested structure of the data.",
+      "Presentation rules are easier to express as match-and-emit steps than as a fixed page layout."
+    ],
+    "warnings": [
+      "Transform View is harder for visual designers to edit than a page template.",
+      "Large transforms become difficult to debug because output order follows match rules rather than page layout.",
+      "Mixing business logic into transform steps hides rules from the domain model.",
+      "For ordinary form-and-table screens, Template View is usually easier to maintain."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler described Transform View as rendering a response by transforming domain data element by element."
+    },
+    "diagram": {
+      "caption": "A transformer walks source data nodes and emits corresponding markup for the response.",
+      "nodes": [
+        {
+          "id": "data",
+          "label": "Source tree",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "xf",
+          "label": "View transformer",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "rules",
+          "label": "Match rules",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "out",
+          "label": "Markup output",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "xf",
+          "to": "data",
+          "label": "walks"
+        },
+        {
+          "from": "xf",
+          "to": "rules",
+          "label": "applies"
+        },
+        {
+          "from": "xf",
+          "to": "out",
+          "label": "emits"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "two-step-view",
+    "definition": "Two Step View renders a page in two stages. The first stage turns domain data into a logical presentation model that describes screens, fields, and tables without committing to HTML. The second stage turns that logical model into a concrete format such as HTML or a device-specific layout. Global look-and-feel can change in the second stage without rewriting every screen's first stage.",
+    "problem": "When every page template hard-codes both the logical structure and the visual style, a site-wide redesign means editing every template. A naive CSS-only approach cannot change the markup structure or support a second output format. Two Step View separates what the page means from how it is drawn.",
+    "symptoms": [
+      "A rebrand requires editing dozens of templates that each encode the same layout conventions.",
+      "The same screens must render as HTML and as another format.",
+      "Logical page structure is stable, but visual design changes often.",
+      "Developers copy header, table, and form markup into every view."
+    ],
+    "warnings": [
+      "Two stages add indirection that a small site with a stable design does not need.",
+      "A logical model that is too close to HTML gains little over a single template.",
+      "Debugging a rendering bug now requires inspecting both the logical page and the second-stage transform.",
+      "If only colors and fonts change, ordinary templates plus a stylesheet are enough."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler catalogued Two Step View as building a logical page first and rendering concrete output second."
+    },
+    "diagram": {
+      "caption": "Domain data becomes a logical screen model, which a second renderer turns into HTML.",
+      "nodes": [
+        {
+          "id": "data",
+          "label": "Domain data",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "logic",
+          "label": "Logical page",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "render",
+          "label": "HTML renderer",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "html",
+          "label": "HTML page",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "data",
+          "to": "logic",
+          "label": "first step"
+        },
+        {
+          "from": "logic",
+          "to": "render",
+          "label": "second step"
+        },
+        {
+          "from": "render",
+          "to": "html",
+          "label": "writes"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "application-controller",
+    "definition": "Application Controller centralizes decisions about which command runs and which view appears next. Controllers and front handlers ask it for the next action given the current request and application state, instead of hard-coding navigation in each page. The rules can live in code or in configuration. The pattern is useful when the same screens participate in several flows.",
+    "problem": "If each page decides its own successor, a change to a wizard or a role-based flow requires editing many handlers. A naive Front Controller still leaves navigation scattered unless something owns the map of commands and views. Application Controller holds that map so flow can change in one place.",
+    "symptoms": [
+      "The next screen depends on user role, prior answers, or a multi-step wizard.",
+      "The same action is reused in several flows with different follow-on views.",
+      "Navigation rules are copied into page controllers and drift apart.",
+      "Product owners want to change screen order without rewriting action code."
+    ],
+    "warnings": [
+      "An Application Controller is unnecessary when each request has a fixed, obvious next view.",
+      "A fully generic flow engine can become harder to understand than explicit navigation in a few handlers.",
+      "Putting business rules into navigation configuration hides domain decisions from the model.",
+      "The controller must not become a second front controller that also decodes HTTP and renders HTML."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler documented Application Controller in 2002; Core J2EE Patterns added the same idea in its 2003 second edition."
+    },
+    "diagram": {
+      "caption": "A front controller asks the application controller which command to run and which view to show next.",
+      "nodes": [
+        {
+          "id": "fc",
+          "label": "Front controller",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "ac",
+          "label": "App controller",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "cmd",
+          "label": "Selected command",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "view",
+          "label": "Next view",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "map",
+          "label": "Flow rules",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "fc",
+          "to": "ac",
+          "label": "asks next"
+        },
+        {
+          "from": "ac",
+          "to": "map",
+          "label": "consults"
+        },
+        {
+          "from": "ac",
+          "to": "cmd",
+          "label": "selects"
+        },
+        {
+          "from": "ac",
+          "to": "view",
+          "label": "selects"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "view-helper",
+    "definition": "View Helper moves presentation formatting, adaptation, and simple view logic out of the core markup and into helper objects or tags. The view asks a helper to format a date, build a select list, or adapt a model for display. Templates stay closer to layout, and helpers can be reused across pages. Business rules still belong outside the view; helpers only prepare data for rendering.",
+    "problem": "Templates that format currency, assemble option lists, and branch on display rules become unreadable and untestable. A naive approach that pushes all of that into the controller produces a view model for every tiny display concern. View Helper gives the template a small, named collaborator for presentation work.",
+    "symptoms": [
+      "Templates contain long formatting expressions and nested conditionals.",
+      "The same date, money, or list formatting is copied across several pages.",
+      "Controllers build display-only structures that exist solely to keep templates simple.",
+      "Designers cannot edit layout because presentation logic is tangled with markup."
+    ],
+    "warnings": [
+      "Helpers that load data or enforce business rules pull domain work into the view layer.",
+      "A large helper library with unclear names becomes as hard to follow as scriptlets in the template.",
+      "Helpers that emit large HTML fragments hide structure that should stay in the template.",
+      "Do not use View Helper as a substitute for a proper view model when the adaptation is substantial."
+    ],
+    "source": {
+      "title": "Core J2EE Patterns",
+      "authors": "Deepak Alur, John Crupi, Dan Malks",
+      "year": 2001,
+      "note": "Alur, Crupi, and Malks catalogued View Helper in the first edition of Core J2EE Patterns."
+    },
+    "diagram": {
+      "caption": "A template asks view helpers to format model values, then places the results in the page.",
+      "nodes": [
+        {
+          "id": "view",
+          "label": "Page template",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "help",
+          "label": "View helper",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "model",
+          "label": "View model",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "html",
+          "label": "Formatted HTML",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "view",
+          "to": "help",
+          "label": "asks"
+        },
+        {
+          "from": "help",
+          "to": "model",
+          "label": "reads"
+        },
+        {
+          "from": "help",
+          "to": "html",
+          "label": "formats"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "composite-view",
+    "definition": "Composite View builds a page from smaller view fragments such as headers, menus, content regions, and footers. A composite manager or template includes those fragments and may apply different fragments by role or locale. Each fragment can be developed and cached on its own. The assembled page is still one response to the client.",
+    "problem": "Copying headers, navigation, and footers into every page makes a site-wide change expensive and inconsistent. A naive server-side include helps, but without a composition model each page still decides ad hoc which pieces to pull in. Composite View treats the page as an assembly of named regions.",
+    "symptoms": [
+      "The same header and footer markup is pasted into every template.",
+      "A navigation change requires editing many pages.",
+      "Different roles should see different regions of an otherwise shared layout.",
+      "Some page regions could be cached independently of the main content."
+    ],
+    "warnings": [
+      "Too many tiny fragments make it hard to see the page as a whole.",
+      "Fragments that each fetch their own data can produce a burst of queries during render.",
+      "Inconsistent fragment contracts lead to missing regions and layout bugs.",
+      "Composite View does not replace a layout system if the platform already provides one; duplicating both adds confusion."
+    ],
+    "source": {
+      "title": "Core J2EE Patterns",
+      "authors": "Deepak Alur, John Crupi, Dan Malks",
+      "year": 2001,
+      "note": "Alur, Crupi, and Malks published Composite View in the first Core J2EE Patterns catalog."
+    },
+    "diagram": {
+      "caption": "A composite page includes header, content, and footer fragments to produce one response.",
+      "nodes": [
+        {
+          "id": "page",
+          "label": "Composite page",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "head",
+          "label": "Header fragment",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "body",
+          "label": "Content fragment",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "foot",
+          "label": "Footer fragment",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "page",
+          "to": "head",
+          "label": "includes"
+        },
+        {
+          "from": "page",
+          "to": "body",
+          "label": "includes"
+        },
+        {
+          "from": "page",
+          "to": "foot",
+          "label": "includes"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "context-object",
+    "definition": "Context Object wraps request, session, or protocol-specific state in a form the rest of the application can use without depending on the container API. Controllers copy the needed values into the context, and services read typed fields instead of parsing headers or servlet objects. Tests can construct a context without a running server. The object is a boundary adapter, not a place to accumulate unrelated globals.",
+    "problem": "When business and presentation code call the HTTP request or container API directly, those layers cannot run outside the web stack and become tied to one protocol. A naive pass-through of the raw request object spreads container types through the codebase. Context Object extracts the relevant state once and hands over a protocol-neutral carrier.",
+    "symptoms": [
+      "Service methods take an HTTP request or servlet context as a parameter.",
+      "Unit tests must mock the web container to exercise application logic.",
+      "The same header or session value is parsed in several layers.",
+      "A second protocol, such as a message listener, needs the same application operations as the web UI."
+    ],
+    "warnings": [
+      "A Context Object that exposes the raw request recreates the coupling it was meant to hide.",
+      "Using the context as a grab bag of optional fields makes dependencies invisible.",
+      "Mutable context shared across threads can leak one request's state into another.",
+      "Do not store long-lived domain state in a request context; persist it properly instead."
+    ],
+    "source": {
+      "title": "Core J2EE Patterns",
+      "authors": "Deepak Alur, John Crupi, Dan Malks",
+      "year": 2003,
+      "note": "Alur, Crupi, and Malks added Context Object in the 2003 second edition of Core J2EE Patterns."
+    },
+    "diagram": {
+      "caption": "A controller copies protocol data into a context object; application code reads only that object.",
+      "nodes": [
+        {
+          "id": "http",
+          "label": "HTTP request",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "ctrl",
+          "label": "Request controller",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "ctx",
+          "label": "Context object",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "svc",
+          "label": "Application code",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "http",
+          "to": "ctrl",
+          "label": "arrives"
+        },
+        {
+          "from": "ctrl",
+          "to": "ctx",
+          "label": "fills"
+        },
+        {
+          "from": "svc",
+          "to": "ctx",
+          "label": "reads"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "client-session-state",
+    "definition": "Client Session State keeps conversational data on the client between requests, typically in cookies, hidden fields, or URL parameters. The server remains largely unaware of prior steps except for what the client sends back. This can simplify server-farm routing because any node can handle the next request. The client payload must be protected against tampering and kept small.",
+    "problem": "HTTP is stateless, yet wizards and logins need memory of earlier requests. Storing that memory on the server ties a user to a node or requires a shared session store. Client Session State puts the conversation on the client so the server can treat each request as self-contained, provided the data is small and integrity-checked.",
+    "symptoms": [
+      "The application runs on several servers and sticky sessions are undesirable.",
+      "Session data is small, such as a step index or a few form values.",
+      "Server memory or session replication has become an operational burden.",
+      "The client can round-trip the needed fields on every request."
+    ],
+    "warnings": [
+      "Clients can read and alter session data unless it is signed or encrypted.",
+      "Large session payloads inflate every request and can exceed cookie or URL limits.",
+      "Sensitive data such as authorization decisions should not be trusted just because the client returned them.",
+      "Lost or blocked cookies break the conversation unless a fallback exists."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler catalogued Client Session State as storing conversational state on the client between requests."
+    },
+    "diagram": {
+      "caption": "The server writes session fields to the client; the next request returns those fields for the server to read.",
+      "nodes": [
+        {
+          "id": "srv",
+          "label": "Web server",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "cli",
+          "label": "Client browser",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "cook",
+          "label": "Cookie or fields",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "srv",
+          "to": "cli",
+          "label": "sends state"
+        },
+        {
+          "from": "cli",
+          "to": "cook",
+          "label": "stores"
+        },
+        {
+          "from": "cook",
+          "to": "srv",
+          "label": "returns"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "server-session-state",
+    "definition": "Server Session State keeps conversational data in server memory or a session store, keyed by a session identifier that the client presents on each request. The client holds only the key, so payloads stay small and the server controls what is remembered. The store may be local to one process or shared across a farm. Timeouts and cleanup are part of the design, because abandoned sessions otherwise accumulate.",
+    "problem": "Putting a large or sensitive conversation on the client is unsafe and bulky. A naive in-memory map on one server works until the process restarts or a load balancer sends the next request elsewhere. Server Session State keeps the data under server control and uses a session id as the only client-held token.",
+    "symptoms": [
+      "The conversation includes data that must not be visible or editable on the client.",
+      "Session payloads are too large for cookies or hidden fields.",
+      "The server needs to expire or revoke a conversation without waiting for the client.",
+      "Several requests must share working objects that would be expensive to reconstruct from client fields."
+    ],
+    "warnings": [
+      "Local in-memory sessions break when requests move across servers unless sessions are sticky or replicated.",
+      "Unbounded session growth exhausts memory if timeouts and size limits are missing.",
+      "Storing large object graphs in the session duplicates data that belongs in the database.",
+      "Session identifiers must be unguessable and rotated after login to resist fixation and hijacking."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler described Server Session State as keeping serialized conversational state on the server."
+    },
+    "diagram": {
+      "caption": "The client presents a session id; the server looks up the conversation in its session store.",
+      "nodes": [
+        {
+          "id": "cli",
+          "label": "Client browser",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "srv",
+          "label": "App server",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "store",
+          "label": "Session store",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "data",
+          "label": "Session data",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "cli",
+          "to": "srv",
+          "label": "sends id"
+        },
+        {
+          "from": "srv",
+          "to": "store",
+          "label": "looks up"
+        },
+        {
+          "from": "store",
+          "to": "data",
+          "label": "returns"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "database-session-state",
+    "definition": "Database Session State stores conversational data as committed rows in a database rather than in process memory. Each request loads the session by identifier, works with it, and writes it back. Any server in a farm can continue the conversation, and a process restart does not wipe sessions. The database becomes the shared session store, with the usual costs of I/O and schema design.",
+    "problem": "In-memory server sessions disappear on restart and do not follow a user across nodes without replication. A naive sticky-session setup fails when a node dies mid-conversation. Database Session State writes the session to durable storage so any healthy node can resume it.",
+    "symptoms": [
+      "Users lose wizards or shopping carts when an application server restarts.",
+      "The farm cannot use sticky sessions reliably.",
+      "Session data must survive longer than a process lifetime.",
+      "Operations already run a database that can hold session rows with expiry."
+    ],
+    "warnings": [
+      "Every request that touches the session now pays a database read and write.",
+      "Session tables need cleanup jobs, or expired rows accumulate and slow lookups.",
+      "Storing large serialized graphs in session rows makes the database a bottleneck.",
+      "Session data that is really business data should be modeled as such, not hidden in a session blob."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler catalogued Database Session State as persisting session data as committed database records."
+    },
+    "diagram": {
+      "caption": "Any application server loads and saves the conversation by session id in a shared database.",
+      "nodes": [
+        {
+          "id": "cli",
+          "label": "Client browser",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "s1",
+          "label": "App server A",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "s2",
+          "label": "App server B",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "db",
+          "label": "Session table",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "cli",
+          "to": "s1",
+          "label": "request"
+        },
+        {
+          "from": "s1",
+          "to": "db",
+          "label": "load/save"
+        },
+        {
+          "from": "s2",
+          "to": "db",
+          "label": "load/save"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "gateway",
+    "definition": "Gateway wraps access to an external system or resource behind an application-friendly interface. Callers invoke methods that speak the application's language; the gateway translates those calls into the vendor API, protocol, or legacy interface. Errors, retries, and data-shape differences stay inside the gateway. The rest of the application can be tested against a substitute gateway.",
+    "problem": "When business code calls a payment API, messaging product, or legacy library directly, vendor types and failure modes spread through the application. A naive wrapper that only renames methods still leaks those types in signatures. Gateway owns the translation so the application depends on a stable local interface.",
+    "symptoms": [
+      "Vendor SDK types appear in domain or service method signatures.",
+      "A change to an external API requires edits in many call sites.",
+      "Tests of business logic currently need the real external system.",
+      "Error codes and payload formats from the outside system are handled inconsistently."
+    ],
+    "warnings": [
+      "A Gateway that merely forwards every vendor method without translation adds a layer and little isolation.",
+      "Hiding all failures behind a generic error makes operations unable to diagnose the external system.",
+      "One gateway that wraps several unrelated systems becomes a dumping ground.",
+      "Do not put business rules in the gateway; it should adapt, not decide policy."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler documented Gateway as an object that encapsulates access to an external system or resource."
+    },
+    "diagram": {
+      "caption": "Application code calls a gateway; the gateway translates those calls into the external system's API.",
+      "nodes": [
+        {
+          "id": "app",
+          "label": "Application code",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "gw",
+          "label": "External gateway",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "api",
+          "label": "Vendor API",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "ext",
+          "label": "External system",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "app",
+          "to": "gw",
+          "label": "calls"
+        },
+        {
+          "from": "gw",
+          "to": "api",
+          "label": "translates"
+        },
+        {
+          "from": "api",
+          "to": "ext",
+          "label": "invokes"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "service-stub",
+    "definition": "Service Stub replaces a problematic external or slow service with a local stand-in during testing or development. The stub implements the same interface as the real gateway or service and returns controlled responses. Tests can force success, failure, and edge cases without depending on the real system. The production wiring still points at the real implementation.",
+    "problem": "Tests that call a live tax service, payment processor, or mainframe are slow, flaky, and hard to set up for rare failures. A naive mock scattered through test code drifts from the real interface. Service Stub provides one substitute that honors the same contract the application already uses.",
+    "symptoms": [
+      "Automated tests fail when an external sandbox is down or rate-limited.",
+      "Developers cannot exercise error paths because the real service rarely returns those errors.",
+      "Local development requires credentials and network access to a third-party system.",
+      "The application already talks to the dependency through a gateway or interface that a stub can implement."
+    ],
+    "warnings": [
+      "A stub that diverges from the real service's contract gives false confidence.",
+      "Using stubs in production configuration by mistake silently disables a real dependency.",
+      "Stubs cannot replace a small set of contract tests against the real service.",
+      "Overly clever stubs that reimplement business rules become a second, untrusted system."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler catalogued Service Stub as a stand-in that replaces a problematic service during testing."
+    },
+    "diagram": {
+      "caption": "Tests call the same service interface; a stub answers locally instead of the real remote system.",
+      "nodes": [
+        {
+          "id": "test",
+          "label": "Test or app",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "iface",
+          "label": "Service interface",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "stub",
+          "label": "Service stub",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "real",
+          "label": "Real service",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "test",
+          "to": "iface",
+          "label": "calls"
+        },
+        {
+          "from": "iface",
+          "to": "stub",
+          "label": "in tests"
+        },
+        {
+          "from": "iface",
+          "to": "real",
+          "label": "in prod"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "record-set",
+    "definition": "Record Set represents tabular data in memory as rows and columns that callers can iterate, filter, and bind to controls. It is the in-memory counterpart of a database result, independent of a live connection. Table Module, Table Data Gateway, and many UI toolkits consume this shape directly. The structure favors generic tabular operations over typed domain objects.",
+    "problem": "Disconnected clients and layered applications still need to pass query results around after the database cursor is closed. A naive list of untyped arrays loses column names and types. Record Set keeps a tabular structure that tools and modules can share without inventing a class per query.",
+    "symptoms": [
+      "UI grids and reports bind naturally to tables rather than to object graphs.",
+      "Query results must travel across a tier boundary after the connection is closed.",
+      "The application uses Table Module or Table Data Gateway rather than a domain model.",
+      "Callers need to scroll, sort, or update rows in memory before writing them back."
+    ],
+    "warnings": [
+      "Record Set leaks column names into business logic and makes refactoring the schema harder.",
+      "Large record sets held in memory can exhaust the process.",
+      "Untyped cell access hides errors until runtime.",
+      "A rich domain model usually wants objects, not record sets, once data crosses into domain logic."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler described Record Set as an in-memory representation of tabular data."
+    },
+    "diagram": {
+      "caption": "A gateway fills a disconnected record set; table modules and grids read rows from that structure.",
+      "nodes": [
+        {
+          "id": "gw",
+          "label": "Table gateway",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "rs",
+          "label": "Record Set",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "mod",
+          "label": "Table module",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "grid",
+          "label": "UI grid",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "gw",
+          "to": "rs",
+          "label": "fills"
+        },
+        {
+          "from": "mod",
+          "to": "rs",
+          "label": "reads"
+        },
+        {
+          "from": "grid",
+          "to": "rs",
+          "label": "binds"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "mapper",
+    "definition": "Mapper sets up communication between two independent objects that should not know about each other. A third object, the mapper, knows both sides and translates or copies information between them. Neither collaborator depends on the mapper's existence beyond the fact that something keeps them in sync. Data Mapper is the persistence-specific form of this more general idea.",
+    "problem": "If two subsystems import each other's types, a change on one side forces changes on the other. A naive shared DTO can help, but someone still has to copy fields and keep the copies aligned. Mapper isolates that translation so each subsystem keeps its own model.",
+    "symptoms": [
+      "Two layers currently reference each other's concrete types just to exchange data.",
+      "A third party must keep two models consistent without either model knowing the other.",
+      "The same translation logic is copied at several boundaries.",
+      "You need to substitute one side, such as a test double, without changing the other."
+    ],
+    "warnings": [
+      "A Mapper that both sides depend on becomes a hidden coupling point.",
+      "Bidirectional mapping without a clear owner of truth produces oscillating updates.",
+      "Putting business rules into the mapper hides decisions from both subsystems.",
+      "If the two objects already share a stable interface, a mapper may be unnecessary indirection."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler catalogued Mapper as an object that lets two independent objects communicate without depending on each other."
+    },
+    "diagram": {
+      "caption": "Two independent objects never call each other; a mapper reads one side and updates the other.",
+      "nodes": [
+        {
+          "id": "a",
+          "label": "Subsystem A",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "map",
+          "label": "Sync mapper",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "b",
+          "label": "Subsystem B",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "map",
+          "to": "a",
+          "label": "reads"
+        },
+        {
+          "from": "map",
+          "to": "b",
+          "label": "writes"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "layer-supertype",
+    "definition": "Layer Supertype gives every type in a layer a common parent that holds behavior shared across that layer. Domain objects might inherit identity and validation hooks; mappers might inherit connection handling; controllers might inherit request helpers. Subclasses keep their specific behavior and reuse the shared machinery. The supertype is a convenience for the layer, not a domain concept.",
+    "problem": "Without a shared parent, each class in a layer copies the same identity field, logging, or persistence hooks. A naive helper class works for some of that, but frameworks and polymorphic layer code often need a common type. Layer Supertype puts the shared implementation in one place that every type in the layer can inherit.",
+    "symptoms": [
+      "Every domain class repeats the same identity, dirty-tracking, or validation scaffolding.",
+      "Layer-wide utilities need a common type to accept any object from that layer.",
+      "A framework expects entities or controllers to extend a known base.",
+      "Bug fixes to shared layer behavior currently require editing many classes."
+    ],
+    "warnings": [
+      "A Layer Supertype that accumulates unrelated helpers becomes a god base class.",
+      "Deep inheritance for reuse fights composition and makes types harder to test.",
+      "Domain types should not inherit persistence behavior just because a layer base made it convenient.",
+      "If only two classes share a behavior, a helper or mixin may be clearer than a layer-wide parent."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler described Layer Supertype as a common parent for all types in a given architectural layer."
+    },
+    "diagram": {
+      "caption": "Order and customer types inherit shared identity behavior from a domain layer supertype.",
+      "nodes": [
+        {
+          "id": "base",
+          "label": "Domain supertype",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "order",
+          "label": "Order type",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "cust",
+          "label": "Customer type",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "id",
+          "label": "Shared identity",
+          "col": 1,
+          "row": 1,
+          "kind": "note"
+        }
+      ],
+      "edges": [
+        {
+          "from": "order",
+          "to": "base",
+          "label": "extends"
+        },
+        {
+          "from": "cust",
+          "to": "base",
+          "label": "extends"
+        },
+        {
+          "from": "base",
+          "to": "id",
+          "label": "provides"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "separated-interface",
+    "definition": "Separated Interface places an interface in a different package from the class that implements it. Clients depend only on the interface package; the implementation package can depend on infrastructure the clients must not see. This breaks cycles between layers and lets a high-level package call downward through an abstraction. Plugin and dependency injection often supply the concrete implementation at runtime.",
+    "problem": "If a domain package must call a gateway whose class lives in an infrastructure package, a direct dependency pulls database or vendor libraries into the domain. A naive interface in the infrastructure package still forces the domain to import that package. Separated Interface puts the contract where the client lives so the dependency arrow points the right way.",
+    "symptoms": [
+      "A high-level package imports an infrastructure package only to call one implementation class.",
+      "Package dependency cycles appear between domain and data-access code.",
+      "Tests of the high-level package currently drag in the real infrastructure.",
+      "Several implementations of the same service must be substitutable without changing clients."
+    ],
+    "warnings": [
+      "Separating every interface into its own package for a small application adds noise without benefit.",
+      "An interface that mirrors one implementation's methods exactly is not a real abstraction.",
+      "Someone still has to bind the implementation; without Plugin or injection the client ends up constructing it anyway.",
+      "Do not put the interface in a third package that both sides depend on if that recreates a cycle through shared utilities."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler catalogued Separated Interface as defining an interface in a different package from its implementation."
+    },
+    "diagram": {
+      "caption": "Domain code depends on an interface in its own package; infrastructure implements that interface elsewhere.",
+      "nodes": [
+        {
+          "id": "dom",
+          "label": "Domain package",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "iface",
+          "label": "Gateway interface",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "impl",
+          "label": "SQL gateway",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "infra",
+          "label": "Infra package",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "dom",
+          "to": "iface",
+          "label": "depends on"
+        },
+        {
+          "from": "impl",
+          "to": "iface",
+          "label": "implements"
+        },
+        {
+          "from": "impl",
+          "to": "infra",
+          "label": "lives in"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "registry",
+    "definition": "Registry provides a well-known object that other objects use to find shared services and common data. Callers ask the registry for a gateway, configuration value, or collaborator instead of constructing it themselves. The registry may be a static holder, a thread-scoped map, or an application-scoped object. It is a lookup point, not a substitute for explicit wiring in every design.",
+    "problem": "When many objects need the same service, passing that service through every constructor can be noisy in older codebases, and constructing it locally creates duplicates. A naive global variable works until tests and multiple environments need different instances. Registry offers one known place to obtain the shared object.",
+    "symptoms": [
+      "Many classes construct the same gateway or configuration object independently.",
+      "A shared service must be reachable from code that cannot easily receive constructor arguments.",
+      "Tests need to replace a well-known collaborator with a stub.",
+      "Thread-specific or request-specific services must be found without a global singleton."
+    ],
+    "warnings": [
+      "A Registry hides dependencies, so a class's collaborators are no longer visible in its constructor.",
+      "Global mutable registries make tests interfere with each other unless they are reset.",
+      "Using Registry as a service locator for everything recreates a hidden, untyped container.",
+      "Prefer explicit injection when the call graph can support it; reserve Registry for true well-known lookups."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler documented Registry as a well-known object used to find shared services and common objects."
+    },
+    "diagram": {
+      "caption": "Callers ask a well-known registry for a shared gateway instead of constructing it themselves.",
+      "nodes": [
+        {
+          "id": "a",
+          "label": "Caller A",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "b",
+          "label": "Caller B",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "reg",
+          "label": "Well-known registry",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "svc",
+          "label": "Shared gateway",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "a",
+          "to": "reg",
+          "label": "looks up"
+        },
+        {
+          "from": "b",
+          "to": "reg",
+          "label": "looks up"
+        },
+        {
+          "from": "reg",
+          "to": "svc",
+          "label": "returns"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "plugin",
+    "definition": "Plugin links an interface to a concrete implementation during configuration rather than at compile time. The application is built against Separated Interfaces; a configuration file, environment setting, or startup routine names the classes to load. Different deployments can use different implementations without rebuilding callers. The pattern is the wiring half of a separated interface.",
+    "problem": "If client code constructs a concrete gateway with new, every environment is stuck with that class. A naive factory in the client package still hard-codes the implementation. Plugin moves the choice to configuration so production, test, and alternate vendors can be selected without editing callers.",
+    "symptoms": [
+      "Test and production need different implementations of the same interface.",
+      "A vendor-specific class name appears in domain or application source.",
+      "Deployments must switch implementations without a code change.",
+      "Separated Interface is already in place, but something still constructs the concrete class in client code."
+    ],
+    "warnings": [
+      "Plugin configuration that is wrong fails at runtime, often late, unless startup validates the binding.",
+      "Too many plugin points make it hard to see which implementation a running system actually uses.",
+      "Reflection-based loading can break under trimming, signing, or ahead-of-time compilation.",
+      "Do not use Plugin to swap implementations that are not truly substitutable."
+    ],
+    "source": {
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": "Martin Fowler",
+      "year": 2002,
+      "note": "Fowler catalogued Plugin as linking implementations at configuration time rather than at compilation."
+    },
+    "diagram": {
+      "caption": "Startup reads configuration, loads the named implementation, and binds it to the separated interface.",
+      "nodes": [
+        {
+          "id": "cfg",
+          "label": "Deploy config",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "load",
+          "label": "Plugin loader",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "impl",
+          "label": "Chosen class",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "app",
+          "label": "Application code",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "iface",
+          "label": "Service interface",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "load",
+          "to": "cfg",
+          "label": "reads"
+        },
+        {
+          "from": "load",
+          "to": "impl",
+          "label": "constructs"
+        },
+        {
+          "from": "app",
+          "to": "iface",
+          "label": "calls"
+        },
+        {
+          "from": "impl",
+          "to": "iface",
+          "label": "implements"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "business-delegate",
+    "definition": "Business Delegate gives presentation code a local object that stands in for remote business services. The delegate hides lookup, remote exceptions, and retry details, and exposes methods that match the client's needs. Presentation code talks to the delegate as if the service were local. The delegate may cache remote references and translate failures into application exceptions.",
+    "problem": "If servlets and views look up remote components and handle naming and network errors themselves, presentation code becomes a distributed-systems client. A naive helper that only wraps lookup still leaks remote interfaces. Business Delegate presents a local API and confines remoteness to one place.",
+    "symptoms": [
+      "Presentation classes contain JNDI lookups, remote stubs, and network exception handling.",
+      "A change to the remote service interface forces edits in many screens.",
+      "The same remote call sequence is copied across controllers.",
+      "UI code needs a simpler, coarser API than the remote components expose."
+    ],
+    "warnings": [
+      "A Business Delegate that exposes every remote method one-for-one does not reduce coupling.",
+      "Caching remote references without handling failover leaves the delegate holding a dead stub.",
+      "Putting business rules in the delegate duplicates logic that belongs on the server.",
+      "In a local modular monolith, a Service Layer is usually enough without a remote-oriented delegate."
+    ],
+    "source": {
+      "title": "Core J2EE Patterns",
+      "authors": "Deepak Alur, John Crupi, Dan Malks",
+      "year": 2001,
+      "note": "Alur, Crupi, and Malks published Business Delegate in the first edition of Core J2EE Patterns."
+    },
+    "diagram": {
+      "caption": "Presentation code calls a local business delegate, which looks up and invokes the remote service.",
+      "nodes": [
+        {
+          "id": "ui",
+          "label": "Presentation tier",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "del",
+          "label": "Business delegate",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "look",
+          "label": "Service lookup",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "rem",
+          "label": "Remote service",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "ui",
+          "to": "del",
+          "label": "calls"
+        },
+        {
+          "from": "del",
+          "to": "look",
+          "label": "resolves"
+        },
+        {
+          "from": "del",
+          "to": "rem",
+          "label": "invokes"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "service-locator",
+    "definition": "Service Locator centralizes lookup of services, components, and resources behind one object. Clients ask the locator for a named service instead of using vendor-specific naming APIs. The locator can cache looked-up objects and hide initial-context setup. It is a specialized registry aimed at container and remote resources.",
+    "problem": "Repeating naming lookups and context setup in every client is verbose and ties those clients to a container API. A naive cache of looked-up objects in each client drifts and mishandles failures. Service Locator puts lookup, caching, and error handling in one place.",
+    "symptoms": [
+      "Many classes repeat the same naming-directory lookup code.",
+      "Clients import container-specific APIs only to obtain a service.",
+      "Looked-up references should be cached and reused.",
+      "Tests need to substitute services without a running naming directory."
+    ],
+    "warnings": [
+      "Service Locator hides dependencies in the same way a Registry does.",
+      "A locator that returns untyped objects pushes cast errors to runtime.",
+      "Caching without invalidation serves stale remote references after a redeploy.",
+      "Dependency injection is often clearer when the container can supply collaborators directly."
+    ],
+    "source": {
+      "title": "Core J2EE Patterns",
+      "authors": "Deepak Alur, John Crupi, Dan Malks",
+      "year": 2001,
+      "note": "Alur, Crupi, and Malks catalogued Service Locator in the first Core J2EE Patterns edition."
+    },
+    "diagram": {
+      "caption": "Clients ask a service locator for a named component; the locator queries the naming directory and caches the result.",
+      "nodes": [
+        {
+          "id": "cli",
+          "label": "Service client",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "loc",
+          "label": "Service locator",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "jndi",
+          "label": "Naming directory",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "svc",
+          "label": "Located service",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "cli",
+          "to": "loc",
+          "label": "asks"
+        },
+        {
+          "from": "loc",
+          "to": "jndi",
+          "label": "looks up"
+        },
+        {
+          "from": "jndi",
+          "to": "svc",
+          "label": "resolves"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "session-facade",
+    "definition": "Session Facade exposes coarse-grained business operations and hides the fine-grained objects that implement them. A client invokes one facade method for a use case; the facade coordinates entities, services, and transactions behind that call. Remote clients especially benefit, because one network call replaces a chatter of fine-grained invocations. Local clients also gain a stable use-case API.",
+    "problem": "If clients call many fine-grained business objects directly, they must understand the object graph, manage transactions, and pay for each remote call. A naive remote wrapper around each entity multiplies network traffic and leaks the model. Session Facade offers one operation per use case and keeps the graph on the server.",
+    "symptoms": [
+      "A single user action currently requires several remote calls to entity or service objects.",
+      "Clients contain transaction and workflow logic that belongs on the server.",
+      "The business object graph is exposed across a network boundary.",
+      "Use cases need a coarse API while the implementation remains fine-grained."
+    ],
+    "warnings": [
+      "A Session Facade that becomes a dumping ground for unrelated operations is hard to evolve.",
+      "Chatty facade methods that still return live remote graphs undo the coarseness.",
+      "Putting all domain rules in the facade leaves business objects anemic.",
+      "Local applications may prefer a Service Layer without the remote-session machinery."
+    ],
+    "source": {
+      "title": "Core J2EE Patterns",
+      "authors": "Deepak Alur, John Crupi, Dan Malks",
+      "year": 2001,
+      "note": "Alur, Crupi, and Malks published Session Facade in the first edition of Core J2EE Patterns."
+    },
+    "diagram": {
+      "caption": "A client makes one facade call; the session facade coordinates several business objects inside one transaction.",
+      "nodes": [
+        {
+          "id": "cli",
+          "label": "Remote client",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "fac",
+          "label": "Session facade",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "bo1",
+          "label": "Order object",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "bo2",
+          "label": "Account object",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "cli",
+          "to": "fac",
+          "label": "one call"
+        },
+        {
+          "from": "fac",
+          "to": "bo1",
+          "label": "coordinates"
+        },
+        {
+          "from": "fac",
+          "to": "bo2",
+          "label": "coordinates"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "business-object",
+    "definition": "Business Object models a domain concept as a business-tier object that holds both data and behavior. It is the J2EE counterpart of a domain-model type: an order, customer, or policy that protects its own invariants. Persistence and remoting stay outside the object when possible, so the business object can be a plain object rather than a container-managed component. Application services and facades coordinate these objects for each use case.",
+    "problem": "When business data lives only in transfer objects or result sets, rules scatter into session beans and presentation code. A naive entity-bean-per-table model ties the domain to a persistence API and makes fine-grained remote access tempting. Business Object keeps the concept and its behavior together in the business tier.",
+    "symptoms": [
+      "Domain rules are implemented in session beans that only manipulate data holders.",
+      "The same concept is represented as a table, a transfer object, and a form bean with no behavioral type.",
+      "Invariants are easy to violate because no object owns them.",
+      "The team wants a plain object model that can run outside a heavyweight component container."
+    ],
+    "warnings": [
+      "Business Objects that are exposed as remote fine-grained components create network chatter.",
+      "Anemic business objects that only store fields do not deliver the pattern's value.",
+      "Mixing persistence callbacks into the business object recouples the model to the store.",
+      "Simple CRUD applications may not need a business-object model beyond records and scripts."
+    ],
+    "source": {
+      "title": "Core J2EE Patterns",
+      "authors": "Deepak Alur, John Crupi, Dan Malks",
+      "year": 2003,
+      "note": "Alur, Crupi, and Malks added Business Object in the 2003 second edition of Core J2EE Patterns."
+    },
+    "diagram": {
+      "caption": "A session facade asks business objects to apply rules; persistence stays behind a separate store.",
+      "nodes": [
+        {
+          "id": "fac",
+          "label": "Session facade",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "bo",
+          "label": "Business object",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "rules",
+          "label": "Domain invariants",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "store",
+          "label": "Persistence store",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "fac",
+          "to": "bo",
+          "label": "invokes"
+        },
+        {
+          "from": "bo",
+          "to": "rules",
+          "label": "enforces"
+        },
+        {
+          "from": "fac",
+          "to": "store",
+          "label": "saves"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "composite-entity",
+    "definition": "Composite Entity represents a graph of related persistent objects as one coarse-grained entity. A parent entity owns dependent objects and manages their persistence as a unit. Clients interact with the coarse parent rather than with every fine-grained child. The pattern reduces remote chatter and keeps dependent objects from being treated as independent network endpoints.",
+    "problem": "Modeling every table as its own remotely accessible entity produces chatty clients and broken graphs when children are loaded separately from parents. A naive local object graph helps in process, but remote clients still see too many handles. Composite Entity packages the graph so one entity stands for the whole cluster.",
+    "symptoms": [
+      "Clients make many remote calls to load a parent and each of its children.",
+      "Dependent objects are exposed as independently accessible entities.",
+      "Partial updates leave parent and children inconsistent.",
+      "The persistence graph has a clear owner that should be the unit of access."
+    ],
+    "warnings": [
+      "A Composite Entity that grows to include loosely related objects becomes a large, hard-to-lock aggregate.",
+      "Eagerly loading the entire graph for every access wastes resources.",
+      "Children that other use cases must address independently should not be hidden inside the composite.",
+      "The pattern does not remove the need for a clear transaction boundary around the graph."
+    ],
+    "source": {
+      "title": "Core J2EE Patterns",
+      "authors": "Deepak Alur, John Crupi, Dan Malks",
+      "year": 2001,
+      "note": "Alur, Crupi, and Malks catalogued Composite Entity in the first Core J2EE Patterns edition."
+    },
+    "diagram": {
+      "caption": "Clients talk only to a coarse parent entity, which owns and persists its dependent objects.",
+      "nodes": [
+        {
+          "id": "cli",
+          "label": "Remote client",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "parent",
+          "label": "Parent entity",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "c1",
+          "label": "Dependent A",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "c2",
+          "label": "Dependent B",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "cli",
+          "to": "parent",
+          "label": "accesses"
+        },
+        {
+          "from": "parent",
+          "to": "c1",
+          "label": "owns"
+        },
+        {
+          "from": "parent",
+          "to": "c2",
+          "label": "owns"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "transfer-object-assembler",
+    "definition": "Transfer Object Assembler builds a composite transfer object from several business sources. A client that needs a screenful of data asks the assembler once; the assembler gathers fields from multiple business objects or services and returns one transfer object. The client does not orchestrate the gathering and does not see the underlying graph. The assembler is a read-side composer, not a place for write-side business rules.",
+    "problem": "A view that needs data from several business objects otherwise makes multiple calls and stitches the results together in presentation code. A naive mega-query in the UI couples screens to the persistence model. Transfer Object Assembler centralizes that composition and returns a single payload shaped for the client.",
+    "symptoms": [
+      "A screen or remote client currently calls several services and merges the results.",
+      "Presentation code knows the business object graph well enough to walk it.",
+      "The same composite payload is assembled in more than one client.",
+      "Network round trips dominate because each fragment is fetched separately."
+    ],
+    "warnings": [
+      "An assembler that also performs updates mixes read composition with write workflows.",
+      "One assembler per screen can proliferate; shared composites should be reused when the shape is stable.",
+      "Assembling huge graphs for a small view wastes work; compose only what the client needs.",
+      "Business rules that decide what the data means belong in the model, not in the assembler."
+    ],
+    "source": {
+      "title": "Core J2EE Patterns",
+      "authors": "Deepak Alur, John Crupi, Dan Malks",
+      "year": 2001,
+      "note": "Alur, Crupi, and Malks published Transfer Object Assembler, then called Value Object Assembler, in the 2001 catalog."
+    },
+    "diagram": {
+      "caption": "A client asks the assembler once; the assembler reads several sources and returns one composite transfer object.",
+      "nodes": [
+        {
+          "id": "cli",
+          "label": "Calling client",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "asm",
+          "label": "TO assembler",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "s1",
+          "label": "Order source",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "s2",
+          "label": "Customer source",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "to",
+          "label": "Composite TO",
+          "col": 1,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "cli",
+          "to": "asm",
+          "label": "asks"
+        },
+        {
+          "from": "asm",
+          "to": "s1",
+          "label": "reads"
+        },
+        {
+          "from": "asm",
+          "to": "s2",
+          "label": "reads"
+        },
+        {
+          "from": "asm",
+          "to": "to",
+          "label": "builds"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "value-list-handler",
+    "definition": "Value List Handler runs a query, caches the result list on the server, and lets the client page through that list. The client asks for the next or previous window of transfer objects rather than receiving the entire result. The handler owns iteration, caching, and translation of rows into transfer objects. It is aimed at search results that are too large to ship in one response.",
+    "problem": "Returning every matching row to a client wastes bandwidth and memory, while re-running the query for every page can be expensive and can show inconsistent pages if the data changes. A naive client-side cache of the full list moves the problem to the browser. Value List Handler keeps the list on the server and serves stable pages.",
+    "symptoms": [
+      "Search screens currently load entire result sets into the client.",
+      "Paging re-executes a costly query and can skip or duplicate rows.",
+      "The client only ever displays a window of results at a time.",
+      "The server can afford to hold a result list for the duration of a user search."
+    ],
+    "warnings": [
+      "Caching large result lists per user can exhaust server memory.",
+      "A cached list becomes stale; the design must say whether pages reflect a snapshot or live data.",
+      "Holding a database cursor open across requests is fragile in a pooled, multi-server environment.",
+      "If the client needs random access or live filtering, a new query per page may be simpler."
+    ],
+    "source": {
+      "title": "Core J2EE Patterns",
+      "authors": "Deepak Alur, John Crupi, Dan Malks",
+      "year": 2001,
+      "note": "Alur, Crupi, and Malks catalogued Value List Handler in the first edition of Core J2EE Patterns."
+    },
+    "diagram": {
+      "caption": "The handler runs a query once, caches the list, and returns successive pages of transfer objects to the client.",
+      "nodes": [
+        {
+          "id": "cli",
+          "label": "Paging client",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "hdl",
+          "label": "List handler",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "cache",
+          "label": "Cached results",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "db",
+          "label": "Search database",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "cli",
+          "to": "hdl",
+          "label": "next page"
+        },
+        {
+          "from": "hdl",
+          "to": "db",
+          "label": "queries once"
+        },
+        {
+          "from": "hdl",
+          "to": "cache",
+          "label": "stores"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "domain-store",
+    "definition": "Domain Store persists a domain object model through a separate persistence mechanism so business objects do not contain storage code. The store may use transparent persistence, a mapping layer, or custom data access, but the domain objects remain focused on behavior. Application services load and save through the store rather than through entity-component APIs. The pattern is the J2EE framing of keeping persistence out of the object model.",
+    "problem": "When business objects are also persistence components, the domain model inherits container lifecycle, remote interfaces, and storage constraints. A naive data-access object per table still leaves services reconstructing objects by hand. Domain Store lets the object model stay a model while a dedicated mechanism handles persistence.",
+    "symptoms": [
+      "Business objects extend persistence base classes or carry container callbacks.",
+      "The application runs in a web container without an entity-component runtime.",
+      "The object model uses inheritance and associations that a table-per-component mapping handles poorly.",
+      "Developers want to test domain objects without a persistence container."
+    ],
+    "warnings": [
+      "Transparent persistence can hide expensive loads and writes behind ordinary field access.",
+      "A Domain Store that leaks query APIs into the domain recreates the coupling it was meant to remove.",
+      "Custom persistence is costly to build; use it only when a mapper or ORM cannot carry the model.",
+      "The store still needs identity, transactions, and concurrency control; those problems do not disappear."
+    ],
+    "source": {
+      "title": "Core J2EE Patterns",
+      "authors": "Deepak Alur, John Crupi, Dan Malks",
+      "year": 2003,
+      "note": "Alur, Crupi, and Malks added Domain Store in the 2003 second edition of Core J2EE Patterns."
+    },
+    "diagram": {
+      "caption": "Business objects stay free of storage code; a domain store loads and saves the object model.",
+      "nodes": [
+        {
+          "id": "svc",
+          "label": "Application service",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "bo",
+          "label": "Business objects",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "store",
+          "label": "Domain store",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "db",
+          "label": "Backing database",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "svc",
+          "to": "bo",
+          "label": "uses"
+        },
+        {
+          "from": "svc",
+          "to": "store",
+          "label": "loads/saves"
+        },
+        {
+          "from": "store",
+          "to": "db",
+          "label": "persists"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "dispatcher-view",
+    "definition": "Dispatcher View has a controller dispatch to a view, and defers business processing until the view renders. The controller does little more than choose the next view; helpers and the view pull the data they need. The style fits pages whose content is mostly presentation and whose data access is simple. It is the lighter counterpart of Service to Worker.",
+    "problem": "Not every page needs a full business-processing step before rendering. Forcing every request through a heavy action can add ceremony to simple displays. Dispatcher View lets the controller pick a view and lets that view obtain what it needs while rendering, which is acceptable when the processing is modest.",
+    "symptoms": [
+      "Many pages only display data and do not run a multi-step business transaction.",
+      "Controllers currently exist only to forward to a template.",
+      "View helpers can fetch the needed data without a separate action object.",
+      "The team wants a short path from request to render for read-only screens."
+    ],
+    "warnings": [
+      "Deferring business processing into the view pulls logic into templates and helpers.",
+      "Updates and transactions should not run as a side effect of rendering.",
+      "Error handling is harder when failures occur in the middle of view rendering.",
+      "Once a page needs real use-case processing, Service to Worker is the safer structure."
+    ],
+    "source": {
+      "title": "Core J2EE Patterns",
+      "authors": "Deepak Alur, John Crupi, Dan Malks",
+      "year": 2001,
+      "note": "Alur, Crupi, and Malks published Dispatcher View in the first Core J2EE Patterns catalog."
+    },
+    "diagram": {
+      "caption": "The controller selects a view; the view and its helpers fetch data while rendering the response.",
+      "nodes": [
+        {
+          "id": "ctrl",
+          "label": "Request controller",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "view",
+          "label": "Target view",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "help",
+          "label": "View helper",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "data",
+          "label": "Data source",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "ctrl",
+          "to": "view",
+          "label": "dispatches"
+        },
+        {
+          "from": "view",
+          "to": "help",
+          "label": "asks"
+        },
+        {
+          "from": "help",
+          "to": "data",
+          "label": "fetches"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "service-to-worker",
+    "definition": "Service to Worker performs business processing first, then dispatches to a view. A controller invokes an action or service that does the use-case work and prepares a model; only then does a dispatcher choose the view that renders that model. The view does not start business work. This ordering keeps updates and queries out of templates.",
+    "problem": "If views trigger business processing while rendering, failures happen late, updates can run twice, and templates become controllers. A naive Dispatcher View is fine for simple displays but unsafe for use cases with real work. Service to Worker finishes the work, then renders.",
+    "symptoms": [
+      "A request must run a business transaction before any page is chosen.",
+      "View rendering currently calls services and mutates data.",
+      "The next view depends on the outcome of business processing.",
+      "The team wants controllers and views to stay free of use-case logic."
+    ],
+    "warnings": [
+      "Service to Worker is heavier than needed for static or simple read-only pages.",
+      "An action that also renders HTML mixes the two steps the pattern separates.",
+      "Preparing a huge view model for every request wastes work if the view uses little of it.",
+      "The dispatcher still needs a clear rule for error views when the service fails."
+    ],
+    "source": {
+      "title": "Core J2EE Patterns",
+      "authors": "Deepak Alur, John Crupi, Dan Malks",
+      "year": 2001,
+      "note": "Alur, Crupi, and Malks catalogued Service to Worker in the first edition of Core J2EE Patterns."
+    },
+    "diagram": {
+      "caption": "The controller runs a business action first, then dispatches to a view that renders the prepared model.",
+      "nodes": [
+        {
+          "id": "ctrl",
+          "label": "Request controller",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "act",
+          "label": "Business action",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "model",
+          "label": "View model",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "view",
+          "label": "Render view",
+          "col": 2,
+          "row": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "ctrl",
+          "to": "act",
+          "label": "runs first"
+        },
+        {
+          "from": "act",
+          "to": "model",
+          "label": "prepares"
+        },
+        {
+          "from": "ctrl",
+          "to": "view",
+          "label": "then renders"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "entity-attribute-value",
+    "definition": "Entity-Attribute-Value stores each fact as a row with three parts: the entity being described, the attribute that applies, and the value of that attribute. Only attributes that actually have a value occupy space, so a record can carry a small, changing subset of a very large attribute set. Attribute names, types, and validation rules usually live in metadata tables rather than as columns in the schema. The model is also called an open schema, a vertical database, or an object-attribute-value model.",
+    "problem": "A fixed table with one column per attribute fails when the possible attributes are numerous, sparse, or still being invented. Most cells stay empty, new findings force schema changes, and user-defined fields cannot be added without a migration. Putting every optional field on the entity row also makes queries and constraints awkward once the attribute list keeps growing. Entity-Attribute-Value records only the facts that exist and lets new attributes appear as data.",
+    "symptoms": [
+      "Each instance uses only a small fraction of a large, shared attribute catalog.",
+      "Users or domain experts need to define new fields without a schema migration.",
+      "The same attribute can appear more than once for an entity, such as repeated measurements over time.",
+      "A conventional table would be mostly nulls, or the design would need a new table for every rare attribute group."
+    ],
+    "warnings": [
+      "The database engine cannot enforce types, ranges, or required fields on a generic value column; that work moves into metadata and application code.",
+      "Queries that expect one column per attribute must pivot the rows, which is slower and more complex than reading a conventional table.",
+      "Use Entity-Attribute-Value only for the sparse or volatile slice of a schema; demographics, billing, and other dense records still belong in ordinary tables.",
+      "A Serialized LOB or JSON column can be a better fit when each entity has a modest set of nested fields that are always loaded together."
+    ],
+    "source": {
+      "title": "Wikipedia: Entity–attribute–value model",
+      "authors": "Wikipedia contributors",
+      "year": 2006,
+      "note": "Wikipedia documents Entity-Attribute-Value as a data model for sparse or ad-hoc attributes, also called an open schema or vertical database model."
+    },
+    "diagram": {
+      "caption": "A patient visit stores only the findings that were recorded; each fact is one entity, attribute, and value row.",
+      "nodes": [
+        {
+          "id": "entity",
+          "label": "Patient visit",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "temp",
+          "label": "Temperature 38.9",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "cough",
+          "label": "Cough present",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "rate",
+          "label": "Heart rate 98",
+          "col": 1,
+          "row": 2
+        },
+        {
+          "id": "meta",
+          "label": "Attribute metadata",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "entity",
+          "to": "temp",
+          "label": "has"
+        },
+        {
+          "from": "entity",
+          "to": "cough",
+          "label": "has"
+        },
+        {
+          "from": "entity",
+          "to": "rate",
+          "label": "has"
+        },
+        {
+          "from": "temp",
+          "to": "meta",
+          "label": "typed by"
+        },
+        {
+          "from": "cough",
+          "to": "meta",
+          "label": "typed by"
+        },
+        {
+          "from": "rate",
+          "to": "meta",
+          "label": "typed by"
+        }
+      ]
+    }
+  }
+]

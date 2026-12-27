@@ -1,0 +1,193 @@
+{
+  "books": [
+    {
+      "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+      "url": "https://link.amazon/B06cSIwkA",
+      "aliases": [
+        "Design Patterns",
+        "Design Patterns (Gang of Four)"
+      ]
+    },
+    {
+      "title": "The Design and Evolution of C++",
+      "url": "https://link.amazon/B0e3r6pJV",
+      "aliases": [
+        "Design and Evolution of C++"
+      ]
+    },
+    {
+      "title": "Pattern-Oriented Software Architecture, Volume 1: A System of Patterns",
+      "url": "https://link.amazon/B05ATJ9qZ",
+      "aliases": [
+        "Pattern-Oriented Software Architecture Volume 1: A System of Patterns",
+        "Pattern-Oriented Software Architecture, Volume 1",
+        "POSA Volume 1: A System of Patterns"
+      ]
+    },
+    {
+      "title": "Applying UML and Patterns",
+      "url": "https://link.amazon/B0e73u2fn",
+      "aliases": [
+        "Applying UML and Patterns: An Introduction to Object-Oriented Analysis and Design and Iterative Development"
+      ]
+    },
+    {
+      "title": "Pattern-Oriented Software Architecture, Volume 2: Patterns for Concurrent and Networked Objects",
+      "url": "https://link.amazon/B06vy1PEg",
+      "aliases": [
+        "Pattern-Oriented Software Architecture Volume 2: Patterns for Concurrent and Networked Objects",
+        "POSA Volume 2: Concurrent and Networked Objects"
+      ]
+    },
+    {
+      "title": "Smalltalk Best Practice Patterns",
+      "url": "https://link.amazon/B08DVcA7y",
+      "aliases": []
+    },
+    {
+      "title": "Patterns in Java, Volume 1",
+      "url": "https://link.amazon/B0dJWB4o3",
+      "aliases": [
+        "Patterns in Java, Volume 1: A Catalog of Reusable Design Patterns Illustrated with UML",
+        "Patterns in Java: A Catalog of Reusable Design Patterns Illustrated with UML"
+      ]
+    },
+    {
+      "title": "Core J2EE Patterns",
+      "url": "https://link.amazon/B04jIVP01",
+      "aliases": [
+        "Core J2EE Patterns: Best Practices and Design Strategies"
+      ]
+    },
+    {
+      "title": "Cloud Design Patterns",
+      "url": "https://link.amazon/B04AeWQwc",
+      "aliases": [
+        "Cloud Design Patterns: Prescriptive Architecture Guidance for Cloud Applications"
+      ]
+    },
+    {
+      "title": "Building Microservices",
+      "url": "https://link.amazon/B0g1T0epq",
+      "aliases": [
+        "Building Microservices: Designing Fine-Grained Systems"
+      ]
+    },
+    {
+      "title": "Domain-Driven Design Reference: Definitions and Pattern Summaries",
+      "url": "https://link.amazon/B0gozKqyQ",
+      "aliases": [
+        "Domain-Driven Design Reference"
+      ]
+    },
+    {
+      "title": "Designing Data-Intensive Applications",
+      "url": "https://link.amazon/B0cIrJkhA",
+      "aliases": [
+        "Designing Data-Intensive Applications: The Big Ideas Behind Reliable, Scalable, and Maintainable Systems"
+      ]
+    },
+    {
+      "title": "Microservices Patterns",
+      "url": "https://link.amazon/B07RabGXM",
+      "aliases": [
+        "Microservices Patterns: With examples in Java"
+      ]
+    },
+    {
+      "title": "Fundamentals of Software Architecture",
+      "url": "https://link.amazon/B0ht96myB",
+      "aliases": [
+        "Fundamentals of Software Architecture: An Engineering Approach",
+        "Fundamentals of Software Architecture: A Modern Engineering Approach"
+      ]
+    },
+    {
+      "title": "Release It!",
+      "url": "https://link.amazon/B0gsksyxM",
+      "aliases": [
+        "Release It!: Design and Deploy Production-Ready Software"
+      ]
+    },
+    {
+      "title": "Object-Oriented Analysis and Design: Understanding System Development with UML 2.0",
+      "url": "https://link.amazon/B01FAUHax",
+      "aliases": [
+        "Object-Oriented Analysis and Design"
+      ]
+    },
+    {
+      "title": "Pattern-Oriented Software Architecture, Volume 3: Patterns for Resource Management",
+      "url": "https://link.amazon/B0j3Tm71M",
+      "aliases": [
+        "Pattern-Oriented Software Architecture Volume 3: Patterns for Resource Management",
+        "POSA Volume 3: Resource Management"
+      ]
+    },
+    {
+      "title": "Enterprise Integration Patterns",
+      "url": "https://link.amazon/B0aCcrb58",
+      "aliases": [
+        "Enterprise Integration Patterns: Designing, Building, and Deploying Messaging Solutions"
+      ]
+    },
+    {
+      "title": "Domain-Driven Design: Tackling Complexity in the Heart of Software",
+      "url": "https://link.amazon/B0cqzXkWA",
+      "aliases": [
+        "Domain-Driven Design"
+      ]
+    },
+    {
+      "title": "Patterns of Enterprise Application Architecture",
+      "url": "https://link.amazon/B02egczYS",
+      "aliases": []
+    },
+    {
+      "title": "Naked Objects",
+      "url": "https://link.amazon/B0ij6AVr4",
+      "aliases": []
+    },
+    {
+      "title": "Peer-to-Peer: Harnessing the Power of Disruptive Technologies",
+      "url": "https://link.amazon/B08rAInoQ",
+      "aliases": [
+        "Peer-to-Peer"
+      ]
+    },
+    {
+      "title": "The Essential Client/Server Survival Guide",
+      "url": "https://link.amazon/B0dIIfPv2",
+      "aliases": [
+        "Essential Client/Server Survival Guide"
+      ]
+    },
+    {
+      "title": "Software Architecture Patterns",
+      "url": "https://link.amazon/B04U2TO7t",
+      "aliases": []
+    },
+    {
+      "title": "Service-Oriented Architecture: Concepts, Technology, and Design",
+      "url": "https://link.amazon/B0ekOZue9",
+      "aliases": [
+        "Service-Oriented Architecture"
+      ]
+    },
+    {
+      "title": "Concurrent Programming in Java: Design Principles and Patterns",
+      "url": "https://link.amazon/B0hHF53Qr",
+      "aliases": [
+        "Concurrent Programming in Java"
+      ]
+    },
+    {
+      "title": "Pattern Languages of Program Design 3",
+      "url": "https://link.amazon/B0abrqgIz",
+      "aliases": [
+        "Pattern Languages of Program Design, Volume 3",
+        "PLoPD 3"
+      ]
+    }
+  ]
+}

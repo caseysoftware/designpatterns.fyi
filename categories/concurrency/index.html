@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NC6Z2C8H');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Concurrency · designpatterns.fyi</title>
+  <meta name="description" content="Patterns for threads, locks, asynchronous work, and safe sharing of mutable state.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+  
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC6Z2C8H"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../">designpatterns.fyi</a>
+      <nav aria-label="Primary">
+        <a href="../../patterns/">Library</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    
+          <p class="kicker"><a href="../">Categories</a></p>
+          <h1>Concurrency</h1>
+          <p class="lede">Patterns for threads, locks, asynchronous work, and safe sharing of mutable state.</p>
+          <p>27 patterns in this family.</p>
+          
+          <div class="grid two">
+            <article class="card">
+                  <p class="kicker">Concurrency</p>
+                  <h2><a href="../../patterns/acceptor-connector/">Acceptor-Connector</a></h2>
+                  <p>Separate connection setup from the service that runs after a connection is established.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Concurrency</p>
+                  <h2><a href="../../patterns/active-object/">Active Object</a></h2>
+                  <p>Decouple method invocation from execution by running the object on its own thread.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Concurrency</p>
+                  <h2><a href="../../patterns/asynchronous-completion-token/">Asynchronous Completion Token</a></h2>
+                  <p>Carry the state needed to finish an asynchronous operation when it later completes.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Concurrency</p>
+                  <h2><a href="../../patterns/balking/">Balking</a></h2>
+                  <p>Skip an action when the object is not in a state that can accept it.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Concurrency</p>
+                  <h2><a href="../../patterns/binding-properties/">Binding Properties</a></h2>
+                  <p>Keep properties on different objects synchronized through coordinated observers.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Concurrency</p>
+                  <h2><a href="../../patterns/coarse-grained-lock/">Coarse-Grained Lock</a></h2>
+                  <p>Lock a set of related objects with a single lock.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Concurrency</p>
+                  <h2><a href="../../patterns/double-checked-locking/">Double-Checked Locking</a></h2>
+                  <p>Avoid locking on the common path by checking a condition before and after acquiring the lock.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Concurrency</p>
+                  <h2><a href="../../patterns/event-based-asynchronous/">Event-Based Asynchronous</a></h2>
+                  <p>Report completion of asynchronous work through events rather than blocking waits.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Concurrency</p>
+                  <h2><a href="../../patterns/future/">Future</a></h2>
+                  <p>Return a placeholder for a result that will be available later.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Concurrency</p>
+                  <h2><a href="../../patterns/guarded-suspension/">Guarded Suspension</a></h2>
+                  <p>Wait until both a lock and a precondition are available before proceeding.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Concurrency</p>
+                  <h2><a href="../../patterns/half-sync-half-async/">Half-Sync/Half-Async</a></h2>
+                  <p>Split a system into synchronous and asynchronous layers joined by a queue.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Concurrency</p>
+                  <h2><a href="../../patterns/implicit-lock/">Implicit Lock</a></h2>
+                  <p>Let framework or supertype code acquire offline locks on behalf of application code.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Concurrency</p>
+                  <h2><a href="../../patterns/join/">Join</a></h2>
+                  <p>Coordinate concurrent work by waiting for a set of messages or tasks to arrive together.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Concurrency</p>
+                  <h2><a href="../../patterns/leader-followers/">Leader/Followers</a></h2>
+                  <p>Let a pool of threads take turns waiting for events and promoting a new leader.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Concurrency</p>
+                  <h2><a href="../../patterns/lock/">Lock</a></h2>
+                  <p>Give one thread exclusive access to a resource while others wait.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Concurrency</p>
+                  <h2><a href="../../patterns/monitor-object/">Monitor Object</a></h2>
+                  <p>Allow only one thread at a time to execute an object&#x27;s synchronized methods.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Concurrency</p>
+                  <h2><a href="../../patterns/optimistic-offline-lock/">Optimistic Offline Lock</a></h2>
+                  <p>Detect conflicting business transactions and roll back the loser.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Concurrency</p>
+                  <h2><a href="../../patterns/pessimistic-offline-lock/">Pessimistic Offline Lock</a></h2>
+                  <p>Allow only one business transaction at a time to work with a piece of data.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Concurrency</p>
+                  <h2><a href="../../patterns/proactor/">Proactor</a></h2>
+                  <p>Complete asynchronous operations first, then dispatch the finished results to handlers.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Concurrency</p>
+                  <h2><a href="../../patterns/reactor/">Reactor</a></h2>
+                  <p>Demultiplex incoming events and dispatch them to the handlers that registered for them.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Concurrency</p>
+                  <h2><a href="../../patterns/read-write-lock/">Read-Write Lock</a></h2>
+                  <p>Allow many concurrent readers, but give writers exclusive access.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Concurrency</p>
+                  <h2><a href="../../patterns/scheduler/">Scheduler</a></h2>
+                  <p>Control explicitly when threads may run a piece of work.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Concurrency</p>
+                  <h2><a href="../../patterns/scoped-locking/">Scoped Locking</a></h2>
+                  <p>Acquire a lock on scope entry and release it automatically on scope exit.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Concurrency</p>
+                  <h2><a href="../../patterns/strategized-locking/">Strategized Locking</a></h2>
+                  <p>Parameterize a component with the locking strategy it should use.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Concurrency</p>
+                  <h2><a href="../../patterns/thread-pool/">Thread Pool</a></h2>
+                  <p>Keep a set of worker threads that pull tasks from a queue.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Concurrency</p>
+                  <h2><a href="../../patterns/thread-safe-interface/">Thread-Safe Interface</a></h2>
+                  <p>Have public methods lock, then call unlocked implementation methods to avoid self-deadlock.</p>
+                </article>
+<article class="card">
+                  <p class="kicker">Concurrency</p>
+                  <h2><a href="../../patterns/thread-specific-storage/">Thread-Specific Storage</a></h2>
+                  <p>Give each thread its own copy of otherwise global data.</p>
+                </article>
+          </div>
+        
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A clearing house of software design patterns.</p>
+    </div>
+  </footer>
+</body>
+</html>

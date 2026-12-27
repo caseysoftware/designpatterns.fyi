@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NC6Z2C8H');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Money · designpatterns.fyi</title>
+  <meta name="description" content="Money is a dedicated type that pairs a numeric amount with the currency it is denominated in. Arithmetic, comparison, allocation, and rounding live on that type so callers cannot combine incompatible units or drop a fraction of the smallest currency unit. Two amounts are equal when both the figure and the currency match, which makes Money a specialized value object. Conversion, if allowed at all, is an explicit operation that takes a rate rather than an implicit cast.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+  
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC6Z2C8H"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../">designpatterns.fyi</a>
+      <nav aria-label="Primary">
+        <a href="../../patterns/">Library</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    
+          <p class="kicker"><a href="../">Library</a> · <a href="../../categories/domain-modeling/">Domain modeling</a></p>
+          <h1>Money</h1>
+          
+          <p class="lede">Represent a monetary amount together with its currency.</p>
+          <nav class="section-nav" aria-label="On this page">
+            <a href="#definition">Definition</a>
+            <a href="#problem">Problem</a>
+            <a href="#symptoms">Symptoms</a>
+            <a href="#warnings">Warnings</a>
+            <a href="#diagram">Diagram</a>
+            <a href="#source">Source</a>
+          </nav>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/domain-modeling/">Domain modeling</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/poeaa/">Patterns of Enterprise Application Architecture</a></dd></div>
+          </dl>
+          <section id="definition">
+            <h2>Definition</h2>
+            <p>Money is a dedicated type that pairs a numeric amount with the currency it is denominated in. Arithmetic, comparison, allocation, and rounding live on that type so callers cannot combine incompatible units or drop a fraction of the smallest currency unit. Two amounts are equal when both the figure and the currency match, which makes Money a specialized value object. Conversion, if allowed at all, is an explicit operation that takes a rate rather than an implicit cast.</p>
+          </section>
+          <section id="problem">
+            <h2>Problem</h2>
+            <p>Financial code that stores prices as floats or bare decimals eventually adds dollars to yen, rounds at the wrong step, or loses a cent when splitting a total across line items. Each team invents its own scale and rounding mode, so reports disagree even when they start from the same inputs. A naive decimal field also cannot refuse a currency mismatch, so the error appears later as a reconciliation failure instead of at the calculation that caused it.</p>
+          </section>
+          <section id="symptoms">
+            <h2>Symptoms</h2>
+            <p>This pattern may be necessary when:</p>
+            <ul><li>Totals drift by a cent after tax, discount, or allocation because rounding happens in several places with different rules.</li><li>A report adds amounts from more than one currency without an explicit conversion step.</li><li>Price, fee, and balance fields are plain numbers, and currency lives in a comment or a nearby column that callers forget to check.</li><li>Splitting an invoice across payees leaves a remainder that nobody&#x27;s code is responsible for placing.</li></ul>
+          </section>
+          <section id="warnings">
+            <h2>Warnings</h2>
+            <ul><li>A Money type does not remove the need for an agreed rounding policy; it only gives that policy one home.</li><li>Do not hide foreign-exchange conversion inside ordinary addition or comparison.</li><li>Floating-point storage still loses precision even if a Money class wraps the value at the edges.</li><li>Currency-specific cash rounding, tax rules, and ledger posting often need more than a generic amount-plus-code pair.</li></ul>
+          </section>
+          <section id="diagram">
+            <h2>Diagram</h2>
+            <figure class="diagram-figure">
+              <svg class="diagram" viewBox="0 0 764 408" role="img" aria-label="An invoice asks a Money amount to add and round; the amount refuses a currency mismatch." xmlns="http://www.w3.org/2000/svg">
+<rect width="764" height="408" fill="#f4efe4"/>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#8f3b1b"/>
+</marker>
+</defs>
+<line x1="214.0" y1="200.0" x2="308.0" y2="200.0" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="239.7" y="175.0" width="42.7" height="14" fill="#f4efe4"/>
+<text x="261.0" y="186.0" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">charges</text>
+<line x1="443.4" y1="188.0" x2="551.1" y2="102.6" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="454.6" y="122.3" width="85.4" height="14" fill="#f4efe4"/>
+<text x="497.3" y="133.3" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">denominated in</text>
+<line x1="443.4" y1="212.0" x2="551.1" y2="297.4" stroke="#8f3b1b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="475.9" y="231.7" width="42.7" height="14" fill="#f4efe4"/>
+<text x="497.3" y="242.7" text-anchor="middle" fill="#5e564c" font-size="11" font-family="Source Sans 3, sans-serif">applies</text>
+<rect x="80.0" y="174.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="146.0" y="200.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Customer invoice</text>
+<rect x="316.0" y="174.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="382.0" y="200.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Money amount</text>
+<rect x="552.0" y="62.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="618.0" y="88.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Currency code</text>
+<rect x="552.0" y="286.0" width="132" height="52" rx="4" fill="#fffaf1" stroke="#1d1914" stroke-width="1.4"/>
+<text x="618.0" y="312.0" text-anchor="middle" dominant-baseline="middle" fill="#1d1914" font-size="13" font-family="Source Sans 3, sans-serif">Rounding rule</text>
+</svg>
+              <figcaption>An invoice asks a Money amount to add and round; the amount refuses a currency mismatch.</figcaption>
+            </figure>
+          </section>
+          <section id="source">
+            <h2>Source</h2>
+            <p><cite><a href="https://link.amazon/B02egczYS" rel="sponsored noopener">Patterns of Enterprise Application Architecture</a></cite>, Martin Fowler, 2002.</p>
+            <p>Fowler published Money as an enterprise pattern in 2002, a year before Evans discussed money as a typical value object in Domain-Driven Design.</p>
+          </section>
+          <section><h2>Related patterns</h2><ul class="plain"><li><a href="../value-object/">Value Object</a></li></ul></section>
+        
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A clearing house of software design patterns.</p>
+    </div>
+  </footer>
+</body>
+</html>
