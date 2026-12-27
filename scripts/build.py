@@ -18,6 +18,7 @@ from writeups import assert_writeups, load_writeups
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG_PATH = ROOT / "data" / "catalog.mjs"
 AFFILIATE_PATH = ROOT / "data" / "affiliate-books.json"
+CITATION_PATH = ROOT / "data" / "citations.json"
 ALIASES_PATH = ROOT / "data" / "aliases.json"
 COMPARISONS_PATH = ROOT / "data" / "comparisons.json"
 
@@ -45,8 +46,8 @@ def merge_aliases(pattern: dict, extra: dict[str, list[str]]) -> None:
     pattern["aliases"] = merged
 
 
-def load_affiliate_index() -> dict[str, str]:
-    payload = json.loads(AFFILIATE_PATH.read_text())
+def load_title_index(path: Path) -> dict[str, str]:
+    payload = json.loads(path.read_text())
     index: dict[str, str] = {}
     for book in payload["books"]:
         for name in [book["title"], *book.get("aliases", [])]:
@@ -54,14 +55,27 @@ def load_affiliate_index() -> dict[str, str]:
     return index
 
 
-def affiliate_anchor(title: str, affiliates: dict[str, str]) -> str:
-    url = affiliates.get(normalize_title(title))
+def load_affiliate_index() -> dict[str, str]:
+    return load_title_index(AFFILIATE_PATH)
+
+
+def load_citation_index() -> dict[str, str]:
+    return load_title_index(CITATION_PATH)
+
+
+def citation_anchor(title: str, citations: dict[str, str]) -> str:
+    url = citations.get(normalize_title(title))
     label = escape(title)
     if not url:
         return f"<cite>{label}</cite>"
-    return (
-        f'<cite><a href="{escape(url)}" rel="sponsored noopener">{label}</a></cite>'
-    )
+    return f'<cite><a href="{escape(url)}">{label}</a></cite>'
+
+
+def buy_anchor(title: str, affiliates: dict[str, str]) -> str:
+    url = affiliates.get(normalize_title(title))
+    if not url:
+        return ""
+    return f' <a href="{escape(url)}" rel="sponsored noopener">Buy</a>'
 
 
 def slugify(name: str) -> str:
@@ -305,7 +319,9 @@ def build() -> None:
     if collisions:
         raise SystemExit("Alias collisions:\n  " + "\n  ".join(collisions))
     affiliates = load_affiliate_index()
-    gof_affiliate = affiliates[normalize_title("Design Patterns")]
+    citations = load_citation_index()
+    gof_citation = citations[normalize_title("Design Patterns")]
+    gof_buy = buy_anchor("Design Patterns", affiliates)
 
     category_by_slug = {c["slug"]: c for c in categories}
     catalog_by_slug = {c["slug"]: c for c in catalogs}
@@ -419,7 +435,7 @@ def build() -> None:
         <p class="kicker">About</p>
         <h1>What a design pattern is</h1>
         <p class="lede">A software design pattern is a named, reusable approach to a recurring design problem. It is a description and a template, not a library you import or a block of code you paste.</p>
-        <p>Christopher Alexander used patterns to describe recurring solutions in architecture. Kent Beck and Ward Cunningham brought that idea to software in 1987. The 1994 book <cite><a href="{escape(gof_affiliate)}" rel="sponsored noopener">Design Patterns</a></cite> by Gamma, Helm, Johnson, and Vlissides made the practice widely known.</p>
+        <p>Christopher Alexander used patterns to describe recurring solutions in architecture. Kent Beck and Ward Cunningham brought that idea to software in 1987. The 1994 book <cite><a href="{escape(gof_citation)}">Design Patterns</a></cite>{gof_buy} by Gamma, Helm, Johnson, and Vlissides made the practice widely known.</p>
         <p>A pattern sits between an algorithm and a finished design. An algorithm lists steps. A pattern names the forces in a situation, the participants, and the shape of a solution you still have to fit to your code.</p>
         <h2>How a pattern page reads</h2>
         <p>Every pattern page uses the same sections:</p>
@@ -800,7 +816,7 @@ def build() -> None:
           </section>
           <section id="source">
             <h2>Source</h2>
-            <p>{affiliate_anchor(source['title'], affiliates)}, {escape(source['authors'])}, {escape(str(source['year']))}.</p>
+            <p>{citation_anchor(source['title'], citations)}, {escape(source['authors'])}, {escape(str(source['year']))}.{buy_anchor(source['title'], affiliates)}</p>
             {source_note}
           </section>
           {related_html}
@@ -910,7 +926,7 @@ def build() -> None:
           <p class="kicker"><a href="../">Catalogs</a></p>
           <h1>{escape(catalog['name'])}</h1>
           <p class="lede">{escape(catalog['summary'])}</p>
-          <p>{escape(catalog['authors'])} · {catalog['year']} · <a href="{escape(catalog['url'])}"{' rel="sponsored noopener"' if catalog['url'].startswith('https://link.amazon/') else ''}>Source</a></p>
+          <p>{escape(catalog['authors'])} · {catalog['year']} · <a href="{escape(catalog['url'])}">Source</a>{buy_anchor(catalog['name'], affiliates)}</p>
           <p>{len(members)} patterns from this catalog appear in the library.</p>
           <ol class="pattern-index">
             {items}

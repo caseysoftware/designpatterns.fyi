@@ -1,0 +1,167 @@
+{
+  "books": [
+    {
+      "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+      "url": "https://en.wikipedia.org/wiki/Design_Patterns",
+      "aliases": ["Design Patterns", "Design Patterns (Gang of Four)"]
+    },
+    {
+      "title": "The Design and Evolution of C++",
+      "url": "https://en.wikipedia.org/wiki/The_Design_and_Evolution_of_C%2B%2B",
+      "aliases": ["Design and Evolution of C++"]
+    },
+    {
+      "title": "Pattern-Oriented Software Architecture, Volume 1: A System of Patterns",
+      "url": "https://en.wikipedia.org/wiki/Pattern-Oriented_Software_Architecture",
+      "aliases": [
+        "Pattern-Oriented Software Architecture Volume 1: A System of Patterns",
+        "Pattern-Oriented Software Architecture, Volume 1",
+        "POSA Volume 1: A System of Patterns"
+      ]
+    },
+    {
+      "title": "Applying UML and Patterns",
+      "url": "https://en.wikipedia.org/wiki/Applying_UML_and_Patterns",
+      "aliases": [
+        "Applying UML and Patterns: An Introduction to Object-Oriented Analysis and Design and Iterative Development"
+      ]
+    },
+    {
+      "title": "Pattern-Oriented Software Architecture, Volume 2: Patterns for Concurrent and Networked Objects",
+      "url": "https://en.wikipedia.org/wiki/Pattern-Oriented_Software_Architecture",
+      "aliases": [
+        "Pattern-Oriented Software Architecture Volume 2: Patterns for Concurrent and Networked Objects",
+        "POSA Volume 2: Concurrent and Networked Objects"
+      ]
+    },
+    {
+      "title": "Smalltalk Best Practice Patterns",
+      "url": "https://en.wikipedia.org/wiki/Kent_Beck",
+      "aliases": []
+    },
+    {
+      "title": "Patterns in Java, Volume 1",
+      "url": "https://en.wikipedia.org/wiki/Mark_Grand",
+      "aliases": [
+        "Patterns in Java, Volume 1: A Catalog of Reusable Design Patterns Illustrated with UML",
+        "Patterns in Java: A Catalog of Reusable Design Patterns Illustrated with UML"
+      ]
+    },
+    {
+      "title": "Core J2EE Patterns",
+      "url": "https://en.wikipedia.org/wiki/Core_J2EE_Patterns",
+      "aliases": ["Core J2EE Patterns: Best Practices and Design Strategies"]
+    },
+    {
+      "title": "Cloud Design Patterns",
+      "url": "https://learn.microsoft.com/en-us/previous-versions/msp-n-p/dn568099(v=pandp.10)",
+      "aliases": [
+        "Cloud Design Patterns: Prescriptive Architecture Guidance for Cloud Applications",
+        "Cloud Design Patterns (Microsoft patterns & practices)"
+      ]
+    },
+    {
+      "title": "Building Microservices",
+      "url": "https://samnewman.io/books/building_microservices/",
+      "aliases": ["Building Microservices: Designing Fine-Grained Systems"]
+    },
+    {
+      "title": "Domain-Driven Design Reference: Definitions and Pattern Summaries",
+      "url": "https://www.domainlanguage.com/ddd/reference/",
+      "aliases": ["Domain-Driven Design Reference"]
+    },
+    {
+      "title": "Designing Data-Intensive Applications",
+      "url": "https://dataintensive.net/",
+      "aliases": [
+        "Designing Data-Intensive Applications: The Big Ideas Behind Reliable, Scalable, and Maintainable Systems"
+      ]
+    },
+    {
+      "title": "Microservices Patterns",
+      "url": "https://microservices.io/book",
+      "aliases": ["Microservices Patterns: With examples in Java"]
+    },
+    {
+      "title": "Fundamentals of Software Architecture",
+      "url": "https://www.oreilly.com/library/view/fundamentals-of-software/9781492043447/",
+      "aliases": [
+        "Fundamentals of Software Architecture: An Engineering Approach",
+        "Fundamentals of Software Architecture: A Modern Engineering Approach"
+      ]
+    },
+    {
+      "title": "Release It!",
+      "url": "https://pragprog.com/titles/mnee2/release-it-second-edition/",
+      "aliases": ["Release It!: Design and Deploy Production-Ready Software"]
+    },
+    {
+      "title": "Object-Oriented Analysis and Design: Understanding System Development with UML 2.0",
+      "url": "https://www.craiglarman.com/",
+      "aliases": ["Object-Oriented Analysis and Design", "GRASP"]
+    },
+    {
+      "title": "Pattern-Oriented Software Architecture, Volume 3: Patterns for Resource Management",
+      "url": "https://en.wikipedia.org/wiki/Pattern-Oriented_Software_Architecture",
+      "aliases": [
+        "Pattern-Oriented Software Architecture Volume 3: Patterns for Resource Management",
+        "POSA Volume 3: Resource Management"
+      ]
+    },
+    {
+      "title": "Enterprise Integration Patterns",
+      "url": "https://www.enterpriseintegrationpatterns.com/",
+      "aliases": [
+        "Enterprise Integration Patterns: Designing, Building, and Deploying Messaging Solutions"
+      ]
+    },
+    {
+      "title": "Domain-Driven Design: Tackling Complexity in the Heart of Software",
+      "url": "https://www.domainlanguage.com/ddd/",
+      "aliases": ["Domain-Driven Design"]
+    },
+    {
+      "title": "Patterns of Enterprise Application Architecture",
+      "url": "https://martinfowler.com/books/eaa.html",
+      "aliases": []
+    },
+    {
+      "title": "Naked Objects",
+      "url": "https://en.wikipedia.org/wiki/Naked_objects",
+      "aliases": []
+    },
+    {
+      "title": "Peer-to-Peer: Harnessing the Power of Disruptive Technologies",
+      "url": "https://www.oreilly.com/library/view/peer-to-peer/059600110X/",
+      "aliases": ["Peer-to-Peer"]
+    },
+    {
+      "title": "The Essential Client/Server Survival Guide",
+      "url": "https://en.wikipedia.org/wiki/Robert_Orfali",
+      "aliases": ["Essential Client/Server Survival Guide"]
+    },
+    {
+      "title": "Software Architecture Patterns",
+      "url": "https://www.oreilly.com/library/view/software-architecture-patterns/9781491971437/",
+      "aliases": []
+    },
+    {
+      "title": "Service-Oriented Architecture: Concepts, Technology, and Design",
+      "url": "https://www.thomaserl.com/",
+      "aliases": ["Service-Oriented Architecture"]
+    },
+    {
+      "title": "Concurrent Programming in Java: Design Principles and Patterns",
+      "url": "https://gee.cs.oswego.edu/dl/cpj/",
+      "aliases": ["Concurrent Programming in Java"]
+    },
+    {
+      "title": "Pattern Languages of Program Design 3",
+      "url": "https://www.hillside.net/plop/plop97/Proceedings/",
+      "aliases": [
+        "Pattern Languages of Program Design, Volume 3",
+        "PLoPD 3"
+      ]
+    }
+  ]
+}

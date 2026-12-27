@@ -93,7 +93,7 @@ export const catalogs = [
     name: "Design Patterns (Gang of Four)",
     year: 1994,
     authors: "Gamma, Helm, Johnson, Vlissides",
-    url: "https://link.amazon/B06cSIwkA",
+    url: "https://en.wikipedia.org/wiki/Design_Patterns",
     summary:
       "The 23 classic object-oriented patterns, grouped as creational, structural, and behavioral.",
   },
@@ -111,7 +111,7 @@ export const catalogs = [
     name: "POSA Volume 1: A System of Patterns",
     year: 1996,
     authors: "Buschmann, Meunier, Rohnert, Sommerlad, Stal",
-    url: "https://link.amazon/B05ATJ9qZ",
+    url: "https://en.wikipedia.org/wiki/Pattern-Oriented_Software_Architecture",
     summary:
       "Architectural patterns, design patterns, and idioms spanning structural decomposition, distribution, and interactive systems.",
   },
@@ -120,7 +120,7 @@ export const catalogs = [
     name: "POSA Volume 2: Concurrent and Networked Objects",
     year: 2000,
     authors: "Schmidt, Stal, Rohnert, Buschmann",
-    url: "https://link.amazon/B06vy1PEg",
+    url: "https://en.wikipedia.org/wiki/Pattern-Oriented_Software_Architecture",
     summary:
       "Seventeen patterns for service access, event handling, synchronization, and concurrency.",
   },
@@ -129,7 +129,7 @@ export const catalogs = [
     name: "POSA Volume 3: Resource Management",
     year: 2004,
     authors: "Kircher, Jain",
-    url: "https://link.amazon/B0j3Tm71M",
+    url: "https://en.wikipedia.org/wiki/Pattern-Oriented_Software_Architecture",
     summary:
       "Ten patterns covering resource acquisition, lifecycle, and release.",
   },
@@ -138,7 +138,7 @@ export const catalogs = [
     name: "Patterns of Enterprise Application Architecture",
     year: 2002,
     authors: "Martin Fowler",
-    url: "https://link.amazon/B02egczYS",
+    url: "https://martinfowler.com/books/eaa.html",
     summary:
       "Fifty-one patterns for domain logic, object-relational mapping, web presentation, distribution, concurrency, and session state.",
   },
@@ -147,7 +147,7 @@ export const catalogs = [
     name: "Core J2EE Patterns",
     year: 2001,
     authors: "Alur, Crupi, Malks",
-    url: "https://link.amazon/B04jIVP01",
+    url: "https://en.wikipedia.org/wiki/Core_J2EE_Patterns",
     summary:
       "Twenty-one patterns for presentation, business, and integration tiers of enterprise Java applications.",
   },
@@ -156,7 +156,7 @@ export const catalogs = [
     name: "Enterprise Integration Patterns",
     year: 2003,
     authors: "Hohpe, Woolf",
-    url: "https://link.amazon/B0aCcrb58",
+    url: "https://www.enterpriseintegrationpatterns.com/",
     summary:
       "Sixty-five messaging patterns for channels, construction, routing, transformation, endpoints, and system management.",
   },
@@ -165,7 +165,7 @@ export const catalogs = [
     name: "Cloud Design Patterns (Microsoft patterns & practices)",
     year: 2014,
     authors: "Homer, Sharp, Brader, Narumoto, Swanson",
-    url: "https://link.amazon/B04AeWQwc",
+    url: "https://learn.microsoft.com/en-us/previous-versions/msp-n-p/dn568099(v=pandp.10)",
     summary:
       "Twenty-four cloud patterns from the 2014 Microsoft guide, covering availability, data, messaging, resiliency, and management.",
   },
@@ -201,7 +201,7 @@ export const catalogs = [
     name: "Domain-Driven Design",
     year: 2003,
     authors: "Eric Evans",
-    url: "https://link.amazon/B0cqzXkWA",
+    url: "https://www.domainlanguage.com/ddd/",
     summary:
       "Tactical building blocks and strategic patterns for modeling a domain and mapping contexts.",
   },
@@ -210,7 +210,7 @@ export const catalogs = [
     name: "GRASP",
     year: 1997,
     authors: "Craig Larman",
-    url: "https://link.amazon/B0e73u2fn",
+    url: "https://en.wikipedia.org/wiki/Applying_UML_and_Patterns",
     summary:
       "Nine responsibility-assignment patterns for object-oriented design.",
   },
