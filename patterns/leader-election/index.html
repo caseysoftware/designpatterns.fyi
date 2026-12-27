@@ -61,8 +61,8 @@
           <section id="answer" class="answer">
             <h2>Short answer</h2>
             <p><strong>Leader Election</strong> is a distributed and cloud pattern. Elect one instance to coordinate work among a set of peers.</p>
-            <p>Use it when this is true: A scheduled job runs once per replica instead of once per cluster.</p>
-            <p>Avoid it when this is true: Split brain is the central hazard; fencing tokens or equivalent protection are required for exclusive writes.</p>
+            <p>Use Leader Election when A scheduled job runs once per replica instead of once per cluster.</p>
+            <p>Avoid Leader Election when split brain is the central hazard; fencing tokens or equivalent protection are required for exclusive writes.</p>
           </section>
         
           <nav class="section-nav" aria-label="On this page">

@@ -61,8 +61,8 @@
           <section id="answer" class="answer">
             <h2>Short answer</h2>
             <p><strong>Active Object</strong> is a concurrency pattern. Decouple method invocation from execution by running the object on its own thread.</p>
-            <p>Use it when this is true: Many threads call methods on one object that owns mutable state.</p>
-            <p>Avoid it when this is true: Every call pays queueing and context-switch cost, which is wasteful for tiny methods.</p>
+            <p>Use Active Object when many threads call methods on one object that owns mutable state.</p>
+            <p>Avoid Active Object when every call pays queueing and context-switch cost, which is wasteful for tiny methods.</p>
           </section>
         
           <nav class="section-nav" aria-label="On this page">

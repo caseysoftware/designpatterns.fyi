@@ -61,8 +61,8 @@
           <section id="answer" class="answer">
             <h2>Short answer</h2>
             <p><strong>Scoped Locking</strong> is a concurrency pattern. Acquire a lock on scope entry and release it automatically on scope exit.</p>
-            <p>Use it when this is true: Methods acquire a lock and have several return or throw paths that must all release it.</p>
-            <p>Avoid it when this is true: A scoped guard that is copied or stored beyond the scope can unlock at the wrong time.</p>
+            <p>Use Scoped Locking when methods acquire a lock and have several return or throw paths that must all release it.</p>
+            <p>Avoid Scoped Locking when A scoped guard that is copied or stored beyond the scope can unlock at the wrong time.</p>
           </section>
         
           <nav class="section-nav" aria-label="On this page">

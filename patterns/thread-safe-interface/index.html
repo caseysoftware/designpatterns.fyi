@@ -61,8 +61,8 @@
           <section id="answer" class="answer">
             <h2>Short answer</h2>
             <p><strong>Thread-Safe Interface</strong> is a concurrency pattern. Have public methods lock, then call unlocked implementation methods to avoid self-deadlock.</p>
-            <p>Use it when this is true: Public methods on a locked object call other methods on the same object.</p>
-            <p>Avoid it when this is true: An implementation method that is accidentally made public becomes an unlocked entry point.</p>
+            <p>Use Thread-Safe Interface when public methods on a locked object call other methods on the same object.</p>
+            <p>Avoid Thread-Safe Interface when an implementation method that is accidentally made public becomes an unlocked entry point.</p>
           </section>
         
           <nav class="section-nav" aria-label="On this page">

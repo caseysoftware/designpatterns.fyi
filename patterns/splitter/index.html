@@ -60,9 +60,9 @@
           
           <section id="answer" class="answer">
             <h2>Short answer</h2>
-            <p><strong>Splitter</strong> is a integration pattern. Break a composite message into a sequence of individual messages.</p>
-            <p>Use it when this is true: A consumer loops over line items inside one large message and cannot retry a single line.</p>
-            <p>Avoid it when this is true: Splitting without a correlation id makes it hard to know which children belong to which parent.</p>
+            <p><strong>Splitter</strong> is an integration pattern. Break a composite message into a sequence of individual messages.</p>
+            <p>Use Splitter when A consumer loops over line items inside one large message and cannot retry a single line.</p>
+            <p>Avoid Splitter when splitting without a correlation id makes it hard to know which children belong to which parent.</p>
           </section>
         
           <nav class="section-nav" aria-label="On this page">

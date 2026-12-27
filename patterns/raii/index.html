@@ -61,8 +61,8 @@
           <section id="answer" class="answer">
             <h2>Short answer</h2>
             <p><strong>RAII</strong> is a resource management pattern. Tie a resource&#x27;s lifetime to an object&#x27;s lifetime so acquisition and release stay paired.</p>
-            <p>Use it when this is true: Functions acquire a lock, file, or handle and must remember to release it on every exit.</p>
-            <p>Avoid it when this is true: RAII depends on deterministic destruction; garbage-collected languages need an explicit close or using-style construct.</p>
+            <p>Use RAII when functions acquire a lock, file, or handle and must remember to release it on every exit.</p>
+            <p>Avoid RAII when RAII depends on deterministic destruction; garbage-collected languages need an explicit close or using-style construct.</p>
           </section>
         
           <nav class="section-nav" aria-label="On this page">

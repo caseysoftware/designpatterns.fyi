@@ -60,9 +60,9 @@
           
           <section id="answer" class="answer">
             <h2>Short answer</h2>
-            <p><strong>Message Dispatcher</strong> is a integration pattern. Have one consumer receive messages and hand them to a pool of performers.</p>
-            <p>Use it when this is true: One process must handle many messages concurrently without opening many broker connections.</p>
-            <p>Avoid it when this is true: If the dispatcher acknowledges before a performer finishes, a crash can lose work.</p>
+            <p><strong>Message Dispatcher</strong> is an integration pattern. Have one consumer receive messages and hand them to a pool of performers.</p>
+            <p>Use Message Dispatcher when one process must handle many messages concurrently without opening many broker connections.</p>
+            <p>Avoid Message Dispatcher when if the dispatcher acknowledges before a performer finishes, a crash can lose work.</p>
           </section>
         
           <nav class="section-nav" aria-label="On this page">

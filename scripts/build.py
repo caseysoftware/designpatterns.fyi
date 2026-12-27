@@ -197,6 +197,20 @@ def pattern_title(name: str) -> str:
     return f"{name} pattern · designpatterns.fyi"
 
 
+def as_clause(text: str) -> str:
+    value = " ".join(text.split()).rstrip(".")
+    if not value:
+        return value
+    first = value.split()[0]
+    if first[0].isupper() and first[1:].islower():
+        return value[0].lower() + value[1:]
+    return value
+
+
+def indefinite_article(phrase: str) -> str:
+    return "an" if phrase[:1].lower() in "aeiou" else "a"
+
+
 def json_ld_script(payload: dict | list) -> str:
     return (
         '<script type="application/ld+json">'
@@ -779,9 +793,9 @@ def build() -> None:
         short_answer = f"""
           <section id="answer" class="answer">
             <h2>Short answer</h2>
-            <p><strong>{escape(pattern['name'])}</strong> is a {escape(category_by_slug[pattern['category']]['name'].lower())} pattern. {escape(pattern['summary'])}</p>
-            <p>Use it when this is true: {escape(writeup['symptoms'][0])}</p>
-            <p>Avoid it when this is true: {escape(writeup['warnings'][0])}</p>
+            <p><strong>{escape(pattern['name'])}</strong> is {indefinite_article(category_by_slug[pattern['category']]['name'])} {escape(category_by_slug[pattern['category']]['name'].lower())} pattern. {escape(pattern['summary'])}</p>
+            <p>Use {escape(pattern['name'])} when {escape(as_clause(writeup['symptoms'][0]))}.</p>
+            <p>Avoid {escape(pattern['name'])} when {escape(as_clause(writeup['warnings'][0]))}.</p>
           </section>
         """
         faq_items = [

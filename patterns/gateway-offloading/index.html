@@ -61,8 +61,8 @@
           <section id="answer" class="answer">
             <h2>Short answer</h2>
             <p><strong>Gateway Offloading</strong> is a distributed and cloud pattern. Move shared work such as TLS termination or authentication onto a gateway.</p>
-            <p>Use it when this is true: Each service implements its own TLS, token validation, or compression.</p>
-            <p>Avoid it when this is true: Offloaded authentication must still be enforced; backends should not trust unsigned headers from the open network.</p>
+            <p>Use Gateway Offloading when each service implements its own TLS, token validation, or compression.</p>
+            <p>Avoid Gateway Offloading when offloaded authentication must still be enforced; backends should not trust unsigned headers from the open network.</p>
           </section>
         
           <nav class="section-nav" aria-label="On this page">
