@@ -162,6 +162,216 @@
         "Pattern Languages of Program Design, Volume 3",
         "PLoPD 3"
       ]
+    },
+    {
+      "title": "Backends For Frontends",
+      "url": "https://samnewman.io/patterns/architectural/bff/",
+      "aliases": []
+    },
+    {
+      "title": "Big Ball of Mud",
+      "url": "https://www.laputan.org/mud/mud.html",
+      "aliases": []
+    },
+    {
+      "title": "CQRS Documents",
+      "url": "https://cqrs.wordpress.com/wp-content/uploads/2010/11/cqrs_documents.pdf",
+      "aliases": []
+    },
+    {
+      "title": "Chaos Engineering",
+      "url": "https://arxiv.org/abs/1702.05843",
+      "aliases": []
+    },
+    {
+      "title": "Cloud design patterns, architectures, and implementations",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/introduction.html",
+      "aliases": []
+    },
+    {
+      "title": "Concurrent Control with Readers and Writers",
+      "url": "https://dl.acm.org/doi/10.1145/362759.362813",
+      "aliases": []
+    },
+    {
+      "title": "Deployment Stamps pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamp",
+      "aliases": []
+    },
+    {
+      "title": "Design Patterns for Container-based Distributed Systems",
+      "url": "https://www.usenix.org/conference/hotcloud16/workshop-program/presentation/burns",
+      "aliases": []
+    },
+    {
+      "title": "Domain Event",
+      "url": "https://martinfowler.com/eaaDev/DomainEvent.html",
+      "aliases": []
+    },
+    {
+      "title": "Event Sourcing",
+      "url": "https://martinfowler.com/eaaDev/EventSourcing.html",
+      "aliases": []
+    },
+    {
+      "title": "Event-Driven Architecture Overview",
+      "url": "https://www.customers.com/articles/event-driven-architecture-overview/",
+      "aliases": []
+    },
+    {
+      "title": "Event-based Asynchronous Pattern Overview",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/asynchronous-programming-patterns/event-based-asynchronous-pattern-overview",
+      "aliases": []
+    },
+    {
+      "title": "FluentInterface",
+      "url": "https://martinfowler.com/bliki/FluentInterface.html",
+      "aliases": ["Fluent Interface"]
+    },
+    {
+      "title": "Gateway Aggregation pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-aggregation",
+      "aliases": []
+    },
+    {
+      "title": "Gateway Offloading pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-offloading",
+      "aliases": []
+    },
+    {
+      "title": "Gateway Routing pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-routing",
+      "aliases": []
+    },
+    {
+      "title": "Geode pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/geodes",
+      "aliases": []
+    },
+    {
+      "title": "Hexagonal Architecture",
+      "url": "https://alistair.cockburn.us/hexagonal-architecture/",
+      "aliases": []
+    },
+    {
+      "title": "Introduction to Model/View/ViewModel pattern for building WPF apps",
+      "url": "https://learn.microsoft.com/en-us/archive/blogs/johngossman/introduction-to-modelviewviewmodel-pattern-for-building-wpf-apps",
+      "aliases": []
+    },
+    {
+      "title": "Inversion of Control Containers and the Dependency Injection pattern",
+      "url": "https://martinfowler.com/articles/injection.html",
+      "aliases": []
+    },
+    {
+      "title": "MVP: Model-View-Presenter. The Taligent Programming Model for C++ and Java",
+      "url": "https://wildcrest.com/Potel/Portfolio/mvp.pdf",
+      "aliases": []
+    },
+    {
+      "title": "Microservices",
+      "url": "https://martinfowler.com/articles/microservices.html",
+      "aliases": []
+    },
+    {
+      "title": "Models-Views-Controllers",
+      "url": "https://folk.universitetetioslo.no/trygver/1979/mvc-2/1979-12-MVC.pdf",
+      "aliases": []
+    },
+    {
+      "title": "Multilisp: A Language for Concurrent Symbolic Computation",
+      "url": "https://doi.org/10.1145/4472.4478",
+      "aliases": []
+    },
+    {
+      "title": "On the Criteria To Be Used in Decomposing Systems into Modules",
+      "url": "https://dl.acm.org/doi/10.1145/361598.361623",
+      "aliases": []
+    },
+    {
+      "title": "PAC, an Object Oriented Model for Dialog Design",
+      "url": "https://iihm.imag.fr/publs/1987/Interact87.PAC.pdf",
+      "aliases": []
+    },
+    {
+      "title": "Pentaho, Hadoop, and Data Lakes",
+      "url": "https://jamesdixon.wordpress.com/2010/10/14/pentaho-hadoop-and-data-lakes/",
+      "aliases": []
+    },
+    {
+      "title": "Quarantine pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/quarantine",
+      "aliases": []
+    },
+    {
+      "title": "Rate Limiting pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/rate-limiting-pattern",
+      "aliases": []
+    },
+    {
+      "title": "Sagas",
+      "url": "https://dl.acm.org/doi/10.1145/38714.38742",
+      "aliases": []
+    },
+    {
+      "title": "Sequential Convoy pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/sequential-convoy",
+      "aliases": []
+    },
+    {
+      "title": "Serverless Architectures",
+      "url": "https://martinfowler.com/articles/serverless.html",
+      "aliases": []
+    },
+    {
+      "title": "Solution of a Problem in Concurrent Programming Control",
+      "url": "https://dl.acm.org/doi/10.1145/365559.365617",
+      "aliases": []
+    },
+    {
+      "title": "Specifications",
+      "url": "https://martinfowler.com/apsupp/spec.pdf",
+      "aliases": []
+    },
+    {
+      "title": "Strangler Fig Application",
+      "url": "https://martinfowler.com/bliki/StranglerFigApplication.html",
+      "aliases": []
+    },
+    {
+      "title": "The Join Calculus: A Language for Distributed Mobile Programming",
+      "url": "https://www.microsoft.com/en-us/research/publication/join-calculus-language-distributed-mobile-programming/",
+      "aliases": []
+    },
+    {
+      "title": "Timeouts, retries, and backoff with jitter",
+      "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+      "aliases": []
+    },
+    {
+      "title": "Trash Your Servers and Burn Your Code: Immutable Infrastructure and Disposable Components",
+      "url": "https://chadfowler.com/articles/trash-your-servers-and-burn-your-code.html",
+      "aliases": []
+    },
+    {
+      "title": "Twin – A Design Pattern for Modeling Multiple Inheritance",
+      "url": "https://ssw.jku.at/Research/Papers/Moe99/Paper.pdf",
+      "aliases": ["Twin - A Design Pattern for Modeling Multiple Inheritance"]
+    },
+    {
+      "title": "Using Prototypical Objects to Implement Shared Behavior in Object-Oriented Systems",
+      "url": "https://dl.acm.org/doi/10.1145/960112.28718",
+      "aliases": []
+    },
+    {
+      "title": "Wikipedia: Entity–attribute–value model",
+      "url": "https://en.wikipedia.org/wiki/Entity%E2%80%93attribute%E2%80%93value_model",
+      "aliases": []
+    },
+    {
+      "title": "Wikipedia: Software design pattern",
+      "url": "https://en.wikipedia.org/wiki/Software_design_pattern",
+      "aliases": []
     }
   ]
 }
