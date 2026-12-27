@@ -38,6 +38,9 @@
 - [MVC vs MVP vs MVVM](https://designpatterns.fyi/compare/mvc-vs-mvp-vs-mvvm/): MVC, MVP, and MVVM all separate presentation from domain state. They differ in who handles input and how the view stays in sync.
 - [Saga Orchestration vs Choreography](https://designpatterns.fyi/compare/saga-orchestration-vs-choreography/): Both coordinate a long-running business operation across services. Orchestration uses a central coordinator. Choreography lets each service react to events.
 - [Circuit Breaker vs Retry](https://designpatterns.fyi/compare/circuit-breaker-vs-retry/): Retry repeats a call that may succeed next time. Circuit Breaker stops calling a dependency that is already failing, then probes later.
+- [Decorator vs Proxy](https://designpatterns.fyi/compare/decorator-vs-proxy/): Decorator adds behavior while keeping the same interface. Proxy stands in for another object and controls access to it.
+- [Singleton vs Multiton](https://designpatterns.fyi/compare/singleton-vs-multiton/): Singleton allows one instance of a class. Multiton allows one instance per key, such as one per tenant or one per configuration name.
+- [Circuit Breaker vs Bulkhead](https://designpatterns.fyi/compare/circuit-breaker-vs-bulkhead/): Circuit Breaker stops calling a failing dependency. Bulkhead isolates resources so one failing workload cannot exhaust the capacity used by others.
 
 ## Catalogs
 - [Design Patterns (Gang of Four)](https://designpatterns.fyi/catalogs/gof/): The 23 classic object-oriented patterns, grouped as creational, structural, and behavioral.

@@ -31,6 +31,9 @@
   <url><loc>https://designpatterns.fyi/compare/mvc-vs-mvp-vs-mvvm/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://designpatterns.fyi/compare/saga-orchestration-vs-choreography/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://designpatterns.fyi/compare/circuit-breaker-vs-retry/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://designpatterns.fyi/compare/decorator-vs-proxy/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://designpatterns.fyi/compare/singleton-vs-multiton/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://designpatterns.fyi/compare/circuit-breaker-vs-bulkhead/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://designpatterns.fyi/catalogs/gof/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://designpatterns.fyi/catalogs/wikipedia/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://designpatterns.fyi/catalogs/posa1/</loc><lastmod>2026-12-27</lastmod></url>

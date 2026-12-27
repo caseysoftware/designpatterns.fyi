@@ -256,5 +256,84 @@
       }
     ],
     "guidance": "Retry a transient fault. Trip a circuit breaker when the dependency is failing steadily. Cap retries and add jitter so recovery does not become a retry storm."
+  },
+  {
+    "slug": "decorator-vs-proxy",
+    "title": "Decorator vs Proxy",
+    "summary": "Decorator adds behavior while keeping the same interface. Proxy stands in for another object and controls access to it.",
+    "question": "Are you adding responsibilities, or controlling access to the real object?",
+    "patterns": ["decorator", "proxy"],
+    "rows": [
+      {
+        "label": "Intent",
+        "values": [
+          "Wrap an object to add behavior such as buffering, logging, or compression.",
+          "Stand in for another object to delay creation, restrict access, or hide location."
+        ]
+      },
+      {
+        "label": "Who the client sees",
+        "values": [
+          "The same interface, often stacked in several layers.",
+          "The same interface, with the real object possibly absent until needed."
+        ]
+      },
+      {
+        "label": "Use when",
+        "values": [
+          "Responsibilities should be added or removed without subclassing.",
+          "The client should not talk to the real object directly."
+        ]
+      }
+    ],
+    "guidance": "Use Decorator when the wrap exists to add behavior. Use Proxy when the wrap exists to control access, lifetime, or location of the real object."
+  },
+  {
+    "slug": "singleton-vs-multiton",
+    "title": "Singleton vs Multiton",
+    "summary": "Singleton allows one instance of a class. Multiton allows one instance per key, such as one per tenant or one per configuration name.",
+    "question": "Is there one shared instance, or one shared instance per key?",
+    "patterns": ["singleton", "multiton"],
+    "rows": [
+      {
+        "label": "Instance rule",
+        "values": [
+          "The class has a single well-known instance.",
+          "The class keeps a registry of instances, one for each key."
+        ]
+      },
+      {
+        "label": "Use when",
+        "values": [
+          "The process truly needs one coordinator, cache, or configuration object.",
+          "Each tenant, locale, or named context needs its own shared instance."
+        ]
+      }
+    ],
+    "guidance": "Use Singleton when one instance is the whole requirement. Use Multiton when the uniqueness rule is per key rather than per process."
+  },
+  {
+    "slug": "circuit-breaker-vs-bulkhead",
+    "title": "Circuit Breaker vs Bulkhead",
+    "summary": "Circuit Breaker stops calling a failing dependency. Bulkhead isolates resources so one failing workload cannot exhaust the capacity used by others.",
+    "question": "Are you protecting a caller from a sick dependency, or protecting other work from a noisy neighbor?",
+    "patterns": ["circuit-breaker", "bulkhead"],
+    "rows": [
+      {
+        "label": "What is isolated",
+        "values": [
+          "Calls to one dependency, based on recent failures.",
+          "Threads, connections, or queues assigned to one workload."
+        ]
+      },
+      {
+        "label": "Use when",
+        "values": [
+          "A dependency is failing and further calls delay recovery.",
+          "One slow or flooded feature must not consume the whole process."
+        ]
+      }
+    ],
+    "guidance": "Use Circuit Breaker to fail fast against a failing dependency. Use Bulkhead to keep one workload from exhausting shared resources. The two patterns often sit together."
   }
 ]
