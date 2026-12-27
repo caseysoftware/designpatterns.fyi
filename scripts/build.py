@@ -221,7 +221,7 @@ def as_clause(text: str) -> str:
     if not value:
         return value
     first = value.split()[0]
-    if first[0].isupper() and first[1:].islower():
+    if first[0].isupper() and (len(first) == 1 or first[1:].islower()) and first != "I":
         return value[0].lower() + value[1:]
     return value
 
