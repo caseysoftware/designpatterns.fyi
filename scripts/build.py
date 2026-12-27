@@ -403,6 +403,9 @@ def build() -> None:
     unknown_example_slugs = sorted(set(examples) - {p["slug"] for p in patterns})
     if unknown_example_slugs:
         raise SystemExit("Unknown example slugs: " + ", ".join(unknown_example_slugs))
+    missing_example_slugs = sorted({p["slug"] for p in patterns} - set(examples))
+    if missing_example_slugs:
+        raise SystemExit("Missing examples: " + ", ".join(missing_example_slugs))
     comparisons = json.loads(COMPARISONS_PATH.read_text())
     comparison_by_pattern: dict[str, list[dict]] = {}
     for comparison in comparisons:
@@ -539,7 +542,7 @@ def build() -> None:
           <li>Symptoms that the pattern may be necessary</li>
           <li>Warnings on when not to use it</li>
           <li>An original diagram</li>
-          <li>A worked example, when one is written</li>
+          <li>A worked example</li>
           <li>The earliest or best-known source</li>
           <li>Related patterns</li>
           <li>Comparisons, when a lookalike pattern has a comparison page</li>
@@ -1368,7 +1371,7 @@ def build() -> None:
     llms = [
         "# designpatterns.fyi",
         "",
-        f"> A clearing house of software design patterns, published by {PUBLISHER}. Updated {UPDATED}. Each pattern page gives a short answer, a definition, the problem, symptoms, warnings, a diagram, a worked example when one is written, an FAQ, and the earliest or best-known source.",
+        f"> A clearing house of software design patterns, published by {PUBLISHER}. Updated {UPDATED}. Each pattern page gives a short answer, a definition, the problem, symptoms, warnings, a diagram, a worked example, an FAQ, and the earliest or best-known source.",
         "",
         "## Site",
         f"- [Home]({canonical_url('/')}): Library overview",

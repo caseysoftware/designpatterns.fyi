@@ -62,7 +62,7 @@
             <a href="#symptoms">Symptoms</a>
             <a href="#warnings">Warnings</a>
             <a href="#diagram">Diagram</a>
-            
+            <a href="#example">Example</a>
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
@@ -114,7 +114,7 @@
               <figcaption>The async layer enqueues completed events, and sync workers dequeue and process them.</figcaption>
             </figure>
           </section>
-          
+          <section id="example"><h2>Example</h2><p>A network thread reads sockets and enqueues completed requests. Worker threads dequeue those requests and run blocking business code without stalling the network thread.</p></section>
           <section id="source">
             <h2>Source</h2>
             <p><cite><a href="https://en.wikipedia.org/wiki/Pattern-Oriented_Software_Architecture">Pattern-Oriented Software Architecture Volume 2: Patterns for Concurrent and Networked Objects</a></cite>, Schmidt, Stal, Rohnert, Buschmann, 2000. <a href="https://link.amazon/B06vy1PEg" rel="sponsored noopener">Buy</a></p>

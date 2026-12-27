@@ -62,7 +62,7 @@
             <a href="#symptoms">Symptoms</a>
             <a href="#warnings">Warnings</a>
             <a href="#diagram">Diagram</a>
-            
+            <a href="#example">Example</a>
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
@@ -114,7 +114,7 @@
               <figcaption>Public methods lock, then call unlocked implementation methods that may call each other.</figcaption>
             </figure>
           </section>
-          
+          <section id="example"><h2>Example</h2><p>Public cache methods take the lock, then call unlocked helpers that can call each other. Internal helpers never re-enter the mutex, so a non-reentrant lock cannot deadlock on itself.</p></section>
           <section id="source">
             <h2>Source</h2>
             <p><cite><a href="https://en.wikipedia.org/wiki/Pattern-Oriented_Software_Architecture">Pattern-Oriented Software Architecture Volume 2: Patterns for Concurrent and Networked Objects</a></cite>, Schmidt, Stal, Rohnert, Buschmann, 2000. <a href="https://link.amazon/B06vy1PEg" rel="sponsored noopener">Buy</a></p>

@@ -62,7 +62,7 @@
             <a href="#symptoms">Symptoms</a>
             <a href="#warnings">Warnings</a>
             <a href="#diagram">Diagram</a>
-            
+            <a href="#example">Example</a>
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
@@ -114,7 +114,7 @@
               <figcaption>A caller requests a flush, and the object either runs it or balks when it is not dirty.</figcaption>
             </figure>
           </section>
-          
+          <section id="example"><h2>Example</h2><p>A cache flusher is asked to flush while a flush is already running. It returns at once instead of waiting, and the caller can try again after the current flush finishes.</p></section>
           <section id="source">
             <h2>Source</h2>
             <p><cite><a href="https://gee.cs.oswego.edu/dl/cpj/">Concurrent Programming in Java: Design Principles and Patterns</a></cite>, Lea, 1997. <a href="https://link.amazon/B0hHF53Qr" rel="sponsored noopener">Buy</a></p>

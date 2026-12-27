@@ -62,7 +62,7 @@
             <a href="#symptoms">Symptoms</a>
             <a href="#warnings">Warnings</a>
             <a href="#diagram">Diagram</a>
-            
+            <a href="#example">Example</a>
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
@@ -120,7 +120,7 @@
               <figcaption>A scoped owner acquires a resource at construction and releases it when the scope ends.</figcaption>
             </figure>
           </section>
-          
+          <section id="example"><h2>Example</h2><p>A file writer opens the log in its constructor and closes it in its destructor. An early return or a thrown error still closes the file because the writer leaves scope.</p></section>
           <section id="source">
             <h2>Source</h2>
             <p><cite><a href="https://en.wikipedia.org/wiki/The_Design_and_Evolution_of_C%2B%2B">The Design and Evolution of C++</a></cite>, Bjarne Stroustrup, 1994. <a href="https://link.amazon/B0e3r6pJV" rel="sponsored noopener">Buy</a></p>

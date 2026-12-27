@@ -1,6 +1,6 @@
 # designpatterns.fyi
 
-> A clearing house of software design patterns, published by CaseySoftware, LLC. Updated 2026-12-27. Each pattern page gives a short answer, a definition, the problem, symptoms, warnings, a diagram, a worked example when one is written, an FAQ, and the earliest or best-known source.
+> A clearing house of software design patterns, published by CaseySoftware, LLC. Updated 2026-12-27. Each pattern page gives a short answer, a definition, the problem, symptoms, warnings, a diagram, a worked example, an FAQ, and the earliest or best-known source.
 
 ## Site
 - [Home](https://designpatterns.fyi/): Library overview

@@ -62,7 +62,7 @@
             <a href="#symptoms">Symptoms</a>
             <a href="#warnings">Warnings</a>
             <a href="#diagram">Diagram</a>
-            
+            <a href="#example">Example</a>
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
@@ -114,7 +114,7 @@
               <figcaption>A waiter holds the lock only while testing the guard, and suspends until a producer signals.</figcaption>
             </figure>
           </section>
-          
+          <section id="example"><h2>Example</h2><p>A consumer takes the queue lock, sees the queue is empty, and waits. A producer adds an item and signals, and the consumer wakes, rechecks the guard, and takes the item.</p></section>
           <section id="source">
             <h2>Source</h2>
             <p><cite><a href="https://gee.cs.oswego.edu/dl/cpj/">Concurrent Programming in Java: Design Principles and Patterns</a></cite>, Lea, 1997. <a href="https://link.amazon/B0hHF53Qr" rel="sponsored noopener">Buy</a></p>

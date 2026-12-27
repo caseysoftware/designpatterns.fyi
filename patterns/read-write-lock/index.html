@@ -62,7 +62,7 @@
             <a href="#symptoms">Symptoms</a>
             <a href="#warnings">Warnings</a>
             <a href="#diagram">Diagram</a>
-            
+            <a href="#example">Example</a>
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
@@ -119,7 +119,7 @@
               <figcaption>Several readers share the lock while a writer waits for exclusive access.</figcaption>
             </figure>
           </section>
-          
+          <section id="example"><h2>Example</h2><p>Many request threads read the routing table under a shared lock. A reload waits until those readers finish, then takes the exclusive write lock and swaps the table.</p></section>
           <section id="source">
             <h2>Source</h2>
             <p><cite><a href="https://dl.acm.org/doi/10.1145/362759.362813">Concurrent Control with Readers and Writers</a></cite>, Courtois, Heymans, Parnas, 1971.</p>
