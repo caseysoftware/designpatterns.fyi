@@ -10,8 +10,8 @@
   <!-- End Google Tag Manager -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Invalid Message Channel · designpatterns.fyi</title>
-  <meta name="description" content="When a receiver gets a message it cannot parse or accept, it moves that message onto an invalid message channel instead of crashing or silently dropping it. The main flow continues with the next item. Operators or a dedicated handler inspect the rejected packets, fix the cause, and decide whether to replay. The invalid channel is a quarantine for messages that reached a consumer but failed its checks.">
+  <title>Invalid Message Channel pattern · designpatterns.fyi</title>
+  <meta name="description" content="Route messages a receiver cannot process onto a dedicated channel.">
   <link rel="canonical" href="https://designpatterns.fyi/patterns/invalid-message-channel/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

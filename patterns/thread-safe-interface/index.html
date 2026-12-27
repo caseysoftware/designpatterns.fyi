@@ -10,8 +10,8 @@
   <!-- End Google Tag Manager -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Thread-Safe Interface · designpatterns.fyi</title>
-  <meta name="description" content="Public methods of a component acquire the lock and then call private implementation methods that assume the lock is already held. Implementation methods can call each other without re-entering the lock. Self-deadlock on a non-reentrant mutex is avoided because locking happens only at the interface. The internal methods stay free of lock bookkeeping.">
+  <title>Thread-Safe Interface pattern · designpatterns.fyi</title>
+  <meta name="description" content="Have public methods lock, then call unlocked implementation methods to avoid self-deadlock.">
   <link rel="canonical" href="https://designpatterns.fyi/patterns/thread-safe-interface/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

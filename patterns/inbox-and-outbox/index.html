@@ -10,8 +10,8 @@
   <!-- End Google Tag Manager -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Inbox and Outbox · designpatterns.fyi</title>
-  <meta name="description" content="Inbox and outbox tables persist messages beside local business state. On send, the service writes the outbound message to an outbox in the same transaction as the state change; a relay publishes it later. On receive, the service records the message id in an inbox before or as it applies the change, so duplicates can be ignored. Delivery becomes reliable without a distributed transaction across the database and the broker.">
+  <title>Inbox and Outbox pattern · designpatterns.fyi</title>
+  <meta name="description" content="Persist incoming and outgoing messages with local state so delivery stays reliable.">
   <link rel="canonical" href="https://designpatterns.fyi/patterns/inbox-and-outbox/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

@@ -143,6 +143,20 @@ def canonical_url(path: str) -> str:
     return f"{SITE_ORIGIN}{path}"
 
 
+def clip_description(text: str, limit: int = 155) -> str:
+    value = " ".join(text.split())
+    if len(value) <= limit:
+        return value
+    clipped = value[: limit - 1].rsplit(" ", 1)[0].rstrip(".,;:")
+    return f"{clipped}…"
+
+
+def pattern_title(name: str) -> str:
+    if re.search(r"\bpattern\b", name, re.I):
+        return f"{name} · designpatterns.fyi"
+    return f"{name} pattern · designpatterns.fyi"
+
+
 def page(title: str, description: str, path: str, body: str, extra_head: str = "") -> str:
     depth = 0 if path == "/" else len([part for part in path.split("/") if part])
     prefix = "." if depth == 0 else "/".join([".."] * depth)
@@ -251,8 +265,10 @@ def build() -> None:
     write_page(
         "index.html",
         page(
-            "designpatterns.fyi",
-            "A clearing house of software design patterns.",
+            "Software design patterns · designpatterns.fyi",
+            clip_description(
+                "A clearing house of software design patterns: definitions, problems, symptoms, warnings, diagrams, and sources."
+            ),
             "/",
             f"""
         <section class="hero">
@@ -296,7 +312,7 @@ def build() -> None:
         "about/index.html",
         page(
             "What is a design pattern? · designpatterns.fyi",
-            "What a software design pattern is, and how this site documents one.",
+            clip_description("What a software design pattern is, and how this site documents one."),
             "/about/",
             f"""
         <p class="kicker">About</p>
@@ -324,7 +340,7 @@ def build() -> None:
         "why/index.html",
         page(
             "Why use design patterns? · designpatterns.fyi",
-            "Why software teams use design patterns.",
+            clip_description("Why software teams use design patterns."),
             "/why/",
             """
         <p class="kicker">About</p>
@@ -345,7 +361,7 @@ def build() -> None:
         "categories/index.html",
         page(
             "Categories · designpatterns.fyi",
-            "Categories of software design patterns.",
+            clip_description("Categories of software design patterns."),
             "/categories/",
             f"""
         <p class="kicker">Library</p>
@@ -406,8 +422,8 @@ def build() -> None:
         write_page(
             f"categories/{category['slug']}/index.html",
             page(
-                f"{category['name']} · designpatterns.fyi",
-                category["summary"],
+                f"{category['name']} patterns · designpatterns.fyi",
+                clip_description(category["summary"]),
                 f"/categories/{category['slug']}/",
                 f"""
           <p class="kicker"><a href="../">Categories</a></p>
@@ -454,7 +470,7 @@ def build() -> None:
         "patterns/index.html",
         page(
             "Pattern library · designpatterns.fyi",
-            "The library of software design patterns.",
+            clip_description("The library of software design patterns."),
             "/patterns/",
             f"""
         <p class="kicker">Library</p>
@@ -524,8 +540,8 @@ def build() -> None:
         write_page(
             f"patterns/{pattern['slug']}/index.html",
             page(
-                f"{pattern['name']} · designpatterns.fyi",
-                writeup["definition"],
+                pattern_title(pattern["name"]),
+                clip_description(pattern["summary"]),
                 f"/patterns/{pattern['slug']}/",
                 f"""
           <p class="kicker"><a href="../">Library</a> · {crumb_links}</p>
@@ -582,7 +598,7 @@ def build() -> None:
         "catalogs/index.html",
         page(
             "Catalogs · designpatterns.fyi",
-            "Source catalogs used to build the library.",
+            clip_description("Source catalogs used to build the library."),
             "/catalogs/",
             f"""
         <p class="kicker">Sources</p>
@@ -614,8 +630,8 @@ def build() -> None:
         write_page(
             f"catalogs/{catalog['slug']}/index.html",
             page(
-                f"{catalog['name']} · designpatterns.fyi",
-                catalog["summary"],
+                f"{catalog['name']} catalog · designpatterns.fyi",
+                clip_description(catalog["summary"]),
                 f"/catalogs/{catalog['slug']}/",
                 f"""
           <p class="kicker"><a href="../">Catalogs</a></p>
@@ -662,7 +678,7 @@ def build() -> None:
         "sitemap/index.html",
         page(
             "Sitemap · designpatterns.fyi",
-            "Sitemap for designpatterns.fyi.",
+            clip_description("Sitemap for designpatterns.fyi."),
             "/sitemap/",
             f"""
         <p class="kicker">Site</p>
