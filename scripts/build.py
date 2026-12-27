@@ -239,6 +239,11 @@ def css_href(prefix: str) -> str:
     return f"{prefix}/css/site.css?v={digest}"
 
 
+def js_href(prefix: str, name: str) -> str:
+    digest = hashlib.sha256((ROOT / "js" / name).read_bytes()).hexdigest()[:10]
+    return f"{prefix}/js/{name}?v={digest}"
+
+
 def page(
     title: str,
     description: str,
@@ -329,6 +334,17 @@ def in_category(pattern: dict, slug: str) -> bool:
 
 def category_labels(pattern: dict, category_by_slug: dict) -> str:
     return " · ".join(category_by_slug[slug]["name"] for slug in pattern["categories"])
+
+
+def library_search_text(pattern: dict, writeup: dict) -> str:
+    parts = [
+        pattern["name"],
+        *pattern["aliases"],
+        pattern["summary"],
+        writeup["problem"],
+        *writeup["symptoms"],
+    ]
+    return " ".join(" ".join(str(part).split()) for part in parts).lower()
 
 
 def build() -> None:
@@ -684,7 +700,7 @@ def build() -> None:
     (ROOT / "data" / "library.json").write_text(json.dumps(library, indent=2) + "\n")
 
     library_cards = "\n".join(
-        f"""<article class="card" data-name="{escape(pattern['name'].lower())}" data-aliases="{escape(' '.join(pattern['aliases']).lower())}" data-categories="{' '.join(pattern['categories'])}" data-catalogs="{' '.join(pattern['catalogs'])}">
+        f"""<article class="card" data-name="{escape(pattern['name'].lower())}" data-aliases="{escape(' '.join(pattern['aliases']).lower())}" data-search="{escape(library_search_text(pattern, writeups[pattern['slug']]))}" data-categories="{' '.join(pattern['categories'])}" data-catalogs="{' '.join(pattern['catalogs'])}">
                 <p class="kicker">{escape(category_labels(pattern, category_by_slug))}</p>
                 <h2><a href="./{pattern['slug']}/">{escape(pattern['name'])}</a></h2>
                 <p>{escape(pattern['summary'])}</p>
@@ -701,9 +717,9 @@ def build() -> None:
             f"""
         <p class="kicker">Library</p>
         <h1>Pattern library</h1>
-        <p class="lede">{len(patterns)} patterns gathered from the source catalogs. Search by name or alias, then filter by category or catalog. Each pattern page covers the definition, problem, symptoms, warnings, diagram, and source.</p>
+        <p class="lede">{len(patterns)} patterns gathered from the source catalogs. Search by name, alias, symptom, or problem, then filter by category or catalog. Each pattern page covers the definition, problem, symptoms, warnings, diagram, and source.</p>
         <form class="filters" id="library-filters">
-          <label>Search <input type="search" id="q" name="q" placeholder="Name or alias"></label>
+          <label>Search <input type="search" id="q" name="q" placeholder="Name, alias, symptom, or problem"></label>
           <label>Category
             <select id="category">
               <option value="">All categories</option>
@@ -722,7 +738,7 @@ def build() -> None:
           {library_cards}
         </div>
       """,
-            extra_head='<script src="../js/library.js" defer></script>',
+            extra_head=f'<script src="{js_href("..", "library.js")}" defer></script>',
             json_ld={
                 "@context": "https://schema.org",
                 "@graph": [
