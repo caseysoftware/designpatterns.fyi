@@ -271,6 +271,7 @@ def page(
       <a class="brand" href="{prefix}/">designpatterns.fyi</a>
       <nav aria-label="Primary">
         <a href="{prefix}/patterns/">Library</a>
+        <a href="{prefix}/compare/">Compare</a>
         <a href="{prefix}/categories/">Categories</a>
         <a href="{prefix}/categories/cloud/">Cloud</a>
         <a href="{prefix}/catalogs/">Catalogs</a>
