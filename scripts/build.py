@@ -606,7 +606,7 @@ def build() -> None:
           <li><strong>Trade-offs made visible.</strong> A good pattern write-up says what you gain and what you pay.</li>
           <li><strong>Teaching.</strong> Patterns give newcomers a map of problems they have not yet met.</li>
         </ul>
-        <p>Patterns also have costs. Applied by habit, they add indirection, ceremony, and names that hide a simpler design. Some language features make a pattern unnecessary. Each pattern page includes warnings for when not to use it.</p>
+        <p>Patterns also have costs. Applied by habit, they add indirection, ceremony, and names that hide a simpler design. Some language features make a pattern unnecessary. Each pattern page includes warnings for when not to use it. The <a href="../criticism/">criticism index</a> gathers those warnings in one place.</p>
       """,
             json_ld={
                 "@context": "https://schema.org",
@@ -1243,6 +1243,51 @@ def build() -> None:
         ),
     )
 
+    criticism_items = "\n".join(
+        f"""<article class="card">
+                <h2><a href="../patterns/{pattern['slug']}/">{escape(pattern['name'])}</a></h2>
+                <ul class="plain">
+                  {''.join(f'<li>{escape(item)}</li>' for item in writeups[pattern['slug']]['warnings'])}
+                </ul>
+              </article>"""
+        for pattern in sorted(patterns, key=lambda item: item["name"])
+    )
+    write_page(
+        "criticism/index.html",
+        page(
+            "When not to use a pattern · designpatterns.fyi",
+            clip_description(
+                "A criticism index of software design patterns, listing the warnings and costs that argue against each pattern."
+            ),
+            "/criticism/",
+            f"""
+        <p class="kicker">Library</p>
+        <h1>When not to use a pattern</h1>
+        <p class="lede">Every pattern page records warnings. This index gathers those warnings so a reader can see when a named pattern is the wrong tool.</p>
+        <section class="answer">
+          <h2>Short answer</h2>
+          <p>A design pattern is the wrong tool when its warnings apply: the problem is simpler than the pattern, the cost of the extra structure is higher than the benefit, or a language feature already solves the problem.</p>
+          <p>Use this index to scan the recorded warnings for every pattern in the library.</p>
+        </section>
+        <div class="grid two">
+          {criticism_items}
+        </div>
+      """,
+            json_ld={
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "CollectionPage",
+                        "name": "When not to use a pattern",
+                        "url": canonical_url("/criticism/"),
+                        "description": "A criticism index of software design patterns, listing the warnings and costs that argue against each pattern.",
+                    },
+                    breadcrumb_ld([("Home", "/"), ("Criticism", "/criticism/")]),
+                ],
+            },
+        ),
+    )
+
     sitemap_sections = [
         (
             "Site",
@@ -1253,6 +1298,7 @@ def build() -> None:
                 ("/categories/", "Categories"),
                 ("/patterns/", "Pattern library"),
                 ("/compare/", "Pattern comparisons"),
+                ("/criticism/", "When not to use a pattern"),
                 ("/catalogs/", "Catalogs"),
                 ("/glossary/", "Glossary"),
                 ("/sitemap/", "Sitemap"),
@@ -1321,6 +1367,7 @@ def build() -> None:
         "/categories/",
         "/patterns/",
         "/compare/",
+        "/criticism/",
         "/catalogs/",
         "/glossary/",
         "/sitemap/",
@@ -1349,6 +1396,7 @@ def build() -> None:
         f"- [Categories]({canonical_url('/categories/')}): Twelve families of patterns",
         f"- [Pattern library]({canonical_url('/patterns/')}): Searchable list of every pattern by name, alias, symptom, or problem",
         f"- [Comparisons]({canonical_url('/compare/')}): Patterns that are easy to mix up",
+        f"- [When not to use a pattern]({canonical_url('/criticism/')}): Warnings and costs for every pattern",
         f"- [Catalogs]({canonical_url('/catalogs/')}): Source catalogs used to build the library",
         f"- [Glossary]({canonical_url('/glossary/')}): Terms used on this site",
         f"- [Sitemap]({canonical_url('/sitemap/')}): Full site map",

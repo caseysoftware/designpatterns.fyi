@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NC6Z2C8H');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When not to use a pattern · designpatterns.fyi</title>
+  <meta name="description" content="A criticism index of software design patterns, listing the warnings and costs that argue against each pattern.">
+  <link rel="canonical" href="https://designpatterns.fyi/criticism/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="designpatterns.fyi">
+  <meta property="og:title" content="When not to use a pattern · designpatterns.fyi">
+  <meta property="og:description" content="A criticism index of software design patterns, listing the warnings and costs that argue against each pattern.">
+  <meta property="og:url" content="https://designpatterns.fyi/criticism/">
+  <meta property="og:image" content="https://designpatterns.fyi/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="When not to use a pattern · designpatterns.fyi">
+  <meta name="twitter:description" content="A criticism index of software design patterns, listing the warnings and costs that argue against each pattern.">
+  <meta name="twitter:image" content="https://designpatterns.fyi/og.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css?v=b01b41442f">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "When not to use a pattern", "url": "https://designpatterns.fyi/criticism/", "description": "A criticism index of software design patterns, listing the warnings and costs that argue against each pattern."}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Criticism", "item": "https://designpatterns.fyi/criticism/"}]}]}</script>
+  
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC6Z2C8H"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../">designpatterns.fyi</a>
+      <nav aria-label="Primary">
+        <a href="../patterns/">Library</a>
+        <a href="../compare/">Compare</a>
+        <a href="../categories/">Categories</a>
+        <a href="../categories/cloud/">Cloud</a>
+        <a href="../catalogs/">Catalogs</a>
+        <a href="../about/">About</a>
+        <a href="../why/">Why</a>
+        <a href="../glossary/">Glossary</a>
+        <a href="../sitemap/">Sitemap</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    
+        <p class="kicker">Library</p>
+        <h1>When not to use a pattern</h1>
+        <p class="lede">Every pattern page records warnings. This index gathers those warnings so a reader can see when a named pattern is the wrong tool.</p>
+        <section class="answer">
+          <h2>Short answer</h2>
+          <p>A design pattern is the wrong tool when its warnings apply: the problem is simpler than the pattern, the cost of the extra structure is higher than the benefit, or a language feature already solves the problem.</p>
+          <p>Use this index to scan the recorded warnings for every pattern in the library.</p>
+        </section>
+        <div class="grid two">
+          <article class="card">
+                <h2><a href="../patterns/api-composition/">API Composition</a></h2>
+                <ul class="plain">
+                  <li>In-memory joins of large datasets are inefficient; composition fits modest result sets.</li><li>The composer waits on the slowest service and must define partial-failure behavior.</li><li>Composition can hide the need for a dedicated read model or materialized view.</li><li>The composer should not become the owner of the source data.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/api-gateway/">API Gateway</a></h2>
+                <ul class="plain">
+                  <li>The gateway can become a bottleneck and a single point of failure if it is not scaled and isolated.</li><li>Putting business workflows in the gateway recreates a monolith at the edge.</li><li>A gateway that is too chatty with backends adds latency to every request.</li><li>Internal service-to-service traffic may need a different path than public client traffic.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/abstract-factory/">Abstract Factory</a></h2>
+                <ul class="plain">
+                  <li>Adding a new product role forces every factory implementation to grow a new method.</li><li>A single family with no realistic second family rarely pays for the extra types.</li><li>Factories that also configure, cache, or look up services become hidden service locators.</li><li>Clients that downcast factory products back to concrete classes undo the isolation the pattern bought.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/acceptor-connector/">Acceptor-Connector</a></h2>
+                <ul class="plain">
+                  <li>An acceptor that creates handlers without a bound on connections can exhaust file descriptors.</li><li>Handing a half-open connection to the service handler starts application I/O too early.</li><li>Connector retries without backoff can storm a down peer.</li><li>If setup is trivial, a separate acceptor and connector add types without buying reuse.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/active-object/">Active Object</a></h2>
+                <ul class="plain">
+                  <li>Every call pays queueing and context-switch cost, which is wasteful for tiny methods.</li><li>Callers that immediately wait on the future recreate synchronous coupling.</li><li>A single servant thread becomes a bottleneck if the object&#x27;s work is CPU-heavy.</li><li>Debugging is harder because the stack that ran the method is not the stack that invoked it.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/active-record/">Active Record</a></h2>
+                <ul class="plain">
+                  <li>Active Record couples the domain to the schema, so a normalized redesign forces changes through business types.</li><li>Complex graphs, inheritance, and many-to-many associations quickly outgrow a one-row-one-object model.</li><li>Business logic that spans several records tends to leak into controllers because no aggregate owns it.</li><li>Testing domain rules often requires a database unless persistence is stubbed at a seam the pattern does not naturally provide.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/adapter/">Adapter</a></h2>
+                <ul class="plain">
+                  <li>An adapter that adds new behavior is doing decorator or facade work under the wrong name.</li><li>Leaky adapters that expose the adaptee&#x27;s types pull the foreign API back into clients.</li><li>Deep translation of error models and units can hide failures the client still needs to see.</li><li>If both sides can change, agreeing on one interface is simpler than keeping a permanent translator.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/aggregate/">Aggregate</a></h2>
+                <ul class="plain">
+                  <li>An aggregate that is too large becomes a contention hotspot and a slow load; keep the boundary around true invariants.</li><li>Cross-aggregate rules usually need eventual consistency, a process manager, or a domain event rather than a giant transaction.</li><li>Exposing internal collections for outside mutation defeats the root&#x27;s job.</li><li>Do not treat every parent-child database relationship as an aggregate if the children have independent life cycles.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/aggregator/">Aggregator</a></h2>
+                <ul class="plain">
+                  <li>Aggregator state must be durable if a crash would otherwise lose collected fragments.</li><li>A completeness rule that never fires leaks memory; timeouts and poison handling are required.</li><li>Aggregating on the wrong key mixes unrelated conversations.</li><li>Waiting for every fragment when a partial result would do adds latency for little gain.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/ambassador/">Ambassador</a></h2>
+                <ul class="plain">
+                  <li>The extra hop adds latency and another process that must be deployed, monitored, and patched.</li><li>If the ambassador fails, the application loses outbound connectivity even when the remote service is healthy.</li><li>Hiding retries in the ambassador can surprise callers that assume a single attempt.</li><li>A library is often enough when every client shares one runtime and can be updated together.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/anti-corruption-layer/">Anti-Corruption Layer</a></h2>
+                <ul class="plain">
+                  <li>A translation layer adds latency, mapping code, and a second model of the same facts; skip it when the other model is already a good fit.</li><li>If the layer becomes a dumping ground for business rules, the local model stays anemic and the corruption simply moves.</li><li>Conformist adoption can be cheaper when you have no leverage and the foreign model is stable enough to live with.</li><li>The layer must be versioned with both sides; an unowned mapping module rots as quickly as the integration it was meant to protect.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/application-controller/">Application Controller</a></h2>
+                <ul class="plain">
+                  <li>An Application Controller is unnecessary when each request has a fixed, obvious next view.</li><li>A fully generic flow engine can become harder to understand than explicit navigation in a few handlers.</li><li>Putting business rules into navigation configuration hides domain decisions from the model.</li><li>The controller must not become a second front controller that also decodes HTTP and renders HTML.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/association-table-mapping/">Association Table Mapping</a></h2>
+                <ul class="plain">
+                  <li>Updating a many-to-many collection by deleting all links and reinserting them can break concurrent editors and audit history.</li><li>Loading both sides of the association without care creates cycles and duplicate objects.</li><li>A link table with no primary key or uniqueness constraint allows duplicate pairs that confuse the mapper.</li><li>If the relationship has become an entity with its own lifecycle, model it as a class rather than a hidden join.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/asynchronous-completion-token/">Asynchronous Completion Token</a></h2>
+                <ul class="plain">
+                  <li>A token that outlives its buffers produces use-after-free on completion.</li><li>Tokens stored only in the initiator are lost if the initiator is destroyed before completion.</li><li>Large tokens copied on every operation add overhead on the hot path.</li><li>Cancellation must still find and invalidate the token, or a late completion will run a dead continuation.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/asynchronous-request-reply/">Asynchronous Request-Reply</a></h2>
+                <ul class="plain">
+                  <li>Clients must handle pending, succeeded, and failed states; a fire-and-forget reply is not enough.</li><li>Status endpoints need retention, authorization, and cleanup or they become an unbounded store.</li><li>Polling too aggressively recreates the load the pattern was meant to avoid.</li><li>Short operations should stay synchronous; the extra protocol is wasted on fast calls.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/backends-for-frontends/">Backends for Frontends</a></h2>
+                <ul class="plain">
+                  <li>Each extra backend is another deployable with its own auth, monitoring, and drift risk.</li><li>Duplicated aggregation logic across BFFs can diverge unless shared libraries or services exist.</li><li>A BFF should not become a second domain layer that owns business rules.</li><li>One client and one API do not need this split; the cost shows up when experiences diverge.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/balking/">Balking</a></h2>
+                <ul class="plain">
+                  <li>A silent balk can drop work that the caller assumed had happened.</li><li>Busy retry loops around a balking call waste CPU and can livelock.</li><li>If the caller must wait for the state, guarded suspension is the matching design.</li><li>Balking without a clear status return leaves callers unable to tell skip from success.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/big-ball-of-mud/">Big Ball of Mud</a></h2>
+                <ul class="plain">
+                  <li>Calling a system a big ball of mud is a diagnosis, not a license to rewrite everything at once.</li><li>A rewrite that copies the same missing boundaries will recreate the mud in a new language.</li><li>Some expedient systems are still the right economic choice for a short-lived or low-change product.</li><li>Containment needs a real boundary, such as an anti-corruption layer around new work; a new folder name is not enough.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/binding-properties/">Binding Properties</a></h2>
+                <ul class="plain">
+                  <li>Two-way bindings can loop unless updates are marked as originating from the binding.</li><li>Bindings that convert types can hide validation failures until much later.</li><li>A forgotten unbind keeps views and models alive and continues writing into disposed objects.</li><li>Implicit binding makes data flow hard to trace compared with explicit assignments.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/blackboard/">Blackboard</a></h2>
+                <ul class="plain">
+                  <li>A shared board becomes a contention and consistency hotspot if specialists write without a clear protocol.</li><li>Without a control policy, specialists can thrash, starve, or loop on the same partial result.</li><li>Debugging is hard when many writers mutate the same structure and no one owns the final answer.</li><li>If the steps are already a stable pipeline, a blackboard adds indirection without buying flexibility.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/bounded-context/">Bounded Context</a></h2>
+                <ul class="plain">
+                  <li>A bounded context is a model boundary, which is not automatically the same thing as a microservice or a repository.</li><li>Drawing too many tiny contexts multiplies translation work without buying clearer language.</li><li>A context that still shares mutable tables with its neighbors is bounded in name only.</li><li>The boundary needs an owner; an unowned context drifts back into a shared enterprise model.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/bridge/">Bridge</a></h2>
+                <ul class="plain">
+                  <li>A single implementation with no second axis does not need a bridge.</li><li>A bridge whose abstraction merely forwards every call adds indirection without a second hierarchy.</li><li>Putting platform checks back into the abstraction recreates the combinatorial mess.</li><li>Too many tiny implementor methods make the bridge chatty and hard to evolve.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/broker/">Broker</a></h2>
+                <ul class="plain">
+                  <li>The broker is a central dependency; if it fails, clients cannot find servers.</li><li>Hiding the network can tempt callers to treat remote calls as local and ignore latency and partial failure.</li><li>A broker that also accumulates business logic becomes a bottleneck and a change magnet.</li><li>A small system with one client and one server rarely needs this machinery.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/builder/">Builder</a></h2>
+                <ul class="plain">
+                  <li>A type with a handful of required fields is clearer with a plain constructor.</li><li>Builders that skip a final validation step can still emit incomplete products.</li><li>Fluent chains hide missing required steps unless the build method checks them.</li><li>Sharing one mutable builder across threads or requests mixes unrelated assemblies.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/bulkhead/">Bulkhead</a></h2>
+                <ul class="plain">
+                  <li>Idle capacity in one partition cannot always help a busy partition, so utilization drops.</li><li>Too many tiny pools add configuration and can starve low-volume features.</li><li>Bulkheads do not fix a dependency that is down; they only contain the damage.</li><li>Partitioning without monitoring can hide saturation until a pool is already exhausted.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/business-delegate/">Business Delegate</a></h2>
+                <ul class="plain">
+                  <li>A Business Delegate that exposes every remote method one-for-one does not reduce coupling.</li><li>Caching remote references without handling failover leaves the delegate holding a dead stub.</li><li>Putting business rules in the delegate duplicates logic that belongs on the server.</li><li>In a local modular monolith, a Service Layer is usually enough without a remote-oriented delegate.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/business-object/">Business Object</a></h2>
+                <ul class="plain">
+                  <li>Business Objects that are exposed as remote fine-grained components create network chatter.</li><li>Anemic business objects that only store fields do not deliver the pattern&#x27;s value.</li><li>Mixing persistence callbacks into the business object recouples the model to the store.</li><li>Simple CRUD applications may not need a business-object model beyond records and scripts.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/cqrs/">CQRS</a></h2>
+                <ul class="plain">
+                  <li>Most CRUD systems do not need CQRS; the split adds moving parts and eventual consistency.</li><li>Teams must decide how stale a read model may be and how users will see that lag.</li><li>Two models mean two code paths, two stores or projections, and more operational work.</li><li>Apply CQRS to a bounded context that needs it, not to an entire product by default.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/cache-aside/">Cache-Aside</a></h2>
+                <ul class="plain">
+                  <li>Stale reads are possible between a store write and cache invalidation.</li><li>A cache stampede can hit the store when many misses occur for the same key at once.</li><li>Cache-aside does not help write-heavy data that is rarely read.</li><li>The application must handle cache outages by reading the store, or the cache becomes a hard dependency.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/caching/">Caching</a></h2>
+                <ul class="plain">
+                  <li>Stale cache entries serve wrong data unless invalidation or expiry is designed.</li><li>An unbounded cache becomes a memory leak.</li><li>Caching mutable shared instances without a concurrency story creates races.</li><li>A cache in front of already-fast local data adds complexity without a measurable win.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/canonical-data-model/">Canonical Data Model</a></h2>
+                <ul class="plain">
+                  <li>A canonical model that tries to include every application&#x27;s quirks becomes a bloated union nobody likes.</li><li>Forcing a canonical hop on a simple two-system exchange adds mapping cost with little payoff.</li><li>If the canonical schema changes often, every application pays the migration cost at once.</li><li>A canonical model does not remove the need for semantic agreement; identical field names can still mean different things.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/chain-of-responsibility/">Chain of Responsibility</a></h2>
+                <ul class="plain">
+                  <li>A request can fall off the end of the chain with no handler, so the design needs an explicit default or failure path.</li><li>Debugging is harder because the path a request took is spread across objects rather than written in one method.</li><li>Handlers that quietly swallow a request can hide bugs that a single dispatcher would have made obvious.</li><li>A long chain adds latency and makes ordering bugs easy when two handlers both claim the same request.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/channel-adapter/">Channel Adapter</a></h2>
+                <ul class="plain">
+                  <li>An adapter that polls too aggressively can overload the application it is meant to protect.</li><li>If the adapter encodes business rules, it becomes a hidden application that is hard to version.</li><li>Adapters that acknowledge messages before the target system has committed can lose work.</li><li>Screen-scraping or brittle file conventions make the adapter a frequent source of production breaks.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/channel-purger/">Channel Purger</a></h2>
+                <ul class="plain">
+                  <li>Purging a production channel destroys business messages that may still be needed.</li><li>A purge during active consumption races with in-flight deliveries and acknowledgements.</li><li>If messages were never copied to a store, a purge is irreversible.</li><li>Using purge as routine error handling hides producer or consumer defects that should be fixed.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/chaos-engineering/">Chaos Engineering</a></h2>
+                <ul class="plain">
+                  <li>Experiments need a stop condition, a blast radius, and an owner who can abort.</li><li>Running chaos in production without observability turns learning into an outage.</li><li>Injecting failure before basic redundancy exists mostly proves that the system is fragile.</li><li>Chaos engineering does not replace testing, monitoring, or incident response.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/choreography/">Choreography</a></h2>
+                <ul class="plain">
+                  <li>The workflow is implicit, so tracing, timeouts, and compensation are harder to reason about.</li><li>Cyclic event reactions can create loops that no single service notices.</li><li>Choreography fits poorly when the process has many branches and a need for a single status view.</li><li>Each participant must be idempotent, because events can be delivered more than once.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/circuit-breaker/">Circuit Breaker</a></h2>
+                <ul class="plain">
+                  <li>A breaker that trips too easily turns a few errors into a self-inflicted outage.</li><li>Open-circuit failures still need a fallback or a clear error; failing fast is not the same as succeeding.</li><li>Shared breakers across unrelated operations can hide which call is actually failing.</li><li>Breakers do not replace timeouts; a hung call still needs a deadline.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/claim-check/">Claim Check</a></h2>
+                <ul class="plain">
+                  <li>If the store entry expires or is deleted before a late consumer retrieves it, the claim cannot be honored.</li><li>The token must be unguessable or access-controlled, or anyone who sees a message can fetch the payload.</li><li>Claim check adds a store and a retrieval hop; small messages do not need it.</li><li>Losing the mapping between token and payload orphans both the message and the stored body.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/class-table-inheritance/">Class Table Inheritance</a></h2>
+                <ul class="plain">
+                  <li>Loading a subclass requires joins across every level of the hierarchy, which can be costly.</li><li>Inserts and updates must write several tables in the right order inside one transaction.</li><li>Ad hoc SQL against the hierarchy is harder because data is split across tables.</li><li>A missing subclass row for a base identity leaves the mapper with an incomplete object.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/client-session-state/">Client Session State</a></h2>
+                <ul class="plain">
+                  <li>Clients can read and alter session data unless it is signed or encrypted.</li><li>Large session payloads inflate every request and can exceed cookie or URL limits.</li><li>Sensitive data such as authorization decisions should not be trusted just because the client returned them.</li><li>Lost or blocked cookies break the conversation unless a fallback exists.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/client-dispatcher-server/">Client-Dispatcher-Server</a></h2>
+                <ul class="plain">
+                  <li>The dispatcher becomes an availability dependency; if it is down, clients cannot find servers even when those servers are healthy.</li><li>A dispatcher that also forwards every request adds latency and can become a bottleneck.</li><li>Stale location data is dangerous unless the dispatcher and clients have a clear refresh and failure policy.</li><li>This pattern is unnecessary when the platform already provides stable service discovery and the clients can use it directly.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/client-server/">Client-Server</a></h2>
+                <ul class="plain">
+                  <li>The server is a capacity and availability bottleneck unless it is scaled and monitored.</li><li>Chatty client-server protocols waste latency on fine-grained calls.</li><li>A thick client that duplicates server rules will drift out of sync.</li><li>Peer workloads with no shared authority may fit poorly on a single server role.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/coarse-grained-lock/">Coarse-Grained Lock</a></h2>
+                <ul class="plain">
+                  <li>A coarse lock reduces concurrency when sessions often need only one member of the group.</li><li>Choosing the wrong group root leaves some related objects outside the lock.</li><li>Very large aggregates make the coarse lock a hotspot.</li><li>The lock manager must still handle timeout and owner identity, just as with a single-object lock.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/command/">Command</a></h2>
+                <ul class="plain">
+                  <li>Every distinct action becomes a class or closure, which can explode the type count in a large UI.</li><li>Undo is only as correct as the state the command captured; incomplete snapshots produce silent corruption.</li><li>Commands that close over live objects can keep large graphs alive long after the user action finished.</li><li>Using commands for every method call adds indirection that a direct invocation would not need.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/command-message/">Command Message</a></h2>
+                <ul class="plain">
+                  <li>A command implies a single owner; broadcasting the same instruction to many consumers invites duplicate side effects.</li><li>If the sender does not need the action to happen, an event is a weaker and safer signal.</li><li>Commands that are not idempotent become dangerous under at-least-once delivery.</li><li>Hiding a multi-step workflow inside one opaque command makes partial failure hard to recover.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/command-processor/">Command Processor</a></h2>
+                <ul class="plain">
+                  <li>A single processor can become a throughput bottleneck if every command must pass through it.</li><li>Long-running commands block the processor unless execution is handed to workers.</li><li>History that stores full command graphs can grow without bound.</li><li>If commands are not independent, reordering or retrying them inside the processor corrupts state.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/compensating-transaction/">Compensating Transaction</a></h2>
+                <ul class="plain">
+                  <li>Compensation is semantic, not a perfect rollback; other transactions may have observed the intermediate state.</li><li>Some actions, such as sending an email, cannot be fully undone and need a follow-up action instead.</li><li>Compensations themselves can fail and need retries, logging, and operator intervention.</li><li>If a single ACID transaction can cover the work, compensation adds needless complexity.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/competing-consumers/">Competing Consumers</a></h2>
+                <ul class="plain">
+                  <li>Competing consumers destroy arrival order unless a resequencer or partitioning restores it.</li><li>Handlers must be idempotent because a crashed worker&#x27;s message will be redelivered to another.</li><li>Too many consumers on a small queue add contention without adding useful parallelism.</li><li>If every consumer must see every message, this is the wrong delivery model.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/component-configurator/">Component Configurator</a></h2>
+                <ul class="plain">
+                  <li>Hot swap is unsafe if in-flight calls still hold the old implementation.</li><li>Dynamic loading widens the attack surface unless component origins and versions are controlled.</li><li>A configurator that exposes every internal type as replaceable makes the runtime harder to reason about.</li><li>If components never change after deploy, static linking is simpler and easier to test.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/composed-message-processor/">Composed Message Processor</a></h2>
+                <ul class="plain">
+                  <li>Partial failure is the hard case: the processor must define whether to compensate, retry, or return a mixed result.</li><li>The aggregator waits for the slowest part, so one lagging handler delays the whole reply.</li><li>If the parts are independent and the caller can accept separate replies, a full compose step may be unnecessary.</li><li>Losing correlation between split parts and the original request makes reassembly impossible.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/composite/">Composite</a></h2>
+                <ul class="plain">
+                  <li>A composite interface that includes child-management methods forces leaves to stub those methods.</li><li>Unrestricted trees can form cycles if a composite is added under its own descendant.</li><li>Operations that only make sense on leaves become awkward when forced onto the shared interface.</li><li>Deep composites with expensive recursive calls need explicit traversal or caching.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/composite-entity/">Composite Entity</a></h2>
+                <ul class="plain">
+                  <li>A Composite Entity that grows to include loosely related objects becomes a large, hard-to-lock aggregate.</li><li>Eagerly loading the entire graph for every access wastes resources.</li><li>Children that other use cases must address independently should not be hidden inside the composite.</li><li>The pattern does not remove the need for a clear transaction boundary around the graph.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/composite-view/">Composite View</a></h2>
+                <ul class="plain">
+                  <li>Too many tiny fragments make it hard to see the page as a whole.</li><li>Fragments that each fetch their own data can produce a burst of queries during render.</li><li>Inconsistent fragment contracts lead to missing regions and layout bugs.</li><li>Composite View does not replace a layout system if the platform already provides one; duplicating both adds confusion.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/compute-resource-consolidation/">Compute Resource Consolidation</a></h2>
+                <ul class="plain">
+                  <li>A failure or resource leak in the shared unit can affect every consolidated task.</li><li>Noisy neighbors need quotas; packing without limits recreates the original contention.</li><li>Security or compliance boundaries may forbid sharing a process or host.</li><li>Consolidation can increase blast radius during deploys and runtime upgrades.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/concrete-table-inheritance/">Concrete Table Inheritance</a></h2>
+                <ul class="plain">
+                  <li>Duplicated base columns can drift if a shared field is added to one concrete table and not the others.</li><li>A query for all instances of the base type needs a UNION and a common projection.</li><li>Foreign keys that should point at the base type have no single table to reference.</li><li>Refactoring a field from a subclass up to the base requires altering every concrete table.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/conformist/">Conformist</a></h2>
+                <ul class="plain">
+                  <li>Conformist is a poor choice when the upstream model would corrupt a core domain that is the product&#x27;s distinctive value.</li><li>Adopting the upstream model does not remove the need to isolate infrastructure details such as transport and authentication.</li><li>If the upstream model is unstable, conforming couples the downstream release cycle to someone else&#x27;s churn.</li><li>Revisit the choice when the downstream context grows enough leverage or complexity to justify translation.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/content-enricher/">Content Enricher</a></h2>
+                <ul class="plain">
+                  <li>Enrichment against stale reference data writes outdated values into the message.</li><li>If the lookup fails, the enricher must decide whether to wait, skip, or reject; silent blanks are dangerous.</li><li>Adding every available field bloats the message and couples consumers to unused data.</li><li>An enricher that also changes business meaning is no longer a lookup; it is a hidden processor.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/content-filter/">Content Filter</a></h2>
+                <ul class="plain">
+                  <li>Removing a field that a later hop still needs causes failures far from the filter.</li><li>Content filtering is not access control by itself; unauthorized readers of the unfiltered channel still see everything.</li><li>Over-filtering can strip correlation ids or type marks that intermediaries require.</li><li>If the consumer needs the full document, a filter only adds a hop and a mapping to maintain.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/content-based-router/">Content-Based Router</a></h2>
+                <ul class="plain">
+                  <li>Routing on payload fields couples the router to the message schema; a field rename breaks the policy.</li><li>Complex predicates buried in router code are hard to audit; keep the rules visible.</li><li>If the needed field is missing, the router must have an explicit failure or default path.</li><li>Content-based routing is a poor substitute for a process manager when the next step depends on conversation state.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/context-map/">Context Map</a></h2>
+                <ul class="plain">
+                  <li>A context map that is drawn once and never updated becomes fiction as soon as a new integration appears.</li><li>The map should stay at the level of models and team relationships; it is a poor substitute for a detailed interface catalog.</li><li>Drawing every possible dependency as a line hides the few relationships that actually constrain design.</li><li>A map without named relationship types records connectivity and still leaves the political and translation choices unstated.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/context-object/">Context Object</a></h2>
+                <ul class="plain">
+                  <li>A Context Object that exposes the raw request recreates the coupling it was meant to hide.</li><li>Using the context as a grab bag of optional fields makes dependencies invisible.</li><li>Mutable context shared across threads can leak one request&#x27;s state into another.</li><li>Do not store long-lived domain state in a request context; persist it properly instead.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/control-bus/">Control Bus</a></h2>
+                <ul class="plain">
+                  <li>A control bus with weak authentication is a remote administration back door.</li><li>If control messages share business channels, a misrouted command can be processed as work.</li><li>Monitoring that depends on the same failing component it is meant to observe will go dark in an outage.</li><li>A small integration with two adapters may not need a dedicated control plane.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/controller/">Controller</a></h2>
+                <ul class="plain">
+                  <li>A single system-wide controller becomes a bloated facade if every event lands there.</li><li>A controller that contains business rules instead of delegating them becomes a transaction script by accident.</li><li>Too many tiny controllers for trivial events add classes without clarifying design.</li><li>The GRASP controller is not a license to put every responsibility in an application service.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/coordinator/">Coordinator</a></h2>
+                <ul class="plain">
+                  <li>The coordinator is a bottleneck and a single point of failure unless it is made resilient.</li><li>Participants that bypass the coordinator silently break the sharing policy.</li><li>A coordinator that holds locks across slow participant work reduces throughput.</li><li>If resources are never contended, coordination adds latency for no benefit.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/core-domain/">Core Domain</a></h2>
+                <ul class="plain">
+                  <li>Calling everything core is the same as calling nothing core; the label has to exclude most of the system.</li><li>The core can move as the product strategy changes, so the designation needs periodic review.</li><li>A core domain still needs boring supporting pieces; starving those pieces will eventually stall the core.</li><li>Do not use the label to justify unbounded custom development when a bought component would do.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/correlation-identifier/">Correlation Identifier</a></h2>
+                <ul class="plain">
+                  <li>Reusing identifiers, or generating ones that can collide, matches the wrong reply to a request.</li><li>Putting the correlation token only in the body forces every intermediary to parse the payload.</li><li>A correlation id does not by itself make processing idempotent; duplicates still need a separate check.</li><li>If each conversation already has a private reply channel, correlation is still useful for tracing but less critical for delivery.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/counted-pointer/">Counted Pointer</a></h2>
+                <ul class="plain">
+                  <li>Cycles of counted pointers keep the count above zero and leak unless a weak handle breaks the cycle.</li><li>Updating the count without synchronization is unsafe when handles cross threads.</li><li>Counted pointers hide ownership; casual copying can keep large graphs alive longer than intended.</li><li>If one owner is enough, unique ownership is simpler and cheaper.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/creator/">Creator</a></h2>
+                <ul class="plain">
+                  <li>Creator is a poor fit when construction is complex, conditional, or needs a family of types; a factory may be clearer.</li><li>A class that merely uses an object briefly should not become its permanent factory.</li><li>Putting creation on a container can overload that class if construction has many variants.</li><li>Frameworks that require a specific factory or injector override the simple Creator choice.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/customer-supplier/">Customer-Supplier</a></h2>
+                <ul class="plain">
+                  <li>Customer-supplier requires some upstream willingness to negotiate; if that willingness is absent, conformist or an anti-corruption layer may be the honest choice.</li><li>The customer should not dictate the supplier&#x27;s internal model, only the published interface and the timing of change.</li><li>A supplier with many customers cannot treat every request as equally urgent; the relationship still needs prioritization.</li><li>If both teams fail together when either delivery slips, partnership is a closer description than a one-way supply relationship.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/data-lake/">Data Lake</a></h2>
+                <ul class="plain">
+                  <li>A lake without catalog, ownership, and quality rules becomes unusable.</li><li>Storing everything forever has cost, privacy, and retention consequences.</li><li>Operational applications should not query the lake as their system of record.</li><li>Schema-on-read shifts work to consumers; some datasets still need curated tables.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/data-mapper/">Data Mapper</a></h2>
+                <ul class="plain">
+                  <li>Hand-written mappers are expensive; for simple CRUD, Active Record or a gateway may be enough.</li><li>A mapper that returns half-initialized objects forces callers to know about lazy-loading internals.</li><li>Mapping code that also enforces business rules recreates the coupling the pattern was meant to remove.</li><li>Without identity mapping and a unit of work, repeated loads of the same row produce duplicate in-memory objects.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/data-transfer-object/">Data Transfer Object</a></h2>
+                <ul class="plain">
+                  <li>A DTO that mirrors the entire domain becomes a second model that must be kept in sync.</li><li>Anemic transfer objects can leak persistence details if they are generated straight from tables.</li><li>Large DTOs waste bandwidth when the client needed only a few fields.</li><li>Do not put business rules on the DTO; keep validation and invariants on the server side that owns the data.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/database-session-state/">Database Session State</a></h2>
+                <ul class="plain">
+                  <li>Every request that touches the session now pays a database read and write.</li><li>Session tables need cleanup jobs, or expired rows accumulate and slow lookups.</li><li>Storing large serialized graphs in session rows makes the database a bottleneck.</li><li>Session data that is really business data should be modeled as such, not hidden in a session blob.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/datatype-channel/">Datatype Channel</a></h2>
+                <ul class="plain">
+                  <li>One channel per type multiplies operational objects; hundreds of rarely used channels are hard to manage.</li><li>If types share a lifecycle and are always processed together, splitting them can force awkward joins.</li><li>Datatype channels do not replace content-based routing when the destination depends on field values, not type.</li><li>A new type that is published onto an old channel silently breaks the homogeneity the pattern relies on.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/dead-letter-channel/">Dead Letter Channel</a></h2>
+                <ul class="plain">
+                  <li>Dead letters that are not alerted on will accumulate until a business process is quietly broken.</li><li>Blindly replaying dead letters into a still-broken consumer recreates the failure.</li><li>A dead letter channel is not a substitute for fixing poison payloads; invalid messages need their own quarantine.</li><li>Retention on the dead letter store must be long enough for humans to notice and act.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/decorator/">Decorator</a></h2>
+                <ul class="plain">
+                  <li>A long decorator stack makes runtime behavior hard to see in a debugger.</li><li>Decorators that change the interface are adapters, and clients will break if they assume the original type.</li><li>Identity checks and equality fail when callers compare the wrapper with the inner object.</li><li>Order-sensitive wrappers, such as compress-then-encrypt, produce silent bugs if stacked backward.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/delegation/">Delegation</a></h2>
+                <ul class="plain">
+                  <li>Forwarding every method by hand is tedious and drifts when the helper interface grows.</li><li>A delegate that calls back into the receiver can create cycles that are hard to follow.</li><li>Delegation without a clear interface becomes an informal grab bag of helpers.</li><li>Languages with strong inheritance tools still need discipline so delegates do not become hidden globals.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/dependency-injection/">Dependency Injection</a></h2>
+                <ul class="plain">
+                  <li>Injecting every primitive and local helper produces constructors that no human can read.</li><li>A container used as a service locator inside business code reintroduces hidden dependencies.</li><li>Setter injection can leave an object usable before its required collaborators are set.</li><li>Framework magic that wires by naming convention makes the object graph hard to trace.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/dependent-mapping/">Dependent Mapping</a></h2>
+                <ul class="plain">
+                  <li>If another aggregate needs to reference the child by identity, the child is no longer a dependent.</li><li>Dependent Mapping that silently deletes children on every parent save can destroy data the domain meant to keep.</li><li>Large dependent collections still need careful loading; ownership does not make eager loads free.</li><li>Do not hide a true entity with its own lifecycle inside a dependent mapping just to reduce mapper count.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/deployment-stamps/">Deployment Stamps</a></h2>
+                <ul class="plain">
+                  <li>Every stamp multiplies infrastructure cost, monitoring, and upgrade work.</li><li>Routing and tenant placement must be correct or users land on the wrong data.</li><li>Cross-stamp queries and global uniqueness become harder.</li><li>Stamps are a poor fit when the workload is small enough for one well-scaled deployment.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/detour/">Detour</a></h2>
+                <ul class="plain">
+                  <li>A detour that is left on forever becomes an accidental permanent hop with extra failure modes.</li><li>If the detour drops or delays messages, the main path&#x27;s timing assumptions may break.</li><li>Conditions that are too broad send ordinary traffic through expensive diagnostics.</li><li>Detours that mutate the message must document how the main path interprets the changed payload.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/dispatcher-view/">Dispatcher View</a></h2>
+                <ul class="plain">
+                  <li>Deferring business processing into the view pulls logic into templates and helpers.</li><li>Updates and transactions should not run as a side effect of rendering.</li><li>Error handling is harder when failures occur in the middle of view rendering.</li><li>Once a page needs real use-case processing, Service to Worker is the safer structure.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/document-message/">Document Message</a></h2>
+                <ul class="plain">
+                  <li>A document that silently implies a command, such as &#x27;here is an order, so ship it&#x27;, confuses ownership of the side effect.</li><li>Large documents copied to every subscriber waste bandwidth; consider a claim check for bulky payloads.</li><li>Schema changes in a widely consumed document ripple through every reader.</li><li>If the sender must know that a specific action completed, a document alone does not provide that confirmation.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/domain-event/">Domain Event</a></h2>
+                <ul class="plain">
+                  <li>An event is a statement of fact; using it as a disguised command hides who is responsible for accepting or rejecting the work.</li><li>Publishing events without a clear owner, schema, and delivery story creates silent consumers and duplicate reactions.</li><li>Not every field change deserves an event; noise events bury the occurrences the business actually cares about.</li><li>Event storage and replay add operational cost, so do not adopt a full event-sourced design just to notify one listener.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/domain-model/">Domain Model</a></h2>
+                <ul class="plain">
+                  <li>A Domain Model is costly when the application is mostly data entry with little behavior beyond persistence.</li><li>Anemic objects that only expose getters and setters leave the real rules in services and gain none of the model&#x27;s benefits.</li><li>Loading a large object graph for a simple query can be slower than a purpose-built read model.</li><li>Persistence mapping, lazy loading, and identity management add complexity that a script-based design can postpone.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/domain-service/">Domain Service</a></h2>
+                <ul class="plain">
+                  <li>A domain service that only forwards getters and setters is a sign the model has become anemic.</li><li>Keep infrastructure, transactions, and user-session concerns in application services rather than in the domain service.</li><li>If one entity clearly owns the data and the rule, put the operation there instead of inventing a service.</li><li>Stateless does not mean free of dependencies; injected policies and repositories still need a narrow, explicit interface.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/domain-store/">Domain Store</a></h2>
+                <ul class="plain">
+                  <li>Transparent persistence can hide expensive loads and writes behind ordinary field access.</li><li>A Domain Store that leaks query APIs into the domain recreates the coupling it was meant to remove.</li><li>Custom persistence is costly to build; use it only when a mapper or ORM cannot carry the model.</li><li>The store still needs identity, transactions, and concurrency control; those problems do not disappear.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/double-checked-locking/">Double-Checked Locking</a></h2>
+                <ul class="plain">
+                  <li>Without a correct memory model—volatile, atomic, or equivalent—the first check can see a partially constructed object.</li><li>The pattern is easy to get wrong in languages whose compilers reorder writes.</li><li>Eager initialization or a holder idiom is often simpler and just as fast.</li><li>Using it for ordinary mutable fields, not just one-time publication, invites subtle races.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/durable-subscriber/">Durable Subscriber</a></h2>
+                <ul class="plain">
+                  <li>Durable subscriptions accumulate backlog while a consumer is down; disk and retention limits still apply.</li><li>An abandoned durable subscription that nobody consumes will grow until it is deleted.</li><li>Durability does not preserve processing exactly once; the consumer still needs idempotency.</li><li>If missing a few events is acceptable, a non-durable subscription is simpler and cheaper.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/dynamic-router/">Dynamic Router</a></h2>
+                <ul class="plain">
+                  <li>A mutable rule store is a production control plane; bad updates can misroute the entire stream.</li><li>Rules that change between related messages can split a conversation across destinations.</li><li>Without an audit log of rule changes, operators cannot explain why a message went where it did.</li><li>If destinations are stable, a dynamic router adds moving parts that a static table does not need.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/eager-acquisition/">Eager Acquisition</a></h2>
+                <ul class="plain">
+                  <li>Eager setup lengthens startup and can acquire resources the current run never uses.</li><li>A process that grabs scarce resources at boot can starve other processes during idle periods.</li><li>If an eagerly acquired resource later dies, the system still needs a reacquisition policy.</li><li>Eager acquisition of optional features wastes capacity and hides which features are actually used.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/embedded-value/">Embedded Value</a></h2>
+                <ul class="plain">
+                  <li>Embedding a large or rarely used value widens the owner table and loads unused columns on every read.</li><li>If two owners must share one value instance with identity, Embedded Value is the wrong mapping.</li><li>Changing the value object&#x27;s shape requires a schema change on every owner table that embeds it.</li><li>Null handling for a multi-column value needs a clear rule, or partial values will be reconstructed incorrectly.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/entity/">Entity</a></h2>
+                <ul class="plain">
+                  <li>Do not invent entities for concepts that have no continuity; many of those are value objects.</li><li>Identity should come from the domain when possible, because a database surrogate key is a poor substitute for a business identifier people actually use.</li><li>An entity that exposes every field for outside mutation cannot protect its own rules.</li><li>Tracking identity across systems still needs an explicit mapping; sharing a primary key is not the same as sharing a model.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/entity-attribute-value/">Entity-Attribute-Value</a></h2>
+                <ul class="plain">
+                  <li>The database engine cannot enforce types, ranges, or required fields on a generic value column; that work moves into metadata and application code.</li><li>Queries that expect one column per attribute must pivot the rows, which is slower and more complex than reading a conventional table.</li><li>Use Entity-Attribute-Value only for the sparse or volatile slice of a schema; demographics, billing, and other dense records still belong in ordinary tables.</li><li>A Serialized LOB or JSON column can be a better fit when each entity has a modest set of nested fields that are always loaded together.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/envelope-wrapper/">Envelope Wrapper</a></h2>
+                <ul class="plain">
+                  <li>Forgetting to unwrap leaves downstream systems parsing the envelope instead of the payload.</li><li>Wrapping that mutates the inner document makes later verification and replay harder.</li><li>Encryption without a key-rotation plan turns archived messages into unreadable blobs.</li><li>If the next hop already accepts the native message, an extra envelope is needless complexity.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/event-message/">Event Message</a></h2>
+                <ul class="plain">
+                  <li>An event that is really a disguised command leaves nobody clearly responsible for the required action.</li><li>Consumers that assume events arrive once and in order will corrupt state under retries and reordering.</li><li>Publishing an event before the source transaction commits can announce a change that later rolls back.</li><li>Fine-grained events for every field tweak create noise that subscribers cannot usefully process.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/event-sourcing/">Event Sourcing</a></h2>
+                <ul class="plain">
+                  <li>Event schemas must evolve carefully; old events remain in the log forever.</li><li>Replay time grows with history unless snapshots and projection strategy are designed in.</li><li>Querying current state usually needs projections, which lag and must be rebuilt.</li><li>Event sourcing is a poor default for simple CRUD data with no history requirement.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/event-based-asynchronous/">Event-Based Asynchronous</a></h2>
+                <ul class="plain">
+                  <li>Completion handlers that touch UI state must run on the thread the UI requires.</li><li>Overlapping operations need a way to match each completion to the request that started it.</li><li>Events that fire after the caller has gone away can update disposed objects.</li><li>Deep event chains become hard to follow compared with a structured async result.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/event-driven-architecture/">Event-Driven Architecture</a></h2>
+                <ul class="plain">
+                  <li>Eventual consistency is harder to explain to users and to debug than a single transaction.</li><li>Events that are really commands in disguise recreate request-response coupling.</li><li>Without correlation, tracing, and idempotent consumers, duplicate or out-of-order events cause subtle bugs.</li><li>A simple linear workflow with one caller and one callee rarely needs a broker.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/event-driven-consumer/">Event-Driven Consumer</a></h2>
+                <ul class="plain">
+                  <li>A push consumer that cannot keep up needs prefetch limits and backpressure, or it will be flooded.</li><li>Handler exceptions on the delivery thread can stall the listener if they are not isolated.</li><li>Event-driven delivery still requires explicit acknowledgement rules; a callback return is not always a commit.</li><li>If the consumer must control its own schedule, polling is the better match.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/evictor/">Evictor</a></h2>
+                <ul class="plain">
+                  <li>An aggressive evictor causes thrashing if it drops resources that are about to be used again.</li><li>Evicting a resource that is still in use produces use-after-free or broken sessions.</li><li>The eviction strategy must match the workload; one policy does not fit every cache.</li><li>If the working set always fits and resources are cheap, eviction is unnecessary machinery.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/extension-interface/">Extension Interface</a></h2>
+                <ul class="plain">
+                  <li>A query that returns a loosely typed extension pushes cast errors to runtime.</li><li>Too many tiny interfaces make discovery harder than one well-factored role.</li><li>Clients that always need the new role should depend on it directly rather than probing.</li><li>Extension interfaces do not replace a coherent core; they only keep that core from absorbing every later idea.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/extension-object/">Extension Object</a></h2>
+                <ul class="plain">
+                  <li>Stringly named extensions lose compile-time checking and collide across teams.</li><li>Clients that require an extension on every subject should have put that capability on the core interface.</li><li>Extension objects that reach into private subject state recreate a bloated class in two pieces.</li><li>A missing extension must be a normal outcome; treating it as an error forces every subject to implement every view.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/external-configuration-store/">External Configuration Store</a></h2>
+                <ul class="plain">
+                  <li>The configuration store becomes a runtime dependency; cache values and define startup behavior if it is down.</li><li>A bad config push can break every instance at once, so changes need review and staged rollout.</li><li>Secrets in a general config store still need encryption, rotation, and tight access control.</li><li>Not every constant belongs outside the package; truly fixed values can stay in code.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/facade/">Facade</a></h2>
+                <ul class="plain">
+                  <li>A facade that grows every subsystem method becomes a second, messier API.</li><li>Hiding the subsystem completely blocks advanced clients that need a lower-level call.</li><li>A god facade that fronts unrelated subsystems couples those subsystems together.</li><li>Business rules that belong in the domain should not accumulate in a convenience wrapper.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/factory/">Factory</a></h2>
+                <ul class="plain">
+                  <li>A factory for a simple value with a clear constructor adds a type without adding safety.</li><li>Factories that expose setters for every part recreate the partial-assembly problem.</li><li>Creation methods that return the root while leaving required children unset break atomicity.</li><li>A factory that also runs use-case workflow becomes an application service in disguise.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/factory-method/">Factory Method</a></h2>
+                <ul class="plain">
+                  <li>A creator hierarchy that exists only to call constructors adds types without buying flexibility.</li><li>Factory methods that take many flags become disguised abstract factories.</li><li>Subclassing a large creator just to change one product class is heavier than injecting a factory function.</li><li>Creators that return null or a loosely typed object push failure handling onto every caller.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/federated-identity/">Federated Identity</a></h2>
+                <ul class="plain">
+                  <li>The identity provider is now on the login path; its outage blocks sign-in.</li><li>Token validation, audience checks, and clock skew must be implemented correctly or federation is only theater.</li><li>Authentication is not authorization; local roles and resource checks still belong in the application.</li><li>Account linking mistakes can attach the wrong external identity to a local user.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/file-transfer/">File Transfer</a></h2>
+                <ul class="plain">
+                  <li>File exchange is a poor fit when the consumer needs a result within seconds.</li><li>Without a done marker or atomic rename, the reader can pick up a file that is still being written.</li><li>Schema drift in the file layout is easy to miss until a batch job fails in production.</li><li>Large files and frequent drops create storage, retention, and duplicate-processing problems that a queue would handle more cleanly.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/fluent-interface/">Fluent Interface</a></h2>
+                <ul class="plain">
+                  <li>A fluent chain can hide that intermediate calls mutate shared state or perform I/O.</li><li>Debugging is harder because a failure in the middle of a chain has a shallow stack of tiny methods.</li><li>Overloading chains to mimic natural language often produces an API that is cute and ambiguous.</li><li>Languages and tools that expect simple statements may format or analyze long chains poorly.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/flyweight/">Flyweight</a></h2>
+                <ul class="plain">
+                  <li>Mutable intrinsic state lets one client&#x27;s change appear in every other client.</li><li>Flyweights add lookup cost that is wasted when the population is small.</li><li>Pushing too much state outward makes every call site pass a bulky context object.</li><li>Identity-based logic breaks when two logical items share one flyweight instance.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/foreign-key-mapping/">Foreign Key Mapping</a></h2>
+                <ul class="plain">
+                  <li>Many-to-many associations do not fit a single foreign key on either side; they need an association table.</li><li>Updating a foreign key without updating the in-memory reference leaves the object graph and the database out of sync.</li><li>Cascading deletes through foreign keys can remove more data than the domain intended.</li><li>Bidirectional associations require a clear owner of the key, or both sides will try to write it.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/format-indicator/">Format Indicator</a></h2>
+                <ul class="plain">
+                  <li>An indicator that nobody validates is useless; consumers must reject unknown formats instead of guessing.</li><li>Encoding the format only in a file name or queue name does not help once the message is copied elsewhere.</li><li>Too many live formats at once turn every consumer into a compatibility matrix.</li><li>A format indicator does not replace a canonical model if every pair of systems still needs a private mapping.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/forwarder-receiver/">Forwarder-Receiver</a></h2>
+                <ul class="plain">
+                  <li>A thin proxy that still leaks transport types into the domain interface does not actually isolate the peers.</li><li>Hiding the network can make latency and partial failure look like local method calls, which is a dangerous illusion.</li><li>Two proxies plus a protocol is extra code; a single in-process call does not need this machinery.</li><li>If the proxies become a dumping ground for business rules, they stop being replaceable transport adapters.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/front-controller/">Front Controller</a></h2>
+                <ul class="plain">
+                  <li>A Front Controller that also contains business logic becomes a bottleneck and a god object.</li><li>Over-configurable dispatch can make it hard to see which code handles a given URL.</li><li>Simple sites with a handful of pages may not need a central dispatcher.</li><li>The controller must still fail closed on security checks; a missed dispatch path is an open door.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/future/">Future</a></h2>
+                <ul class="plain">
+                  <li>Waiting on a future from the same thread that must fulfill it deadlocks.</li><li>Ignoring a failed future drops the error until much later, or forever.</li><li>Blocking immediately after creating the future throws away the concurrency it offered.</li><li>A future that is never completed leaves waiters stuck unless a timeout is used.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/gatekeeper/">Gatekeeper</a></h2>
+                <ul class="plain">
+                  <li>The gatekeeper is a choke point; it must be scaled, patched, and monitored as a critical component.</li><li>If backends still trust any caller on the private network, a bypass around the gatekeeper undoes the design.</li><li>Overly complex validation logic in the gatekeeper can turn it into a second application.</li><li>Latency increases because every request takes an extra hop.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/gateway/">Gateway</a></h2>
+                <ul class="plain">
+                  <li>A Gateway that merely forwards every vendor method without translation adds a layer and little isolation.</li><li>Hiding all failures behind a generic error makes operations unable to diagnose the external system.</li><li>One gateway that wraps several unrelated systems becomes a dumping ground.</li><li>Do not put business rules in the gateway; it should adapt, not decide policy.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/gateway-aggregation/">Gateway Aggregation</a></h2>
+                <ul class="plain">
+                  <li>The gateway&#x27;s latency is roughly the slowest backend call, plus aggregation time.</li><li>Partial failure policy must be explicit: fail the whole response, or return a partial one.</li><li>Large in-memory joins at the gateway do not scale for bulk queries.</li><li>Aggregation logic can become a hidden domain layer if it is not kept at the edge.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/gateway-offloading/">Gateway Offloading</a></h2>
+                <ul class="plain">
+                  <li>Offloaded authentication must still be enforced; backends should not trust unsigned headers from the open network.</li><li>The gateway becomes a critical dependency for every request.</li><li>Some work, such as fine-grained authorization, still belongs in the service that owns the resource.</li><li>Debugging can get harder if the gateway mutates requests without clear logs.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/gateway-routing/">Gateway Routing</a></h2>
+                <ul class="plain">
+                  <li>A misconfigured route can send traffic to the wrong service or drop it entirely.</li><li>The gateway is a single entry point and must be highly available.</li><li>Routing rules that encode too much business logic become hard to test.</li><li>Direct service-to-service calls inside the network may still need their own discovery.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/generic-subdomain/">Generic Subdomain</a></h2>
+                <ul class="plain">
+                  <li>Generic does not mean unimportant; a failed login or a wrong ledger posting can still sink the product.</li><li>A package that forces its model into the core domain is a bad trade, even if the package is strong in its own subdomain.</li><li>Some capabilities look generic until the business differentiates on them; reassess when strategy changes.</li><li>Outsourcing a generic subdomain still needs a clear interface, or the vendor model will leak into the core.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/geo-replication/">Geo-Replication</a></h2>
+                <ul class="plain">
+                  <li>Replication lag means readers can see stale data unless the application accounts for it.</li><li>Multi-region writes need conflict resolution; last-write-wins is not always acceptable.</li><li>Data residency laws may forbid copying certain records to some regions.</li><li>Replication multiplies storage cost and operational complexity.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/geode/">Geode</a></h2>
+                <ul class="plain">
+                  <li>Multi-region writes need a conflict and consistency story; replication lag is visible to users.</li><li>Data residency rules may forbid serving a user from an arbitrary region.</li><li>Each geode adds cost, deploy complexity, and operational surface.</li><li>Global routing and health checks become critical; a bad failover can overload the remaining geodes.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/guaranteed-delivery/">Guaranteed Delivery</a></h2>
+                <ul class="plain">
+                  <li>Durable writes add latency and disk cost; not every telemetry ping needs this guarantee.</li><li>Guaranteed delivery plus at-least-once redelivery still requires idempotent consumers.</li><li>Persistence without replicated storage can still lose messages if the disk or node is destroyed.</li><li>Acknowledging a message before the consumer has committed its work undoes the guarantee at the last hop.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/guarded-suspension/">Guarded Suspension</a></h2>
+                <ul class="plain">
+                  <li>A missed signal leaves the waiter asleep even after the guard becomes true.</li><li>Spurious wakeups require the guard to be retested in a loop after every wait.</li><li>If the caller should skip rather than wait, balking is the matching design.</li><li>Waiting without a timeout can hang forever when the producer has already failed.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/http-header-routing/">HTTP Header Routing</a></h2>
+                <ul class="plain">
+                  <li>Caches and CDNs often ignore custom headers unless they are configured to vary on them.</li><li>Missing or misspelled headers need a defined default or a clear error.</li><li>Header routing is harder to explore and debug than a visible path.</li><li>Security filters must not trust a client-supplied header for authorization decisions.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/half-sync-half-async/">Half-Sync/Half-Async</a></h2>
+                <ul class="plain">
+                  <li>The queue is a new source of latency, overflow, and back-pressure decisions.</li><li>Data copied across the boundary must remain valid after the async handler returns.</li><li>If workers call back into the async layer carelessly, the two sides deadlock or reorder events.</li><li>A purely async stack or a purely threaded stack can be simpler when one model fits the whole system.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/health-endpoint-monitoring/">Health Endpoint Monitoring</a></h2>
+                <ul class="plain">
+                  <li>A health endpoint that always returns success is worse than none, because it hides failure.</li><li>Deep checks that call every dependency can amplify an outage or leak internal detail.</li><li>Unauthenticated health URLs should not expose secrets, versions, or tenant data.</li><li>Liveness and readiness are different questions; mixing them causes unnecessary restarts.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/hexagonal-architecture/">Hexagonal Architecture</a></h2>
+                <ul class="plain">
+                  <li>Ports that merely mirror a framework API do not isolate the core.</li><li>Too many tiny ports and adapters add mapping code without clarifying the domain.</li><li>Teams sometimes draw a hexagon and still let adapters leak into the core.</li><li>A throwaway script with one entry point rarely needs this boundary.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/high-cohesion/">High Cohesion</a></h2>
+                <ul class="plain">
+                  <li>Extreme splitting can produce classes so small that understanding a use case requires hopping through many types.</li><li>Cohesion is about related responsibilities, not about putting every method in its own class.</li><li>A cohesive class can still be badly coupled if it depends on too many others.</li><li>Temporary grouping for a spike or script is acceptable; the warning applies when the grouping becomes the lasting design.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/hostname-routing/">Hostname Routing</a></h2>
+                <ul class="plain">
+                  <li>Clients and SDKs must track multiple hostnames, or a directory has to hide them.</li><li>Each new service needs DNS, certificates, and often CORS or cookie planning.</li><li>Cross-cutting policy is harder to apply uniformly across many hosts.</li><li>Hostname routing does not by itself aggregate or offload work; it only isolates entry points.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/idempotent-receiver/">Idempotent Receiver</a></h2>
+                <ul class="plain">
+                  <li>Idempotency keys must be stable; generating a new id on retry defeats the check.</li><li>The duplicate store itself must be durable, or a crash forgets what was already done.</li><li>Some operations are not naturally idempotent and need an explicit dedupe table or a unique constraint.</li><li>Idempotent receivers do not remove the need to handle out-of-order delivery.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/identity-field/">Identity Field</a></h2>
+                <ul class="plain">
+                  <li>Exposing a surrogate key as a business identifier couples clients to persistence details.</li><li>Compound keys that leak into every association make mapping and APIs harder than a single surrogate.</li><li>Changing an identity field after insert breaks identity maps and foreign keys that already point at the old value.</li><li>Natural keys that the business can edit are a poor choice for the identity field unless the schema is built for that.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/identity-map/">Identity Map</a></h2>
+                <ul class="plain">
+                  <li>A process-wide Identity Map becomes a stale cache and a memory leak unless entries are expired or scoped.</li><li>The map must use the same identity the database uses; a missing or mutable key breaks lookups.</li><li>Read-only reporting queries that never reuse objects may not need the overhead of registration.</li><li>Clearing the map mid-request while objects are still in use recreates the duplicate-instance problem.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/immutable-infrastructure/">Immutable Infrastructure</a></h2>
+                <ul class="plain">
+                  <li>Immutable replacement requires automated image builds and a deploy path that can drain traffic.</li><li>Stateful hosts and local disks need a separate data strategy; replacing the machine must not lose data.</li><li>Image sprawl and slow builds can make small changes expensive.</li><li>Emergency break-glass access will recreate drift unless those changes are rebuilt into the next image.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/implicit-lock/">Implicit Lock</a></h2>
+                <ul class="plain">
+                  <li>Implicit locking can acquire locks the developer did not expect, including on read paths.</li><li>Hidden locks make deadlocks and contention harder to diagnose.</li><li>A framework that locks too coarsely reduces concurrency across unrelated edits.</li><li>Escape hatches that skip the framework also skip the lock unless they are closed.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/inbox-and-outbox/">Inbox and Outbox</a></h2>
+                <ul class="plain">
+                  <li>The relay can publish a message more than once; consumers still need idempotency.</li><li>Outbox rows must be cleaned up or the table grows without bound.</li><li>Ordering guarantees depend on how the relay reads and publishes the outbox.</li><li>Inbox records need retention long enough to cover the broker&#x27;s redelivery window.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/index-table/">Index Table</a></h2>
+                <ul class="plain">
+                  <li>Index tables can drift from the source data unless writes update both, or a reliable projector exists.</li><li>Each extra index adds write cost and storage.</li><li>An index that copies too much of the record becomes a second database to keep consistent.</li><li>If the store already supports efficient secondary indexes, a hand-built table may be unnecessary.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/indirection/">Indirection</a></h2>
+                <ul class="plain">
+                  <li>An intermediary that only forwards calls without adapting or protecting anything is extra noise.</li><li>Too many layers of indirection make a simple call hard to follow.</li><li>The intermediary becomes a new coupling point if every client depends on its concrete class.</li><li>Indirection cannot fix a responsibility that was assigned to the wrong object in the first place.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/information-expert/">Information Expert</a></h2>
+                <ul class="plain">
+                  <li>The expert may be the wrong owner if the operation would overload that class or couple it to unrelated concerns.</li><li>Persistence or formatting responsibilities often belong outside the information holder.</li><li>Following Expert blindly can put I/O or UI work on a domain object that merely has the data.</li><li>When the needed information is spread across many objects, a coordinator may be a better home.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/inheritance-mappers/">Inheritance Mappers</a></h2>
+                <ul class="plain">
+                  <li>Inheritance Mappers add structure that is wasted on a hierarchy with one concrete class.</li><li>A mapper hierarchy that diverges from the domain hierarchy becomes harder to follow than a single mapper.</li><li>Polymorphic save must still choose the correct concrete mapper; a missing registration fails at runtime.</li><li>Do not put business rules into the mappers just because they already switch on type.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/intention-revealing-interfaces/">Intention-Revealing Interfaces</a></h2>
+                <ul class="plain">
+                  <li>A revealing name cannot rescue an operation that does the wrong thing; the implementation still has to match the promise.</li><li>Do not invent cute names that domain experts do not use; the language has to be shared.</li><li>Overloading one intention-revealing method with unrelated side effects makes the name a lie.</li><li>Internal helpers can stay mechanical; the discipline matters most on the surface other developers and tests call.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/interceptor/">Interceptor</a></h2>
+                <ul class="plain">
+                  <li>A long interceptor stack makes the real handler hard to find and the failure path hard to follow.</li><li>Interceptors that change request semantics surprise handlers that assume a raw input.</li><li>Order among interceptors is part of the contract and is easy to get wrong.</li><li>Using interceptors for ordinary business rules hides domain logic in infrastructure.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/interpreter/">Interpreter</a></h2>
+                <ul class="plain">
+                  <li>Each grammar rule becomes a class, so a growing language produces a large, rigid hierarchy.</li><li>Tree walking is a poor fit for large languages that need efficient parsing, optimization, or error recovery.</li><li>Complex grammars belong in a parser generator or a dedicated interpreter, not in hand-built node classes.</li><li>Sharing mutable evaluation context across nodes makes concurrent evaluation unsafe.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/invalid-message-channel/">Invalid Message Channel</a></h2>
+                <ul class="plain">
+                  <li>An invalid channel that nobody watches becomes a silent graveyard of lost business.</li><li>Retrying an invalid message without changing it will only fill the quarantine faster.</li><li>Do not confuse invalid messages with undeliverable ones; dead-letter handling is a different failure.</li><li>Putting invalid traffic back on the main channel without a fix recreates the poison-message loop.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/iterator/">Iterator</a></h2>
+                <ul class="plain">
+                  <li>An iterator that assumes a frozen collection will skip or repeat elements if the collection mutates during the walk.</li><li>External iteration can be slower than a collection&#x27;s own bulk operations for simple maps and filters.</li><li>Remote or lazy iterators hide I/O and failure inside what looks like a local loop.</li><li>Exposing a live iterator can leak more of the collection&#x27;s lifetime and locking rules than a snapshot would.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/join/">Join</a></h2>
+                <ul class="plain">
+                  <li>A join that waits for a message that never arrives hangs unless a timeout or cancel path exists.</li><li>Joining on a large or open-ended set can buffer unbounded partial state.</li><li>If any one result is enough, a join is the wrong coordinator.</li><li>Error handling is easy to get wrong when some inputs succeed and others fail.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/layer-supertype/">Layer Supertype</a></h2>
+                <ul class="plain">
+                  <li>A Layer Supertype that accumulates unrelated helpers becomes a god base class.</li><li>Deep inheritance for reuse fights composition and makes types harder to test.</li><li>Domain types should not inherit persistence behavior just because a layer base made it convenient.</li><li>If only two classes share a behavior, a helper or mixin may be clearer than a layer-wide parent.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/layered-architecture/">Layered Architecture</a></h2>
+                <ul class="plain">
+                  <li>An anemic domain layer that only holds data does not justify the extra mapping.</li><li>Application services that absorb all rules recreate a transaction-script design.</li><li>Strict isolation can tempt teams to duplicate validation in every layer.</li><li>A small CRUD application with little domain behavior may not need this split.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/layers/">Layers</a></h2>
+                <ul class="plain">
+                  <li>Strict layering adds hops and mapping code that a small program may not need.</li><li>Layers that leak types upward, or that skip levels for convenience, lose the isolation they promised.</li><li>A layer that only forwards calls without adding policy is ceremony.</li><li>Performance-sensitive paths may need a carefully justified shortcut rather than a silent violation.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/lazy-acquisition/">Lazy Acquisition</a></h2>
+                <ul class="plain">
+                  <li>The first request after idle time pays a latency spike that eager setup would have hidden.</li><li>Lazy acquisition on a hot path without caching becomes repeated acquisition.</li><li>Failure is deferred to first use, which may be a worse moment for the user.</li><li>Concurrent first uses need a protocol so two threads do not acquire twice.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/lazy-initialization/">Lazy Initialization</a></h2>
+                <ul class="plain">
+                  <li>The first request pays a latency spike that eager setup would have absorbed at start.</li><li>Unsynchronized lazy fields can initialize twice or publish a half-built object.</li><li>A getter that performs I/O surprises callers who expected a cheap field read.</li><li>Lazy initialization of cheap values adds branches without a measurable saving.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/lazy-load/">Lazy Load</a></h2>
+                <ul class="plain">
+                  <li>Lazy Load can produce the N+1 query problem when a loop touches an association on every item.</li><li>Accessing a lazy field after the session or connection has closed fails in ways that are hard to diagnose.</li><li>Serialization and remote transfer of a lazy graph can trigger unexpected loads or incomplete data.</li><li>Hiding expensive loads behind ordinary property access makes performance costs invisible until production.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/leader-election/">Leader Election</a></h2>
+                <ul class="plain">
+                  <li>Split brain is the central hazard; fencing tokens or equivalent protection are required for exclusive writes.</li><li>Election adds latency during failover while followers wait to agree.</li><li>A leader that does too much becomes a bottleneck; election is for coordination, not for all traffic.</li><li>Clock-based or sticky-primary schemes fail in ways that look like success until a partition occurs.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/leader-followers/">Leader/Followers</a></h2>
+                <ul class="plain">
+                  <li>Leader promotion is subtle: a bug can leave the handle set with no waiter.</li><li>Handlers still must not block forever, or the pool shrinks until no leader remains.</li><li>The pattern is harder to implement correctly than a reactor plus a thread pool.</li><li>Fairness among followers depends on the promotion policy and can starve a thread.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/leasing/">Leasing</a></h2>
+                <ul class="plain">
+                  <li>A lease that expires while the client is still working causes sudden loss of access.</li><li>Clock skew between client and provider makes expiry times unreliable.</li><li>Renewal traffic can become significant if leases are very short.</li><li>If clients are trusted, local, and always release, leasing adds protocol without need.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/lock/">Lock</a></h2>
+                <ul class="plain">
+                  <li>Locks held too long serialize the system and destroy throughput.</li><li>Acquiring locks in inconsistent orders is a common source of deadlock.</li><li>A forgotten release, especially on an error path, stalls every waiter.</li><li>Locking does not help if some code paths mutate the same state without taking the lock.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/lookup/">Lookup</a></h2>
+                <ul class="plain">
+                  <li>The lookup service is itself a dependency that must be available and secured.</li><li>Stringly typed names and late binding hide errors until the first lookup.</li><li>A lookup that returns a stale handle after failover can send clients to a dead resource.</li><li>A single fixed resource in a small program does not need a directory.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/low-coupling/">Low Coupling</a></h2>
+                <ul class="plain">
+                  <li>Driving coupling to zero can scatter a simple collaboration across too many intermediaries.</li><li>Low coupling is not a reason to hide necessary dependencies behind globals or service locators.</li><li>Evaluating coupling without looking at cohesion can produce many tiny, chatty classes.</li><li>Some coupling is essential; the goal is to keep it intentional and narrow.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/mapper/">Mapper</a></h2>
+                <ul class="plain">
+                  <li>A Mapper that both sides depend on becomes a hidden coupling point.</li><li>Bidirectional mapping without a clear owner of truth produces oscillating updates.</li><li>Putting business rules into the mapper hides decisions from both subsystems.</li><li>If the two objects already share a stable interface, a mapper may be unnecessary indirection.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/marker-interface/">Marker Interface</a></h2>
+                <ul class="plain">
+                  <li>A marker that later needs methods forces every implementer to change, so add methods only when the role truly requires them.</li><li>Markers on classes that cannot implement interfaces, or on methods and fields, need annotations instead.</li><li>Too many markers turn the type hierarchy into a bag of flags with no behavior.</li><li>A marker that implies a contract without documenting that contract misleads implementers.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/master-slave/">Master-Slave</a></h2>
+                <ul class="plain">
+                  <li>If slaves must share mutable state, the master-slave split hides races rather than removing them.</li><li>Partitioning overhead can exceed the gain when subproblems are tiny.</li><li>A failed slave leaves the master with an incomplete reduction unless retry is designed in.</li><li>Uneven partitions leave some slaves idle while one straggler holds the combine step.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/materialized-view/">Materialized View</a></h2>
+                <ul class="plain">
+                  <li>Views go stale unless the update path is designed; readers must tolerate or detect lag.</li><li>Each view is another dataset to rebuild after a bug or schema change.</li><li>Materializing every possible query wastes storage and write capacity.</li><li>If the source query is already cheap, a view adds complexity without benefit.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/mediator/">Mediator</a></h2>
+                <ul class="plain">
+                  <li>The mediator can grow into a god object that knows every rule in the screen or workflow.</li><li>A single hub becomes a bottleneck for understanding, testing, and change.</li><li>Over-centralizing simple pairwise updates adds indirection without buying reuse.</li><li>If colleagues still call each other on the side, the interaction rules split across two places.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/memento/">Memento</a></h2>
+                <ul class="plain">
+                  <li>Snapshots of large object graphs consume memory quickly if history is unbounded.</li><li>A memento that shares mutable references with the live object is not a real snapshot.</li><li>Restoring state can skip invariants if the originator treats the token as trusted raw data.</li><li>Caretakers that inspect or edit memento contents couple themselves to the originator&#x27;s internals.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/message/">Message</a></h2>
+                <ul class="plain">
+                  <li>Stuffing an entire database row or file into every message wastes bandwidth and couples consumers to unused fields.</li><li>Headers that grow without a convention become a second, undocumented schema.</li><li>A message is a snapshot; treating it as a live pointer into the sender&#x27;s memory will fail after the send.</li><li>If the payload is huge, sending the whole body on every hop is usually worse than a claim check.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/message-broker/">Message Broker</a></h2>
+                <ul class="plain">
+                  <li>A broker is shared infrastructure; its outage or misconfiguration affects every connected application.</li><li>Putting too much business logic in the broker turns it into an untestable hub.</li><li>For two systems with a simple, stable contract, a broker may be more machinery than the problem needs.</li><li>A broker that only forwards bytes without a clear routing and ownership model becomes an opaque bottleneck.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/message-bus/">Message Bus</a></h2>
+                <ul class="plain">
+                  <li>A bus that every team writes to without governance becomes a dumping ground of incompatible messages.</li><li>The bus is shared infrastructure; an outage or a poison message can affect many applications at once.</li><li>Forcing every interaction onto the bus, including simple request-response queries, adds latency without benefit.</li><li>A canonical command set that is too coarse or too vague pushes real contracts back into undocumented payloads.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/message-channel/">Message Channel</a></h2>
+                <ul class="plain">
+                  <li>A single catch-all channel mixes unrelated traffic and makes routing and security harder.</li><li>Unbounded channels hide backpressure until memory or disk is exhausted.</li><li>Treating a channel as a database, with consumers scanning history ad hoc, fights the pipe model.</li><li>Creating a new channel for every pair of applications recreates the mesh the channel was meant to avoid.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/message-dispatcher/">Message Dispatcher</a></h2>
+                <ul class="plain">
+                  <li>If the dispatcher acknowledges before a performer finishes, a crash can lose work.</li><li>An unbounded performer pool recreates the overload the dispatcher was meant to prevent.</li><li>Dispatching without regard to message keys can break per-key ordering.</li><li>Across machines, competing consumers are usually a better scale-out tool than one dispatcher process.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/message-expiration/">Message Expiration</a></h2>
+                <ul class="plain">
+                  <li>Expiring a message silently can hide a real outage; expired items still need monitoring.</li><li>Clock skew between producers and brokers makes absolute timestamps unreliable unless clocks are disciplined.</li><li>A command that must eventually happen should not expire; it needs retry and a dead-letter path instead.</li><li>Setting the same short TTL on every message type will drop work that was merely delayed, not stale.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/message-filter/">Message Filter</a></h2>
+                <ul class="plain">
+                  <li>A filter that drops messages silently can hide producer bugs if the criterion is wrong.</li><li>Filtering is not a security boundary; unauthorized consumers still need access control.</li><li>If several consumers need different slices, one shared filter cannot serve all of them.</li><li>Dropping a message that another subscriber still needs is a routing mistake, not a filter.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/message-history/">Message History</a></h2>
+                <ul class="plain">
+                  <li>History that grows without a cap bloats every message on a long path.</li><li>If hops forget to append themselves, the history gives a false sense of completeness.</li><li>Message history is not a substitute for centralized tracing when payloads must not carry operational detail.</li><li>Recording history on a high-volume telemetry stream may cost more than the diagnostic value.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/message-router/">Message Router</a></h2>
+                <ul class="plain">
+                  <li>A router that embeds too much business workflow becomes a hard-to-test process engine.</li><li>If routing conditions depend on stale external state, messages can be sent to the wrong place.</li><li>Silent default routes hide misconfigured traffic; unmatched messages need an explicit path.</li><li>Chaining many routers without tracing makes it difficult to see why a message took a given path.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/message-sequence/">Message Sequence</a></h2>
+                <ul class="plain">
+                  <li>Reassembly state must time out; otherwise incomplete sequences leak memory on the consumer.</li><li>If fragments can arrive out of order, the receiver needs a buffer and a completion rule.</li><li>Splitting without a shared sequence id makes it impossible to tell which chunks belong together.</li><li>For very large binary objects, storing the payload and sending a claim check is often simpler than fragmenting.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/message-store/">Message Store</a></h2>
+                <ul class="plain">
+                  <li>A message store that keeps payloads forever becomes a retention and privacy liability.</li><li>Replaying stored messages into a live consumer can duplicate side effects unless the consumer is idempotent.</li><li>Storing every message on a high-volume channel is expensive; sampling or selective capture may be enough.</li><li>A store that is not indexed by business keys is hard to use when an auditor asks for one order.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/message-translator/">Message Translator</a></h2>
+                <ul class="plain">
+                  <li>A translator that silently drops unknown fields can hide data the receiver actually needed.</li><li>Bidirectional mappings that are not inverses of each other corrupt round trips.</li><li>Translation logic that embeds business decisions becomes a hidden application.</li><li>If every pair of systems needs a private translator, a canonical model may reduce the mapping count.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/messaging/">Messaging</a></h2>
+                <ul class="plain">
+                  <li>Messaging adds brokers, queues, and operational monitoring that a simple request-response API may not need.</li><li>Asynchronous handoff makes it harder to give the original caller an immediate, definitive result.</li><li>Without idempotent consumers and clear retry rules, at-least-once delivery creates duplicate side effects.</li><li>A messaging backbone that every team uses without ownership quickly becomes an ungoverned integration dump.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/messaging-bridge/">Messaging Bridge</a></h2>
+                <ul class="plain">
+                  <li>A bridge that copies everything creates a hidden coupling between two operational domains.</li><li>Duplicate delivery and lost acknowledgements are easy at the boundary; the bridge must define its own reliability rules.</li><li>Header and security models rarely match; naive copying can drop identity or correlation data.</li><li>A permanent bridge between two buses often becomes an accidental enterprise backbone with no owner.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/messaging-endpoint/">Messaging Endpoint</a></h2>
+                <ul class="plain">
+                  <li>An endpoint that swallows errors and acknowledges anyway loses messages.</li><li>Leaking broker types through the endpoint interface recouples the application to the messaging product.</li><li>One endpoint shared by unrelated channels makes configuration and failure isolation harder.</li><li>If the application is already a thin messaging worker, an extra endpoint layer may add little.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/messaging-gateway/">Messaging Gateway</a></h2>
+                <ul class="plain">
+                  <li>A gateway that blocks for a reply still exposes callers to messaging timeouts and partial failure.</li><li>Hiding messaging too well can make latency and asynchrony invisible until production.</li><li>A gateway that accumulates business rules becomes a second domain layer.</li><li>If callers need streaming or fine-grained channel control, a coarse gateway method may be the wrong abstraction.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/messaging-mapper/">Messaging Mapper</a></h2>
+                <ul class="plain">
+                  <li>A mapper that also enforces business rules mixes translation with policy.</li><li>Blindly mapping every domain field onto the message leaks internal structure to other systems.</li><li>Generated mappings that nobody reviews can drop fields during a schema change.</li><li>If the domain model and the message schema are already identical, a separate mapper may be ceremony.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/metadata-mapping/">Metadata Mapping</a></h2>
+                <ul class="plain">
+                  <li>Metadata that is harder to read than the code it replaces slows debugging of mapping bugs.</li><li>A fully generic mapper struggles with unusual associations, inheritance, and legacy schemas.</li><li>Runtime reflection or interpretation can cost more than a simple hand-written mapper for a hot path.</li><li>Hiding mapping in attributes on domain classes can recouple the model to persistence.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/microkernel/">Microkernel</a></h2>
+                <ul class="plain">
+                  <li>A core that is too small pushes essential behavior into plugins and recreates coupling through the plugin API.</li><li>Plugin versioning and compatibility become a permanent maintenance cost.</li><li>Cross-plugin workflows are awkward if the core does not provide coordination services.</li><li>A single-purpose application with no extension story gains little from a microkernel split.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/microservices/">Microservices</a></h2>
+                <ul class="plain">
+                  <li>Network calls, partial failure, and distributed data make operations much harder than a single process.</li><li>Services that share a database or a release train are microservices in name only.</li><li>Fine-grained services multiply operational cost; many teams split too early.</li><li>Without observability, tracing, and automated deployment, the style collapses under its own moving parts.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/model-view-controller/">Model-View-Controller</a></h2>
+                <ul class="plain">
+                  <li>MVC variants disagree about who updates the view; mixing them in one codebase causes confusion.</li><li>A controller that grows into a dumping ground for all application logic recreates the original tangle.</li><li>Fine-grained observer updates can flood the UI unless change notifications are batched.</li><li>A static page with no evolving model does not need three collaborating roles.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/model-view-presenter/">Model-View-Presenter</a></h2>
+                <ul class="plain">
+                  <li>A presenter that knows widget types is no longer toolkit-independent.</li><li>One presenter per tiny control can explode the number of classes.</li><li>If the view is not kept passive, the split exists only on the diagram.</li><li>Data-binding frameworks may already solve the same problem with less hand-written presenter code.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/model-view-viewmodel/">Model-View-ViewModel</a></h2>
+                <ul class="plain">
+                  <li>A view-model that exposes domain entities directly leaks the model into the view.</li><li>Binding errors are often silent until runtime and can be hard to trace.</li><li>Without a binding toolkit, MVVM degenerates into a hand-written presenter.</li><li>Complex bindings can hide control flow that a simple event handler would make obvious.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/modular-monolith/">Modular Monolith</a></h2>
+                <ul class="plain">
+                  <li>Module boundaries that are only folders, with free imports across them, will erode quickly.</li><li>A single process still shares fate: one module&#x27;s memory leak or crash affects the whole unit.</li><li>If modules must scale or fail independently, a monolith cannot provide that isolation.</li><li>Shared mutable tables across modules recreate the coupling the style is meant to prevent.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/module/">Module</a></h2>
+                <ul class="plain">
+                  <li>Modules drawn around teams or frameworks rather than concepts recreate the same coupling under new names.</li><li>A module that exports every type has a boundary in name only.</li><li>Circular dependencies between modules mean the split does not match the real design.</li><li>Tiny modules for every class add ceremony without reducing what a reader must understand.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/money/">Money</a></h2>
+                <ul class="plain">
+                  <li>A Money type does not remove the need for an agreed rounding policy; it only gives that policy one home.</li><li>Do not hide foreign-exchange conversion inside ordinary addition or comparison.</li><li>Floating-point storage still loses precision even if a Money class wraps the value at the edges.</li><li>Currency-specific cash rounding, tax rules, and ledger posting often need more than a generic amount-plus-code pair.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/monitor-object/">Monitor Object</a></h2>
+                <ul class="plain">
+                  <li>Synchronizing every method can serialize unrelated reads that a read-write lock would allow.</li><li>A synchronized method that calls out to alien code while holding the lock invites deadlock.</li><li>Self-calls from one synchronized method to another can deadlock on non-reentrant locks.</li><li>The monitor protects only the object&#x27;s own methods; leaked references to internal fields bypass it.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/multiton/">Multiton</a></h2>
+                <ul class="plain">
+                  <li>A multiton is still global state, keyed rather than singular, and complicates tests.</li><li>An unbounded key space retains every instance for the life of the process.</li><li>Callers that can insert arbitrary keys turn the registry into an open cache.</li><li>Passing the needed instance explicitly is clearer when only a few collaborators need it.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/naked-objects/">Naked Objects</a></h2>
+                <ul class="plain">
+                  <li>Generated screens rarely match the workflow or visual design that a public product needs.</li><li>Exposing the domain model as the UI couples interaction choices to object structure.</li><li>Authorization, navigation, and multi-step tasks still need design beyond automatic forms.</li><li>A weak or anemic model produces a weak interface; the style cannot invent missing behavior.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/normalizer/">Normalizer</a></h2>
+                <ul class="plain">
+                  <li>A normalizer that maps distinct meanings onto the same field creates false uniformity.</li><li>Unknown inbound formats must be rejected or quarantined, not guessed.</li><li>If only one producer exists, a normalizer is an extra hop with no mixed input to justify it.</li><li>The common format still needs versioning; normalizing onto an unstable schema just moves the pain downstream.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/null-object/">Null Object</a></h2>
+                <ul class="plain">
+                  <li>A null object can hide a missing dependency that should have been treated as an error.</li><li>Callers may still need to distinguish absence from a real object that chose to do nothing.</li><li>Mutable null objects shared across callers can accumulate state that looks like real behavior.</li><li>If many methods must throw or return rich errors, a silent stand-in is the wrong default.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/object-pool/">Object Pool</a></h2>
+                <ul class="plain">
+                  <li>Pooled objects that retain caller-specific state will leak data across requests unless reset is mandatory and tested.</li><li>A pool that never shrinks can hold scarce resources during quiet periods.</li><li>Returning an object twice, or using it after return, produces races that are hard to reproduce.</li><li>If construction is cheap, the pool adds bookkeeping without a measurable gain.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/observer/">Observer</a></h2>
+                <ul class="plain">
+                  <li>Notification order is rarely guaranteed, so observers must not depend on seeing updates in a particular sequence.</li><li>A forgotten unregister call leaves a dangling observer and can keep dead views alive.</li><li>Cascading notifications can recurse or storm when observers write back to the subject.</li><li>Pushing large payloads to every observer wastes work when most listeners need only a small slice.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/open-host-service/">Open Host Service</a></h2>
+                <ul class="plain">
+                  <li>An open host service is wasted effort when there is only one consumer and no prospect of more.</li><li>The protocol must be versioned; an unpublished internal API with a public URL is still a private model.</li><li>Do not leak host invariants into the protocol in a way that freezes the internal design forever.</li><li>Consumers still need their own mapping if their models differ; the host protocol is a shared door, not a shared domain model.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/optimistic-offline-lock/">Optimistic Offline Lock</a></h2>
+                <ul class="plain">
+                  <li>High contention turns optimistic locking into a retry storm and wasted work.</li><li>A version check that covers only part of the edited graph misses conflicts on related rows.</li><li>Users need a clear conflict path; a silent overwrite is worse than a lock wait.</li><li>Retrying a non-idempotent business transaction can duplicate side effects.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/page-controller/">Page Controller</a></h2>
+                <ul class="plain">
+                  <li>Cross-cutting concerns such as authentication get copied into every page controller unless a shared layer exists.</li><li>As the number of pages grows, duplicated request handling becomes harder to change than a Front Controller.</li><li>Page controllers that also contain business rules recreate a fat UI.</li><li>Deep, configurable navigation flows usually need an Application Controller rather than more page handlers.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/partial-acquisition/">Partial Acquisition</a></h2>
+                <ul class="plain">
+                  <li>Partial loads add bookkeeping for which pieces are present and which are still missing.</li><li>A later access to an unloaded part pays extra latency and can fail independently.</li><li>Inconsistent snapshots appear if parts are loaded at different times without a version check.</li><li>If most uses need the whole resource, partial acquisition adds complexity for little gain.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/partnership/">Partnership</a></h2>
+                <ul class="plain">
+                  <li>Partnership has a high coordination cost; do not use it for ordinary one-way consumption.</li><li>If the mutual dependence can be removed by redesign, that is usually cheaper than a permanent partnership.</li><li>Joint planning fails when one team lacks authority to commit dates or interface changes.</li><li>A partnership that continues after the mutual dependence is gone becomes ceremony and slows both teams.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/path-routing/">Path Routing</a></h2>
+                <ul class="plain">
+                  <li>A mistaken path rule can take down unrelated services on the same host.</li><li>Path ownership must be governed so two teams do not claim the same prefix.</li><li>The shared gateway adds a hop and becomes a common dependency.</li><li>Some clients, cookies, or TLS setups are simpler with separate hosts.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/peer-to-peer/">Peer-to-Peer</a></h2>
+                <ul class="plain">
+                  <li>Discovery, trust, and consistency are harder without a central authority.</li><li>Free-riding and malicious peers require incentives and verification.</li><li>Debugging and operating a fully decentralized system is more difficult than operating one server.</li><li>If one party must enforce policy or hold the system of record, pure peer-to-peer is the wrong shape.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/pessimistic-offline-lock/">Pessimistic Offline Lock</a></h2>
+                <ul class="plain">
+                  <li>A session that crashes while holding the lock blocks others until a timeout or cleanup runs.</li><li>Locking too large a set of records reduces concurrency for unrelated work.</li><li>Users who walk away from an edit screen can hold locks for a long time.</li><li>Pessimistic locks add a lock manager and operational failure modes that optimistic checks avoid.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/pipes-and-filters/">Pipes and Filters</a></h2>
+                <ul class="plain">
+                  <li>Shared global state between filters destroys the independence the style depends on.</li><li>Error handling and transactional rollback are awkward when work is spread across a stream.</li><li>Fine-grained filters can spend more time moving data than transforming it.</li><li>Interactive or request-response work with rich shared context is a poor fit for a one-way pipeline.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/plugin/">Plugin</a></h2>
+                <ul class="plain">
+                  <li>Plugin configuration that is wrong fails at runtime, often late, unless startup validates the binding.</li><li>Too many plugin points make it hard to see which implementation a running system actually uses.</li><li>Reflection-based loading can break under trimming, signing, or ahead-of-time compilation.</li><li>Do not use Plugin to swap implementations that are not truly substitutable.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/point-to-point-channel/">Point-to-Point Channel</a></h2>
+                <ul class="plain">
+                  <li>Point-to-point delivery does not notify other systems that the work happened; they need a separate event.</li><li>If a consumer takes a message and then crashes before finishing, the channel must redeliver or the work is lost.</li><li>A single consumer on a busy queue becomes a bottleneck; scale-out needs competing consumers and idempotent handlers.</li><li>Using a queue for facts that many readers need forces awkward polling or extra copies.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/polling-consumer/">Polling Consumer</a></h2>
+                <ul class="plain">
+                  <li>A long poll interval adds latency even when the consumer is idle.</li><li>Busy polling wastes CPU and broker connections; the wait should block or sleep.</li><li>If the consumer crashes after receive but before acknowledgement, the message must become available again.</li><li>Polling is a poor fit when the consumer must react within milliseconds of arrival.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/polymorphism/">Polymorphism</a></h2>
+                <ul class="plain">
+                  <li>Polymorphism is unnecessary when there is only one behavior and no predicted variation.</li><li>A deep hierarchy created only to avoid a two-branch switch can be harder to follow.</li><li>Callers that still downcast and branch have not actually used polymorphism.</li><li>Variation that depends on several independent axes may need composition rather than one type hierarchy.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/presentation-abstraction-control/">Presentation-Abstraction-Control</a></h2>
+                <ul class="plain">
+                  <li>A deep agent tree adds many small objects and messages that a simple form does not need.</li><li>If parent and child controls both handle the same event, behavior becomes hard to trace.</li><li>PAC is heavier than MVC when the application has one main view and one model.</li><li>Poorly chosen agent boundaries split a single user task across too many coordinators.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/priority-queue/">Priority Queue</a></h2>
+                <ul class="plain">
+                  <li>Low-priority work can starve unless aging or reserved capacity is designed in.</li><li>Priority inversion appears when a high-priority task waits on a low-priority lock or dependency.</li><li>Too many priority levels make behavior hard to predict and test.</li><li>Priority does not create capacity; it only changes who waits when the system is busy.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/private-class-data/">Private Class Data</a></h2>
+                <ul class="plain">
+                  <li>Attributes that must change during the object&#x27;s life do not belong in a write-once holder.</li><li>A holder with setters is ordinary encapsulation and does not freeze anything.</li><li>Splitting every field into a data object adds indirection without a write-control need.</li><li>Callers who receive the holder itself can still mutate it if the holder is not truly read-only.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/proactor/">Proactor</a></h2>
+                <ul class="plain">
+                  <li>Proactor designs depend on OS or library support that not every platform provides equally.</li><li>Completion handlers that start more work can recurse deeply if dispatch is synchronous.</li><li>Buffer lifetime must last until completion, which is easy to get wrong with stack buffers.</li><li>Porting a proactor design to a readiness-only platform often requires a reactor underneath.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/process-manager/">Process Manager</a></h2>
+                <ul class="plain">
+                  <li>A process manager that also implements business rules from every participant becomes a monolith.</li><li>Process state must be durable; losing it orphans in-flight conversations.</li><li>For a fixed linear pipeline, a routing slip is simpler than a stateful coordinator.</li><li>Without idempotent handling of duplicate events, a process instance can skip or repeat steps.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/protected-variations/">Protected Variations</a></h2>
+                <ul class="plain">
+                  <li>Protecting every conceivable variation produces speculative interfaces that never pay off.</li><li>A stable interface that leaks the unstable details does not protect anyone.</li><li>Indirection has a cost; do not wrap a dependency that is stable and local.</li><li>The protected interface must be designed from the caller&#x27;s needs, not copied from the current implementation.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/prototype/">Prototype</a></h2>
+                <ul class="plain">
+                  <li>A shallow copy that shares mutable nested state lets one clone corrupt another.</li><li>Clone methods that skip invariants can produce objects constructors would have rejected.</li><li>Prototypes that hide identity, such as database keys, clone the wrong kind of uniqueness.</li><li>Languages with cheap constructors and immutable values rarely need a dedicated clone protocol.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/proxy/">Proxy</a></h2>
+                <ul class="plain">
+                  <li>A proxy that changes method meanings surprises clients who thought they held the real subject.</li><li>Lazy proxies hide latency and failures until the first real call.</li><li>Identity comparisons fail when one caller holds the proxy and another holds the subject.</li><li>Stacking proxies without a clear order makes access control and remoting hard to reason about.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/publish-subscribe-channel/">Publish-Subscribe Channel</a></h2>
+                <ul class="plain">
+                  <li>Fan-out multiplies load; a slow subscriber can accumulate a private backlog.</li><li>Publish-subscribe is the wrong tool for a command that must run once.</li><li>If a subscriber is offline and the channel is not durable, that subscriber misses the message.</li><li>Uncontrolled subscription growth can turn one publish into a thundering herd.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/published-language/">Published Language</a></h2>
+                <ul class="plain">
+                  <li>A published language that nobody documents or versions is just another implicit coupling.</li><li>Do not let the interchange format become the internal model of every consumer; each side should still translate.</li><li>A language that tries to satisfy every context&#x27;s private distinctions becomes an enterprise canonical model and satisfies none of them well.</li><li>Publishing a language has a maintenance cost; a single pair of contexts with a tiny payload may not need a formal schema.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/publisher-subscriber/">Publisher-Subscriber</a></h2>
+                <ul class="plain">
+                  <li>Anonymous fan-out makes it hard to know who consumed an event and whether they succeeded.</li><li>A slow or failing subscriber can stall the publisher unless delivery is asynchronous and isolated.</li><li>Event storms appear when subscribers republish in a cycle or when every tiny field change is broadcast.</li><li>If exactly one consumer must process each item, a point-to-point queue is a better fit than broadcast.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/pure-fabrication/">Pure Fabrication</a></h2>
+                <ul class="plain">
+                  <li>Inventing fabrications for every operation produces an anemic domain and a pile of procedural services.</li><li>A fabrication named after a technical layer can become a dumping ground if it is not kept focused.</li><li>Do not fabricate a class when a domain object can own the responsibility cleanly.</li><li>Fabrications still need clear interfaces; they are not a license for unstructured helper modules.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/quarantine/">Quarantine</a></h2>
+                <ul class="plain">
+                  <li>Quarantine slows intake; emergency patches need a documented exception path.</li><li>Scanners produce false positives and can stall delivery if nobody owns the review queue.</li><li>A holding area that is never cleaned becomes an untrusted junk drawer.</li><li>Promotion must be the only path into production, or the quarantine is optional in practice.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/query-object/">Query Object</a></h2>
+                <ul class="plain">
+                  <li>A Query Object API that can express any SQL becomes a second, weaker query language.</li><li>Criteria objects that leak table and column names undo the isolation a repository is meant to provide.</li><li>Complex queries with vendor-specific hints may still need handwritten SQL behind a named finder.</li><li>Building a query object does not by itself prevent injection; the translator must still bind parameters.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/queue-based-load-leveling/">Queue-Based Load Leveling</a></h2>
+                <ul class="plain">
+                  <li>The queue adds delay; callers that need an immediate result need another pattern.</li><li>An unbounded queue can grow until storage or latency becomes the new failure.</li><li>Consumers must be idempotent if the queue can redeliver.</li><li>Poison messages can block progress unless dead-letter handling exists.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/raii/">RAII</a></h2>
+                <ul class="plain">
+                  <li>RAII depends on deterministic destruction; garbage-collected languages need an explicit close or using-style construct.</li><li>Copying a wrapper that owns a unique resource can release it twice unless copy is forbidden or shared carefully.</li><li>Destructors that throw, block for a long time, or hide failures make error handling harder.</li><li>A wrapper that acquires in a method other than construction breaks the pairing the idiom relies on.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/rate-limiting/">Rate Limiting</a></h2>
+                <ul class="plain">
+                  <li>Limits that are too tight reject legitimate bursts and look like an outage.</li><li>Clients need a retry-after signal; silent drops cause more retries.</li><li>Distributed limiters can be approximate; local counters on each instance under-count or over-count.</li><li>Rate limiting protects capacity; it does not replace authentication or abuse detection.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/reactor/">Reactor</a></h2>
+                <ul class="plain">
+                  <li>A handler that blocks stalls every other handle on the same reactor thread.</li><li>Long CPU work on the reactor thread adds latency for unrelated connections.</li><li>Registration and cancellation races can dispatch events to handlers that have already closed.</li><li>If the operating system completes the I/O before dispatch, a proactor may fit better.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/read-write-lock/">Read-Write Lock</a></h2>
+                <ul class="plain">
+                  <li>Writer starvation occurs if a steady stream of readers never lets the write lock in.</li><li>Upgrading a read lock to a write lock is a classic deadlock if two readers both try it.</li><li>Read-write locks cost more than a simple mutex when writes are frequent.</li><li>A reader that mutates state while holding only the read lock corrupts the structure.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/recipient-list/">Recipient List</a></h2>
+                <ul class="plain">
+                  <li>Partial fan-out is a real failure mode: some recipients get the message and others do not.</li><li>A recipient list that grows without bound can amplify one message into a traffic spike.</li><li>If every subscriber of a topic should always get a copy, publish-subscribe is simpler.</li><li>Computing the list from stale directory data sends messages to retired recipients.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/record-set/">Record Set</a></h2>
+                <ul class="plain">
+                  <li>Record Set leaks column names into business logic and makes refactoring the schema harder.</li><li>Large record sets held in memory can exhaust the process.</li><li>Untyped cell access hides errors until runtime.</li><li>A rich domain model usually wants objects, not record sets, once data crosses into domain logic.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/reflection/">Reflection</a></h2>
+                <ul class="plain">
+                  <li>A meta level that can change anything makes behavior hard to follow from the base code alone.</li><li>Reflection is slower and less statically checkable than direct calls.</li><li>Exposing a powerful metaobject protocol without access control is a security risk.</li><li>If the structure never varies, compiled knowledge is simpler and safer.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/registry/">Registry</a></h2>
+                <ul class="plain">
+                  <li>A Registry hides dependencies, so a class&#x27;s collaborators are no longer visible in its constructor.</li><li>Global mutable registries make tests interfere with each other unless they are reset.</li><li>Using Registry as a service locator for everything recreates a hidden, untyped container.</li><li>Prefer explicit injection when the call graph can support it; reserve Registry for true well-known lookups.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/remote-facade/">Remote Facade</a></h2>
+                <ul class="plain">
+                  <li>A facade that grows without bound becomes a god interface that is hard to version.</li><li>Coarse operations can hide useful detail and force clients to fetch more data than they need.</li><li>The facade must still enforce authorization; a wide operation is a wide attack surface.</li><li>Do not use a remote facade as a substitute for a well-shaped domain model on the server.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/remote-procedure-invocation/">Remote Procedure Invocation</a></h2>
+                <ul class="plain">
+                  <li>A blocking remote call fails when the callee is slow, partitioned, or down; local-call assumptions do not hold.</li><li>Chatty sequences of remote procedures multiply latency and amplify outages.</li><li>Tight coupling to the callee&#x27;s interface makes independent deploys and versioning harder.</li><li>If the caller can continue after handing off work, asynchronous messaging is usually more resilient than waiting.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/repository/">Repository</a></h2>
+                <ul class="plain">
+                  <li>A repository that exposes query-builder internals or returns record sets is a gateway with a different name.</li><li>One repository per table, rather than per aggregate, encourages loading incomplete graphs.</li><li>Generic repositories with unrestricted query methods become a back door around the domain model.</li><li>Putting business rules inside repository methods hides invariants that belong on the aggregate.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/request-reply/">Request-Reply</a></h2>
+                <ul class="plain">
+                  <li>Waiting forever for a reply turns messaging back into a fragile blocking call.</li><li>Without a return address and a correlation id, replies cannot find the right waiter.</li><li>Request-Reply over queues still fails when the replier is down; timeouts and compensation are required.</li><li>If the caller does not need the answer, a one-way command or event is simpler.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/resequencer/">Resequencer</a></h2>
+                <ul class="plain">
+                  <li>A missing sequence number stalls the resequencer unless there is a timeout or skip policy.</li><li>Buffering for order adds latency and memory; unbounded waits are dangerous.</li><li>If the consumer is already commutative or idempotent, resequencing may be unnecessary cost.</li><li>Resequencing per key is usually required; a single global order rarely matches the business.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/resource-lifecycle-manager/">Resource Lifecycle Manager</a></h2>
+                <ul class="plain">
+                  <li>A lifecycle manager that hides too much makes resource cost invisible to callers.</li><li>If the manager is a global singleton, tests and multi-tenant hosts become harder.</li><li>Callers that keep using a resource after returning it create use-after-release bugs.</li><li>A simple resource with one owner does not need a separate manager.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/retry/">Retry</a></h2>
+                <ul class="plain">
+                  <li>Retrying a non-idempotent operation can charge a card or create a record twice.</li><li>Retries without backoff and a cap can overload a struggling dependency.</li><li>Permanent errors should fail immediately; retrying them wastes time and capacity.</li><li>The total retry budget must fit inside the caller&#x27;s deadline.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/retry-storm/">Retry Storm</a></h2>
+                <ul class="plain">
+                  <li>Do not treat retry storms as a pattern to implement; they are a hazard to prevent.</li><li>Adding retries at every layer of a call chain multiplies load exponentially.</li><li>Backoff without jitter still aligns clients onto the same retry instants.</li><li>A circuit breaker, retry budget, and honored retry-after signals are controls; unbounded retry is not.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/return-address/">Return Address</a></h2>
+                <ul class="plain">
+                  <li>A return address that points at a private queue must be cleaned up, or orphaned queues accumulate.</li><li>Trusting a caller-supplied address without validation can send sensitive replies to the wrong place.</li><li>If every caller shares one reply channel, a return address adds little and correlation still does the real matching.</li><li>Hard-coding reply destinations in the replier defeats the point and recouples the two sides.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/routing-slip/">Routing Slip</a></h2>
+                <ul class="plain">
+                  <li>A routing slip is a poor fit when later steps depend on branching decisions made mid-flight; a process manager handles that better.</li><li>If a hop fails, the slip must define retry and compensation, or the itinerary is abandoned mid-route.</li><li>Slips that grow into full workflow scripts become hard to version and inspect.</li><li>Processors that ignore the slip and hard-code the next hop defeat the pattern.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/row-data-gateway/">Row Data Gateway</a></h2>
+                <ul class="plain">
+                  <li>Adding substantial business rules to a Row Data Gateway turns it into Active Record without an explicit design choice.</li><li>The object is coupled to the table shape, so schema changes ripple through every consumer of the gateway.</li><li>In-memory collections of gateways do not provide identity mapping unless something else tracks loaded rows.</li><li>Do not use this pattern when the domain model must stay independent of persistence.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/runtime-reconfiguration/">Runtime Reconfiguration</a></h2>
+                <ul class="plain">
+                  <li>Not every setting is safe to change live; connection pools and thread counts may need a restart.</li><li>A bad live change can break every instance at once, so validation and staged rollout matter.</li><li>Code must re-read or subscribe; a value loaded only at startup will not move.</li><li>Runtime flags that accumulate without cleanup become an untested second codebase.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/saga/">Saga</a></h2>
+                <ul class="plain">
+                  <li>Sagas provide eventual consistency; other readers can observe intermediate states.</li><li>Compensations must be designed with the forward steps, not added after the first incident.</li><li>Lack of isolation means concurrent sagas can interfere unless semantic locks or checks exist.</li><li>A single local transaction is simpler when all the data lives in one store.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/saga-orchestration/">Saga Orchestration</a></h2>
+                <ul class="plain">
+                  <li>The orchestrator is a coupling point and can become a single point of failure if it is not made durable.</li><li>Orchestrator logic can absorb domain rules that belong in the participants.</li><li>Participants must still be idempotent, because commands can be retried.</li><li>A short saga with two participants may be simpler as choreography or as one local transaction.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/scatter-gather/">Scatter-Gather</a></h2>
+                <ul class="plain">
+                  <li>Waiting for every recipient makes latency equal to the slowest one; timeouts and partial gathers are usually required.</li><li>Broadcasting to a large set can create a thundering herd on every request.</li><li>Aggregating incompatible reply shapes needs a translation step before the gather.</li><li>If recipients must act, not merely answer, scatter-gather can cause duplicate side effects.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/scheduler/">Scheduler</a></h2>
+                <ul class="plain">
+                  <li>A custom scheduler that fights the OS scheduler can add latency and priority inversion.</li><li>Priority schemes without aging starve low-priority work indefinitely.</li><li>Scheduling policy that lives in both the scheduler and the workers will contradict itself.</li><li>For ordinary request handling, a thread pool queue is often enough without a custom scheduler.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/scheduler-agent-supervisor/">Scheduler Agent Supervisor</a></h2>
+                <ul class="plain">
+                  <li>The durable state store for schedules and progress is now a critical dependency.</li><li>Agents must be idempotent, because the supervisor will retry.</li><li>This pattern is heavy for a single local call that does not span services.</li><li>A supervisor that retries forever can hide a permanent failure unless it escalates.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/scoped-locking/">Scoped Locking</a></h2>
+                <ul class="plain">
+                  <li>A scoped guard that is copied or stored beyond the scope can unlock at the wrong time.</li><li>Holding a scoped lock across a blocking call still stalls other threads for the whole wait.</li><li>Languages without deterministic destruction need try-with-resources or an equivalent.</li><li>The guard does not choose the right lock or the right order; it only automates release.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/selective-consumer/">Selective Consumer</a></h2>
+                <ul class="plain">
+                  <li>If no consumer&#x27;s selector matches a message, that message can sit unconsumed.</li><li>Selectors that run after the message is delivered still waste bandwidth and handler time.</li><li>Overlapping selectors cause two consumers to believe they own the same message, or the broker to pick arbitrarily.</li><li>When the producer can publish to separate channels, datatype channels are usually clearer than selectors.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/separate-ways/">Separate Ways</a></h2>
+                <ul class="plain">
+                  <li>Separate ways is a poor choice when duplicated data must stay strictly consistent for money, safety, or legal reasons.</li><li>Record the decision; otherwise a later team will treat the gap as an oversight and build a brittle join.</li><li>Duplication still needs an owner, or the two copies will drift in ways users notice.</li><li>If the business later requires a single view, the cost of remaining separate can rise quickly.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/separated-interface/">Separated Interface</a></h2>
+                <ul class="plain">
+                  <li>Separating every interface into its own package for a small application adds noise without benefit.</li><li>An interface that mirrors one implementation&#x27;s methods exactly is not a real abstraction.</li><li>Someone still has to bind the implementation; without Plugin or injection the client ends up constructing it anyway.</li><li>Do not put the interface in a third package that both sides depend on if that recreates a cycle through shared utilities.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/sequential-convoy/">Sequential Convoy</a></h2>
+                <ul class="plain">
+                  <li>The grouping key must be chosen carefully; a hot key becomes a sequential bottleneck.</li><li>The messaging system must support locking or sessions per group, or the pattern is hard to implement.</li><li>Out-of-order arrival on the network still needs sequence numbers or equivalent checks.</li><li>If order does not matter, competing consumers alone are simpler.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/serialized-lob/">Serialized LOB</a></h2>
+                <ul class="plain">
+                  <li>Once data lives in a LOB, SQL cannot filter, join, or index the nested fields without extra extraction.</li><li>Serialized formats and class versions drift; old blobs may fail to deserialize after a model change.</li><li>Concurrent updates replace the whole blob, so two editors of different inner parts will overwrite each other.</li><li>Large LOBs bloat backups and row reads even when the caller only needed a sibling column.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/servant/">Servant</a></h2>
+                <ul class="plain">
+                  <li>A servant that reaches into private fields forces the served classes to expose more than they should.</li><li>If the operation is truly part of each type&#x27;s responsibility, moving it out weakens the model.</li><li>A servant that grows many unrelated methods becomes a grab-bag utility class.</li><li>Callers must remember to invoke the servant, so the behavior is easier to skip than a method on the object.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/server-session-state/">Server Session State</a></h2>
+                <ul class="plain">
+                  <li>Local in-memory sessions break when requests move across servers unless sessions are sticky or replicated.</li><li>Unbounded session growth exhausts memory if timeouts and size limits are missing.</li><li>Storing large object graphs in the session duplicates data that belongs in the database.</li><li>Session identifiers must be unguessable and rotated after login to resist fixation and hijacking.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/serverless-architecture/">Serverless Architecture</a></h2>
+                <ul class="plain">
+                  <li>Cold starts, execution time limits, and vendor APIs constrain what belongs on functions.</li><li>Local state and long-running workflows need other services; functions are a poor place to hide them.</li><li>Cost can rise under sustained high load compared with reserved compute.</li><li>Debugging and local reproduction are harder when the runtime is fully managed.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/service-activator/">Service Activator</a></h2>
+                <ul class="plain">
+                  <li>An activator that maps every failure to a retry can loop forever on a permanent business error.</li><li>Blocking a messaging thread on a slow service call reduces consumer throughput.</li><li>If the service method is not idempotent, redelivery through the activator repeats the side effect.</li><li>An activator is a thin adapter; putting workflow or routing inside it hides those concerns.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/service-layer/">Service Layer</a></h2>
+                <ul class="plain">
+                  <li>A Service Layer that absorbs all domain rules becomes a procedural script with extra types.</li><li>Too many tiny services, one per repository method, add indirection without a real application boundary.</li><li>Remote clients should not call a chatty service API designed for in-process use; a coarser facade may be needed.</li><li>Authorization that belongs to a domain invariant should stay in the model, not only in the service method.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/service-locator/">Service Locator</a></h2>
+                <ul class="plain">
+                  <li>Service Locator hides dependencies in the same way a Registry does.</li><li>A locator that returns untyped objects pushes cast errors to runtime.</li><li>Caching without invalidation serves stale remote references after a redeploy.</li><li>Dependency injection is often clearer when the container can supply collaborators directly.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/service-stub/">Service Stub</a></h2>
+                <ul class="plain">
+                  <li>A stub that diverges from the real service&#x27;s contract gives false confidence.</li><li>Using stubs in production configuration by mistake silently disables a real dependency.</li><li>Stubs cannot replace a small set of contract tests against the real service.</li><li>Overly clever stubs that reimplement business rules become a second, untrusted system.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/service-to-worker/">Service to Worker</a></h2>
+                <ul class="plain">
+                  <li>Service to Worker is heavier than needed for static or simple read-only pages.</li><li>An action that also renders HTML mixes the two steps the pattern separates.</li><li>Preparing a huge view model for every request wastes work if the view uses little of it.</li><li>The dispatcher still needs a clear rule for error views when the service fails.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/service-based-architecture/">Service-Based Architecture</a></h2>
+                <ul class="plain">
+                  <li>A shared database keeps services coupled at the schema even if binaries deploy separately.</li><li>Coarse services can become mini-monoliths if they are not modular inside.</li><li>If capabilities must own their data and scale independently, this style will feel like a halfway house.</li><li>Without clear service contracts, the UI layer starts querying the shared database directly.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/service-oriented-architecture/">Service-Oriented Architecture</a></h2>
+                <ul class="plain">
+                  <li>A heavy enterprise bus can become a central bottleneck and a governance chokepoint.</li><li>Services that wrap existing silos without a real capability boundary do not create reuse.</li><li>Chatty contracts and shared canonical models often recreate coupling at a larger scale.</li><li>SOA governance that is slower than product change will be bypassed by teams.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/session-facade/">Session Facade</a></h2>
+                <ul class="plain">
+                  <li>A Session Facade that becomes a dumping ground for unrelated operations is hard to evolve.</li><li>Chatty facade methods that still return live remote graphs undo the coarseness.</li><li>Putting all domain rules in the facade leaves business objects anemic.</li><li>Local applications may prefer a Service Layer without the remote-session machinery.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/sharding/">Sharding</a></h2>
+                <ul class="plain">
+                  <li>A poor shard key creates hot shards that recreate the original bottleneck.</li><li>Cross-shard transactions and joins are harder and often slower.</li><li>Rebalancing shards is operationally risky and must be planned.</li><li>Sharding too early adds complexity before a single store is actually exhausted.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/shared-database/">Shared Database</a></h2>
+                <ul class="plain">
+                  <li>A shared schema freezes the data model; independent evolution of each application becomes expensive.</li><li>Direct table access bypasses the owning system&#x27;s invariants and validation rules.</li><li>Locking, connection limits, and long transactions in one app can stall every other participant.</li><li>If the systems belong to different owners or security domains, a shared database is usually the wrong boundary.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/shared-kernel/">Shared Kernel</a></h2>
+                <ul class="plain">
+                  <li>A shared kernel that keeps growing becomes a de facto enterprise model and erases the context boundary.</li><li>Both teams must be able to veto kernel changes; a library owned by one side is just an upstream dependency.</li><li>If the shared part is only a data format, a published language may be enough without sharing code.</li><li>Continuous coordination has a cost; separate copies can be cheaper when the overlap is small and stable.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/side-effect-free-functions/">Side-Effect-Free Functions</a></h2>
+                <ul class="plain">
+                  <li>Some operations must change state; forcing every command to look like a query hides the real effect.</li><li>A function that is free of domain side effects may still log or allocate; the important promise is that observable business state stays the same.</li><li>Returning a mutable internal collection from a query lets callers create side effects later.</li><li>Do not duplicate a calculation in a command just to keep the query pure if both paths can share one side-effect-free function.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/sidecar/">Sidecar</a></h2>
+                <ul class="plain">
+                  <li>Each sidecar consumes CPU and memory on every instance.</li><li>The application and sidecar versions must be tested together; independent deploys still interact.</li><li>If the sidecar is required for traffic, its failure takes the application down with it.</li><li>A library is simpler when every service shares one runtime and can be updated together.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/single-table-inheritance/">Single Table Inheritance</a></h2>
+                <ul class="plain">
+                  <li>Many subclasses with many exclusive fields produce a wide table full of nulls.</li><li>NOT NULL constraints cannot be applied to subclass columns that other types leave empty.</li><li>A discriminator value that does not match any class leaves the mapper unable to construct an object.</li><li>Unrelated hierarchies should not share one table just because Single Table Inheritance is convenient.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/singleton/">Singleton</a></h2>
+                <ul class="plain">
+                  <li>A singleton is global mutable state and makes unit tests order-dependent.</li><li>Hidden access through a static getter conceals dependencies that a constructor would reveal.</li><li>Lazy creation without synchronization can yield two instances under concurrency.</li><li>Most services that feel unique still work better when the composition root owns the single instance.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/smart-proxy/">Smart Proxy</a></h2>
+                <ul class="plain">
+                  <li>The proxy&#x27;s conversation store must expire, or abandoned requests leak memory.</li><li>If the service can emit more than one reply per request, the proxy needs a clear completion rule.</li><li>A proxy that becomes unavailable loses the mapping and strands in-flight replies.</li><li>When the service can already honor return addresses and correlation ids, a smart proxy is unnecessary.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/space-based-architecture/">Space-Based Architecture</a></h2>
+                <ul class="plain">
+                  <li>In-memory grids complicate consistency, failover, and operational expertise.</li><li>Data that cannot fit or partition cleanly in memory will not benefit.</li><li>Asynchronous persistence can lose recent writes if a unit fails before flush.</li><li>The style is expensive overkill for modest, steady workloads with a healthy database.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/special-case/">Special Case</a></h2>
+                <ul class="plain">
+                  <li>Too many special-case subclasses fragment the model and hide a missing domain concept.</li><li>A special case that silently succeeds can mask data errors that should stop the transaction.</li><li>Persistence layers must know how to store and reload the special case, or it collapses back to null.</li><li>If callers still branch on type, the special case has not removed the conditional.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/specification/">Specification</a></h2>
+                <ul class="plain">
+                  <li>A specification that cannot be translated into a query forces the application to load and filter in memory.</li><li>Deep composite trees can be harder to optimize than a carefully written query.</li><li>Specifications that hide side effects or I/O stop being simple boolean rules.</li><li>Over-abstracting a one-off check into a specification hierarchy adds types without reuse.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/splitter/">Splitter</a></h2>
+                <ul class="plain">
+                  <li>Splitting without a correlation id makes it hard to know which children belong to which parent.</li><li>A huge split can flood downstream channels; rate limits and batching still matter.</li><li>If the elements must be processed as one transaction, splitting complicates atomicity.</li><li>Losing the parent context on child messages leaves later aggregation unable to finish.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/state/">State</a></h2>
+                <ul class="plain">
+                  <li>Each state becomes a class, which is heavy when there are only two modes and little behavior.</li><li>Transitions scattered across state classes can be harder to audit than a single transition table.</li><li>State objects that hold their own copies of context data can drift from the context.</li><li>Sharing one state instance across contexts is unsafe if that instance stores per-context fields.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/static-content-hosting/">Static Content Hosting</a></h2>
+                <ul class="plain">
+                  <li>Deploying assets separately means cache invalidation and versioned URLs must be part of the release.</li><li>Private files still need authorization; public hosting is the wrong default for user data.</li><li>A mismatch between app version and cached assets can break the UI after a deploy.</li><li>Small internal tools may not repay the extra hosting path.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/strangler-fig/">Strangler Fig</a></h2>
+                <ul class="plain">
+                  <li>The routing facade can become a permanent tangle if nobody retires old paths.</li><li>Running two systems doubles operational load during the migration.</li><li>Data ownership must be clear, or both systems write conflicting records.</li><li>Strangling a small, well-understood component may be slower than a contained rewrite.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/strategized-locking/">Strategized Locking</a></h2>
+                <ul class="plain">
+                  <li>A null lock installed in a concurrent deployment silently removes protection.</li><li>The component must still obey the strongest locking contract any strategy might require.</li><li>Strategized locks do not fix incorrect lock ordering or leaked internal references.</li><li>Too many lock parameters make construction and testing noisy for a component that has one real deployment.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/strategy/">Strategy</a></h2>
+                <ul class="plain">
+                  <li>Clients must know the strategy variants in order to choose among them, which leaks policy names outward.</li><li>A strategy interface that is too narrow forces algorithms to fetch extra data through back channels.</li><li>Creating a strategy object for a one-line variation can be more ceremony than a local function.</li><li>Stateful strategies shared across contexts can leak one caller&#x27;s data into another&#x27;s run.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/table-data-gateway/">Table Data Gateway</a></h2>
+                <ul class="plain">
+                  <li>A gateway that returns raw record sets pushes mapping and null-handling back onto every caller.</li><li>One gateway per table can become a grab bag of unrelated queries if finders are added without a use-case boundary.</li><li>The pattern does not isolate a domain model from the database; that job belongs to a Data Mapper.</li><li>Dynamic SQL built from untrusted input inside the gateway is still an injection risk.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/table-module/">Table Module</a></h2>
+                <ul class="plain">
+                  <li>Table Module is a poor fit when behavior is naturally per-instance, such as an order with a rich lifecycle.</li><li>Record sets leak column names and types into domain logic, which makes refactoring the schema expensive.</li><li>Without discipline, table modules become dumping grounds for unrelated procedures that happen to touch the same table.</li><li>Object-relational mappers and domain models usually replace this style once the application leaves a dataset-centric stack.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/template-method/">Template Method</a></h2>
+                <ul class="plain">
+                  <li>Inheritance locks subclasses to one base class and makes the hook contract hard to evolve.</li><li>A template with many optional hooks becomes a maze of partial overrides.</li><li>Subclasses that override the template method itself can break the invariant sequence.</li><li>Composition with strategy objects is often clearer when the varying step must change at runtime.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/template-view/">Template View</a></h2>
+                <ul class="plain">
+                  <li>Templates that contain loops, queries, and business rules become programs that are hard to test.</li><li>Unescaped substitution of user data into a template is a cross-site scripting risk.</li><li>Deeply nested custom tags can be harder to follow than a small amount of view code.</li><li>Template View is a poor fit when the output is not a document with a stable structure, such as a binary download.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/test-message/">Test Message</a></h2>
+                <ul class="plain">
+                  <li>A test message that is not marked as a test can create real orders, charges, or emails.</li><li>Probes that skip the real handler do not prove the component can process production traffic.</li><li>Too-frequent test messages add load and noise to metrics and stores.</li><li>If the monitor cannot distinguish a missing reply from a slow one, test messages produce false alarms.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/thread-pool/">Thread Pool</a></h2>
+                <ul class="plain">
+                  <li>An unbounded queue turns overload into memory growth and rising latency.</li><li>Tasks that block on each other inside a small pool can deadlock the pool.</li><li>Thread-local state leaks from one task to the next unless workers clear it.</li><li>A pool sized without measuring CPU, I/O wait, and downstream limits will either idle or thrash.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/thread-safe-interface/">Thread-Safe Interface</a></h2>
+                <ul class="plain">
+                  <li>An implementation method that is accidentally made public becomes an unlocked entry point.</li><li>Reentrant locks hide the bug and make the interface/implementation split look optional.</li><li>Callbacks from an implementation method to alien code can re-enter the public interface and deadlock.</li><li>The pattern protects one object; it does not order locks across several objects.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/thread-specific-storage/">Thread-Specific Storage</a></h2>
+                <ul class="plain">
+                  <li>Thread pools reuse threads, so leftover thread-specific values leak into the next task.</li><li>Code that hops threads loses the context unless it is copied explicitly.</li><li>Hidden globals make data flow harder to see than an explicit parameter.</li><li>Failing to destroy thread-specific objects leaks memory when threads exit.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/throttling/">Throttling</a></h2>
+                <ul class="plain">
+                  <li>Throttling that is invisible to callers causes retry storms.</li><li>Limits must be measured on the right key, or innocent traffic is punished for someone else&#x27;s burst.</li><li>Hard throttling of critical paths can violate availability goals unless priority is considered.</li><li>Throttling is a control, not a substitute for capacity planning.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/transaction-script/">Transaction Script</a></h2>
+                <ul class="plain">
+                  <li>Scripts grow tangled once rules start depending on each other across requests; at that point a domain model usually pays for itself.</li><li>Putting SQL, authorization, and presentation formatting in the same procedure recreates the mess the pattern was meant to avoid.</li><li>Shared helper functions that quietly mutate global state make scripts hard to test in isolation.</li><li>Do not force Transaction Script onto a domain whose invariants span many entities and must stay consistent together.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/transactional-client/">Transactional Client</a></h2>
+                <ul class="plain">
+                  <li>Distributed transactions across a broker and a database are operationally heavy and not always available.</li><li>Holding a messaging transaction open during a slow remote call ties up broker resources.</li><li>A transactional client does not make the consumer idempotent; retries after an uncertain commit still happen.</li><li>If the work is naturally idempotent and cheap to repeat, a full transaction may be unnecessary cost.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/transfer-object-assembler/">Transfer Object Assembler</a></h2>
+                <ul class="plain">
+                  <li>An assembler that also performs updates mixes read composition with write workflows.</li><li>One assembler per screen can proliferate; shared composites should be reused when the shape is stable.</li><li>Assembling huge graphs for a small view wastes work; compose only what the client needs.</li><li>Business rules that decide what the data means belong in the model, not in the assembler.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/transform-view/">Transform View</a></h2>
+                <ul class="plain">
+                  <li>Transform View is harder for visual designers to edit than a page template.</li><li>Large transforms become difficult to debug because output order follows match rules rather than page layout.</li><li>Mixing business logic into transform steps hides rules from the domain model.</li><li>For ordinary form-and-table screens, Template View is usually easier to maintain.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/twin/">Twin</a></h2>
+                <ul class="plain">
+                  <li>Two objects that must stay consistent are harder to reason about than one object with one parent.</li><li>Identity checks fail when one hierarchy holds twin A and another holds twin B.</li><li>If the second parent can be expressed as an interface plus composition, twins add needless pairing.</li><li>Lifecycle operations such as disposal must run on both twins or one parent leaks resources.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/two-step-view/">Two Step View</a></h2>
+                <ul class="plain">
+                  <li>Two stages add indirection that a small site with a stable design does not need.</li><li>A logical model that is too close to HTML gains little over a single template.</li><li>Debugging a rendering bug now requires inspecting both the logical page and the second-stage transform.</li><li>If only colors and fonts change, ordinary templates plus a stylesheet are enough.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/ubiquitous-language/">Ubiquitous Language</a></h2>
+                <ul class="plain">
+                  <li>A ubiquitous language belongs to one bounded context; forcing one enterprise glossary usually papers over real differences.</li><li>The language has to change when the model changes; a frozen glossary becomes another translation layer.</li><li>Jargon that experts do not actually use is not ubiquitous, even if it sounds domain-like.</li><li>Shared words are not enough if the code structure still follows a technical model that experts cannot discuss.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/unit-of-work/">Unit of Work</a></h2>
+                <ul class="plain">
+                  <li>A Unit of Work that stays open across user think-time holds locks or stale state far too long.</li><li>Registering every loaded object as dirty produces unnecessary writes and lock contention.</li><li>Long-running units of work accumulate large graphs in memory and make conflict detection harder.</li><li>The pattern does not replace database transactions; it coordinates what gets written inside one.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/valet-key/">Valet Key</a></h2>
+                <ul class="plain">
+                  <li>A token that is too broad or long-lived becomes a stolen master key.</li><li>The issuer must authenticate the caller and bind the token to the intended resource and action.</li><li>Revocation is hard once a token is in the wild; keep lifetimes short.</li><li>Direct access bypasses application logging unless the storage service records the token use.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/value-list-handler/">Value List Handler</a></h2>
+                <ul class="plain">
+                  <li>Caching large result lists per user can exhaust server memory.</li><li>A cached list becomes stale; the design must say whether pages reflect a snapshot or live data.</li><li>Holding a database cursor open across requests is fragile in a pooled, multi-server environment.</li><li>If the client needs random access or live filtering, a new query per page may be simpler.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/value-object/">Value Object</a></h2>
+                <ul class="plain">
+                  <li>Do not give a value object a durable identity just to make persistence or ORM mapping easier.</li><li>Mutable value objects recreate aliasing bugs; prefer replacement over in-place edits.</li><li>A large graph with its own life cycle is usually an entity or an aggregate, even if some of its fields look like values.</li><li>Over-wrapping every string and number adds noise when the primitive already carries the full meaning.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/view-handler/">View Handler</a></h2>
+                <ul class="plain">
+                  <li>A view handler that also contains presentation logic becomes a second controller layer.</li><li>Centralizing every view open can make simple navigation slower to follow.</li><li>If views hold the only references to models, the handler must define a clear disposal order.</li><li>Platform window managers already provide some of this, and duplicating them creates two sources of truth.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/view-helper/">View Helper</a></h2>
+                <ul class="plain">
+                  <li>Helpers that load data or enforce business rules pull domain work into the view layer.</li><li>A large helper library with unclear names becomes as hard to follow as scriptlets in the template.</li><li>Helpers that emit large HTML fragments hide structure that should stay in the template.</li><li>Do not use View Helper as a substitute for a proper view model when the adaptation is substantial.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/visitor/">Visitor</a></h2>
+                <ul class="plain">
+                  <li>Adding a new element type forces every visitor to gain a matching method.</li><li>Visitors often need access to element internals, which weakens encapsulation.</li><li>Cyclic structures need explicit visit tracking or the walk will recurse forever.</li><li>The accept and visit protocol is ceremony that a simple structure with few operations does not need.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/web-service-broker/">Web Service Broker</a></h2>
+                <ul class="plain">
+                  <li>A broker that merely forwards XML without a stable client contract still couples callers to provider schemas.</li><li>Centralizing invocation creates a bottleneck and a single place where outages affect every client.</li><li>XML web-service stacks add latency and operational cost that a simple internal API may not justify.</li><li>If the broker accumulates business workflow, it becomes an accidental process engine that is hard to test.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/whole-part/">Whole-Part</a></h2>
+                <ul class="plain">
+                  <li>A whole that merely forwards every part method without adding coordination is a hollow shell.</li><li>Parts that must be reused independently should not be trapped behind a whole that clients cannot open.</li><li>Deep whole-part trees can hide expensive work behind a single innocent-looking call.</li><li>If the parts form a recursive tree with a shared interface, Composite is the closer fit.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/wire-tap/">Wire Tap</a></h2>
+                <ul class="plain">
+                  <li>A wire tap that copies sensitive payloads into a loosely protected channel is a data leak.</li><li>If the tap destination is slow and the copy is synchronous, the main path stalls.</li><li>Tapping every hop without retention limits creates a second, unmanaged archive.</li><li>A tap observes; it should not become a hidden place where business decisions are made.</li>
+                </ul>
+              </article>
+<article class="card">
+                <h2><a href="../patterns/wrapper-facade/">Wrapper Facade</a></h2>
+                <ul class="plain">
+                  <li>A wrapper that merely renames each native function one-for-one adds a layer without cohesion.</li><li>Hiding every error behind a generic exception can strip diagnostics operators still need.</li><li>Wrappers that leak platform types in their signatures fail to isolate the rest of the program.</li><li>Performance-critical inner loops may still need a carefully measured escape hatch to the native call.</li>
+                </ul>
+              </article>
+        </div>
+      
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A clearing house of software design patterns.</p>
+      <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
+    </div>
+  </footer>
+</body>
+</html>
