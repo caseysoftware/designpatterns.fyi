@@ -91,6 +91,7 @@ export const catalogs = [
   {
     slug: "gof",
     name: "Design Patterns (Gang of Four)",
+    shortName: "Gang of Four Design Patterns",
     year: 1994,
     authors: "Gamma, Helm, Johnson, Vlissides",
     url: "https://en.wikipedia.org/wiki/Design_Patterns",
@@ -100,6 +101,7 @@ export const catalogs = [
   {
     slug: "wikipedia",
     name: "Wikipedia: Software design pattern",
+    shortName: "Wikipedia design patterns",
     year: 2026,
     authors: "Wikipedia contributors",
     url: "https://en.wikipedia.org/wiki/Software_design_pattern",
@@ -109,6 +111,7 @@ export const catalogs = [
   {
     slug: "posa1",
     name: "POSA Volume 1: A System of Patterns",
+    shortName: "POSA Volume 1",
     year: 1996,
     authors: "Buschmann, Meunier, Rohnert, Sommerlad, Stal",
     url: "https://en.wikipedia.org/wiki/Pattern-Oriented_Software_Architecture",
@@ -118,6 +121,7 @@ export const catalogs = [
   {
     slug: "posa2",
     name: "POSA Volume 2: Concurrent and Networked Objects",
+    shortName: "POSA Volume 2",
     year: 2000,
     authors: "Schmidt, Stal, Rohnert, Buschmann",
     url: "https://en.wikipedia.org/wiki/Pattern-Oriented_Software_Architecture",
@@ -127,6 +131,7 @@ export const catalogs = [
   {
     slug: "posa3",
     name: "POSA Volume 3: Resource Management",
+    shortName: "POSA Volume 3",
     year: 2004,
     authors: "Kircher, Jain",
     url: "https://en.wikipedia.org/wiki/Pattern-Oriented_Software_Architecture",
@@ -136,6 +141,7 @@ export const catalogs = [
   {
     slug: "poeaa",
     name: "Patterns of Enterprise Application Architecture",
+    shortName: "PoEAA",
     year: 2002,
     authors: "Martin Fowler",
     url: "https://martinfowler.com/books/eaa.html",
@@ -163,6 +169,7 @@ export const catalogs = [
   {
     slug: "ms-cloud-patterns",
     name: "Cloud Design Patterns (Microsoft patterns & practices)",
+    shortName: "Microsoft Cloud Design Patterns",
     year: 2014,
     authors: "Homer, Sharp, Brader, Narumoto, Swanson",
     url: "https://learn.microsoft.com/en-us/previous-versions/msp-n-p/dn568099(v=pandp.10)",
@@ -172,6 +179,7 @@ export const catalogs = [
   {
     slug: "azure",
     name: "Azure Architecture Center: Cloud Design Patterns",
+    shortName: "Azure Cloud Design Patterns",
     year: 2026,
     authors: "Microsoft Azure Architecture Center",
     url: "https://learn.microsoft.com/en-us/azure/architecture/patterns/#pattern-catalog",
@@ -181,6 +189,7 @@ export const catalogs = [
   {
     slug: "aws-cloud-patterns",
     name: "AWS Prescriptive Guidance: Cloud Design Patterns",
+    shortName: "AWS Cloud Design Patterns",
     year: 2026,
     authors: "Anitha Deenadayalan, Amazon Web Services",
     url: "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/introduction.html",
@@ -190,6 +199,7 @@ export const catalogs = [
   {
     slug: "medium-cloud",
     name: "Cloud Design Patterns: An Overview (Medium)",
+    shortName: "Medium Cloud Design Patterns",
     year: 2024,
     authors: "Abhinav Vinci",
     url: "https://medium.com/@vinciabhinav7/cloud-design-patterns-an-overview-part-1-41a0c3edc227",
@@ -226,6 +236,7 @@ export const catalogs = [
   {
     slug: "wikipedia-eav",
     name: "Wikipedia: Entity–attribute–value model",
+    shortName: "Wikipedia Entity-Attribute-Value",
     year: 2006,
     authors: "Wikipedia contributors",
     url: "https://en.wikipedia.org/wiki/Entity%E2%80%93attribute%E2%80%93value_model",

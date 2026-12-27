@@ -199,6 +199,16 @@ def pattern_title(name: str) -> str:
     return f"{name} pattern · designpatterns.fyi"
 
 
+def category_title(name: str) -> str:
+    if re.search(r"\bpatterns\b", name, re.I):
+        return f"{name} · designpatterns.fyi"
+    return f"{name} patterns · designpatterns.fyi"
+
+
+def catalog_title(catalog: dict) -> str:
+    return f"{catalog.get('shortName') or catalog['name']} catalog · designpatterns.fyi"
+
+
 def as_clause(text: str) -> str:
     value = " ".join(text.split()).rstrip(".")
     if not value:
@@ -681,7 +691,7 @@ def build() -> None:
         write_page(
             f"categories/{category['slug']}/index.html",
             page(
-                f"{category['name']} patterns · designpatterns.fyi",
+                category_title(category["name"]),
                 clip_description(category["summary"]),
                 f"/categories/{category['slug']}/",
                 f"""
@@ -702,7 +712,7 @@ def build() -> None:
                     "@graph": [
                         {
                             "@type": "CollectionPage",
-                            "name": f"{category['name']} patterns",
+                            "name": category_title(category["name"]).replace(" · designpatterns.fyi", ""),
                             "url": canonical_url(f"/categories/{category['slug']}/"),
                             "description": category["summary"],
                         },
@@ -1054,7 +1064,7 @@ def build() -> None:
         write_page(
             f"catalogs/{catalog['slug']}/index.html",
             page(
-                f"{catalog['name']} catalog · designpatterns.fyi",
+                catalog_title(catalog),
                 clip_description(catalog["summary"]),
                 f"/catalogs/{catalog['slug']}/",
                 f"""
