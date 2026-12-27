@@ -156,6 +156,9 @@ def assert_catalog(categories, catalogs, patterns) -> None:
 
 
 SITE_ORIGIN = "https://designpatterns.fyi"
+PUBLISHER = "CaseySoftware, LLC"
+UPDATED = "2026-12-27"
+UPDATED_LABEL = "27 December 2026"
 
 
 def canonical_url(path: str) -> str:
@@ -259,6 +262,7 @@ def page(
   <footer class="site-footer">
     <div class="wrap">
       <p>A clearing house of software design patterns.</p>
+      <p>Published by {escape(PUBLISHER)}. Updated {escape(UPDATED_LABEL)}.</p>
     </div>
   </footer>
 </body>
@@ -388,6 +392,11 @@ def build() -> None:
                         "name": "designpatterns.fyi",
                         "url": canonical_url("/"),
                         "description": "A clearing house of software design patterns.",
+                        "publisher": {
+                            "@type": "Organization",
+                            "name": PUBLISHER,
+                        },
+                        "dateModified": UPDATED,
                     },
                     {
                         "@type": "CollectionPage",
@@ -424,6 +433,7 @@ def build() -> None:
           <li>The earliest or best-known source</li>
         </ol>
         <p>The page also records the categories and catalogs that cite the pattern, plus related patterns.</p>
+        <p>designpatterns.fyi is published by {escape(PUBLISHER)}. This edition was updated on {escape(UPDATED_LABEL)}.</p>
       """,
             json_ld={
                 "@context": "https://schema.org",
@@ -806,6 +816,11 @@ def build() -> None:
                             "name": pattern["name"],
                             "description": writeup["definition"],
                             "url": canonical_url(f"/patterns/{pattern['slug']}/"),
+                            "dateModified": UPDATED,
+                            "publisher": {
+                                "@type": "Organization",
+                                "name": PUBLISHER,
+                            },
                             "about": {
                                 "@type": "DefinedTerm",
                                 "name": pattern["name"],
@@ -1109,7 +1124,7 @@ def build() -> None:
     llms = [
         "# designpatterns.fyi",
         "",
-        "> A clearing house of software design patterns. Each pattern page gives a definition, the problem, symptoms, warnings, a diagram, and the earliest or best-known source.",
+        f"> A clearing house of software design patterns, published by {PUBLISHER}. Updated {UPDATED}. Each pattern page gives a definition, the problem, symptoms, warnings, a diagram, and the earliest or best-known source.",
         "",
         "## Site",
         f"- [Home]({canonical_url('/')}): Library overview",
