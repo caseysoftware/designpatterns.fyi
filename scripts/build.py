@@ -801,23 +801,29 @@ def build() -> None:
         faq_items = [
             (f"What is {pattern['name']}?", writeup["definition"]),
             (f"What problem does {pattern['name']} solve?", writeup["problem"]),
-            (
-                f"When should I use {pattern['name']}?",
-                " ".join(writeup["symptoms"]),
-            ),
-            (
-                f"When should I avoid {pattern['name']}?",
-                " ".join(writeup["warnings"]),
-            ),
+            (f"When should I use {pattern['name']}?", writeup["symptoms"]),
+            (f"When should I avoid {pattern['name']}?", writeup["warnings"]),
             (
                 f"Where was {pattern['name']} first published?",
                 f"{source['title']}, {source['authors']}, {source['year']}.",
             ),
         ]
+
+        def faq_answer_html(answer: str | list[str]) -> str:
+            if isinstance(answer, list):
+                items = "".join(f"<li>{escape(item)}</li>" for item in answer)
+                return f'<ul class="plain">{items}</ul>'
+            return f"<p>{escape(answer)}</p>"
+
+        def faq_answer_text(answer: str | list[str]) -> str:
+            if isinstance(answer, list):
+                return " ".join(answer)
+            return answer
+
         faq_html = (
             '<section id="faq"><h2>FAQ</h2>'
             + "".join(
-                f"<h3>{escape(question)}</h3><p>{escape(answer)}</p>"
+                f"<h3>{escape(question)}</h3>{faq_answer_html(answer)}"
                 for question, answer in faq_items
             )
             + "</section>"
@@ -917,7 +923,7 @@ def build() -> None:
                                     "name": question,
                                     "acceptedAnswer": {
                                         "@type": "Answer",
-                                        "text": answer,
+                                        "text": faq_answer_text(answer),
                                     },
                                 }
                                 for question, answer in faq_items
