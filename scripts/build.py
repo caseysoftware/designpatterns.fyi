@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import shutil
@@ -219,6 +220,11 @@ def breadcrumb_ld(items: list[tuple[str, str]]) -> dict:
     }
 
 
+def css_href(prefix: str) -> str:
+    digest = hashlib.sha256((ROOT / "css" / "site.css").read_bytes()).hexdigest()[:10]
+    return f"{prefix}/css/site.css?v={digest}"
+
+
 def page(
     title: str,
     description: str,
@@ -257,7 +263,7 @@ def page(
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{prefix}/css/site.css">
+  <link rel="stylesheet" href="{css_href(prefix)}">
   {json_ld_script(json_ld) if json_ld else ""}
   {extra_head}
 </head>
