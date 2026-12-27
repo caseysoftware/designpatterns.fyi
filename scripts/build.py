@@ -157,7 +157,37 @@ def pattern_title(name: str) -> str:
     return f"{name} pattern · designpatterns.fyi"
 
 
-def page(title: str, description: str, path: str, body: str, extra_head: str = "") -> str:
+def json_ld_script(payload: dict | list) -> str:
+    return (
+        '<script type="application/ld+json">'
+        + json.dumps(payload, ensure_ascii=False)
+        + "</script>"
+    )
+
+
+def breadcrumb_ld(items: list[tuple[str, str]]) -> dict:
+    return {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": index,
+                "name": name,
+                "item": canonical_url(path),
+            }
+            for index, (name, path) in enumerate(items, start=1)
+        ],
+    }
+
+
+def page(
+    title: str,
+    description: str,
+    path: str,
+    body: str,
+    extra_head: str = "",
+    json_ld: dict | list | None = None,
+) -> str:
     depth = 0 if path == "/" else len([part for part in path.split("/") if part])
     prefix = "." if depth == 0 else "/".join([".."] * depth)
     canonical = canonical_url(path)
@@ -180,6 +210,7 @@ def page(title: str, description: str, path: str, body: str, extra_head: str = "
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{prefix}/css/site.css">
+  {json_ld_script(json_ld) if json_ld else ""}
   {extra_head}
 </head>
 <body>
@@ -305,6 +336,23 @@ def build() -> None:
           </div>
         </section>
       """,
+            json_ld={
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "WebSite",
+                        "name": "designpatterns.fyi",
+                        "url": canonical_url("/"),
+                        "description": "A clearing house of software design patterns.",
+                    },
+                    {
+                        "@type": "CollectionPage",
+                        "name": "Software design patterns",
+                        "url": canonical_url("/"),
+                        "description": "A clearing house of software design patterns.",
+                    },
+                ],
+            },
         ),
     )
 
@@ -333,6 +381,18 @@ def build() -> None:
         </ol>
         <p>The page also records the categories and catalogs that cite the pattern, plus related patterns.</p>
       """,
+            json_ld={
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "WebPage",
+                        "name": "What a design pattern is",
+                        "url": canonical_url("/about/"),
+                        "description": "What a software design pattern is, and how this site documents one.",
+                    },
+                    breadcrumb_ld([("Home", "/"), ("About", "/about/")]),
+                ],
+            },
         ),
     )
 
@@ -354,6 +414,18 @@ def build() -> None:
         </ul>
         <p>Patterns also have costs. Applied by habit, they add indirection, ceremony, and names that hide a simpler design. Some language features make a pattern unnecessary. Each pattern page includes warnings for when not to use it.</p>
       """,
+            json_ld={
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "WebPage",
+                        "name": "Why we use design patterns",
+                        "url": canonical_url("/why/"),
+                        "description": "Why software teams use design patterns.",
+                    },
+                    breadcrumb_ld([("Home", "/"), ("Why", "/why/")]),
+                ],
+            },
         ),
     )
 
@@ -378,6 +450,18 @@ def build() -> None:
           )}
         </div>
       """,
+            json_ld={
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "CollectionPage",
+                        "name": "Categories",
+                        "url": canonical_url("/categories/"),
+                        "description": "Categories of software design patterns.",
+                    },
+                    breadcrumb_ld([("Home", "/"), ("Categories", "/categories/")]),
+                ],
+            },
         ),
     )
 
@@ -435,6 +519,24 @@ def build() -> None:
             {cards}
           </div>
         """,
+                json_ld={
+                    "@context": "https://schema.org",
+                    "@graph": [
+                        {
+                            "@type": "CollectionPage",
+                            "name": f"{category['name']} patterns",
+                            "url": canonical_url(f"/categories/{category['slug']}/"),
+                            "description": category["summary"],
+                        },
+                        breadcrumb_ld(
+                            [
+                                ("Home", "/"),
+                                ("Categories", "/categories/"),
+                                (category["name"], f"/categories/{category['slug']}/"),
+                            ]
+                        ),
+                    ],
+                },
             ),
         )
 
@@ -497,6 +599,18 @@ def build() -> None:
         </div>
       """,
             extra_head='<script src="../js/library.js" defer></script>',
+            json_ld={
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "CollectionPage",
+                        "name": "Pattern library",
+                        "url": canonical_url("/patterns/"),
+                        "description": "The library of software design patterns.",
+                    },
+                    breadcrumb_ld([("Home", "/"), ("Library", "/patterns/")]),
+                ],
+            },
         ),
     )
 
@@ -591,6 +705,32 @@ def build() -> None:
           </section>
           {related_html}
         """,
+                json_ld={
+                    "@context": "https://schema.org",
+                    "@graph": [
+                        {
+                            "@type": "TechArticle",
+                            "headline": pattern["name"],
+                            "name": pattern["name"],
+                            "description": writeup["definition"],
+                            "url": canonical_url(f"/patterns/{pattern['slug']}/"),
+                            "about": {
+                                "@type": "DefinedTerm",
+                                "name": pattern["name"],
+                                "description": writeup["definition"],
+                                "alternateName": pattern["aliases"],
+                                "inDefinedTermSet": canonical_url("/patterns/"),
+                            },
+                        },
+                        breadcrumb_ld(
+                            [
+                                ("Home", "/"),
+                                ("Library", "/patterns/"),
+                                (pattern["name"], f"/patterns/{pattern['slug']}/"),
+                            ]
+                        ),
+                    ],
+                },
             ),
         )
 
@@ -615,6 +755,18 @@ def build() -> None:
           )}
         </div>
       """,
+            json_ld={
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "CollectionPage",
+                        "name": "Catalogs",
+                        "url": canonical_url("/catalogs/"),
+                        "description": "Source catalogs used to build the library.",
+                    },
+                    breadcrumb_ld([("Home", "/"), ("Catalogs", "/catalogs/")]),
+                ],
+            },
         ),
     )
 
@@ -643,6 +795,24 @@ def build() -> None:
             {items}
           </ol>
         """,
+                json_ld={
+                    "@context": "https://schema.org",
+                    "@graph": [
+                        {
+                            "@type": "CollectionPage",
+                            "name": catalog["name"],
+                            "url": canonical_url(f"/catalogs/{catalog['slug']}/"),
+                            "description": catalog["summary"],
+                        },
+                        breadcrumb_ld(
+                            [
+                                ("Home", "/"),
+                                ("Catalogs", "/catalogs/"),
+                                (catalog["name"], f"/catalogs/{catalog['slug']}/"),
+                            ]
+                        ),
+                    ],
+                },
             ),
         )
 
@@ -703,6 +873,18 @@ def build() -> None:
           {pattern_sitemap}
         </section>
       """,
+            json_ld={
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "WebPage",
+                        "name": "Sitemap",
+                        "url": canonical_url("/sitemap/"),
+                        "description": "Sitemap for designpatterns.fyi.",
+                    },
+                    breadcrumb_ld([("Home", "/"), ("Sitemap", "/sitemap/")]),
+                ],
+            },
         ),
     )
 
