@@ -45,7 +45,16 @@
           <h1>Active Object</h1>
           
           <p class="lede">Decouple method invocation from execution by running the object on its own thread.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Active Object</strong> is a concurrency pattern. Decouple method invocation from execution by running the object on its own thread.</p>
+            <p>Use it when this is true: Many threads call methods on one object that owns mutable state.</p>
+            <p>Avoid it when this is true: Every call pays queueing and context-switch cost, which is wasteful for tiny methods.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

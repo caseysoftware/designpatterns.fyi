@@ -45,7 +45,16 @@
           <h1>Sharding</h1>
           <p class="aliases">Also known as Data Sharding, Horizontal partitioning</p>
           <p class="lede">Split a data store into horizontal partitions.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Sharding</strong> is a distributed and cloud pattern. Split a data store into horizontal partitions.</p>
+            <p>Use it when this is true: The primary data store is near its storage or write-throughput limit.</p>
+            <p>Avoid it when this is true: A poor shard key creates hot shards that recreate the original bottleneck.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

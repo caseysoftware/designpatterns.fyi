@@ -45,7 +45,16 @@
           <h1>Guarded Suspension</h1>
           
           <p class="lede">Wait until both a lock and a precondition are available before proceeding.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Guarded Suspension</strong> is a concurrency pattern. Wait until both a lock and a precondition are available before proceeding.</p>
+            <p>Use it when this is true: A thread must wait until a shared object reaches a particular state, such as non-empty.</p>
+            <p>Avoid it when this is true: A missed signal leaves the waiter asleep even after the guard becomes true.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

@@ -45,7 +45,16 @@
           <h1>Forwarder-Receiver</h1>
           
           <p class="lede">Decouple peers from the details of sending and receiving messages.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Forwarder-Receiver</strong> is a integration pattern. Decouple peers from the details of sending and receiving messages.</p>
+            <p>Use it when this is true: Application classes open sockets or HTTP clients directly and mix protocol handling with domain logic.</p>
+            <p>Avoid it when this is true: A thin proxy that still leaks transport types into the domain interface does not actually isolate the peers.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

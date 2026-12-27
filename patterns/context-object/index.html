@@ -45,7 +45,16 @@
           <h1>Context Object</h1>
           
           <p class="lede">Carry request or protocol state in a form the rest of the application can use without depending on the container.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Context Object</strong> is a enterprise application pattern. Carry request or protocol state in a form the rest of the application can use without depending on the container.</p>
+            <p>Use it when this is true: Service methods take an HTTP request or servlet context as a parameter.</p>
+            <p>Avoid it when this is true: A Context Object that exposes the raw request recreates the coupling it was meant to hide.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

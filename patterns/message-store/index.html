@@ -45,7 +45,16 @@
           <h1>Message Store</h1>
           
           <p class="lede">Keep a copy of messages for later audit or replay.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Message Store</strong> is a integration pattern. Keep a copy of messages for later audit or replay.</p>
+            <p>Use it when this is true: After a consumer bug, the original messages are no longer available to reprocess.</p>
+            <p>Avoid it when this is true: A message store that keeps payloads forever becomes a retention and privacy liability.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

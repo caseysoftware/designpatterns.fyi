@@ -45,7 +45,16 @@
           <h1>Compensating Transaction</h1>
           
           <p class="lede">Undo completed steps when a later step of an eventually consistent operation fails.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Compensating Transaction</strong> is a distributed and cloud pattern. Undo completed steps when a later step of an eventually consistent operation fails.</p>
+            <p>Use it when this is true: A multi-step operation can fail after some services have already committed.</p>
+            <p>Avoid it when this is true: Compensation is semantic, not a perfect rollback; other transactions may have observed the intermediate state.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

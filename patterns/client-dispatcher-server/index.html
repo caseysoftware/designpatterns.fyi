@@ -45,7 +45,16 @@
           <h1>Client-Dispatcher-Server</h1>
           
           <p class="lede">Use a dispatcher to locate servers and hide connection setup from clients.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Client-Dispatcher-Server</strong> is a distributed and cloud pattern. Use a dispatcher to locate servers and hide connection setup from clients.</p>
+            <p>Use it when this is true: Clients contain hostnames or ports that must change whenever a server is redeployed.</p>
+            <p>Avoid it when this is true: The dispatcher becomes an availability dependency; if it is down, clients cannot find servers even when those servers are healthy.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

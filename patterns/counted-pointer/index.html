@@ -45,7 +45,16 @@
           <h1>Counted Pointer</h1>
           
           <p class="lede">Share a dynamically allocated object through handles that maintain a reference count.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Counted Pointer</strong> is a resource management pattern. Share a dynamically allocated object through handles that maintain a reference count.</p>
+            <p>Use it when this is true: Several objects must share one heap instance and none of them is the clear owner.</p>
+            <p>Avoid it when this is true: Cycles of counted pointers keep the count above zero and leak unless a weak handle breaks the cycle.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

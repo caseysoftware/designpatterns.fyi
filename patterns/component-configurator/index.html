@@ -45,7 +45,16 @@
           <h1>Component Configurator</h1>
           
           <p class="lede">Link and unlink component implementations at runtime without rewriting the application.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Component Configurator</strong> is a architectural pattern. Link and unlink component implementations at runtime without rewriting the application.</p>
+            <p>Use it when this is true: The service must stay up while a component implementation is replaced or patched.</p>
+            <p>Avoid it when this is true: Hot swap is unsafe if in-flight calls still hold the old implementation.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

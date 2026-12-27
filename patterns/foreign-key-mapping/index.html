@@ -45,7 +45,16 @@
           <h1>Foreign Key Mapping</h1>
           
           <p class="lede">Map an object association to a foreign key between tables.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Foreign Key Mapping</strong> is a enterprise application pattern. Map an object association to a foreign key between tables.</p>
+            <p>Use it when this is true: An object holds a reference to another object, and the schema already has a foreign-key column for that link.</p>
+            <p>Avoid it when this is true: Many-to-many associations do not fit a single foreign key on either side; they need an association table.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

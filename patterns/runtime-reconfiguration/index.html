@@ -45,7 +45,16 @@
           <h1>Runtime Reconfiguration</h1>
           
           <p class="lede">Change an application&#x27;s configuration without redeploying or restarting it.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Runtime Reconfiguration</strong> is a cloud design patterns pattern. Change an application&#x27;s configuration without redeploying or restarting it.</p>
+            <p>Use it when this is true: Operators restart the fleet to change a timeout or flag.</p>
+            <p>Avoid it when this is true: Not every setting is safe to change live; connection pools and thread counts may need a restart.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

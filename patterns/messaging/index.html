@@ -45,7 +45,16 @@
           <h1>Messaging</h1>
           
           <p class="lede">Have applications communicate by sending messages through a common messaging system.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Messaging</strong> is a integration pattern. Have applications communicate by sending messages through a common messaging system.</p>
+            <p>Use it when this is true: A producer must keep working even when a consumer is restarting or overloaded.</p>
+            <p>Avoid it when this is true: Messaging adds brokers, queues, and operational monitoring that a simple request-response API may not need.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

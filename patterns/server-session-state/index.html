@@ -45,7 +45,16 @@
           <h1>Server Session State</h1>
           
           <p class="lede">Keep session state on the server in serialized form.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Server Session State</strong> is a enterprise application pattern. Keep session state on the server in serialized form.</p>
+            <p>Use it when this is true: The conversation includes data that must not be visible or editable on the client.</p>
+            <p>Avoid it when this is true: Local in-memory sessions break when requests move across servers unless sessions are sticky or replicated.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

@@ -45,7 +45,16 @@
           <h1>Leasing</h1>
           
           <p class="lede">Grant time-limited access to a resource and reclaim it when the lease expires.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Leasing</strong> is a resource management pattern. Grant time-limited access to a resource and reclaim it when the lease expires.</p>
+            <p>Use it when this is true: Clients crash or disconnect while holding resources.</p>
+            <p>Avoid it when this is true: A lease that expires while the client is still working causes sudden loss of access.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

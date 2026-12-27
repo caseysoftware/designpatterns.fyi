@@ -45,7 +45,16 @@
           <h1>Flyweight</h1>
           
           <p class="lede">Share common state so a large number of similar objects stay cheap.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Flyweight</strong> is a structural pattern. Share common state so a large number of similar objects stay cheap.</p>
+            <p>Use it when this is true: Memory grows linearly with item count even though most items share the same core data.</p>
+            <p>Avoid it when this is true: Mutable intrinsic state lets one client&#x27;s change appear in every other client.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

@@ -45,7 +45,16 @@
           <h1>Creator</h1>
           
           <p class="lede">Assign creation of an object to a class that contains, records, or closely uses it.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Creator</strong> is a responsibility assignment pattern. Assign creation of an object to a class that contains, records, or closely uses it.</p>
+            <p>Use it when this is true: Callers construct child objects that another class will immediately store.</p>
+            <p>Avoid it when this is true: Creator is a poor fit when construction is complex, conditional, or needs a family of types; a factory may be clearer.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

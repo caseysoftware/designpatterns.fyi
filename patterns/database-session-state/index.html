@@ -45,7 +45,16 @@
           <h1>Database Session State</h1>
           
           <p class="lede">Store session data as committed data in the database.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Database Session State</strong> is a enterprise application pattern. Store session data as committed data in the database.</p>
+            <p>Use it when this is true: Users lose wizards or shopping carts when an application server restarts.</p>
+            <p>Avoid it when this is true: Every request that touches the session now pays a database read and write.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

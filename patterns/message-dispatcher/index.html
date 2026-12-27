@@ -45,7 +45,16 @@
           <h1>Message Dispatcher</h1>
           
           <p class="lede">Have one consumer receive messages and hand them to a pool of performers.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Message Dispatcher</strong> is a integration pattern. Have one consumer receive messages and hand them to a pool of performers.</p>
+            <p>Use it when this is true: One process must handle many messages concurrently without opening many broker connections.</p>
+            <p>Avoid it when this is true: If the dispatcher acknowledges before a performer finishes, a crash can lose work.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

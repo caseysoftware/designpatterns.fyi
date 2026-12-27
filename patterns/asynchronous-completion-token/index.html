@@ -45,7 +45,16 @@
           <h1>Asynchronous Completion Token</h1>
           
           <p class="lede">Carry the state needed to finish an asynchronous operation when it later completes.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Asynchronous Completion Token</strong> is a concurrency pattern. Carry the state needed to finish an asynchronous operation when it later completes.</p>
+            <p>Use it when this is true: Completions arrive later with little more than a handle and a status.</p>
+            <p>Avoid it when this is true: A token that outlives its buffers produces use-after-free on completion.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

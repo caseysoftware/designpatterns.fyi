@@ -45,7 +45,16 @@
           <h1>API Gateway</h1>
           
           <p class="lede">Provide a single entry point that routes, aggregates, and offloads work for clients.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>API Gateway</strong> is a distributed and cloud pattern. Provide a single entry point that routes, aggregates, and offloads work for clients.</p>
+            <p>Use it when this is true: Clients call many services directly and must be updated when topology changes.</p>
+            <p>Avoid it when this is true: The gateway can become a bottleneck and a single point of failure if it is not scaled and isolated.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

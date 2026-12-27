@@ -45,7 +45,16 @@
           <h1>Broker</h1>
           
           <p class="lede">Coordinate remote service invocation so distributed components stay decoupled.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Broker</strong> is a architectural pattern. Coordinate remote service invocation so distributed components stay decoupled.</p>
+            <p>Use it when this is true: Clients embed host names, ports, or protocol details for remote services.</p>
+            <p>Avoid it when this is true: The broker is a central dependency; if it fails, clients cannot find servers.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

@@ -45,7 +45,16 @@
           <h1>Future</h1>
           
           <p class="lede">Return a placeholder for a result that will be available later.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Future</strong> is a concurrency pattern. Return a placeholder for a result that will be available later.</p>
+            <p>Use it when this is true: A caller starts work that will finish later and still needs the result.</p>
+            <p>Avoid it when this is true: Waiting on a future from the same thread that must fulfill it deadlocks.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

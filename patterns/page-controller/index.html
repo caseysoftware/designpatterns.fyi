@@ -45,7 +45,16 @@
           <h1>Page Controller</h1>
           
           <p class="lede">Handle a request for one page or action with a dedicated controller.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Page Controller</strong> is a enterprise application pattern. Handle a request for one page or action with a dedicated controller.</p>
+            <p>Use it when this is true: Each URL or form post has a distinct flow that does not share much logic with other pages.</p>
+            <p>Avoid it when this is true: Cross-cutting concerns such as authentication get copied into every page controller unless a shared layer exists.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

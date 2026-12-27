@@ -45,7 +45,16 @@
           <h1>Scheduler</h1>
           
           <p class="lede">Control explicitly when threads may run a piece of work.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Scheduler</strong> is a concurrency pattern. Control explicitly when threads may run a piece of work.</p>
+            <p>Use it when this is true: Several threads or tasks compete for CPU time or a scarce execution slot.</p>
+            <p>Avoid it when this is true: A custom scheduler that fights the OS scheduler can add latency and priority inversion.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

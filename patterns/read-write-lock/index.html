@@ -45,7 +45,16 @@
           <h1>Read-Write Lock</h1>
           <p class="aliases">Also known as Readers-Writer Lock</p>
           <p class="lede">Allow many concurrent readers, but give writers exclusive access.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Read-Write Lock</strong> is a concurrency pattern. Allow many concurrent readers, but give writers exclusive access.</p>
+            <p>Use it when this is true: A shared structure is read often and written rarely.</p>
+            <p>Avoid it when this is true: Writer starvation occurs if a steady stream of readers never lets the write lock in.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

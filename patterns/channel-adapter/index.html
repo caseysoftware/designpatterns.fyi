@@ -45,7 +45,16 @@
           <h1>Channel Adapter</h1>
           
           <p class="lede">Connect an application to a messaging system through an adapter.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Channel Adapter</strong> is a integration pattern. Connect an application to a messaging system through an adapter.</p>
+            <p>Use it when this is true: A vendor product can write files or expose a database but cannot publish to the broker.</p>
+            <p>Avoid it when this is true: An adapter that polls too aggressively can overload the application it is meant to protect.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

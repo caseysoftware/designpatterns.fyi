@@ -45,7 +45,16 @@
           <h1>Materialized View</h1>
           
           <p class="lede">Keep a precomputed view of data shaped for the queries that read it.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Materialized View</strong> is a distributed and cloud pattern. Keep a precomputed view of data shaped for the queries that read it.</p>
+            <p>Use it when this is true: The same expensive join or aggregation runs on every page load.</p>
+            <p>Avoid it when this is true: Views go stale unless the update path is designed; readers must tolerate or detect lag.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

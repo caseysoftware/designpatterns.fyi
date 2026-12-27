@@ -45,7 +45,16 @@
           <h1>Messaging Gateway</h1>
           
           <p class="lede">Hide messaging behind a domain-specific interface.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Messaging Gateway</strong> is a integration pattern. Hide messaging behind a domain-specific interface.</p>
+            <p>Use it when this is true: Domain services build message headers and wait on reply queues.</p>
+            <p>Avoid it when this is true: A gateway that blocks for a reply still exposes callers to messaging timeouts and partial failure.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

@@ -45,7 +45,16 @@
           <h1>Event-Driven Architecture</h1>
           <p class="aliases">Also known as EDA</p>
           <p class="lede">Have components communicate by producing and reacting to events.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Event-Driven Architecture</strong> is a architectural pattern. Have components communicate by producing and reacting to events.</p>
+            <p>Use it when this is true: One business action must notify several independent downstream systems.</p>
+            <p>Avoid it when this is true: Eventual consistency is harder to explain to users and to debug than a single transaction.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

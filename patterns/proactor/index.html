@@ -45,7 +45,16 @@
           <h1>Proactor</h1>
           
           <p class="lede">Complete asynchronous operations first, then dispatch the finished results to handlers.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Proactor</strong> is a concurrency pattern. Complete asynchronous operations first, then dispatch the finished results to handlers.</p>
+            <p>Use it when this is true: The platform can complete reads and writes asynchronously and report the result later.</p>
+            <p>Avoid it when this is true: Proactor designs depend on OS or library support that not every platform provides equally.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

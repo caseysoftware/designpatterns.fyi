@@ -45,7 +45,16 @@
           <h1>Asynchronous Request-Reply</h1>
           
           <p class="lede">Accept a request immediately and let the client poll or wait for the result.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Asynchronous Request-Reply</strong> is a distributed and cloud pattern. Accept a request immediately and let the client poll or wait for the result.</p>
+            <p>Use it when this is true: Clients time out even though the server later completes the work.</p>
+            <p>Avoid it when this is true: Clients must handle pending, succeeded, and failed states; a fire-and-forget reply is not enough.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

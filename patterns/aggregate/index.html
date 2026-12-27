@@ -45,7 +45,16 @@
           <h1>Aggregate</h1>
           
           <p class="lede">Cluster entities and value objects behind a root that enforces invariants.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Aggregate</strong> is a domain modeling pattern. Cluster entities and value objects behind a root that enforces invariants.</p>
+            <p>Use it when this is true: Invariants that span parent and child records are checked in UI or service code after the data has already been written.</p>
+            <p>Avoid it when this is true: An aggregate that is too large becomes a contention hotspot and a slow load; keep the boundary around true invariants.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

@@ -681,6 +681,14 @@ def build() -> None:
         )
         symptoms = "".join(f"<li>{escape(item)}</li>" for item in writeup["symptoms"])
         warnings = "".join(f"<li>{escape(item)}</li>" for item in writeup["warnings"])
+        short_answer = f"""
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>{escape(pattern['name'])}</strong> is a {escape(category_by_slug[pattern['category']]['name'].lower())} pattern. {escape(pattern['summary'])}</p>
+            <p>Use it when this is true: {escape(writeup['symptoms'][0])}</p>
+            <p>Avoid it when this is true: {escape(writeup['warnings'][0])}</p>
+          </section>
+        """
         source = writeup["source"]
         source_note = (
             f"<p>{escape(source['note'])}</p>" if source.get("note") else ""
@@ -697,7 +705,9 @@ def build() -> None:
           <h1>{escape(pattern['name'])}</h1>
           {aliases}
           <p class="lede">{escape(pattern['summary'])}</p>
+          {short_answer}
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

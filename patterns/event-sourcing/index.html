@@ -45,7 +45,16 @@
           <h1>Event Sourcing</h1>
           
           <p class="lede">Store every change as an event and rebuild state by replaying those events.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Event Sourcing</strong> is a distributed and cloud pattern. Store every change as an event and rebuild state by replaying those events.</p>
+            <p>Use it when this is true: The business needs a trustworthy history of every change, not only the latest row.</p>
+            <p>Avoid it when this is true: Event schemas must evolve carefully; old events remain in the log forever.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

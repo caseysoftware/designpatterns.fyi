@@ -45,7 +45,16 @@
           <h1>Observer</h1>
           <p class="aliases">Also known as Dependents</p>
           <p class="lede">Notify dependents automatically when a subject changes.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Observer</strong> is a behavioral pattern. Notify dependents automatically when a subject changes.</p>
+            <p>Use it when this is true: Several independent views or services must stay aligned with one changing source of truth.</p>
+            <p>Avoid it when this is true: Notification order is rarely guaranteed, so observers must not depend on seeing updates in a particular sequence.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

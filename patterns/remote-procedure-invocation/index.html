@@ -45,7 +45,16 @@
           <h1>Remote Procedure Invocation</h1>
           <p class="aliases">Also known as RPC</p>
           <p class="lede">Have one application call a procedure in another application and wait for the result.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Remote Procedure Invocation</strong> is a integration pattern. Have one application call a procedure in another application and wait for the result.</p>
+            <p>Use it when this is true: A user-facing request cannot complete until another system returns a price, identity, or authorization decision.</p>
+            <p>Avoid it when this is true: A blocking remote call fails when the callee is slow, partitioned, or down; local-call assumptions do not hold.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

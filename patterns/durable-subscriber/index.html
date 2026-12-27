@@ -45,7 +45,16 @@
           <h1>Durable Subscriber</h1>
           
           <p class="lede">Keep a subscription alive so a consumer still receives messages sent while it was offline.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Durable Subscriber</strong> is a integration pattern. Keep a subscription alive so a consumer still receives messages sent while it was offline.</p>
+            <p>Use it when this is true: A subscriber misses events whenever it is restarted or deployed.</p>
+            <p>Avoid it when this is true: Durable subscriptions accumulate backlog while a consumer is down; disk and retention limits still apply.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

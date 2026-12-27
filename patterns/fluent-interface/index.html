@@ -45,7 +45,16 @@
           <h1>Fluent Interface</h1>
           
           <p class="lede">Design an API so method calls chain and read as a small language.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Fluent Interface</strong> is a behavioral pattern. Design an API so method calls chain and read as a small language.</p>
+            <p>Use it when this is true: Object setup requires many setter calls whose order and completeness are easy to get wrong.</p>
+            <p>Avoid it when this is true: A fluent chain can hide that intermediate calls mutate shared state or perform I/O.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

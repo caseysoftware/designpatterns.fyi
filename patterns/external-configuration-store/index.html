@@ -45,7 +45,16 @@
           <h1>External Configuration Store</h1>
           
           <p class="lede">Keep configuration outside the deployment package in a central store.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>External Configuration Store</strong> is a distributed and cloud pattern. Keep configuration outside the deployment package in a central store.</p>
+            <p>Use it when this is true: The same build cannot be promoted because environment values are baked in.</p>
+            <p>Avoid it when this is true: The configuration store becomes a runtime dependency; cache values and define startup behavior if it is down.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

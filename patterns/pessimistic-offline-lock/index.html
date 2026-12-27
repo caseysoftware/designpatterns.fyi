@@ -45,7 +45,16 @@
           <h1>Pessimistic Offline Lock</h1>
           
           <p class="lede">Allow only one business transaction at a time to work with a piece of data.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Pessimistic Offline Lock</strong> is a concurrency pattern. Allow only one business transaction at a time to work with a piece of data.</p>
+            <p>Use it when this is true: Conflicts on the same records are common enough that retrying lost work is expensive.</p>
+            <p>Avoid it when this is true: A session that crashes while holding the lock blocks others until a timeout or cleanup runs.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

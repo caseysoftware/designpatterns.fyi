@@ -45,7 +45,16 @@
           <h1>Control Bus</h1>
           
           <p class="lede">Use a separate messaging path to administer and monitor the integration solution.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Control Bus</strong> is a integration pattern. Use a separate messaging path to administer and monitor the integration solution.</p>
+            <p>Use it when this is true: Operators SSH to individual hosts to restart adapters or change log levels.</p>
+            <p>Avoid it when this is true: A control bus with weak authentication is a remote administration back door.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

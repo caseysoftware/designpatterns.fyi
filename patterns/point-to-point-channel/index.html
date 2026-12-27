@@ -45,7 +45,16 @@
           <h1>Point-to-Point Channel</h1>
           
           <p class="lede">Deliver each message on a channel to exactly one receiver.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Point-to-Point Channel</strong> is a integration pattern. Deliver each message on a channel to exactly one receiver.</p>
+            <p>Use it when this is true: A command must be executed once, not once per subscriber.</p>
+            <p>Avoid it when this is true: Point-to-point delivery does not notify other systems that the work happened; they need a separate event.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

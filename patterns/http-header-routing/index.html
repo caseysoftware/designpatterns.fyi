@@ -45,7 +45,16 @@
           <h1>HTTP Header Routing</h1>
           
           <p class="lede">Route API requests by an HTTP header rather than by hostname or path.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>HTTP Header Routing</strong> is a cloud design patterns pattern. Route API requests by an HTTP header rather than by hostname or path.</p>
+            <p>Use it when this is true: Public paths cannot change, but requests still need to reach different backends.</p>
+            <p>Avoid it when this is true: Caches and CDNs often ignore custom headers unless they are configured to vary on them.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

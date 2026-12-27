@@ -45,7 +45,16 @@
           <h1>Transaction Script</h1>
           
           <p class="lede">Organize business logic as procedures, one per request from the presentation.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Transaction Script</strong> is a enterprise application pattern. Organize business logic as procedures, one per request from the presentation.</p>
+            <p>Use it when this is true: The same validation or pricing rule appears in several controllers with small, drifting differences.</p>
+            <p>Avoid it when this is true: Scripts grow tangled once rules start depending on each other across requests; at that point a domain model usually pays for itself.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

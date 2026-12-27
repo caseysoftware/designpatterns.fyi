@@ -45,7 +45,16 @@
           <h1>Message</h1>
           
           <p class="lede">Package data as a message that can travel through a messaging system.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Message</strong> is a integration pattern. Package data as a message that can travel through a messaging system.</p>
+            <p>Use it when this is true: Producers dump unstructured payloads onto a queue and consumers guess the type from context.</p>
+            <p>Avoid it when this is true: Stuffing an entire database row or file into every message wastes bandwidth and couples consumers to unused fields.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

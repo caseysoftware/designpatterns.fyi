@@ -45,7 +45,16 @@
           <h1>Inbox and Outbox</h1>
           <p class="aliases">Also known as Transactional Outbox, Outbox</p>
           <p class="lede">Persist incoming and outgoing messages with local state so delivery stays reliable.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Inbox and Outbox</strong> is a distributed and cloud pattern. Persist incoming and outgoing messages with local state so delivery stays reliable.</p>
+            <p>Use it when this is true: State changes commit but the corresponding events sometimes never appear.</p>
+            <p>Avoid it when this is true: The relay can publish a message more than once; consumers still need idempotency.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

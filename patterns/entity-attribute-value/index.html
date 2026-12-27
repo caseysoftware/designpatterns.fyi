@@ -45,7 +45,16 @@
           <h1>Entity-Attribute-Value</h1>
           <p class="aliases">Also known as EAV, Entity–attribute–value, Open schema, Vertical database model</p>
           <p class="lede">Store sparse or user-defined attributes as entity, attribute, and value rows.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Entity-Attribute-Value</strong> is a enterprise application pattern. Store sparse or user-defined attributes as entity, attribute, and value rows.</p>
+            <p>Use it when this is true: Each instance uses only a small fraction of a large, shared attribute catalog.</p>
+            <p>Avoid it when this is true: The database engine cannot enforce types, ranges, or required fields on a generic value column; that work moves into metadata and application code.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

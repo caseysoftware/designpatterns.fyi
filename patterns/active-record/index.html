@@ -45,7 +45,16 @@
           <h1>Active Record</h1>
           
           <p class="lede">Wrap a database row in an object that carries both data and domain logic.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Active Record</strong> is a enterprise application pattern. Wrap a database row in an object that carries both data and domain logic.</p>
+            <p>Use it when this is true: Each important table already corresponds to one business concept with a handful of methods.</p>
+            <p>Avoid it when this is true: Active Record couples the domain to the schema, so a normalized redesign forces changes through business types.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

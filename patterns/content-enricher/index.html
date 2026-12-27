@@ -45,7 +45,16 @@
           <h1>Content Enricher</h1>
           
           <p class="lede">Add missing data to a message before it continues.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Content Enricher</strong> is a integration pattern. Add missing data to a message before it continues.</p>
+            <p>Use it when this is true: Several consumers perform the same lookup to fill in fields the producer omitted.</p>
+            <p>Avoid it when this is true: Enrichment against stale reference data writes outdated values into the message.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

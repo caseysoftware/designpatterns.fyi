@@ -45,7 +45,16 @@
           <h1>Document Message</h1>
           
           <p class="lede">Send a message whose purpose is to pass a data document.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Document Message</strong> is a integration pattern. Send a message whose purpose is to pass a data document.</p>
+            <p>Use it when this is true: A producer publishes a complete record that several consumers interpret differently.</p>
+            <p>Avoid it when this is true: A document that silently implies a command, such as &#x27;here is an order, so ship it&#x27;, confuses ownership of the side effect.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

@@ -45,7 +45,16 @@
           <h1>Marker Interface</h1>
           <p class="aliases">Also known as Marker</p>
           <p class="lede">Use an empty interface to attach metadata or a role to a class.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Marker Interface</strong> is a structural pattern. Use an empty interface to attach metadata or a role to a class.</p>
+            <p>Use it when this is true: A framework branches on class names or package names to decide whether an object is eligible.</p>
+            <p>Avoid it when this is true: A marker that later needs methods forces every implementer to change, so add methods only when the role truly requires them.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

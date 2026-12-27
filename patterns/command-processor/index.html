@@ -45,7 +45,16 @@
           <h1>Command Processor</h1>
           
           <p class="lede">Manage command objects, including scheduling and undo.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Command Processor</strong> is a behavioral pattern. Manage command objects, including scheduling and undo.</p>
+            <p>Use it when this is true: Commands already exist, but undo history and execution order are handled ad hoc in the UI.</p>
+            <p>Avoid it when this is true: A single processor can become a throughput bottleneck if every command must pass through it.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

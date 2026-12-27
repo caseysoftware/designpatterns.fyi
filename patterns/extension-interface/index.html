@@ -45,7 +45,16 @@
           <h1>Extension Interface</h1>
           
           <p class="lede">Export multiple interfaces from a component so it can grow without breaking clients.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Extension Interface</strong> is a structural pattern. Export multiple interfaces from a component so it can grow without breaking clients.</p>
+            <p>Use it when this is true: A component interface grows with every new client feature request.</p>
+            <p>Avoid it when this is true: A query that returns a loosely typed extension pushes cast errors to runtime.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

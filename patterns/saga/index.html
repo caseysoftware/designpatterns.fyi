@@ -45,7 +45,16 @@
           <h1>Saga</h1>
           
           <p class="lede">Coordinate a long-running business transaction as a sequence of local transactions.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Saga</strong> is a distributed and cloud pattern. Coordinate a long-running business transaction as a sequence of local transactions.</p>
+            <p>Use it when this is true: One business operation must update several services that own separate data.</p>
+            <p>Avoid it when this is true: Sagas provide eventual consistency; other readers can observe intermediate states.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

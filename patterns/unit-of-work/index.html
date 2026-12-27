@@ -45,7 +45,16 @@
           <h1>Unit of Work</h1>
           <p class="aliases">Also known as UoW</p>
           <p class="lede">Track objects changed in a business transaction and write them out together.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Unit of Work</strong> is a enterprise application pattern. Track objects changed in a business transaction and write them out together.</p>
+            <p>Use it when this is true: A single request updates several related objects, and partial saves have already caused inconsistent data.</p>
+            <p>Avoid it when this is true: A Unit of Work that stays open across user think-time holds locks or stale state far too long.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

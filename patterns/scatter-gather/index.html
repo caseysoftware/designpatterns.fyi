@@ -45,7 +45,16 @@
           <h1>Scatter-Gather</h1>
           
           <p class="lede">Broadcast a request and aggregate the replies.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Scatter-Gather</strong> is a integration pattern. Broadcast a request and aggregate the replies.</p>
+            <p>Use it when this is true: A client currently calls several providers and merges the responses in application code.</p>
+            <p>Avoid it when this is true: Waiting for every recipient makes latency equal to the slowest one; timeouts and partial gathers are usually required.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

@@ -45,7 +45,16 @@
           <h1>Composite Entity</h1>
           
           <p class="lede">Represent a graph of related persistent objects as one coarse-grained entity.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Composite Entity</strong> is a enterprise application pattern. Represent a graph of related persistent objects as one coarse-grained entity.</p>
+            <p>Use it when this is true: Clients make many remote calls to load a parent and each of its children.</p>
+            <p>Avoid it when this is true: A Composite Entity that grows to include loosely related objects becomes a large, hard-to-lock aggregate.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

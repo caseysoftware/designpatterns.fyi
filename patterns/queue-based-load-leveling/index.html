@@ -45,7 +45,16 @@
           <h1>Queue-Based Load Leveling</h1>
           
           <p class="lede">Put a queue between producers and consumers to smooth bursts of load.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Queue-Based Load Leveling</strong> is a distributed and cloud pattern. Put a queue between producers and consumers to smooth bursts of load.</p>
+            <p>Use it when this is true: Traffic arrives in bursts that overwhelm a downstream service.</p>
+            <p>Avoid it when this is true: The queue adds delay; callers that need an immediate result need another pattern.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

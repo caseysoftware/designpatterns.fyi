@@ -45,7 +45,16 @@
           <h1>Side-Effect-Free Functions</h1>
           
           <p class="lede">Put queries and calculations in operations that do not change observable state.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Side-Effect-Free Functions</strong> is a domain modeling pattern. Put queries and calculations in operations that do not change observable state.</p>
+            <p>Use it when this is true: Calling a getter twice produces different results or writes to the database.</p>
+            <p>Avoid it when this is true: Some operations must change state; forcing every command to look like a query hides the real effect.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

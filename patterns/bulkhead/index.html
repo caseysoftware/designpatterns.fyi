@@ -45,7 +45,16 @@
           <h1>Bulkhead</h1>
           
           <p class="lede">Isolate resources into pools so a failure in one pool does not sink the rest.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Bulkhead</strong> is a distributed and cloud pattern. Isolate resources into pools so a failure in one pool does not sink the rest.</p>
+            <p>Use it when this is true: A slow downstream service causes timeouts on unrelated endpoints.</p>
+            <p>Avoid it when this is true: Idle capacity in one partition cannot always help a busy partition, so utilization drops.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

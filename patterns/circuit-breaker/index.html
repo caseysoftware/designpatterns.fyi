@@ -45,7 +45,16 @@
           <h1>Circuit Breaker</h1>
           
           <p class="lede">Stop calling a failing dependency for a while so it can recover and callers fail fast.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Circuit Breaker</strong> is a distributed and cloud pattern. Stop calling a failing dependency for a while so it can recover and callers fail fast.</p>
+            <p>Use it when this is true: Callers block until timeout whenever a dependency slows down.</p>
+            <p>Avoid it when this is true: A breaker that trips too easily turns a few errors into a self-inflicted outage.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

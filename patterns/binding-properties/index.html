@@ -45,7 +45,16 @@
           <h1>Binding Properties</h1>
           
           <p class="lede">Keep properties on different objects synchronized through coordinated observers.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Binding Properties</strong> is a concurrency pattern. Keep properties on different objects synchronized through coordinated observers.</p>
+            <p>Use it when this is true: The same value lives on a widget, a view model, and sometimes a domain object.</p>
+            <p>Avoid it when this is true: Two-way bindings can loop unless updates are marked as originating from the binding.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

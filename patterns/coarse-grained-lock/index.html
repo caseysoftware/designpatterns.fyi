@@ -45,7 +45,16 @@
           <h1>Coarse-Grained Lock</h1>
           
           <p class="lede">Lock a set of related objects with a single lock.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Coarse-Grained Lock</strong> is a concurrency pattern. Lock a set of related objects with a single lock.</p>
+            <p>Use it when this is true: Invariants span a parent object and its children, such as an order and its lines.</p>
+            <p>Avoid it when this is true: A coarse lock reduces concurrency when sessions often need only one member of the group.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

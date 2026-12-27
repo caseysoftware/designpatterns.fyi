@@ -45,7 +45,16 @@
           <h1>Rate Limiting</h1>
           
           <p class="lede">Cap how quickly a client or service may consume a resource.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Rate Limiting</strong> is a distributed and cloud pattern. Cap how quickly a client or service may consume a resource.</p>
+            <p>Use it when this is true: One client or tenant can exhaust a shared API or database.</p>
+            <p>Avoid it when this is true: Limits that are too tight reject legitimate bursts and look like an outage.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

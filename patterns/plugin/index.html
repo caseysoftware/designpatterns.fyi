@@ -45,7 +45,16 @@
           <h1>Plugin</h1>
           
           <p class="lede">Link implementations during configuration rather than compilation.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Plugin</strong> is a enterprise application pattern. Link implementations during configuration rather than compilation.</p>
+            <p>Use it when this is true: Test and production need different implementations of the same interface.</p>
+            <p>Avoid it when this is true: Plugin configuration that is wrong fails at runtime, often late, unless startup validates the binding.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

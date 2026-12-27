@@ -45,7 +45,16 @@
           <h1>Concrete Table Inheritance</h1>
           
           <p class="lede">Store an inheritance hierarchy with one table per concrete class.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Concrete Table Inheritance</strong> is a enterprise application pattern. Store an inheritance hierarchy with one table per concrete class.</p>
+            <p>Use it when this is true: Most queries and screens deal with one concrete subclass at a time.</p>
+            <p>Avoid it when this is true: Duplicated base columns can drift if a shared field is added to one concrete table and not the others.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

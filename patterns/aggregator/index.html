@@ -45,7 +45,16 @@
           <h1>Aggregator</h1>
           
           <p class="lede">Collect related messages and combine them into one.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Aggregator</strong> is a integration pattern. Collect related messages and combine them into one.</p>
+            <p>Use it when this is true: A later step cannot proceed until several related replies have arrived.</p>
+            <p>Avoid it when this is true: Aggregator state must be durable if a crash would otherwise lose collected fragments.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

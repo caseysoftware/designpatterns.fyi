@@ -45,7 +45,16 @@
           <h1>Identity Map</h1>
           
           <p class="lede">Load each object once and look it up from a map on later references.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Identity Map</strong> is a enterprise application pattern. Load each object once and look it up from a map on later references.</p>
+            <p>Use it when this is true: The same customer object appears twice in memory with different field values after two loads.</p>
+            <p>Avoid it when this is true: A process-wide Identity Map becomes a stale cache and a memory leak unless entries are expired or scoped.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

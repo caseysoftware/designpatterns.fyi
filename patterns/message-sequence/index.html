@@ -45,7 +45,16 @@
           <h1>Message Sequence</h1>
           
           <p class="lede">Split a large payload into a numbered sequence of messages.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Message Sequence</strong> is a integration pattern. Split a large payload into a numbered sequence of messages.</p>
+            <p>Use it when this is true: A payload exceeds the broker&#x27;s maximum message size.</p>
+            <p>Avoid it when this is true: Reassembly state must time out; otherwise incomplete sequences leak memory on the consumer.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

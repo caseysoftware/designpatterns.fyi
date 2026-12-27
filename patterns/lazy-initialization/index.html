@@ -45,7 +45,16 @@
           <h1>Lazy Initialization</h1>
           
           <p class="lede">Delay creating an object or computing a value until it is first needed.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Lazy Initialization</strong> is a creational pattern. Delay creating an object or computing a value until it is first needed.</p>
+            <p>Use it when this is true: Startup time is dominated by objects a typical request never touches.</p>
+            <p>Avoid it when this is true: The first request pays a latency spike that eager setup would have absorbed at start.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

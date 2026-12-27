@@ -45,7 +45,16 @@
           <h1>Recipient List</h1>
           
           <p class="lede">Send a message to a computed list of recipients.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Recipient List</strong> is a integration pattern. Send a message to a computed list of recipients.</p>
+            <p>Use it when this is true: The destinations for a message depend on data in the message or on a lookup.</p>
+            <p>Avoid it when this is true: Partial fan-out is a real failure mode: some recipients get the message and others do not.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

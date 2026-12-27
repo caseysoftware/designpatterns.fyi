@@ -45,7 +45,16 @@
           <h1>Join</h1>
           
           <p class="lede">Coordinate concurrent work by waiting for a set of messages or tasks to arrive together.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Join</strong> is a concurrency pattern. Coordinate concurrent work by waiting for a set of messages or tasks to arrive together.</p>
+            <p>Use it when this is true: A later step must wait for several independent messages or tasks to finish.</p>
+            <p>Avoid it when this is true: A join that waits for a message that never arrives hangs unless a timeout or cancel path exists.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

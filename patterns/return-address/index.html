@@ -45,7 +45,16 @@
           <h1>Return Address</h1>
           
           <p class="lede">Tell the receiver where to send the reply.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Return Address</strong> is a integration pattern. Tell the receiver where to send the reply.</p>
+            <p>Use it when this is true: One request queue is consumed by a service that must answer many independent clients.</p>
+            <p>Avoid it when this is true: A return address that points at a private queue must be cleaned up, or orphaned queues accumulate.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

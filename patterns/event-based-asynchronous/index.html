@@ -45,7 +45,16 @@
           <h1>Event-Based Asynchronous</h1>
           
           <p class="lede">Report completion of asynchronous work through events rather than blocking waits.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Event-Based Asynchronous</strong> is a concurrency pattern. Report completion of asynchronous work through events rather than blocking waits.</p>
+            <p>Use it when this is true: A UI or event-loop thread must start work that cannot finish before the current handler returns.</p>
+            <p>Avoid it when this is true: Completion handlers that touch UI state must run on the thread the UI requires.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

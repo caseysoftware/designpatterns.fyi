@@ -45,7 +45,16 @@
           <h1>Chain of Responsibility</h1>
           <p class="aliases">Also known as CoR</p>
           <p class="lede">Pass a request along a chain of handlers until one of them handles it.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Chain of Responsibility</strong> is a behavioral pattern. Pass a request along a chain of handlers until one of them handles it.</p>
+            <p>Use it when this is true: The same request is checked by several independent rules before any real work happens.</p>
+            <p>Avoid it when this is true: A request can fall off the end of the chain with no handler, so the design needs an explicit default or failure path.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

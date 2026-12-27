@@ -45,7 +45,16 @@
           <h1>Serialized LOB</h1>
           
           <p class="lede">Save a graph of objects by serializing it into one large database field.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Serialized LOB</strong> is a enterprise application pattern. Save a graph of objects by serializing it into one large database field.</p>
+            <p>Use it when this is true: The application always loads and saves an entire graph and never queries inside it.</p>
+            <p>Avoid it when this is true: Once data lives in a LOB, SQL cannot filter, join, or index the nested fields without extra extraction.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

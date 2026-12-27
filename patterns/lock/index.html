@@ -45,7 +45,16 @@
           <h1>Lock</h1>
           
           <p class="lede">Give one thread exclusive access to a resource while others wait.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Lock</strong> is a concurrency pattern. Give one thread exclusive access to a resource while others wait.</p>
+            <p>Use it when this is true: Shared mutable state is read and written from more than one thread.</p>
+            <p>Avoid it when this is true: Locks held too long serialize the system and destroy throughput.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

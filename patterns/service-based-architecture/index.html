@@ -45,7 +45,16 @@
           <h1>Service-Based Architecture</h1>
           
           <p class="lede">Split a system into a handful of coarse-grained domain services, often sharing a database.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Service-Based Architecture</strong> is a architectural pattern. Split a system into a handful of coarse-grained domain services, often sharing a database.</p>
+            <p>Use it when this is true: A handful of domain areas already map to distinct teams or release cadences.</p>
+            <p>Avoid it when this is true: A shared database keeps services coupled at the schema even if binaries deploy separately.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

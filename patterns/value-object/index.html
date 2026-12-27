@@ -45,7 +45,16 @@
           <h1>Value Object</h1>
           
           <p class="lede">Model a small object whose equality is based on attributes, not identity.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Value Object</strong> is a domain modeling pattern. Model a small object whose equality is based on attributes, not identity.</p>
+            <p>Use it when this is true: Equality checks on dates, amounts, or addresses fail because the code compares object identity instead of the fields that matter.</p>
+            <p>Avoid it when this is true: Do not give a value object a durable identity just to make persistence or ORM mapping easier.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

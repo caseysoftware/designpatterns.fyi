@@ -45,7 +45,16 @@
           <h1>Multiton</h1>
           
           <p class="lede">Keep a named set of instances and provide access to each by key.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Multiton</strong> is a creational pattern. Keep a named set of instances and provide access to each by key.</p>
+            <p>Use it when this is true: Callers independently construct objects that should be unique for a given name.</p>
+            <p>Avoid it when this is true: A multiton is still global state, keyed rather than singular, and complicates tests.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

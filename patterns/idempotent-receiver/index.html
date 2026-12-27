@@ -45,7 +45,16 @@
           <h1>Idempotent Receiver</h1>
           <p class="aliases">Also known as Idempotent Consumer</p>
           <p class="lede">Make repeated delivery of the same message safe.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Idempotent Receiver</strong> is a integration pattern. Make repeated delivery of the same message safe.</p>
+            <p>Use it when this is true: Duplicate rows or double charges appear after consumer restarts.</p>
+            <p>Avoid it when this is true: Idempotency keys must be stable; generating a new id on retry defeats the check.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

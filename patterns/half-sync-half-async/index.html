@@ -45,7 +45,16 @@
           <h1>Half-Sync/Half-Async</h1>
           
           <p class="lede">Split a system into synchronous and asynchronous layers joined by a queue.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Half-Sync/Half-Async</strong> is a concurrency pattern. Split a system into synchronous and asynchronous layers joined by a queue.</p>
+            <p>Use it when this is true: I/O must stay event-driven, while business services are written as blocking calls.</p>
+            <p>Avoid it when this is true: The queue is a new source of latency, overflow, and back-pressure decisions.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

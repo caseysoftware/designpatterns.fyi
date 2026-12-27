@@ -45,7 +45,16 @@
           <h1>Wrapper Facade</h1>
           
           <p class="lede">Wrap low-level functions and data in a concise, type-safe object interface.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Wrapper Facade</strong> is a structural pattern. Wrap low-level functions and data in a concise, type-safe object interface.</p>
+            <p>Use it when this is true: Application code passes raw handles and checks integer error codes after every call.</p>
+            <p>Avoid it when this is true: A wrapper that merely renames each native function one-for-one adds a layer without cohesion.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

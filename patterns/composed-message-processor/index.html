@@ -45,7 +45,16 @@
           <h1>Composed Message Processor</h1>
           
           <p class="lede">Split a message, route the parts, and reaggregate the results.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Composed Message Processor</strong> is a integration pattern. Split a message, route the parts, and reaggregate the results.</p>
+            <p>Use it when this is true: A single request contains items that belong to different backend systems.</p>
+            <p>Avoid it when this is true: Partial failure is the hard case: the processor must define whether to compensate, retry, or return a mixed result.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

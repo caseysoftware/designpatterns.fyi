@@ -45,7 +45,16 @@
           <h1>Backends for Frontends</h1>
           <p class="aliases">Also known as BFF</p>
           <p class="lede">Give each frontend its own backend tailored to that client&#x27;s needs.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Backends for Frontends</strong> is a distributed and cloud pattern. Give each frontend its own backend tailored to that client&#x27;s needs.</p>
+            <p>Use it when this is true: One API payload tries to satisfy mobile, web, and partner clients at once.</p>
+            <p>Avoid it when this is true: Each extra backend is another deployable with its own auth, monitoring, and drift risk.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

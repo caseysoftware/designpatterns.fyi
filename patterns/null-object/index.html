@@ -45,7 +45,16 @@
           <h1>Null Object</h1>
           
           <p class="lede">Provide a do-nothing object so callers can avoid null checks.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Null Object</strong> is a behavioral pattern. Provide a do-nothing object so callers can avoid null checks.</p>
+            <p>Use it when this is true: Call sites repeat the same null check before every use of an optional collaborator.</p>
+            <p>Avoid it when this is true: A null object can hide a missing dependency that should have been treated as an error.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

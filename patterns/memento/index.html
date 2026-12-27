@@ -45,7 +45,16 @@
           <h1>Memento</h1>
           <p class="aliases">Also known as Snapshot</p>
           <p class="lede">Capture an object&#x27;s state so it can be restored later without breaking encapsulation.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Memento</strong> is a behavioral pattern. Capture an object&#x27;s state so it can be restored later without breaking encapsulation.</p>
+            <p>Use it when this is true: Users need undo, redo, or a return to a named checkpoint.</p>
+            <p>Avoid it when this is true: Snapshots of large object graphs consume memory quickly if history is unbounded.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

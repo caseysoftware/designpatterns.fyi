@@ -45,7 +45,16 @@
           <h1>Correlation Identifier</h1>
           
           <p class="lede">Mark a reply with an identifier that matches it to the original request.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Correlation Identifier</strong> is a integration pattern. Mark a reply with an identifier that matches it to the original request.</p>
+            <p>Use it when this is true: A client has several outstanding requests and replies arrive on one shared queue.</p>
+            <p>Avoid it when this is true: Reusing identifiers, or generating ones that can collide, matches the wrong reply to a request.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

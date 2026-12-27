@@ -45,7 +45,16 @@
           <h1>Singleton</h1>
           
           <p class="lede">Ensure a class has one instance and provide a well-known access point to it.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Singleton</strong> is a creational pattern. Ensure a class has one instance and provide a well-known access point to it.</p>
+            <p>Use it when this is true: Two independently constructed objects contend for one underlying resource.</p>
+            <p>Avoid it when this is true: A singleton is global mutable state and makes unit tests order-dependent.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

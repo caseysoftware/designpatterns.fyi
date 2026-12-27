@@ -45,7 +45,16 @@
           <h1>Strategy</h1>
           <p class="aliases">Also known as Policy</p>
           <p class="lede">Encapsulate a family of algorithms and make them interchangeable.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Strategy</strong> is a behavioral pattern. Encapsulate a family of algorithms and make them interchangeable.</p>
+            <p>Use it when this is true: A method contains a growing switch that selects among algorithms for the same job.</p>
+            <p>Avoid it when this is true: Clients must know the strategy variants in order to choose among them, which leaks policy names outward.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

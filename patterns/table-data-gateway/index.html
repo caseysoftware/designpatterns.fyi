@@ -45,7 +45,16 @@
           <h1>Table Data Gateway</h1>
           
           <p class="lede">Use one object as the gateway to all rows of a database table.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Table Data Gateway</strong> is a enterprise application pattern. Use one object as the gateway to all rows of a database table.</p>
+            <p>Use it when this is true: The same SELECT or UPDATE for a table is copied into several procedures with small WHERE-clause differences.</p>
+            <p>Avoid it when this is true: A gateway that returns raw record sets pushes mapping and null-handling back onto every caller.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

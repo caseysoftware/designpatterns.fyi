@@ -45,7 +45,16 @@
           <h1>Pipes and Filters</h1>
           
           <p class="lede">Process a stream of data through independent filters connected by pipes.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Pipes and Filters</strong> is a architectural pattern. Process a stream of data through independent filters connected by pipes.</p>
+            <p>Use it when this is true: Data already moves through a sequence of independent transformations.</p>
+            <p>Avoid it when this is true: Shared global state between filters destroys the independence the style depends on.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

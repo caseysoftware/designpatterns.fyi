@@ -45,7 +45,16 @@
           <h1>Sequential Convoy</h1>
           
           <p class="lede">Process related messages in order without blocking unrelated groups.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Sequential Convoy</strong> is a distributed and cloud pattern. Process related messages in order without blocking unrelated groups.</p>
+            <p>Use it when this is true: Updates for the same entity are applied out of order under concurrent consumers.</p>
+            <p>Avoid it when this is true: The grouping key must be chosen carefully; a hot key becomes a sequential bottleneck.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

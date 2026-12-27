@@ -45,7 +45,16 @@
           <h1>Index Table</h1>
           
           <p class="lede">Maintain indexes over fields that queries frequently filter on.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Index Table</strong> is a distributed and cloud pattern. Maintain indexes over fields that queries frequently filter on.</p>
+            <p>Use it when this is true: Queries filter on a field that is not the store&#x27;s primary key.</p>
+            <p>Avoid it when this is true: Index tables can drift from the source data unless writes update both, or a reliable projector exists.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

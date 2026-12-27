@@ -45,7 +45,16 @@
           <h1>Service Stub</h1>
           
           <p class="lede">Replace a problematic service with a stub during testing.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Service Stub</strong> is a enterprise application pattern. Replace a problematic service with a stub during testing.</p>
+            <p>Use it when this is true: Automated tests fail when an external sandbox is down or rate-limited.</p>
+            <p>Avoid it when this is true: A stub that diverges from the real service&#x27;s contract gives false confidence.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

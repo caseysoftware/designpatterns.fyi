@@ -45,7 +45,16 @@
           <h1>Path Routing</h1>
           
           <p class="lede">Expose each API service as a path under a shared hostname.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Path Routing</strong> is a cloud design patterns pattern. Expose each API service as a path under a shared hostname.</p>
+            <p>Use it when this is true: API consumers want one hostname for many services.</p>
+            <p>Avoid it when this is true: A mistaken path rule can take down unrelated services on the same host.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

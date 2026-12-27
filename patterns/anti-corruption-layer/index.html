@@ -45,7 +45,16 @@
           <h1>Anti-Corruption Layer</h1>
           <p class="aliases">Also known as ACL</p>
           <p class="lede">Translate between a new model and a legacy or foreign model so the new model stays clean.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Anti-Corruption Layer</strong> is a domain modeling pattern. Translate between a new model and a legacy or foreign model so the new model stays clean.</p>
+            <p>Use it when this is true: Local domain objects carry legacy status codes, table names, or vendor field names that domain experts do not use.</p>
+            <p>Avoid it when this is true: A translation layer adds latency, mapping code, and a second model of the same facts; skip it when the other model is already a good fit.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

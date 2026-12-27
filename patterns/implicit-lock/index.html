@@ -45,7 +45,16 @@
           <h1>Implicit Lock</h1>
           
           <p class="lede">Let framework or supertype code acquire offline locks on behalf of application code.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Implicit Lock</strong> is a concurrency pattern. Let framework or supertype code acquire offline locks on behalf of application code.</p>
+            <p>Use it when this is true: Application methods sometimes forget to acquire the offline lock before editing.</p>
+            <p>Avoid it when this is true: Implicit locking can acquire locks the developer did not expect, including on read paths.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

@@ -45,7 +45,16 @@
           <h1>Separated Interface</h1>
           
           <p class="lede">Define an interface in a different package from its implementation.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Separated Interface</strong> is a enterprise application pattern. Define an interface in a different package from its implementation.</p>
+            <p>Use it when this is true: A high-level package imports an infrastructure package only to call one implementation class.</p>
+            <p>Avoid it when this is true: Separating every interface into its own package for a small application adds noise without benefit.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

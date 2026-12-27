@@ -45,7 +45,16 @@
           <h1>Content Filter</h1>
           
           <p class="lede">Remove unneeded data from a message.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Content Filter</strong> is a integration pattern. Remove unneeded data from a message.</p>
+            <p>Use it when this is true: Consumers receive large payloads and ignore most of the fields.</p>
+            <p>Avoid it when this is true: Removing a field that a later hop still needs causes failures far from the filter.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

@@ -45,7 +45,16 @@
           <h1>Session Facade</h1>
           
           <p class="lede">Expose coarse-grained business services and hide the objects behind them.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Session Facade</strong> is a enterprise application pattern. Expose coarse-grained business services and hide the objects behind them.</p>
+            <p>Use it when this is true: A single user action currently requires several remote calls to entity or service objects.</p>
+            <p>Avoid it when this is true: A Session Facade that becomes a dumping ground for unrelated operations is hard to evolve.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

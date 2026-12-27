@@ -45,7 +45,16 @@
           <h1>Class Table Inheritance</h1>
           
           <p class="lede">Store an inheritance hierarchy with one table per class.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Class Table Inheritance</strong> is a enterprise application pattern. Store an inheritance hierarchy with one table per class.</p>
+            <p>Use it when this is true: Subclasses add substantial fields that would leave a single table sparse.</p>
+            <p>Avoid it when this is true: Loading a subclass requires joins across every level of the hierarchy, which can be costly.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

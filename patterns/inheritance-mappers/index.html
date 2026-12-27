@@ -45,7 +45,16 @@
           <h1>Inheritance Mappers</h1>
           
           <p class="lede">Organize mappers that persist an inheritance hierarchy.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Inheritance Mappers</strong> is a enterprise application pattern. Organize mappers that persist an inheritance hierarchy.</p>
+            <p>Use it when this is true: Finders contain growing switch statements on a discriminator or table name.</p>
+            <p>Avoid it when this is true: Inheritance Mappers add structure that is wasted on a hierarchy with one concrete class.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

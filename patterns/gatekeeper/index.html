@@ -45,7 +45,16 @@
           <h1>Gatekeeper</h1>
           
           <p class="lede">Validate and sanitize requests on a dedicated host before they reach private backends.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Gatekeeper</strong> is a distributed and cloud pattern. Validate and sanitize requests on a dedicated host before they reach private backends.</p>
+            <p>Use it when this is true: Backend services with sensitive data are reachable from the public network.</p>
+            <p>Avoid it when this is true: The gatekeeper is a choke point; it must be scaled, patched, and monitored as a critical component.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

@@ -45,7 +45,16 @@
           <h1>Dispatcher View</h1>
           
           <p class="lede">Let a controller dispatch to a view, with business processing deferred until view rendering.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Dispatcher View</strong> is a enterprise application pattern. Let a controller dispatch to a view, with business processing deferred until view rendering.</p>
+            <p>Use it when this is true: Many pages only display data and do not run a multi-step business transaction.</p>
+            <p>Avoid it when this is true: Deferring business processing into the view pulls logic into templates and helpers.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

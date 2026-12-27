@@ -179,6 +179,15 @@ input, select {
 
 .aliases { color: var(--muted); }
 
+.answer {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  padding: 0.2rem 1.05rem 1rem;
+  margin: 1.25rem 0;
+}
+
+.answer h2 { margin-top: 1rem; }
+
 .section-nav {
   display: flex;
   flex-wrap: wrap;

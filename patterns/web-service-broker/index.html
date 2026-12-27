@@ -45,7 +45,16 @@
           <h1>Web Service Broker</h1>
           
           <p class="lede">Expose services through XML web services and hide the details of invocation.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Web Service Broker</strong> is a integration pattern. Expose services through XML web services and hide the details of invocation.</p>
+            <p>Use it when this is true: Client code contains hard-coded service URLs and hand-built XML request documents.</p>
+            <p>Avoid it when this is true: A broker that merely forwards XML without a stable client contract still couples callers to provider schemas.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

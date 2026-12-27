@@ -45,7 +45,16 @@
           <h1>Factory Method</h1>
           <p class="aliases">Also known as Virtual Constructor</p>
           <p class="lede">Define a creation interface and let subclasses choose the concrete class to instantiate.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Factory Method</strong> is a creational pattern. Define a creation interface and let subclasses choose the concrete class to instantiate.</p>
+            <p>Use it when this is true: A shared algorithm constructs a collaborator with a hard-coded concrete class.</p>
+            <p>Avoid it when this is true: A creator hierarchy that exists only to call constructors adds types without buying flexibility.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

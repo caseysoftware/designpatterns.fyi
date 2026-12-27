@@ -45,7 +45,16 @@
           <h1>Message Filter</h1>
           
           <p class="lede">Drop messages that do not match a criterion.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Message Filter</strong> is a integration pattern. Drop messages that do not match a criterion.</p>
+            <p>Use it when this is true: A consumer acknowledges most messages without doing any work.</p>
+            <p>Avoid it when this is true: A filter that drops messages silently can hide producer bugs if the criterion is wrong.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

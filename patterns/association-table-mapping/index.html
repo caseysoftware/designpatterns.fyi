@@ -45,7 +45,16 @@
           <h1>Association Table Mapping</h1>
           
           <p class="lede">Store a many-to-many association as a table of foreign keys.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Association Table Mapping</strong> is a enterprise application pattern. Store a many-to-many association as a table of foreign keys.</p>
+            <p>Use it when this is true: Objects on both sides hold collections of the other type, and the schema has no place for those links.</p>
+            <p>Avoid it when this is true: Updating a many-to-many collection by deleting all links and reinserting them can break concurrent editors and audit history.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

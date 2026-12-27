@@ -45,7 +45,16 @@
           <h1>Dead Letter Channel</h1>
           <p class="aliases">Also known as Dead Letter Queue, DLQ</p>
           <p class="lede">Move messages that cannot be delivered to a channel for later inspection.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Dead Letter Channel</strong> is a integration pattern. Move messages that cannot be delivered to a channel for later inspection.</p>
+            <p>Use it when this is true: Messages disappear after a retry limit and nobody can recover the payload.</p>
+            <p>Avoid it when this is true: Dead letters that are not alerted on will accumulate until a business process is quietly broken.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

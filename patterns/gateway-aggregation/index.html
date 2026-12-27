@@ -45,7 +45,16 @@
           <h1>Gateway Aggregation</h1>
           
           <p class="lede">Have a gateway combine several backend calls into one client request.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Gateway Aggregation</strong> is a distributed and cloud pattern. Have a gateway combine several backend calls into one client request.</p>
+            <p>Use it when this is true: A client issues several backend calls to render one view.</p>
+            <p>Avoid it when this is true: The gateway&#x27;s latency is roughly the slowest backend call, plus aggregation time.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

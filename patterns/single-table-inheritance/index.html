@@ -45,7 +45,16 @@
           <h1>Single Table Inheritance</h1>
           
           <p class="lede">Store an inheritance hierarchy in one table with columns for every subclass field.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Single Table Inheritance</strong> is a enterprise application pattern. Store an inheritance hierarchy in one table with columns for every subclass field.</p>
+            <p>Use it when this is true: Queries frequently load mixed subclasses of one hierarchy and need a simple polymorphic result.</p>
+            <p>Avoid it when this is true: Many subclasses with many exclusive fields produce a wide table full of nulls.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

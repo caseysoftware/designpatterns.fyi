@@ -45,7 +45,16 @@
           <h1>Lazy Acquisition</h1>
           
           <p class="lede">Acquire a resource only when it is first needed.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Lazy Acquisition</strong> is a resource management pattern. Acquire a resource only when it is first needed.</p>
+            <p>Use it when this is true: Startup opens resources that many runs never use.</p>
+            <p>Avoid it when this is true: The first request after idle time pays a latency spike that eager setup would have hidden.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

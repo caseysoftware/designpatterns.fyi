@@ -45,7 +45,16 @@
           <h1>Private Class Data</h1>
           
           <p class="lede">Restrict write access to an object&#x27;s attributes by exposing them through a separate data holder.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Private Class Data</strong> is a structural pattern. Restrict write access to an object&#x27;s attributes by exposing them through a separate data holder.</p>
+            <p>Use it when this is true: Fields that should be stable after construction still have setters.</p>
+            <p>Avoid it when this is true: Attributes that must change during the object&#x27;s life do not belong in a write-once holder.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>

@@ -45,7 +45,16 @@
           <h1>Dependent Mapping</h1>
           
           <p class="lede">Let one class perform the database mapping for a child class.</p>
+          
+          <section id="answer" class="answer">
+            <h2>Short answer</h2>
+            <p><strong>Dependent Mapping</strong> is a enterprise application pattern. Let one class perform the database mapping for a child class.</p>
+            <p>Use it when this is true: Child rows are always inserted, updated, and deleted together with a parent row.</p>
+            <p>Avoid it when this is true: If another aggregate needs to reference the child by identity, the child is no longer a dependent.</p>
+          </section>
+        
           <nav class="section-nav" aria-label="On this page">
+            <a href="#answer">Short answer</a>
             <a href="#definition">Definition</a>
             <a href="#problem">Problem</a>
             <a href="#symptoms">Symptoms</a>
