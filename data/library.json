@@ -238,7 +238,8 @@
       "related": [
         "multiton",
         "registry",
-        "double-checked-locking"
+        "double-checked-locking",
+        "thread-specific-storage"
       ]
     },
     {
@@ -320,7 +321,8 @@
       "related": [
         "thread-pool",
         "caching",
-        "flyweight"
+        "flyweight",
+        "resource-lifecycle-manager"
       ]
     },
     {
@@ -362,6 +364,7 @@
         "bridge",
         "anti-corruption-layer",
         "proxy",
+        "marker-interface",
         "wrapper-facade",
         "gateway",
         "channel-adapter",
@@ -387,7 +390,8 @@
       ],
       "related": [
         "adapter",
-        "strategy"
+        "strategy",
+        "twin"
       ]
     },
     {
@@ -460,6 +464,7 @@
         "wrapper-facade",
         "whole-part",
         "anti-corruption-layer",
+        "strangler-fig",
         "controller"
       ]
     },
@@ -524,7 +529,8 @@
       ],
       "related": [
         "decorator",
-        "strategy"
+        "strategy",
+        "twin"
       ]
     },
     {
@@ -560,7 +566,10 @@
       "aliases": [
         "Marker"
       ],
-      "related": []
+      "related": [
+        "adapter",
+        "plugin"
+      ]
     },
     {
       "slug": "module",
@@ -595,7 +604,10 @@
       "aliases": [
         "Twin pattern"
       ],
-      "related": []
+      "related": [
+        "bridge",
+        "delegation"
+      ]
     },
     {
       "slug": "private-class-data",
@@ -611,7 +623,10 @@
       "aliases": [
         "Class Data"
       ],
-      "related": []
+      "related": [
+        "memento",
+        "value-object"
+      ]
     },
     {
       "slug": "chain-of-responsibility",
@@ -653,8 +668,10 @@
         "command-processor",
         "memento",
         "chain-of-responsibility",
+        "servant",
         "active-object",
-        "command-message"
+        "command-message",
+        "service-activator"
       ]
     },
     {
@@ -736,6 +753,7 @@
       ],
       "related": [
         "command",
+        "private-class-data",
         "command-processor"
       ]
     },
@@ -759,6 +777,7 @@
         "mediator",
         "blackboard",
         "binding-properties",
+        "event-based-asynchronous",
         "reactor",
         "event-message",
         "domain-event"
@@ -847,7 +866,8 @@
         "composite",
         "iterator",
         "extension-object",
-        "interpreter"
+        "interpreter",
+        "servant"
       ]
     },
     {
@@ -866,7 +886,8 @@
         "Blackboard architecture"
       ],
       "related": [
-        "observer"
+        "observer",
+        "space-based-architecture"
       ]
     },
     {
@@ -919,7 +940,10 @@
       "aliases": [
         "Helper servant"
       ],
-      "related": []
+      "related": [
+        "visitor",
+        "command"
+      ]
     },
     {
       "slug": "specification",
@@ -953,7 +977,10 @@
       "aliases": [
         "Naked Objects pattern"
       ],
-      "related": []
+      "related": [
+        "domain-model",
+        "model-view-controller"
+      ]
     },
     {
       "slug": "active-object",
@@ -973,6 +1000,7 @@
       "related": [
         "command",
         "future",
+        "join",
         "scheduler",
         "half-sync-half-async"
       ]
@@ -1048,7 +1076,10 @@
         "EAP",
         "Event-based Asynchronous Pattern"
       ],
-      "related": []
+      "related": [
+        "future",
+        "observer"
+      ]
     },
     {
       "slug": "guarded-suspension",
@@ -1083,7 +1114,10 @@
       "aliases": [
         "Join pattern"
       ],
-      "related": []
+      "related": [
+        "future",
+        "active-object"
+      ]
     },
     {
       "slug": "lock",
@@ -1221,6 +1255,7 @@
       "related": [
         "object-pool",
         "half-sync-half-async",
+        "thread-specific-storage",
         "leader-followers"
       ]
     },
@@ -1239,7 +1274,10 @@
       "aliases": [
         "Thread Local Storage"
       ],
-      "related": []
+      "related": [
+        "thread-pool",
+        "singleton"
+      ]
     },
     {
       "slug": "scoped-locking",
@@ -1427,7 +1465,8 @@
       ],
       "related": [
         "decorator",
-        "chain-of-responsibility"
+        "chain-of-responsibility",
+        "context-object"
       ]
     },
     {
@@ -1463,7 +1502,9 @@
         "Promise"
       ],
       "related": [
-        "active-object"
+        "active-object",
+        "event-based-asynchronous",
+        "join"
       ]
     },
     {
@@ -1486,6 +1527,7 @@
         "hexagonal-architecture",
         "layered-architecture",
         "microkernel",
+        "reflection",
         "modular-monolith",
         "layer-supertype"
       ]
@@ -1531,6 +1573,7 @@
         "message-broker",
         "client-dispatcher-server",
         "forwarder-receiver",
+        "client-server",
         "web-service-broker"
       ]
     },
@@ -1554,6 +1597,7 @@
         "model-view-presenter",
         "model-view-viewmodel",
         "presentation-abstraction-control",
+        "naked-objects",
         "view-handler"
       ]
     },
@@ -1592,7 +1636,8 @@
       ],
       "related": [
         "plugin",
-        "layers"
+        "layers",
+        "reflection"
       ]
     },
     {
@@ -1609,7 +1654,10 @@
       "aliases": [
         "Meta-level architecture"
       ],
-      "related": []
+      "related": [
+        "layers",
+        "microkernel"
+      ]
     },
     {
       "slug": "whole-part",
@@ -1806,7 +1854,8 @@
         "service-oriented-architecture",
         "api-gateway",
         "modular-monolith",
-        "service-based-architecture"
+        "service-based-architecture",
+        "serverless-architecture"
       ]
     },
     {
@@ -1825,7 +1874,8 @@
       ],
       "related": [
         "microservices",
-        "layers"
+        "layers",
+        "big-ball-of-mud"
       ]
     },
     {
@@ -1879,7 +1929,10 @@
         "Space based architecture",
         "Tuple space"
       ],
-      "related": []
+      "related": [
+        "blackboard",
+        "event-driven-architecture"
+      ]
     },
     {
       "slug": "event-driven-architecture",
@@ -1897,7 +1950,8 @@
       ],
       "related": [
         "publisher-subscriber",
-        "event-sourcing"
+        "event-sourcing",
+        "space-based-architecture"
       ]
     },
     {
@@ -1914,7 +1968,10 @@
       "aliases": [
         "Client/Server"
       ],
-      "related": []
+      "related": [
+        "broker",
+        "peer-to-peer"
+      ]
     },
     {
       "slug": "peer-to-peer",
@@ -1931,7 +1988,8 @@
         "P2P"
       ],
       "related": [
-        "forwarder-receiver"
+        "forwarder-receiver",
+        "client-server"
       ]
     },
     {
@@ -2007,6 +2065,7 @@
       "related": [
         "transaction-script",
         "service-layer",
+        "naked-objects",
         "table-module",
         "business-object"
       ]
@@ -2067,7 +2126,8 @@
       ],
       "related": [
         "row-data-gateway",
-        "data-mapper"
+        "data-mapper",
+        "record-set"
       ]
     },
     {
@@ -2189,7 +2249,8 @@
       ],
       "related": [
         "lazy-initialization",
-        "proxy"
+        "proxy",
+        "partial-acquisition"
       ]
     },
     {
@@ -2225,7 +2286,8 @@
         "Foreign Key"
       ],
       "related": [
-        "association-table-mapping"
+        "association-table-mapping",
+        "dependent-mapping"
       ]
     },
     {
@@ -2260,7 +2322,10 @@
       "aliases": [
         "Dependent objects mapping"
       ],
-      "related": []
+      "related": [
+        "foreign-key-mapping",
+        "aggregate"
+      ]
     },
     {
       "slug": "embedded-value",
@@ -2407,7 +2472,8 @@
         "Query Object pattern"
       ],
       "related": [
-        "repository"
+        "repository",
+        "value-list-handler"
       ]
     },
     {
@@ -2428,6 +2494,7 @@
       "related": [
         "data-mapper",
         "query-object",
+        "service-stub",
         "aggregate"
       ]
     },
@@ -2596,7 +2663,10 @@
       "aliases": [
         "Request context"
       ],
-      "related": []
+      "related": [
+        "data-transfer-object",
+        "interceptor"
+      ]
     },
     {
       "slug": "remote-facade",
@@ -2636,7 +2706,10 @@
       ],
       "related": [
         "remote-facade",
-        "transfer-object-assembler"
+        "context-object",
+        "record-set",
+        "transfer-object-assembler",
+        "value-list-handler"
       ]
     },
     {
@@ -2654,7 +2727,8 @@
         "Optimistic lock"
       ],
       "related": [
-        "pessimistic-offline-lock"
+        "pessimistic-offline-lock",
+        "implicit-lock"
       ]
     },
     {
@@ -2673,7 +2747,8 @@
       ],
       "related": [
         "optimistic-offline-lock",
-        "coarse-grained-lock"
+        "coarse-grained-lock",
+        "implicit-lock"
       ]
     },
     {
@@ -2708,7 +2783,10 @@
       "aliases": [
         "Implicit locking"
       ],
-      "related": []
+      "related": [
+        "optimistic-offline-lock",
+        "pessimistic-offline-lock"
+      ]
     },
     {
       "slug": "client-session-state",
@@ -2782,6 +2860,7 @@
       "related": [
         "adapter",
         "data-mapper",
+        "service-stub",
         "messaging-gateway",
         "gatekeeper"
       ]
@@ -2800,7 +2879,10 @@
       "aliases": [
         "Test stub"
       ],
-      "related": []
+      "related": [
+        "gateway",
+        "repository"
+      ]
     },
     {
       "slug": "record-set",
@@ -2816,7 +2898,10 @@
       "aliases": [
         "Result set"
       ],
-      "related": []
+      "related": [
+        "table-data-gateway",
+        "data-transfer-object"
+      ]
     },
     {
       "slug": "mapper",
@@ -2912,6 +2997,7 @@
       "related": [
         "money",
         "entity",
+        "private-class-data",
         "embedded-value",
         "side-effect-free-functions"
       ]
@@ -2969,6 +3055,7 @@
       "related": [
         "separated-interface",
         "dependency-injection",
+        "marker-interface",
         "component-configurator",
         "microkernel"
       ]
@@ -3101,7 +3188,10 @@
       "aliases": [
         "Paged query handler"
       ],
-      "related": []
+      "related": [
+        "query-object",
+        "data-transfer-object"
+      ]
     },
     {
       "slug": "domain-store",
@@ -3264,7 +3354,16 @@
       "aliases": [
         "EIP Message"
       ],
-      "related": []
+      "related": [
+        "message-channel",
+        "command-message",
+        "document-message",
+        "message-expiration",
+        "format-indicator",
+        "envelope-wrapper",
+        "claim-check",
+        "test-message"
+      ]
     },
     {
       "slug": "command-message",
@@ -3281,7 +3380,8 @@
         "Command Message pattern"
       ],
       "related": [
-        "command"
+        "command",
+        "message"
       ]
     },
     {
@@ -3298,7 +3398,10 @@
       "aliases": [
         "Document Message pattern"
       ],
-      "related": []
+      "related": [
+        "message",
+        "event-message"
+      ]
     },
     {
       "slug": "event-message",
@@ -3315,7 +3418,8 @@
         "Event Message pattern"
       ],
       "related": [
-        "observer"
+        "observer",
+        "document-message"
       ]
     },
     {
@@ -3371,7 +3475,8 @@
         "Correlation ID"
       ],
       "related": [
-        "request-reply"
+        "request-reply",
+        "message-history"
       ]
     },
     {
@@ -3408,7 +3513,10 @@
         "TTL",
         "Time to live"
       ],
-      "related": []
+      "related": [
+        "message",
+        "guaranteed-delivery"
+      ]
     },
     {
       "slug": "format-indicator",
@@ -3424,7 +3532,10 @@
       "aliases": [
         "Format Indicator pattern"
       ],
-      "related": []
+      "related": [
+        "message",
+        "canonical-data-model"
+      ]
     },
     {
       "slug": "message-channel",
@@ -3443,7 +3554,12 @@
       "related": [
         "point-to-point-channel",
         "publish-subscribe-channel",
-        "messaging"
+        "messaging",
+        "message",
+        "datatype-channel",
+        "guaranteed-delivery",
+        "channel-purger",
+        "priority-queue"
       ]
     },
     {
@@ -3482,7 +3598,11 @@
       "related": [
         "publisher-subscriber",
         "message-channel",
-        "point-to-point-channel"
+        "point-to-point-channel",
+        "datatype-channel",
+        "message-bus",
+        "recipient-list",
+        "durable-subscriber"
       ]
     },
     {
@@ -3499,7 +3619,10 @@
       "aliases": [
         "Datatype Channel pattern"
       ],
-      "related": []
+      "related": [
+        "message-channel",
+        "publish-subscribe-channel"
+      ]
     },
     {
       "slug": "invalid-message-channel",
@@ -3535,7 +3658,8 @@
         "DLQ"
       ],
       "related": [
-        "invalid-message-channel"
+        "invalid-message-channel",
+        "channel-purger"
       ]
     },
     {
@@ -3552,7 +3676,12 @@
       "aliases": [
         "Persistent messaging"
       ],
-      "related": []
+      "related": [
+        "message-channel",
+        "durable-subscriber",
+        "message-expiration",
+        "transactional-client"
+      ]
     },
     {
       "slug": "channel-adapter",
@@ -3569,7 +3698,8 @@
         "Messaging adapter"
       ],
       "related": [
-        "adapter"
+        "adapter",
+        "messaging-bridge"
       ]
     },
     {
@@ -3588,7 +3718,10 @@
       "aliases": [
         "Messaging Bridge pattern"
       ],
-      "related": []
+      "related": [
+        "channel-adapter",
+        "message-translator"
+      ]
     },
     {
       "slug": "message-bus",
@@ -3604,7 +3737,11 @@
       "aliases": [
         "ESB backbone"
       ],
-      "related": []
+      "related": [
+        "message-broker",
+        "publish-subscribe-channel",
+        "control-bus"
+      ]
     },
     {
       "slug": "message-router",
@@ -3622,7 +3759,9 @@
       ],
       "related": [
         "content-based-router",
-        "pipes-and-filters"
+        "pipes-and-filters",
+        "message-filter",
+        "detour"
       ]
     },
     {
@@ -3640,7 +3779,9 @@
         "CBR"
       ],
       "related": [
-        "message-router"
+        "message-router",
+        "message-filter",
+        "dynamic-router"
       ]
     },
     {
@@ -3657,7 +3798,11 @@
       "aliases": [
         "Message Filter pattern"
       ],
-      "related": []
+      "related": [
+        "content-based-router",
+        "message-router",
+        "selective-consumer"
+      ]
     },
     {
       "slug": "dynamic-router",
@@ -3673,7 +3818,10 @@
       "aliases": [
         "Dynamic Router pattern"
       ],
-      "related": []
+      "related": [
+        "content-based-router",
+        "recipient-list"
+      ]
     },
     {
       "slug": "recipient-list",
@@ -3689,7 +3837,11 @@
       "aliases": [
         "Recipient List pattern"
       ],
-      "related": []
+      "related": [
+        "publish-subscribe-channel",
+        "splitter",
+        "dynamic-router"
+      ]
     },
     {
       "slug": "splitter",
@@ -3708,7 +3860,10 @@
       "related": [
         "aggregator",
         "message-sequence",
-        "composed-message-processor"
+        "recipient-list",
+        "resequencer",
+        "composed-message-processor",
+        "scatter-gather"
       ]
     },
     {
@@ -3728,7 +3883,9 @@
       "related": [
         "splitter",
         "message-sequence",
-        "composed-message-processor"
+        "resequencer",
+        "composed-message-processor",
+        "scatter-gather"
       ]
     },
     {
@@ -3745,7 +3902,11 @@
       "aliases": [
         "Message Resequencer"
       ],
-      "related": []
+      "related": [
+        "aggregator",
+        "splitter",
+        "sequential-convoy"
+      ]
     },
     {
       "slug": "composed-message-processor",
@@ -3782,7 +3943,10 @@
       "aliases": [
         "Scatter Gather"
       ],
-      "related": []
+      "related": [
+        "splitter",
+        "aggregator"
+      ]
     },
     {
       "slug": "routing-slip",
@@ -3839,7 +4003,8 @@
         "Broker messaging"
       ],
       "related": [
-        "broker"
+        "broker",
+        "message-bus"
       ]
     },
     {
@@ -3857,7 +4022,9 @@
         "Translator"
       ],
       "related": [
-        "adapter"
+        "adapter",
+        "messaging-bridge",
+        "content-enricher"
       ]
     },
     {
@@ -3874,7 +4041,10 @@
       "aliases": [
         "Envelope"
       ],
-      "related": []
+      "related": [
+        "message",
+        "content-enricher"
+      ]
     },
     {
       "slug": "content-enricher",
@@ -3890,7 +4060,11 @@
       "aliases": [
         "Enricher"
       ],
-      "related": []
+      "related": [
+        "content-filter",
+        "message-translator",
+        "envelope-wrapper"
+      ]
     },
     {
       "slug": "content-filter",
@@ -3906,7 +4080,10 @@
       "aliases": [
         "Content Filter pattern"
       ],
-      "related": []
+      "related": [
+        "content-enricher",
+        "claim-check"
+      ]
     },
     {
       "slug": "claim-check",
@@ -3924,7 +4101,10 @@
       "aliases": [
         "Claim Check pattern"
       ],
-      "related": []
+      "related": [
+        "message",
+        "content-filter"
+      ]
     },
     {
       "slug": "normalizer",
@@ -3959,6 +4139,7 @@
         "Canonical model"
       ],
       "related": [
+        "format-indicator",
         "normalizer"
       ]
     },
@@ -3974,7 +4155,10 @@
         "eip"
       ],
       "aliases": [],
-      "related": []
+      "related": [
+        "messaging-gateway",
+        "polling-consumer"
+      ]
     },
     {
       "slug": "messaging-gateway",
@@ -3991,7 +4175,9 @@
         "Messaging Gateway pattern"
       ],
       "related": [
-        "gateway"
+        "gateway",
+        "messaging-endpoint",
+        "service-activator"
       ]
     },
     {
@@ -4026,7 +4212,10 @@
       "aliases": [
         "Transactional messaging client"
       ],
-      "related": []
+      "related": [
+        "guaranteed-delivery",
+        "inbox-and-outbox"
+      ]
     },
     {
       "slug": "polling-consumer",
@@ -4043,7 +4232,8 @@
         "Poller"
       ],
       "related": [
-        "event-driven-consumer"
+        "event-driven-consumer",
+        "messaging-endpoint"
       ]
     },
     {
@@ -4084,7 +4274,10 @@
       ],
       "related": [
         "message-dispatcher",
-        "queue-based-load-leveling"
+        "selective-consumer",
+        "priority-queue",
+        "queue-based-load-leveling",
+        "sequential-convoy"
       ]
     },
     {
@@ -4119,7 +4312,10 @@
       "aliases": [
         "Selective Consumer pattern"
       ],
-      "related": []
+      "related": [
+        "message-filter",
+        "competing-consumers"
+      ]
     },
     {
       "slug": "durable-subscriber",
@@ -4135,7 +4331,10 @@
       "aliases": [
         "Durable subscription"
       ],
-      "related": []
+      "related": [
+        "publish-subscribe-channel",
+        "guaranteed-delivery"
+      ]
     },
     {
       "slug": "idempotent-receiver",
@@ -4172,7 +4371,10 @@
       "aliases": [
         "Service Activator pattern"
       ],
-      "related": []
+      "related": [
+        "messaging-gateway",
+        "command"
+      ]
     },
     {
       "slug": "control-bus",
@@ -4188,7 +4390,10 @@
       "aliases": [
         "Control Bus pattern"
       ],
-      "related": []
+      "related": [
+        "message-bus",
+        "wire-tap"
+      ]
     },
     {
       "slug": "detour",
@@ -4204,7 +4409,10 @@
       "aliases": [
         "Detour pattern"
       ],
-      "related": []
+      "related": [
+        "wire-tap",
+        "message-router"
+      ]
     },
     {
       "slug": "wire-tap",
@@ -4220,7 +4428,12 @@
       "aliases": [
         "Wire Tap pattern"
       ],
-      "related": []
+      "related": [
+        "detour",
+        "message-history",
+        "control-bus",
+        "test-message"
+      ]
     },
     {
       "slug": "message-history",
@@ -4236,7 +4449,11 @@
       "aliases": [
         "Message History pattern"
       ],
-      "related": []
+      "related": [
+        "wire-tap",
+        "correlation-identifier",
+        "message-store"
+      ]
     },
     {
       "slug": "message-store",
@@ -4252,7 +4469,10 @@
       "aliases": [
         "Message Store pattern"
       ],
-      "related": []
+      "related": [
+        "message-history",
+        "event-sourcing"
+      ]
     },
     {
       "slug": "smart-proxy",
@@ -4286,7 +4506,10 @@
       "aliases": [
         "Test Message pattern"
       ],
-      "related": []
+      "related": [
+        "wire-tap",
+        "message"
+      ]
     },
     {
       "slug": "channel-purger",
@@ -4302,7 +4525,10 @@
       "aliases": [
         "Channel Purger pattern"
       ],
-      "related": []
+      "related": [
+        "message-channel",
+        "dead-letter-channel"
+      ]
     },
     {
       "slug": "ambassador",
@@ -4346,7 +4572,10 @@
         "adapter",
         "facade",
         "hexagonal-architecture",
-        "conformist"
+        "quarantine",
+        "strangler-fig",
+        "conformist",
+        "separate-ways"
       ]
     },
     {
@@ -4428,7 +4657,8 @@
         "Lazy cache"
       ],
       "related": [
-        "caching"
+        "caching",
+        "static-content-hosting"
       ]
     },
     {
@@ -4475,6 +4705,7 @@
       "related": [
         "retry",
         "bulkhead",
+        "health-endpoint-monitoring",
         "chaos-engineering",
         "retry-storm"
       ]
@@ -4515,7 +4746,10 @@
       "aliases": [
         "Compute consolidation"
       ],
-      "related": []
+      "related": [
+        "serverless-architecture",
+        "sidecar"
+      ]
     },
     {
       "slug": "cqrs",
@@ -4535,7 +4769,8 @@
       ],
       "related": [
         "event-sourcing",
-        "materialized-view"
+        "materialized-view",
+        "data-lake"
       ]
     },
     {
@@ -4555,7 +4790,8 @@
         "Deployment Stamp"
       ],
       "related": [
-        "sharding"
+        "sharding",
+        "immutable-infrastructure"
       ]
     },
     {
@@ -4579,6 +4815,7 @@
       "related": [
         "cqrs",
         "event-driven-architecture",
+        "message-store",
         "inbox-and-outbox",
         "domain-event"
       ]
@@ -4620,7 +4857,10 @@
       "aliases": [
         "Identity federation"
       ],
-      "related": []
+      "related": [
+        "gatekeeper",
+        "valet-key"
+      ]
     },
     {
       "slug": "gatekeeper",
@@ -4639,7 +4879,10 @@
         "Gatekeeper pattern"
       ],
       "related": [
-        "gateway"
+        "gateway",
+        "federated-identity",
+        "quarantine",
+        "valet-key"
       ]
     },
     {
@@ -4725,7 +4968,9 @@
         "http-header-routing",
         "microservices",
         "gateway-aggregation",
-        "gateway-offloading"
+        "gateway-offloading",
+        "static-content-hosting",
+        "serverless-architecture"
       ]
     },
     {
@@ -4763,7 +5008,10 @@
       "aliases": [
         "Health Check"
       ],
-      "related": []
+      "related": [
+        "circuit-breaker",
+        "retry"
+      ]
     },
     {
       "slug": "index-table",
@@ -4802,7 +5050,8 @@
         "Leader Election pattern"
       ],
       "related": [
-        "leader-followers"
+        "leader-followers",
+        "scheduler-agent-supervisor"
       ]
     },
     {
@@ -4823,7 +5072,8 @@
       ],
       "related": [
         "cqrs",
-        "entity-attribute-value"
+        "entity-attribute-value",
+        "data-lake"
       ]
     },
     {
@@ -4842,7 +5092,10 @@
       "aliases": [
         "Priority Queue pattern"
       ],
-      "related": []
+      "related": [
+        "competing-consumers",
+        "message-channel"
+      ]
     },
     {
       "slug": "queue-based-load-leveling",
@@ -4881,7 +5134,10 @@
       "aliases": [
         "Quarantine pattern"
       ],
-      "related": []
+      "related": [
+        "gatekeeper",
+        "anti-corruption-layer"
+      ]
     },
     {
       "slug": "rate-limiting",
@@ -4924,7 +5180,8 @@
       ],
       "related": [
         "circuit-breaker",
-        "retry-storm"
+        "retry-storm",
+        "health-endpoint-monitoring"
       ]
     },
     {
@@ -4968,7 +5225,10 @@
       "aliases": [
         "Scheduler Agent Supervisor pattern"
       ],
-      "related": []
+      "related": [
+        "saga-orchestration",
+        "leader-election"
+      ]
     },
     {
       "slug": "sequential-convoy",
@@ -4985,7 +5245,10 @@
       "aliases": [
         "Sequential Convoy pattern"
       ],
-      "related": []
+      "related": [
+        "competing-consumers",
+        "resequencer"
+      ]
     },
     {
       "slug": "sharding",
@@ -5026,7 +5289,8 @@
         "Sidecar pattern"
       ],
       "related": [
-        "ambassador"
+        "ambassador",
+        "compute-resource-consolidation"
       ]
     },
     {
@@ -5045,7 +5309,10 @@
       "aliases": [
         "Static Content Hosting pattern"
       ],
-      "related": []
+      "related": [
+        "cache-aside",
+        "api-gateway"
+      ]
     },
     {
       "slug": "strangler-fig",
@@ -5066,7 +5333,10 @@
         "Strangler Pattern",
         "Strangler Fig Application"
       ],
-      "related": []
+      "related": [
+        "anti-corruption-layer",
+        "facade"
+      ]
     },
     {
       "slug": "throttling",
@@ -5105,7 +5375,10 @@
       "aliases": [
         "Valet Key pattern"
       ],
-      "related": []
+      "related": [
+        "federated-identity",
+        "gatekeeper"
+      ]
     },
     {
       "slug": "inbox-and-outbox",
@@ -5126,7 +5399,8 @@
       ],
       "related": [
         "idempotent-receiver",
-        "event-sourcing"
+        "event-sourcing",
+        "transactional-client"
       ]
     },
     {
@@ -5145,7 +5419,8 @@
       ],
       "related": [
         "registry",
-        "service-locator"
+        "service-locator",
+        "coordinator"
       ]
     },
     {
@@ -5164,7 +5439,8 @@
       ],
       "related": [
         "eager-acquisition",
-        "lazy-initialization"
+        "lazy-initialization",
+        "partial-acquisition"
       ]
     },
     {
@@ -5199,7 +5475,10 @@
       "aliases": [
         "Partial resource acquisition"
       ],
-      "related": []
+      "related": [
+        "lazy-load",
+        "lazy-acquisition"
+      ]
     },
     {
       "slug": "caching",
@@ -5235,7 +5514,10 @@
       "aliases": [
         "Resource coordinator"
       ],
-      "related": []
+      "related": [
+        "leasing",
+        "lookup"
+      ]
     },
     {
       "slug": "resource-lifecycle-manager",
@@ -5251,7 +5533,10 @@
       "aliases": [
         "Lifecycle manager"
       ],
-      "related": []
+      "related": [
+        "object-pool",
+        "evictor"
+      ]
     },
     {
       "slug": "leasing",
@@ -5268,7 +5553,8 @@
         "Resource leasing"
       ],
       "related": [
-        "evictor"
+        "evictor",
+        "coordinator"
       ]
     },
     {
@@ -5287,7 +5573,8 @@
       ],
       "related": [
         "leasing",
-        "caching"
+        "caching",
+        "resource-lifecycle-manager"
       ]
     },
     {
@@ -5327,6 +5614,7 @@
       "related": [
         "entity",
         "repository",
+        "dependent-mapping",
         "composite-entity"
       ]
     },
@@ -5402,7 +5690,11 @@
         "Bounded Contexts"
       ],
       "related": [
-        "context-map"
+        "context-map",
+        "shared-kernel",
+        "separate-ways",
+        "core-domain",
+        "ubiquitous-language"
       ]
     },
     {
@@ -5420,7 +5712,9 @@
         "Context Mapping"
       ],
       "related": [
-        "bounded-context"
+        "bounded-context",
+        "shared-kernel",
+        "customer-supplier"
       ]
     },
     {
@@ -5437,7 +5731,11 @@
       "aliases": [
         "Shared Kernel pattern"
       ],
-      "related": []
+      "related": [
+        "bounded-context",
+        "context-map",
+        "partnership"
+      ]
     },
     {
       "slug": "customer-supplier",
@@ -5453,7 +5751,11 @@
       "aliases": [
         "Customer/Supplier"
       ],
-      "related": []
+      "related": [
+        "conformist",
+        "context-map",
+        "partnership"
+      ]
     },
     {
       "slug": "conformist",
@@ -5470,7 +5772,8 @@
         "Conformist pattern"
       ],
       "related": [
-        "anti-corruption-layer"
+        "anti-corruption-layer",
+        "customer-supplier"
       ]
     },
     {
@@ -5523,7 +5826,10 @@
       "aliases": [
         "Separate Ways pattern"
       ],
-      "related": []
+      "related": [
+        "bounded-context",
+        "anti-corruption-layer"
+      ]
     },
     {
       "slug": "partnership",
@@ -5539,7 +5845,10 @@
       "aliases": [
         "Partnership pattern"
       ],
-      "related": []
+      "related": [
+        "shared-kernel",
+        "customer-supplier"
+      ]
     },
     {
       "slug": "core-domain",
@@ -5555,7 +5864,10 @@
       "aliases": [
         "Core Domain pattern"
       ],
-      "related": []
+      "related": [
+        "generic-subdomain",
+        "bounded-context"
+      ]
     },
     {
       "slug": "generic-subdomain",
@@ -5571,7 +5883,10 @@
       "aliases": [
         "Generic Subdomain pattern"
       ],
-      "related": []
+      "related": [
+        "core-domain",
+        "ubiquitous-language"
+      ]
     },
     {
       "slug": "intention-revealing-interfaces",
@@ -5587,7 +5902,10 @@
       "aliases": [
         "Intention Revealing Interfaces"
       ],
-      "related": []
+      "related": [
+        "ubiquitous-language",
+        "side-effect-free-functions"
+      ]
     },
     {
       "slug": "side-effect-free-functions",
@@ -5604,7 +5922,8 @@
         "Query functions"
       ],
       "related": [
-        "value-object"
+        "value-object",
+        "intention-revealing-interfaces"
       ]
     },
     {
@@ -5621,7 +5940,11 @@
       "aliases": [
         "Ubiquitous Language pattern"
       ],
-      "related": []
+      "related": [
+        "bounded-context",
+        "intention-revealing-interfaces",
+        "generic-subdomain"
+      ]
     },
     {
       "slug": "layered-architecture",
@@ -5639,7 +5962,8 @@
       ],
       "related": [
         "layers",
-        "hexagonal-architecture"
+        "hexagonal-architecture",
+        "big-ball-of-mud"
       ]
     },
     {
@@ -5656,7 +5980,10 @@
       "aliases": [
         "BBoM"
       ],
-      "related": []
+      "related": [
+        "layered-architecture",
+        "modular-monolith"
+      ]
     },
     {
       "slug": "information-expert",
@@ -5845,7 +6172,8 @@
         "Runtime Reconfiguration pattern"
       ],
       "related": [
-        "external-configuration-store"
+        "external-configuration-store",
+        "immutable-infrastructure"
       ]
     },
     {
@@ -5929,7 +6257,8 @@
       "related": [
         "saga",
         "choreography",
-        "process-manager"
+        "process-manager",
+        "scheduler-agent-supervisor"
       ]
     },
     {
@@ -5966,7 +6295,10 @@
       "aliases": [
         "Data Lake pattern"
       ],
-      "related": []
+      "related": [
+        "materialized-view",
+        "cqrs"
+      ]
     },
     {
       "slug": "serverless-architecture",
@@ -5984,7 +6316,11 @@
         "Function as a Service",
         "FaaS"
       ],
-      "related": []
+      "related": [
+        "microservices",
+        "api-gateway",
+        "compute-resource-consolidation"
+      ]
     },
     {
       "slug": "geo-replication",
@@ -6059,7 +6395,10 @@
       "aliases": [
         "Immutable servers"
       ],
-      "related": []
+      "related": [
+        "runtime-reconfiguration",
+        "deployment-stamps"
+      ]
     },
     {
       "slug": "entity-attribute-value",
