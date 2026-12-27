@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/concurrency/">Concurrency</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/poeaa/">Patterns of Enterprise Application Architecture</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>One lock covers a cluster of related objects, such as an order and its line items, instead of locking each object separately. A business transaction that edits any member takes the group lock. Other sessions that need any member of the group wait or fail. The lock matches the unit of consistency the domain actually uses.</p>
@@ -137,6 +133,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../pessimistic-offline-lock/">Pessimistic Offline Lock</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Coarse-Grained Lock?</h3><p>One lock covers a cluster of related objects, such as an order and its line items, instead of locking each object separately. A business transaction that edits any member takes the group lock. Other sessions that need any member of the group wait or fail. The lock matches the unit of consistency the domain actually uses.</p><h3>What problem does Coarse-Grained Lock solve?</h3><p>Locking each object in an aggregate separately lets one session lock the order while another locks a line item, and the two edits together break the aggregate. Taking many fine locks also raises deadlock risk as sessions acquire them in different orders. The domain invariant spans the group, so the lock should too.</p><h3>When should I use Coarse-Grained Lock?</h3><p>Invariants span a parent object and its children, such as an order and its lines. Sessions currently lock members of the same aggregate independently. Deadlocks appear because sessions acquire several fine-grained locks in different orders. A consistent edit always loads and saves the whole group together.</p><h3>When should I avoid Coarse-Grained Lock?</h3><p>A coarse lock reduces concurrency when sessions often need only one member of the group. Choosing the wrong group root leaves some related objects outside the lock. Very large aggregates make the coarse lock a hotspot. The lock manager must still handle timeout and owner identity, just as with a single-object lock.</p><h3>Where was Coarse-Grained Lock first published?</h3><p>Patterns of Enterprise Application Architecture, Fowler, 2002.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/concurrency/">Concurrency</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/poeaa/">Patterns of Enterprise Application Architecture</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

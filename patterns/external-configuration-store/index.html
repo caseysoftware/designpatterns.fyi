@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/distributed/">Distributed and cloud</a>, <a href="../../categories/cloud/">Cloud Design Patterns</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/azure/">Azure Architecture Center: Cloud Design Patterns</a>, <a href="../../catalogs/ms-cloud-patterns/">Cloud Design Patterns (Microsoft patterns &amp; practices)</a>, <a href="../../catalogs/medium-cloud/">Cloud Design Patterns: An Overview (Medium)</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Configuration that differs by environment, tenant, or rollout stage lives in a store outside the deployment package. Instances read settings at startup or on refresh instead of baking them into the image. The same build can run in test and production with different endpoints, limits, and feature flags. Access to the store is controlled separately from access to the application binary.</p>
@@ -137,6 +133,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../runtime-reconfiguration/">Runtime Reconfiguration</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is External Configuration Store?</h3><p>Configuration that differs by environment, tenant, or rollout stage lives in a store outside the deployment package. Instances read settings at startup or on refresh instead of baking them into the image. The same build can run in test and production with different endpoints, limits, and feature flags. Access to the store is controlled separately from access to the application binary.</p><h3>What problem does External Configuration Store solve?</h3><p>Settings compiled into a package force a rebuild for every environment change. Copies of connection strings and keys spread across images, servers, and wikis. A production hotfix that is really a config change waits on a full release. When each instance keeps its own local file, drift appears and nobody can say which values are live.</p><h3>When should I use External Configuration Store?</h3><p>The same build cannot be promoted because environment values are baked in. Changing a timeout or endpoint requires a redeploy. Secrets and URLs are duplicated across many local config files. Instances in one environment disagree about the current settings.</p><h3>When should I avoid External Configuration Store?</h3><p>The configuration store becomes a runtime dependency; cache values and define startup behavior if it is down. A bad config push can break every instance at once, so changes need review and staged rollout. Secrets in a general config store still need encryption, rotation, and tight access control. Not every constant belongs outside the package; truly fixed values can stay in code.</p><h3>Where was External Configuration Store first published?</h3><p>Cloud Design Patterns, Alex Homer, John Sharp, Larry Brader, Masashi Narumoto, and Trent Swanson, 2014.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/distributed/">Distributed and cloud</a>, <a href="../../categories/cloud/">Cloud Design Patterns</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/azure/">Azure Architecture Center: Cloud Design Patterns</a>, <a href="../../catalogs/ms-cloud-patterns/">Cloud Design Patterns (Microsoft patterns &amp; practices)</a>, <a href="../../catalogs/medium-cloud/">Cloud Design Patterns: An Overview (Medium)</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

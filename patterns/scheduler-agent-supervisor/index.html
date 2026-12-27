@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/distributed/">Distributed and cloud</a>, <a href="../../categories/cloud/">Cloud Design Patterns</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/azure/">Azure Architecture Center: Cloud Design Patterns</a>, <a href="../../catalogs/ms-cloud-patterns/">Cloud Design Patterns (Microsoft patterns &amp; practices)</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Scheduler Agent Supervisor splits distributed work into three roles: a scheduler records what should happen and when, an agent performs the remote steps, and a supervisor watches progress. The supervisor retries failed steps and recovers after a crash. Together they coordinate actions that span services without relying on a single in-memory workflow. Durable progress records let the work resume instead of starting over blindly.</p>
@@ -141,6 +137,10 @@
           
           
           <section id="faq"><h2>FAQ</h2><h3>What is Scheduler Agent Supervisor?</h3><p>Scheduler Agent Supervisor splits distributed work into three roles: a scheduler records what should happen and when, an agent performs the remote steps, and a supervisor watches progress. The supervisor retries failed steps and recovers after a crash. Together they coordinate actions that span services without relying on a single in-memory workflow. Durable progress records let the work resume instead of starting over blindly.</p><h3>What problem does Scheduler Agent Supervisor solve?</h3><p>A process that calls several remote services in order can crash halfway through. If the workflow lived only in memory, nobody knows which steps completed. Retrying from the start can duplicate work; doing nothing leaves the business operation unfinished. Ad hoc cron jobs and scripts often lack a durable record of progress and a supervisor that can resume.</p><h3>When should I use Scheduler Agent Supervisor?</h3><p>Multi-step remote work is lost when the coordinating process restarts. Operators cannot see which step of a distributed action failed. Retries re-run completed steps because progress was not recorded. Scheduled work and recovery logic are mixed into one fragile job.</p><h3>When should I avoid Scheduler Agent Supervisor?</h3><p>The durable state store for schedules and progress is now a critical dependency. Agents must be idempotent, because the supervisor will retry. This pattern is heavy for a single local call that does not span services. A supervisor that retries forever can hide a permanent failure unless it escalates.</p><h3>Where was Scheduler Agent Supervisor first published?</h3><p>Cloud Design Patterns, Alex Homer, John Sharp, Larry Brader, Masashi Narumoto, and Trent Swanson, 2014.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/distributed/">Distributed and cloud</a>, <a href="../../categories/cloud/">Cloud Design Patterns</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/azure/">Azure Architecture Center: Cloud Design Patterns</a>, <a href="../../catalogs/ms-cloud-patterns/">Cloud Design Patterns (Microsoft patterns &amp; practices)</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

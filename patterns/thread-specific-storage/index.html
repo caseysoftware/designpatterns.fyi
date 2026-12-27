@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/concurrency/">Concurrency</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/wikipedia/">Wikipedia: Software design pattern</a>, <a href="../../catalogs/posa2/">POSA Volume 2: Concurrent and Networked Objects</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Each thread receives its own copy of a value that would otherwise be a process-wide global. Access goes through a key or slot that the runtime resolves to the calling thread&#x27;s copy. Threads can use familiar global-style APIs without locking, because they never share the instance. Cleanup must still run when the thread ends.</p>
@@ -142,6 +138,10 @@
           
           
           <section id="faq"><h2>FAQ</h2><h3>What is Thread-Specific Storage?</h3><p>Each thread receives its own copy of a value that would otherwise be a process-wide global. Access goes through a key or slot that the runtime resolves to the calling thread&#x27;s copy. Threads can use familiar global-style APIs without locking, because they never share the instance. Cleanup must still run when the thread ends.</p><h3>What problem does Thread-Specific Storage solve?</h3><p>Legacy libraries and request contexts often assume a global errno, transaction, or user identity. Sharing one instance across threads races. Passing the context through every call signature can be impractical in an existing stack. Each thread needs a private copy that looks global from inside that thread.</p><h3>When should I use Thread-Specific Storage?</h3><p>A library API reads or writes a process-wide global that is not thread-safe. Each request or thread needs its own context, such as identity or a transaction. Threading the context through every function signature would break a large existing stack. Locking the global would serialize threads that do not actually share data.</p><h3>When should I avoid Thread-Specific Storage?</h3><p>Thread pools reuse threads, so leftover thread-specific values leak into the next task. Code that hops threads loses the context unless it is copied explicitly. Hidden globals make data flow harder to see than an explicit parameter. Failing to destroy thread-specific objects leaks memory when threads exit.</p><h3>Where was Thread-Specific Storage first published?</h3><p>Pattern-Oriented Software Architecture Volume 2: Patterns for Concurrent and Networked Objects, Schmidt, Stal, Rohnert, Buschmann, 2000.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/concurrency/">Concurrency</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/wikipedia/">Wikipedia: Software design pattern</a>, <a href="../../catalogs/posa2/">POSA Volume 2: Concurrent and Networked Objects</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

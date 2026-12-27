@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/integration/">Integration</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/posa1/">POSA Volume 1: A System of Patterns</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Peers that talk across a process or machine boundary still have to marshal payloads, pick a transport, and handle timeouts. Forwarder-Receiver puts a local proxy on each side of that hop so application code calls a familiar interface while the proxies own the wire protocol. The forwarder turns an outbound call into a transport message; the receiver unpacks it and invokes the real peer. The pair can be swapped when the network stack changes without rewriting the business objects that use it.</p>
@@ -143,6 +139,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../broker/">Broker</a></li><li><a href="../peer-to-peer/">Peer-to-Peer</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Forwarder-Receiver?</h3><p>Peers that talk across a process or machine boundary still have to marshal payloads, pick a transport, and handle timeouts. Forwarder-Receiver puts a local proxy on each side of that hop so application code calls a familiar interface while the proxies own the wire protocol. The forwarder turns an outbound call into a transport message; the receiver unpacks it and invokes the real peer. The pair can be swapped when the network stack changes without rewriting the business objects that use it.</p><h3>What problem does Forwarder-Receiver solve?</h3><p>When every client and server opens sockets, encodes bytes, and retries on its own, the same protocol bugs appear in every process and a transport change becomes a fleet-wide rewrite. A naive shared library helps only if every team actually uses it and keeps the same version. The design problem is to hide send and receive mechanics behind a stable peer interface while still allowing the two sides to evolve independently.</p><h3>When should I use Forwarder-Receiver?</h3><p>Application classes open sockets or HTTP clients directly and mix protocol handling with domain logic. A change of transport, such as moving from TCP to a message queue, forces edits in every caller. Timeouts, retries, and marshalling rules differ between services that are supposed to speak the same protocol. Unit tests of peer collaboration require a live network because there is no local stand-in for the remote side.</p><h3>When should I avoid Forwarder-Receiver?</h3><p>A thin proxy that still leaks transport types into the domain interface does not actually isolate the peers. Hiding the network can make latency and partial failure look like local method calls, which is a dangerous illusion. Two proxies plus a protocol is extra code; a single in-process call does not need this machinery. If the proxies become a dumping ground for business rules, they stop being replaceable transport adapters.</p><h3>Where was Forwarder-Receiver first published?</h3><p>Pattern-Oriented Software Architecture, Volume 1, Frank Buschmann, Regine Meunier, Hans Rohnert, Peter Sommerlad, Michael Stal, 1996.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/integration/">Integration</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/posa1/">POSA Volume 1: A System of Patterns</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

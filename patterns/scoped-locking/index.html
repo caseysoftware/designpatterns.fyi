@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/concurrency/">Concurrency</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/posa2/">POSA Volume 2: Concurrent and Networked Objects</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>A guard object acquires a lock in its constructor or entry path and releases it when the scope ends, including on exceptions. Application code creates the guard on the stack and then runs the critical section. Early returns cannot skip the unlock. The lock lifetime matches the lexical scope.</p>
@@ -140,6 +136,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../raii/">RAII</a></li><li><a href="../strategized-locking/">Strategized Locking</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Scoped Locking?</h3><p>A guard object acquires a lock in its constructor or entry path and releases it when the scope ends, including on exceptions. Application code creates the guard on the stack and then runs the critical section. Early returns cannot skip the unlock. The lock lifetime matches the lexical scope.</p><h3>What problem does Scoped Locking solve?</h3><p>Manual lock and unlock calls are easy to mismatch, especially when a method has several returns or can throw. A missed unlock stalls every waiter. Duplicating unlock calls on every path clutters the method and still misses a path. Acquisition and release need to be tied to a scope the language already understands.</p><h3>When should I use Scoped Locking?</h3><p>Methods acquire a lock and have several return or throw paths that must all release it. A missed unlock has already frozen waiters in production. Critical sections are lexical blocks rather than hand-offs across callbacks. Reviewers cannot easily see whether every path unlocks.</p><h3>When should I avoid Scoped Locking?</h3><p>A scoped guard that is copied or stored beyond the scope can unlock at the wrong time. Holding a scoped lock across a blocking call still stalls other threads for the whole wait. Languages without deterministic destruction need try-with-resources or an equivalent. The guard does not choose the right lock or the right order; it only automates release.</p><h3>Where was Scoped Locking first published?</h3><p>Pattern-Oriented Software Architecture Volume 2: Patterns for Concurrent and Networked Objects, Schmidt, Stal, Rohnert, Buschmann, 2000.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/concurrency/">Concurrency</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/posa2/">POSA Volume 2: Concurrent and Networked Objects</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

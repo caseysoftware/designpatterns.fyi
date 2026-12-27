@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/enterprise/">Enterprise application</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/j2ee/">Core J2EE Patterns</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Business Object models a domain concept as a business-tier object that holds both data and behavior. It is the J2EE counterpart of a domain-model type: an order, customer, or policy that protects its own invariants. Persistence and remoting stay outside the object when possible, so the business object can be a plain object rather than a container-managed component. Application services and facades coordinate these objects for each use case.</p>
@@ -139,6 +135,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../domain-model/">Domain Model</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Business Object?</h3><p>Business Object models a domain concept as a business-tier object that holds both data and behavior. It is the J2EE counterpart of a domain-model type: an order, customer, or policy that protects its own invariants. Persistence and remoting stay outside the object when possible, so the business object can be a plain object rather than a container-managed component. Application services and facades coordinate these objects for each use case.</p><h3>What problem does Business Object solve?</h3><p>When business data lives only in transfer objects or result sets, rules scatter into session beans and presentation code. A naive entity-bean-per-table model ties the domain to a persistence API and makes fine-grained remote access tempting. Business Object keeps the concept and its behavior together in the business tier.</p><h3>When should I use Business Object?</h3><p>Domain rules are implemented in session beans that only manipulate data holders. The same concept is represented as a table, a transfer object, and a form bean with no behavioral type. Invariants are easy to violate because no object owns them. The team wants a plain object model that can run outside a heavyweight component container.</p><h3>When should I avoid Business Object?</h3><p>Business Objects that are exposed as remote fine-grained components create network chatter. Anemic business objects that only store fields do not deliver the pattern&#x27;s value. Mixing persistence callbacks into the business object recouples the model to the store. Simple CRUD applications may not need a business-object model beyond records and scripts.</p><h3>Where was Business Object first published?</h3><p>Core J2EE Patterns, Deepak Alur, John Crupi, Dan Malks, 2003.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/enterprise/">Enterprise application</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/j2ee/">Core J2EE Patterns</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

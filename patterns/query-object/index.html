@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/enterprise/">Enterprise application</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/poeaa/">Patterns of Enterprise Application Architecture</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Query Object represents a database query as an object that can be built, combined, and executed without embedding SQL in domain or application code. Callers add criteria, ordering, and limits in the language of the model, and the query object translates that description into a statement the database understands. Repositories and mappers can accept a query object instead of a growing list of finder methods. The object can also be logged, tested, and reused.</p>
@@ -142,6 +138,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../repository/">Repository</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Query Object?</h3><p>Query Object represents a database query as an object that can be built, combined, and executed without embedding SQL in domain or application code. Callers add criteria, ordering, and limits in the language of the model, and the query object translates that description into a statement the database understands. Repositories and mappers can accept a query object instead of a growing list of finder methods. The object can also be logged, tested, and reused.</p><h3>What problem does Query Object solve?</h3><p>As search screens gain optional filters, finder methods multiply into combinations that no one can name cleanly. A naive approach concatenates SQL from request parameters, which is both unsafe and tied to one database dialect. Query Object captures the intent of the query as data so the translation to SQL happens in one place.</p><h3>When should I use Query Object?</h3><p>A repository has a long list of findBy methods that differ only by optional filters. Screens build WHERE clauses by concatenating strings from form fields. The same criteria must run against more than one store or dialect. Tests cannot assert on query intent without parsing SQL text.</p><h3>When should I avoid Query Object?</h3><p>A Query Object API that can express any SQL becomes a second, weaker query language. Criteria objects that leak table and column names undo the isolation a repository is meant to provide. Complex queries with vendor-specific hints may still need handwritten SQL behind a named finder. Building a query object does not by itself prevent injection; the translator must still bind parameters.</p><h3>Where was Query Object first published?</h3><p>Patterns of Enterprise Application Architecture, Martin Fowler, 2002.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/enterprise/">Enterprise application</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/poeaa/">Patterns of Enterprise Application Architecture</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

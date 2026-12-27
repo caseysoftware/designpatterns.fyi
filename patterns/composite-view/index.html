@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/enterprise/">Enterprise application</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/j2ee/">Core J2EE Patterns</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Composite View builds a page from smaller view fragments such as headers, menus, content regions, and footers. A composite manager or template includes those fragments and may apply different fragments by role or locale. Each fragment can be developed and cached on its own. The assembled page is still one response to the client.</p>
@@ -137,6 +133,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../composite/">Composite</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Composite View?</h3><p>Composite View builds a page from smaller view fragments such as headers, menus, content regions, and footers. A composite manager or template includes those fragments and may apply different fragments by role or locale. Each fragment can be developed and cached on its own. The assembled page is still one response to the client.</p><h3>What problem does Composite View solve?</h3><p>Copying headers, navigation, and footers into every page makes a site-wide change expensive and inconsistent. A naive server-side include helps, but without a composition model each page still decides ad hoc which pieces to pull in. Composite View treats the page as an assembly of named regions.</p><h3>When should I use Composite View?</h3><p>The same header and footer markup is pasted into every template. A navigation change requires editing many pages. Different roles should see different regions of an otherwise shared layout. Some page regions could be cached independently of the main content.</p><h3>When should I avoid Composite View?</h3><p>Too many tiny fragments make it hard to see the page as a whole. Fragments that each fetch their own data can produce a burst of queries during render. Inconsistent fragment contracts lead to missing regions and layout bugs. Composite View does not replace a layout system if the platform already provides one; duplicating both adds confusion.</p><h3>Where was Composite View first published?</h3><p>Core J2EE Patterns, Deepak Alur, John Crupi, Dan Malks, 2001.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/enterprise/">Enterprise application</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/j2ee/">Core J2EE Patterns</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

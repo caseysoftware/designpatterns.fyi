@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/architectural/">Architectural</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/posa1/">POSA Volume 1: A System of Patterns</a>, <a href="../../catalogs/poeaa/">Patterns of Enterprise Application Architecture</a>, <a href="../../catalogs/architecture-styles/">Architecture styles and patterns</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Model-View-Controller separates an interactive application into three collaborating roles: the model holds domain state and rules, views render that state, and controllers interpret user input and ask the model to change. Views observe the model so a change can refresh every presentation without the model knowing which screens exist. The split lets the same domain state appear in more than one display and keeps input handling out of the widgets themselves.</p>
@@ -143,6 +139,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../model-view-presenter/">Model-View-Presenter</a></li><li><a href="../model-view-viewmodel/">Model-View-ViewModel</a></li><li><a href="../presentation-abstraction-control/">Presentation-Abstraction-Control</a></li><li><a href="../view-handler/">View Handler</a></li></ul></section>
           <section><h2>Comparisons</h2><ul class="plain"><li><a href="../../compare/mvc-vs-mvp-vs-mvvm/">MVC vs MVP vs MVVM</a></li></ul></section>
           <section id="faq"><h2>FAQ</h2><h3>What is Model-View-Controller?</h3><p>Model-View-Controller separates an interactive application into three collaborating roles: the model holds domain state and rules, views render that state, and controllers interpret user input and ask the model to change. Views observe the model so a change can refresh every presentation without the model knowing which screens exist. The split lets the same domain state appear in more than one display and keeps input handling out of the widgets themselves.</p><h3>What problem does Model-View-Controller solve?</h3><p>When widgets both display data and decide what a click means, the same rule is copied into every screen and a new presentation requires rewriting input handling. Domain state trapped inside a form cannot be reused by another view or by a non-UI client. A single window class that owns data, drawing, and events becomes untestable as soon as the interaction grows past a few controls.</p><h3>When should I use Model-View-Controller?</h3><p>The same domain data must appear in more than one view. UI event handlers contain business rules that other screens also need. Changing a widget layout currently risks changing application behavior. Tests cannot exercise domain updates without driving the user interface.</p><h3>When should I avoid Model-View-Controller?</h3><p>MVC variants disagree about who updates the view; mixing them in one codebase causes confusion. A controller that grows into a dumping ground for all application logic recreates the original tangle. Fine-grained observer updates can flood the UI unless change notifications are batched. A static page with no evolving model does not need three collaborating roles.</p><h3>Where was Model-View-Controller first published?</h3><p>Models-Views-Controllers, Trygve Reenskaug, 1979.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/architectural/">Architectural</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/posa1/">POSA Volume 1: A System of Patterns</a>, <a href="../../catalogs/poeaa/">Patterns of Enterprise Application Architecture</a>, <a href="../../catalogs/architecture-styles/">Architecture styles and patterns</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

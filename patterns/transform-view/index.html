@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/enterprise/">Enterprise application</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/poeaa/">Patterns of Enterprise Application Architecture</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Transform View produces a response by walking domain or view data and emitting markup element by element. Each transformation step knows how to turn one kind of data into output, often using XSLT or a similar tree walk. There is no page-shaped template; the structure of the output follows the structure of the transform. The style fits data that is already a tree and must be projected into HTML or another markup language.</p>
@@ -137,6 +133,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../template-view/">Template View</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Transform View?</h3><p>Transform View produces a response by walking domain or view data and emitting markup element by element. Each transformation step knows how to turn one kind of data into output, often using XSLT or a similar tree walk. There is no page-shaped template; the structure of the output follows the structure of the transform. The style fits data that is already a tree and must be projected into HTML or another markup language.</p><h3>What problem does Transform View solve?</h3><p>When the source data is a document tree, forcing it into a page template can mean awkward loops and duplicated structure. A naive print of the tree produces output that designers cannot restyle. Transform View applies a declarative or programmatic transform so the same data can be projected into different presentations.</p><h3>When should I use Transform View?</h3><p>The input to rendering is already XML or another tree, and the output is a projection of that tree. Several output formats must be produced from the same source data. Page templates fight the nested structure of the data. Presentation rules are easier to express as match-and-emit steps than as a fixed page layout.</p><h3>When should I avoid Transform View?</h3><p>Transform View is harder for visual designers to edit than a page template. Large transforms become difficult to debug because output order follows match rules rather than page layout. Mixing business logic into transform steps hides rules from the domain model. For ordinary form-and-table screens, Template View is usually easier to maintain.</p><h3>Where was Transform View first published?</h3><p>Patterns of Enterprise Application Architecture, Martin Fowler, 2002.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/enterprise/">Enterprise application</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/poeaa/">Patterns of Enterprise Application Architecture</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

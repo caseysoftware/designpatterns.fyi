@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/responsibility/">Responsibility assignment</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/grasp/">GRASP</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>High Cohesion keeps the responsibilities of a class or subsystem focused and related. Elements that change for the same reason stay together; unrelated duties move elsewhere. A cohesive class is easier to name, test, and reuse because its operations serve one purpose. The guideline works with Low Coupling: focused units tend to have fewer, clearer dependencies.</p>
@@ -137,6 +133,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../low-coupling/">Low Coupling</a></li><li><a href="../information-expert/">Information Expert</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is High Cohesion?</h3><p>High Cohesion keeps the responsibilities of a class or subsystem focused and related. Elements that change for the same reason stay together; unrelated duties move elsewhere. A cohesive class is easier to name, test, and reuse because its operations serve one purpose. The guideline works with Low Coupling: focused units tend to have fewer, clearer dependencies.</p><h3>What problem does High Cohesion solve?</h3><p>A class that validates input, talks to the database, formats output, and applies business rules becomes a magnet for unrelated changes. Developers cannot tell what the class is for, and tests must set up everything. Splitting by technical layer without grouping related behavior can still leave each layer internally incoherent.</p><h3>When should I use High Cohesion?</h3><p>A class has methods that serve unrelated actors or use cases. The class name is vague because no single purpose fits. Unrelated features keep landing in the same module because it already exists. Tests for one behavior must construct collaborators needed only by other behaviors.</p><h3>When should I avoid High Cohesion?</h3><p>Extreme splitting can produce classes so small that understanding a use case requires hopping through many types. Cohesion is about related responsibilities, not about putting every method in its own class. A cohesive class can still be badly coupled if it depends on too many others. Temporary grouping for a spike or script is acceptable; the warning applies when the grouping becomes the lasting design.</p><h3>Where was High Cohesion first published?</h3><p>Applying UML and Patterns, Craig Larman, 1997.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/responsibility/">Responsibility assignment</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/grasp/">GRASP</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

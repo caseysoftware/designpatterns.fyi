@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/distributed/">Distributed and cloud</a>, <a href="../../categories/cloud/">Cloud Design Patterns</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/azure/">Azure Architecture Center: Cloud Design Patterns</a>, <a href="../../catalogs/ms-cloud-patterns/">Cloud Design Patterns (Microsoft patterns &amp; practices)</a>, <a href="../../catalogs/medium-cloud/">Cloud Design Patterns: An Overview (Medium)</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Sharding splits a data store into horizontal partitions called shards. Each shard holds a subset of the data, usually chosen by a shard key. Queries that include the key go to one shard; queries that do not may need to scatter and gather. Sharding raises capacity beyond what one node or one database can hold.</p>
@@ -142,6 +138,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../deployment-stamps/">Deployment Stamps</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Sharding?</h3><p>Sharding splits a data store into horizontal partitions called shards. Each shard holds a subset of the data, usually chosen by a shard key. Queries that include the key go to one shard; queries that do not may need to scatter and gather. Sharding raises capacity beyond what one node or one database can hold.</p><h3>What problem does Sharding solve?</h3><p>A single database eventually hits limits on storage, write throughput, or connection count. Vertical scaling gets expensive and still has a ceiling. Read replicas help reads and do little for write volume or data size. Without a partition strategy, the store becomes the bottleneck for the whole application.</p><h3>When should I use Sharding?</h3><p>The primary data store is near its storage or write-throughput limit. Adding CPU or memory to one database no longer restores latency. Hot tables contend on locks or I/O even after read replicas are added. Backups and maintenance windows grow with the size of one monolithic store.</p><h3>When should I avoid Sharding?</h3><p>A poor shard key creates hot shards that recreate the original bottleneck. Cross-shard transactions and joins are harder and often slower. Rebalancing shards is operationally risky and must be planned. Sharding too early adds complexity before a single store is actually exhausted.</p><h3>Where was Sharding first published?</h3><p>Cloud Design Patterns, Alex Homer, John Sharp, Larry Brader, Masashi Narumoto, and Trent Swanson, 2014.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/distributed/">Distributed and cloud</a>, <a href="../../categories/cloud/">Cloud Design Patterns</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/azure/">Azure Architecture Center: Cloud Design Patterns</a>, <a href="../../catalogs/ms-cloud-patterns/">Cloud Design Patterns (Microsoft patterns &amp; practices)</a>, <a href="../../catalogs/medium-cloud/">Cloud Design Patterns: An Overview (Medium)</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

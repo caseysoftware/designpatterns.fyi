@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/enterprise/">Enterprise application</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/poeaa/">Patterns of Enterprise Application Architecture</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Unit of Work tracks every object that a business transaction loads or changes, then writes those changes to the database in one coordinated flush. Callers register new, dirty, and removed objects instead of issuing SQL at each mutation. At commit time the unit of work orders inserts, updates, and deletes so foreign keys stay valid. It also gives the application a single place to decide whether the whole set of changes succeeds or rolls back.</p>
@@ -143,6 +139,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../identity-map/">Identity Map</a></li><li><a href="../data-mapper/">Data Mapper</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Unit of Work?</h3><p>Unit of Work tracks every object that a business transaction loads or changes, then writes those changes to the database in one coordinated flush. Callers register new, dirty, and removed objects instead of issuing SQL at each mutation. At commit time the unit of work orders inserts, updates, and deletes so foreign keys stay valid. It also gives the application a single place to decide whether the whole set of changes succeeds or rolls back.</p><h3>What problem does Unit of Work solve?</h3><p>If each object saves itself as soon as it changes, a use case that touches several records can leave the database half-updated when a later step fails. A naive transaction around scattered save calls still issues redundant writes and can persist objects the business later decides to discard. Unit of Work collects the intended changes and commits them together.</p><h3>When should I use Unit of Work?</h3><p>A single request updates several related objects, and partial saves have already caused inconsistent data. The same row is written multiple times during one request because each setter persists immediately. Delete and insert order matters because of foreign keys, and callers currently manage that order by hand. The application needs one commit point after all domain work finishes.</p><h3>When should I avoid Unit of Work?</h3><p>A Unit of Work that stays open across user think-time holds locks or stale state far too long. Registering every loaded object as dirty produces unnecessary writes and lock contention. Long-running units of work accumulate large graphs in memory and make conflict detection harder. The pattern does not replace database transactions; it coordinates what gets written inside one.</p><h3>Where was Unit of Work first published?</h3><p>Patterns of Enterprise Application Architecture, Martin Fowler, 2002.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/enterprise/">Enterprise application</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/poeaa/">Patterns of Enterprise Application Architecture</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/concurrency/">Concurrency</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/wikipedia/">Wikipedia: Software design pattern</a>, <a href="../../catalogs/posa2/">POSA Volume 2: Concurrent and Networked Objects</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>A reactor waits for readiness events on many handles, then dispatches each ready handle to the handler that registered for it. Application code reacts to the event by doing a non-blocking read, write, or accept. One thread can serve many connections because it never blocks on a single handle. Demultiplexing and dispatch stay in the reactor; protocol work stays in the handlers.</p>
@@ -137,6 +133,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../proactor/">Proactor</a></li><li><a href="../observer/">Observer</a></li><li><a href="../leader-followers/">Leader/Followers</a></li><li><a href="../acceptor-connector/">Acceptor-Connector</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Reactor?</h3><p>A reactor waits for readiness events on many handles, then dispatches each ready handle to the handler that registered for it. Application code reacts to the event by doing a non-blocking read, write, or accept. One thread can serve many connections because it never blocks on a single handle. Demultiplexing and dispatch stay in the reactor; protocol work stays in the handlers.</p><h3>What problem does Reactor solve?</h3><p>A server that dedicates a thread to each connection spends memory and context switches as the connection count grows. Blocking on one socket while others have data wastes the thread. Polling every handle in a busy loop burns CPU. The process needs one wait that wakes for whichever handle is ready.</p><h3>When should I use Reactor?</h3><p>One process must serve many connections or handles without a thread per handle. Handlers can do a bounded amount of work when a handle becomes ready. A thread-per-connection design is already exhausting memory or scheduler time. Event sources include sockets, timers, and signals that should share one wait loop.</p><h3>When should I avoid Reactor?</h3><p>A handler that blocks stalls every other handle on the same reactor thread. Long CPU work on the reactor thread adds latency for unrelated connections. Registration and cancellation races can dispatch events to handlers that have already closed. If the operating system completes the I/O before dispatch, a proactor may fit better.</p><h3>Where was Reactor first published?</h3><p>Pattern-Oriented Software Architecture Volume 2: Patterns for Concurrent and Networked Objects, Schmidt, Stal, Rohnert, Buschmann, 2000.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/concurrency/">Concurrency</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/wikipedia/">Wikipedia: Software design pattern</a>, <a href="../../catalogs/posa2/">POSA Volume 2: Concurrent and Networked Objects</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

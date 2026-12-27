@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/enterprise/">Enterprise application</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/poeaa/">Patterns of Enterprise Application Architecture</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Identity Field stores the database primary key on the in-memory object so the application can match that object back to its row. The field may be a single column or a compound key, and it may be meaningful to the business or purely surrogate. Mappers, identity maps, and foreign-key associations all depend on this value remaining stable for the life of the object. Without it, updates cannot target the correct row and relationships cannot be reconstructed.</p>
@@ -137,6 +133,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../identity-map/">Identity Map</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Identity Field?</h3><p>Identity Field stores the database primary key on the in-memory object so the application can match that object back to its row. The field may be a single column or a compound key, and it may be meaningful to the business or purely surrogate. Mappers, identity maps, and foreign-key associations all depend on this value remaining stable for the life of the object. Without it, updates cannot target the correct row and relationships cannot be reconstructed.</p><h3>What problem does Identity Field solve?</h3><p>Objects that omit the database key cannot be updated safely, because the mapper has no reliable way to find the row again. A naive approach that matches on business attributes fails when those attributes change or are not unique. Identity Field keeps the row&#x27;s key on the object so persistence and associations have a stable handle.</p><h3>When should I use Identity Field?</h3><p>Updates locate rows by name or other mutable attributes and occasionally hit the wrong record. After a save, newly inserted objects have no key, so later associations cannot be written. An identity map cannot register objects because they carry no database identifier. Foreign-key mapping has nothing to store on the referencing object.</p><h3>When should I avoid Identity Field?</h3><p>Exposing a surrogate key as a business identifier couples clients to persistence details. Compound keys that leak into every association make mapping and APIs harder than a single surrogate. Changing an identity field after insert breaks identity maps and foreign keys that already point at the old value. Natural keys that the business can edit are a poor choice for the identity field unless the schema is built for that.</p><h3>Where was Identity Field first published?</h3><p>Patterns of Enterprise Application Architecture, Martin Fowler, 2002.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/enterprise/">Enterprise application</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/poeaa/">Patterns of Enterprise Application Architecture</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

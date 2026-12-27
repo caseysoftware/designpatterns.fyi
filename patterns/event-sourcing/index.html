@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/distributed/">Distributed and cloud</a>, <a href="../../categories/cloud/">Cloud Design Patterns</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/azure/">Azure Architecture Center: Cloud Design Patterns</a>, <a href="../../catalogs/ms-cloud-patterns/">Cloud Design Patterns (Microsoft patterns &amp; practices)</a>, <a href="../../catalogs/aws-cloud-patterns/">AWS Prescriptive Guidance: Cloud Design Patterns</a>, <a href="../../catalogs/medium-cloud/">Cloud Design Patterns: An Overview (Medium)</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Event sourcing stores each change as an immutable event in an append-only log. Current state is derived by replaying those events, optionally from a snapshot. The log is the system of record; tables or documents are projections that can be rebuilt. Because every change is recorded, the system can answer how state reached its present value, not only what that value is.</p>
@@ -142,6 +138,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../cqrs/">CQRS</a></li><li><a href="../event-driven-architecture/">Event-Driven Architecture</a></li><li><a href="../inbox-and-outbox/">Inbox and Outbox</a></li><li><a href="../domain-event/">Domain Event</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Event Sourcing?</h3><p>Event sourcing stores each change as an immutable event in an append-only log. Current state is derived by replaying those events, optionally from a snapshot. The log is the system of record; tables or documents are projections that can be rebuilt. Because every change is recorded, the system can answer how state reached its present value, not only what that value is.</p><h3>What problem does Event Sourcing solve?</h3><p>Updating a row in place keeps the latest value and throws away the history of how it got there. Audit tables bolted on later often miss writes or disagree with the live row. Reconstructing past state for debugging, compliance, or a new read model becomes guesswork. Concurrent updates also collide on the current row even when the business cares about the sequence of intents.</p><h3>When should I use Event Sourcing?</h3><p>The business needs a trustworthy history of every change, not only the latest row. New read models are hard to build because prior states were overwritten. Audit logs drift from the data they claim to describe. Debugging requires knowing the sequence of actions, which the store no longer has.</p><h3>When should I avoid Event Sourcing?</h3><p>Event schemas must evolve carefully; old events remain in the log forever. Replay time grows with history unless snapshots and projection strategy are designed in. Querying current state usually needs projections, which lag and must be rebuilt. Event sourcing is a poor default for simple CRUD data with no history requirement.</p><h3>Where was Event Sourcing first published?</h3><p>Event Sourcing, Martin Fowler, 2005.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/distributed/">Distributed and cloud</a>, <a href="../../categories/cloud/">Cloud Design Patterns</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/azure/">Azure Architecture Center: Cloud Design Patterns</a>, <a href="../../catalogs/ms-cloud-patterns/">Cloud Design Patterns (Microsoft patterns &amp; practices)</a>, <a href="../../catalogs/aws-cloud-patterns/">AWS Prescriptive Guidance: Cloud Design Patterns</a>, <a href="../../catalogs/medium-cloud/">Cloud Design Patterns: An Overview (Medium)</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

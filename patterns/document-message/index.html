@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/integration/">Integration</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/eip/">Enterprise Integration Patterns</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>A document message carries a data structure from one application to another without telling the receiver what to do with it. The payload might be an order, a customer record, or a report; the receiver decides how to store or display it. This keeps the sender from dictating the consumer&#x27;s workflow. The contract is the document schema, not a remote procedure name.</p>
@@ -137,6 +133,10 @@
           
           
           <section id="faq"><h2>FAQ</h2><h3>What is Document Message?</h3><p>A document message carries a data structure from one application to another without telling the receiver what to do with it. The payload might be an order, a customer record, or a report; the receiver decides how to store or display it. This keeps the sender from dictating the consumer&#x27;s workflow. The contract is the document schema, not a remote procedure name.</p><h3>What problem does Document Message solve?</h3><p>Systems often need to hand over a snapshot of data rather than issue an instruction. If the sender encodes a command, every consumer is forced into the sender&#x27;s idea of the next step. The design problem is to move a structured document across a boundary so each receiver can apply its own rules.</p><h3>When should I use Document Message?</h3><p>A producer publishes a complete record that several consumers interpret differently. The receiver already knows its own workflow and only needs the data. Partners exchange invoices, catalogs, or statements as self-contained payloads. The sender should not fail if a consumer stores the document and does nothing else.</p><h3>When should I avoid Document Message?</h3><p>A document that silently implies a command, such as &#x27;here is an order, so ship it&#x27;, confuses ownership of the side effect. Large documents copied to every subscriber waste bandwidth; consider a claim check for bulky payloads. Schema changes in a widely consumed document ripple through every reader. If the sender must know that a specific action completed, a document alone does not provide that confirmation.</p><h3>Where was Document Message first published?</h3><p>Enterprise Integration Patterns, Gregor Hohpe, Bobby Woolf, 2003.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/integration/">Integration</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/eip/">Enterprise Integration Patterns</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

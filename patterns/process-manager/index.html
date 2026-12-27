@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/integration/">Integration</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/eip/">Enterprise Integration Patterns</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>A process manager holds the state of a multi-step conversation and decides which message to send next. Incoming events and replies advance the instance; the manager issues the next command. Unlike a routing slip, the path is not fixed in advance: branches, waits, and compensations are decided as the process runs. Each business conversation has its own instance and identity.</p>
@@ -148,6 +144,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../saga/">Saga</a></li><li><a href="../routing-slip/">Routing Slip</a></li><li><a href="../choreography/">Choreography</a></li><li><a href="../saga-orchestration/">Saga Orchestration</a></li></ul></section>
           <section><h2>Comparisons</h2><ul class="plain"><li><a href="../../compare/saga-orchestration-vs-choreography/">Saga Orchestration vs Choreography</a></li></ul></section>
           <section id="faq"><h2>FAQ</h2><h3>What is Process Manager?</h3><p>A process manager holds the state of a multi-step conversation and decides which message to send next. Incoming events and replies advance the instance; the manager issues the next command. Unlike a routing slip, the path is not fixed in advance: branches, waits, and compensations are decided as the process runs. Each business conversation has its own instance and identity.</p><h3>What problem does Process Manager solve?</h3><p>Long-running integrations, such as order fulfillment, span several systems and can take hours or days. Putting that coordination in one of the participants couples them, and a stateless router cannot remember what has already happened. The design problem is to steer a conversation across services while keeping the current step and the history in one place.</p><h3>When should I use Process Manager?</h3><p>A business flow waits for replies from several systems before choosing the next action. Timeouts, cancellations, and compensating steps are part of the normal path. No single participant owns the end-to-end conversation. Operators cannot tell which step a given order or case is currently in.</p><h3>When should I avoid Process Manager?</h3><p>A process manager that also implements business rules from every participant becomes a monolith. Process state must be durable; losing it orphans in-flight conversations. For a fixed linear pipeline, a routing slip is simpler than a stateful coordinator. Without idempotent handling of duplicate events, a process instance can skip or repeat steps.</p><h3>Where was Process Manager first published?</h3><p>Enterprise Integration Patterns, Gregor Hohpe, Bobby Woolf, 2003.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/integration/">Integration</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/eip/">Enterprise Integration Patterns</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

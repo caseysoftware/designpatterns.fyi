@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/domain-modeling/">Domain modeling</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/ddd/">Domain-Driven Design</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>An entity is a domain object whose continuity is defined by identity. Attributes may change over the object&#x27;s life, and the system still treats it as the same person, order, account, or other tracked thing. Identity is usually an explicit identifier that survives persistence, renaming, and relocation. Equality therefore follows that identifier, while the current fields describe the entity&#x27;s state at a moment in time.</p>
@@ -143,6 +139,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../value-object/">Value Object</a></li><li><a href="../aggregate/">Aggregate</a></li><li><a href="../entity-attribute-value/">Entity-Attribute-Value</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Entity?</h3><p>An entity is a domain object whose continuity is defined by identity. Attributes may change over the object&#x27;s life, and the system still treats it as the same person, order, account, or other tracked thing. Identity is usually an explicit identifier that survives persistence, renaming, and relocation. Equality therefore follows that identifier, while the current fields describe the entity&#x27;s state at a moment in time.</p><h3>What problem does Entity solve?</h3><p>If the model treats every object as a bag of current fields, the business cannot tell whether two records are the same customer after a name change, a move, or a merge of contact details. Using mutable attributes as the key also breaks history: yesterday&#x27;s order still belongs to the same buyer even though the buyer&#x27;s address is different today. A naive row-equals-row comparison confuses a snapshot of data with the thing the snapshot describes.</p><h3>When should I use Entity?</h3><p>Users ask whether two records are the same person or account even after names, emails, or addresses have changed. A rename or status update is implemented as delete-and-insert, and related history loses its owner. Equality in code uses every field, so a legitimate update makes an object unequal to its earlier self. Audit and support workflows need a stable handle that outlives any one version of the attributes.</p><h3>When should I avoid Entity?</h3><p>Do not invent entities for concepts that have no continuity; many of those are value objects. Identity should come from the domain when possible, because a database surrogate key is a poor substitute for a business identifier people actually use. An entity that exposes every field for outside mutation cannot protect its own rules. Tracking identity across systems still needs an explicit mapping; sharing a primary key is not the same as sharing a model.</p><h3>Where was Entity first published?</h3><p>Domain-Driven Design: Tackling Complexity in the Heart of Software, Eric Evans, 2003.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/domain-modeling/">Domain modeling</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/ddd/">Domain-Driven Design</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

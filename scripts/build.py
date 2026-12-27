@@ -835,10 +835,6 @@ def build() -> None:
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd>{category_links}</dd></div>
-            <div><dt>Catalogs</dt><dd>{catalog_links}</dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>{escape(writeup['definition'])}</p>
@@ -872,6 +868,10 @@ def build() -> None:
           {related_html}
           {comparison_html}
           {faq_html}
+          <dl class="meta">
+            <div><dt>Categories</dt><dd>{category_links}</dd></div>
+            <div><dt>Catalogs</dt><dd>{catalog_links}</dd></div>
+          </dl>
         """,
                 json_ld={
                     "@context": "https://schema.org",

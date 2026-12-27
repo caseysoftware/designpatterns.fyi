@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/cloud/">Cloud Design Patterns</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/medium-cloud/">Cloud Design Patterns: An Overview (Medium)</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Immutable infrastructure treats servers, images, or containers as replaceable units. After an instance is created, nobody patches or edits it in place. A change means building a new image and replacing the old instances. The running fleet stays close to a known-good artifact, and rollback is a matter of deploying the previous image.</p>
@@ -137,6 +133,10 @@
           
           
           <section id="faq"><h2>FAQ</h2><h3>What is Immutable Infrastructure?</h3><p>Immutable infrastructure treats servers, images, or containers as replaceable units. After an instance is created, nobody patches or edits it in place. A change means building a new image and replacing the old instances. The running fleet stays close to a known-good artifact, and rollback is a matter of deploying the previous image.</p><h3>What problem does Immutable Infrastructure solve?</h3><p>Long-lived servers accumulate manual fixes, leftover packages, and configuration drift. Two instances that started from the same recipe no longer match, and only one of them can be reproduced. In-place upgrades fail halfway and leave a machine in an unknown state. Configuration management helps, but it still mutates live systems and can leave partial changes behind.</p><h3>When should I use Immutable Infrastructure?</h3><p>Production hosts differ from each other and from the documented baseline. Emergency edits on live servers never make it back into automation. A failed in-place upgrade leaves instances that cannot be trusted or rebuilt. Nobody can recreate the current production machine from source control alone.</p><h3>When should I avoid Immutable Infrastructure?</h3><p>Immutable replacement requires automated image builds and a deploy path that can drain traffic. Stateful hosts and local disks need a separate data strategy; replacing the machine must not lose data. Image sprawl and slow builds can make small changes expensive. Emergency break-glass access will recreate drift unless those changes are rebuilt into the next image.</p><h3>Where was Immutable Infrastructure first published?</h3><p>Trash Your Servers and Burn Your Code: Immutable Infrastructure and Disposable Components, Chad Fowler, 2013.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/cloud/">Cloud Design Patterns</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/medium-cloud/">Cloud Design Patterns: An Overview (Medium)</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

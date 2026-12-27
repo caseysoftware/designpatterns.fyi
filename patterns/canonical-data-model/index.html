@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/integration/">Integration</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/eip/">Enterprise Integration Patterns</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>A canonical data model is a shared format that every application translates to and from when it exchanges data. Applications keep their private models internally. On the integration boundary they map to the canonical shape, and the other side maps from that shape into its own model. The number of translators grows with the number of applications, not with the number of pairs.</p>
@@ -137,6 +133,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../normalizer/">Normalizer</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Canonical Data Model?</h3><p>A canonical data model is a shared format that every application translates to and from when it exchanges data. Applications keep their private models internally. On the integration boundary they map to the canonical shape, and the other side maps from that shape into its own model. The number of translators grows with the number of applications, not with the number of pairs.</p><h3>What problem does Canonical Data Model solve?</h3><p>Point-to-point mappings multiply as systems are added: each new application needs a translator for every existing partner. Those private mappings drift and duplicate field meanings. The design problem is to agree on one interchange model so each application maintains only two mappings, inbound and outbound.</p><h3>When should I use Canonical Data Model?</h3><p>The integration estate has a growing set of pairwise format converters. The same business field has a different name and type in every private mapping. Adding one application requires translators to several existing systems. Teams argue about whose internal schema should be the interchange format.</p><h3>When should I avoid Canonical Data Model?</h3><p>A canonical model that tries to include every application&#x27;s quirks becomes a bloated union nobody likes. Forcing a canonical hop on a simple two-system exchange adds mapping cost with little payoff. If the canonical schema changes often, every application pays the migration cost at once. A canonical model does not remove the need for semantic agreement; identical field names can still mean different things.</p><h3>Where was Canonical Data Model first published?</h3><p>Enterprise Integration Patterns, Gregor Hohpe, Bobby Woolf, 2003.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/integration/">Integration</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/eip/">Enterprise Integration Patterns</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/distributed/">Distributed and cloud</a>, <a href="../../categories/cloud/">Cloud Design Patterns</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/azure/">Azure Architecture Center: Cloud Design Patterns</a>, <a href="../../catalogs/architecture-styles/">Architecture styles and patterns</a>, <a href="../../catalogs/aws-cloud-patterns/">AWS Prescriptive Guidance: Cloud Design Patterns</a>, <a href="../../catalogs/medium-cloud/">Cloud Design Patterns: An Overview (Medium)</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>A saga is a long-running business transaction broken into a sequence of local transactions. Each step commits in its own service or database. If a later step fails, the saga runs compensating actions for the steps that already succeeded. The system aims for a consistent business outcome without holding a distributed lock across the whole operation.</p>
@@ -142,6 +138,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../compensating-transaction/">Compensating Transaction</a></li><li><a href="../process-manager/">Process Manager</a></li><li><a href="../saga-orchestration/">Saga Orchestration</a></li><li><a href="../choreography/">Choreography</a></li></ul></section>
           <section><h2>Comparisons</h2><ul class="plain"><li><a href="../../compare/saga-orchestration-vs-choreography/">Saga Orchestration vs Choreography</a></li></ul></section>
           <section id="faq"><h2>FAQ</h2><h3>What is Saga?</h3><p>A saga is a long-running business transaction broken into a sequence of local transactions. Each step commits in its own service or database. If a later step fails, the saga runs compensating actions for the steps that already succeeded. The system aims for a consistent business outcome without holding a distributed lock across the whole operation.</p><h3>What problem does Saga solve?</h3><p>A business action such as booking travel may touch several services that do not share one database. Two-phase commit across those services is often unavailable or too fragile. Holding locks until every participant finishes blocks other work and fails when a participant is slow. Treating the whole action as independent local commits, with no recovery plan, leaves partial bookings and charges in place.</p><h3>When should I use Saga?</h3><p>One business operation must update several services that own separate data. Distributed transactions are unavailable or time out under load. Partial failures leave some services updated and others untouched. Locks held across services cause contention and deadlocks.</p><h3>When should I avoid Saga?</h3><p>Sagas provide eventual consistency; other readers can observe intermediate states. Compensations must be designed with the forward steps, not added after the first incident. Lack of isolation means concurrent sagas can interfere unless semantic locks or checks exist. A single local transaction is simpler when all the data lives in one store.</p><h3>Where was Saga first published?</h3><p>Sagas, Hector Garcia-Molina and Kenneth Salem, 1987.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/distributed/">Distributed and cloud</a>, <a href="../../categories/cloud/">Cloud Design Patterns</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/azure/">Azure Architecture Center: Cloud Design Patterns</a>, <a href="../../catalogs/architecture-styles/">Architecture styles and patterns</a>, <a href="../../catalogs/aws-cloud-patterns/">AWS Prescriptive Guidance: Cloud Design Patterns</a>, <a href="../../catalogs/medium-cloud/">Cloud Design Patterns: An Overview (Medium)</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/integration/">Integration</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/eip/">Enterprise Integration Patterns</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>A message filter drops messages that do not match a criterion and forwards the rest. Unwanted traffic never reaches the consumer. The test may look at headers or payload fields. Filtering at the edge keeps downstream systems from spending capacity on messages they would ignore anyway.</p>
@@ -138,6 +134,10 @@
           
           
           <section id="faq"><h2>FAQ</h2><h3>What is Message Filter?</h3><p>A message filter drops messages that do not match a criterion and forwards the rest. Unwanted traffic never reaches the consumer. The test may look at headers or payload fields. Filtering at the edge keeps downstream systems from spending capacity on messages they would ignore anyway.</p><h3>What problem does Message Filter solve?</h3><p>A channel often carries more traffic than a given consumer cares about, such as all orders when a handler only processes cancellations. If every consumer filters for itself, the same test is copied everywhere and unwanted messages still occupy the queue. The design problem is to remove irrelevant messages before they reach a component that cannot use them.</p><h3>When should I use Message Filter?</h3><p>A consumer acknowledges most messages without doing any work. A downstream system is overloaded by events it immediately discards. The same ignore-rule is duplicated in several handlers. A shared topic is convenient for publishers, but one subscriber needs only a slice of the stream.</p><h3>When should I avoid Message Filter?</h3><p>A filter that drops messages silently can hide producer bugs if the criterion is wrong. Filtering is not a security boundary; unauthorized consumers still need access control. If several consumers need different slices, one shared filter cannot serve all of them. Dropping a message that another subscriber still needs is a routing mistake, not a filter.</p><h3>Where was Message Filter first published?</h3><p>Enterprise Integration Patterns, Gregor Hohpe, Bobby Woolf, 2003.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/integration/">Integration</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/eip/">Enterprise Integration Patterns</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/concurrency/">Concurrency</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/posa2/">POSA Volume 2: Concurrent and Networked Objects</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Connection setup is separated from the service that runs after a connection exists. An acceptor listens for incoming peers and creates a service handler for each new connection. A connector actively opens a connection and then hands the established handle to its service handler. Protocol code no longer mixes listen, connect, and application I/O in one object.</p>
@@ -142,6 +138,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../reactor/">Reactor</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Acceptor-Connector?</h3><p>Connection setup is separated from the service that runs after a connection exists. An acceptor listens for incoming peers and creates a service handler for each new connection. A connector actively opens a connection and then hands the established handle to its service handler. Protocol code no longer mixes listen, connect, and application I/O in one object.</p><h3>What problem does Acceptor-Connector solve?</h3><p>Servers and peers often bury accept, connect, and handshake logic inside the same class that later reads and writes application data. That mix makes it hard to reuse the service on a connection that was established another way. Passive and active setup have different timing and failure modes. Connection establishment needs its own objects.</p><h3>When should I use Acceptor-Connector?</h3><p>Service handlers currently also listen, accept, or connect. The same protocol service must run on connections opened by either peer. Handshake and authentication need to finish before the application handler starts. Connection setup failures are tangled with later I/O error handling.</p><h3>When should I avoid Acceptor-Connector?</h3><p>An acceptor that creates handlers without a bound on connections can exhaust file descriptors. Handing a half-open connection to the service handler starts application I/O too early. Connector retries without backoff can storm a down peer. If setup is trivial, a separate acceptor and connector add types without buying reuse.</p><h3>Where was Acceptor-Connector first published?</h3><p>Pattern-Oriented Software Architecture Volume 2: Patterns for Concurrent and Networked Objects, Schmidt, Stal, Rohnert, Buschmann, 2000.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/concurrency/">Concurrency</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/posa2/">POSA Volume 2: Concurrent and Networked Objects</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

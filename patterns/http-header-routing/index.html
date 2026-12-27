@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/cloud/">Cloud Design Patterns</a>, <a href="../../categories/distributed/">Distributed and cloud</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/aws-cloud-patterns/">AWS Prescriptive Guidance: Cloud Design Patterns</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>HTTP header routing chooses a backend from a request header rather than from the hostname or path. A client might send an action or version header, and the router forwards the call to the service that handles that value. The public URL can stay stable while the header selects behavior. This is useful when paths and hosts are already constrained by existing clients.</p>
@@ -137,6 +133,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../hostname-routing/">Hostname Routing</a></li><li><a href="../path-routing/">Path Routing</a></li><li><a href="../api-gateway/">API Gateway</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is HTTP Header Routing?</h3><p>HTTP header routing chooses a backend from a request header rather than from the hostname or path. A client might send an action or version header, and the router forwards the call to the service that handles that value. The public URL can stay stable while the header selects behavior. This is useful when paths and hosts are already constrained by existing clients.</p><h3>What problem does HTTP Header Routing solve?</h3><p>Some APIs cannot change their public paths or hostnames without breaking callers. Versioning, tenant-specific backends, or action-style APIs still need a way to pick a service. Overloading the path with every routing concern makes URLs unstable. Putting the choice in a header keeps the URL fixed and introduces a contract that caches, gateways, and clients must all honor.</p><h3>When should I use HTTP Header Routing?</h3><p>Public paths cannot change, but requests still need to reach different backends. Version or action selection is currently encoded in ad hoc URL schemes. A gateway must route by a header that existing clients already send. Hostname and path routing cannot express the required dispatch rule.</p><h3>When should I avoid HTTP Header Routing?</h3><p>Caches and CDNs often ignore custom headers unless they are configured to vary on them. Missing or misspelled headers need a defined default or a clear error. Header routing is harder to explore and debug than a visible path. Security filters must not trust a client-supplied header for authorization decisions.</p><h3>Where was HTTP Header Routing first published?</h3><p>Cloud design patterns, architectures, and implementations, Anitha Deenadayalan and Amazon Web Services, 2023.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/cloud/">Cloud Design Patterns</a>, <a href="../../categories/distributed/">Distributed and cloud</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/aws-cloud-patterns/">AWS Prescriptive Guidance: Cloud Design Patterns</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/enterprise/">Enterprise application</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/poeaa/">Patterns of Enterprise Application Architecture</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Table Module puts the business logic for an entire table or view into one class whose methods operate on record sets rather than on a single row object. Callers pass tabular data in, and the module applies calculations, validations, and derived fields across those rows. It sits between Transaction Script and Domain Model: there is a type per table, but not an object per row. The style matches platforms whose data APIs already speak in tables and datasets.</p>
@@ -137,6 +133,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../transaction-script/">Transaction Script</a></li><li><a href="../domain-model/">Domain Model</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Table Module?</h3><p>Table Module puts the business logic for an entire table or view into one class whose methods operate on record sets rather than on a single row object. Callers pass tabular data in, and the module applies calculations, validations, and derived fields across those rows. It sits between Transaction Script and Domain Model: there is a type per table, but not an object per row. The style matches platforms whose data APIs already speak in tables and datasets.</p><h3>What problem does Table Module solve?</h3><p>Row-oriented objects are awkward when the surrounding stack already returns tables, and Transaction Scripts scatter the same table-level rules across many procedures. A naive approach either wraps every row in a class the UI never uses, or leaves calculations in report code that cannot be reused. Table Module gives each table a home for its rules while staying aligned with record-set APIs.</p><h3>When should I use Table Module?</h3><p>Business calculations are written against datasets or data tables rather than against individual entities. The same column derivation is copied into several reports and screens that all bind to the same table. The platform&#x27;s data-binding tools expect tabular results, and per-row objects fight that model. Rules apply to many rows at once, such as allocating a total across a result set.</p><h3>When should I avoid Table Module?</h3><p>Table Module is a poor fit when behavior is naturally per-instance, such as an order with a rich lifecycle. Record sets leak column names and types into domain logic, which makes refactoring the schema expensive. Without discipline, table modules become dumping grounds for unrelated procedures that happen to touch the same table. Object-relational mappers and domain models usually replace this style once the application leaves a dataset-centric stack.</p><h3>Where was Table Module first published?</h3><p>Patterns of Enterprise Application Architecture, Martin Fowler, 2002.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/enterprise/">Enterprise application</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/poeaa/">Patterns of Enterprise Application Architecture</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

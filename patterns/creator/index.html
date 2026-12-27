@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/responsibility/">Responsibility assignment</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/grasp/">GRASP</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Creator assigns the job of constructing an object to a class that contains, aggregates, records, or closely uses that object. A sale that records line items is a natural creator of those lines. The guideline prefers an existing collaborator over a distant factory when the relationship is already there. Creation stays next to the object that will hold or immediately use the new instance.</p>
@@ -140,6 +136,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../factory/">Factory</a></li><li><a href="../low-coupling/">Low Coupling</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Creator?</h3><p>Creator assigns the job of constructing an object to a class that contains, aggregates, records, or closely uses that object. A sale that records line items is a natural creator of those lines. The guideline prefers an existing collaborator over a distant factory when the relationship is already there. Creation stays next to the object that will hold or immediately use the new instance.</p><h3>What problem does Creator solve?</h3><p>If every caller constructs collaborators with new, construction knowledge spreads and a change to initialization must be repeated. A remote helper that creates objects it never holds adds coupling without a clear owner. Leaving creation to whichever class happens to need the object first produces inconsistent setup and makes aggregates responsible for children they did not construct.</p><h3>When should I use Creator?</h3><p>Callers construct child objects that another class will immediately store. Initialization of a contained object is duplicated in several places. An aggregate&#x27;s children are created outside the aggregate. The team is unsure which class should own a simple construction.</p><h3>When should I avoid Creator?</h3><p>Creator is a poor fit when construction is complex, conditional, or needs a family of types; a factory may be clearer. A class that merely uses an object briefly should not become its permanent factory. Putting creation on a container can overload that class if construction has many variants. Frameworks that require a specific factory or injector override the simple Creator choice.</p><h3>Where was Creator first published?</h3><p>Applying UML and Patterns, Craig Larman, 1997.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/responsibility/">Responsibility assignment</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/grasp/">GRASP</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

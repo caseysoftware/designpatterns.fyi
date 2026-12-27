@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/structural/">Structural</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/posa2/">POSA Volume 2: Concurrent and Networked Objects</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>An extension interface lets a component export several role-specific interfaces instead of one growing interface. Clients query the component for the role they need and program against that role. New capabilities arrive as new interfaces, so existing clients keep compiling against the roles they already use. The component remains one implementation while its published surface can evolve.</p>
@@ -148,6 +144,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../extension-object/">Extension Object</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Extension Interface?</h3><p>An extension interface lets a component export several role-specific interfaces instead of one growing interface. Clients query the component for the role they need and program against that role. New capabilities arrive as new interfaces, so existing clients keep compiling against the roles they already use. The component remains one implementation while its published surface can evolve.</p><h3>What problem does Extension Interface solve?</h3><p>A long-lived component accumulates operations as new clients appear. If every operation lands on one interface, unrelated clients recompile when a neighbor&#x27;s method changes, and the interface becomes hard to understand. Versioning the whole component for each addition is expensive. The design needs a stable way to publish additional roles without breaking clients of the original role.</p><h3>When should I use Extension Interface?</h3><p>A component interface grows with every new client feature request. Unrelated clients recompile because a method they never call was added. Callers downcast to a concrete component to reach newer operations. Versioned copies of the same component exist only to freeze old method sets.</p><h3>When should I avoid Extension Interface?</h3><p>A query that returns a loosely typed extension pushes cast errors to runtime. Too many tiny interfaces make discovery harder than one well-factored role. Clients that always need the new role should depend on it directly rather than probing. Extension interfaces do not replace a coherent core; they only keep that core from absorbing every later idea.</p><h3>Where was Extension Interface first published?</h3><p>Pattern-Oriented Software Architecture, Volume 2: Patterns for Concurrent and Networked Objects, Schmidt, Stal, Rohnert, Buschmann, 2000.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/structural/">Structural</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/posa2/">POSA Volume 2: Concurrent and Networked Objects</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/domain-modeling/">Domain modeling</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/ddd/">Domain-Driven Design</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>An open host service is a published protocol that a context offers so other contexts can integrate without each one inventing a private adapter into the host&#x27;s internals. The host defines a coherent set of operations and keeps that protocol more stable than its internal model. Consumers program against the protocol. The pattern is useful when many parties need access and one-off integrations would multiply.</p>
@@ -138,6 +134,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../published-language/">Published Language</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Open Host Service?</h3><p>An open host service is a published protocol that a context offers so other contexts can integrate without each one inventing a private adapter into the host&#x27;s internals. The host defines a coherent set of operations and keeps that protocol more stable than its internal model. Consumers program against the protocol. The pattern is useful when many parties need access and one-off integrations would multiply.</p><h3>What problem does Open Host Service solve?</h3><p>A popular system that exposes its internal objects or tables forces every consumer to understand the host&#x27;s private design. Each new client then gets a custom extract, and the host cannot change internals without breaking someone. Point-to-point adapters also drift apart, so two consumers of the same capability see different shapes. The host needs one integration surface that is designed for outsiders.</p><h3>When should I use Open Host Service?</h3><p>Each new consumer receives a custom query, file drop, or internal API tailored to that consumer alone. Internal refactors in the host break several clients because those clients depended on private types. Support staff cannot describe a single integration contract; they describe a pile of special cases. A growing number of teams need the same capability, and the cost of bespoke adapters is rising with each one.</p><h3>When should I avoid Open Host Service?</h3><p>An open host service is wasted effort when there is only one consumer and no prospect of more. The protocol must be versioned; an unpublished internal API with a public URL is still a private model. Do not leak host invariants into the protocol in a way that freezes the internal design forever. Consumers still need their own mapping if their models differ; the host protocol is a shared door, not a shared domain model.</p><h3>Where was Open Host Service first published?</h3><p>Domain-Driven Design: Tackling Complexity in the Heart of Software, Eric Evans, 2003.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/domain-modeling/">Domain modeling</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/ddd/">Domain-Driven Design</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

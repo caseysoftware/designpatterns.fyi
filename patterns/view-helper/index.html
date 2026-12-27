@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/enterprise/">Enterprise application</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/j2ee/">Core J2EE Patterns</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>View Helper moves presentation formatting, adaptation, and simple view logic out of the core markup and into helper objects or tags. The view asks a helper to format a date, build a select list, or adapt a model for display. Templates stay closer to layout, and helpers can be reused across pages. Business rules still belong outside the view; helpers only prepare data for rendering.</p>
@@ -137,6 +133,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../template-view/">Template View</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is View Helper?</h3><p>View Helper moves presentation formatting, adaptation, and simple view logic out of the core markup and into helper objects or tags. The view asks a helper to format a date, build a select list, or adapt a model for display. Templates stay closer to layout, and helpers can be reused across pages. Business rules still belong outside the view; helpers only prepare data for rendering.</p><h3>What problem does View Helper solve?</h3><p>Templates that format currency, assemble option lists, and branch on display rules become unreadable and untestable. A naive approach that pushes all of that into the controller produces a view model for every tiny display concern. View Helper gives the template a small, named collaborator for presentation work.</p><h3>When should I use View Helper?</h3><p>Templates contain long formatting expressions and nested conditionals. The same date, money, or list formatting is copied across several pages. Controllers build display-only structures that exist solely to keep templates simple. Designers cannot edit layout because presentation logic is tangled with markup.</p><h3>When should I avoid View Helper?</h3><p>Helpers that load data or enforce business rules pull domain work into the view layer. A large helper library with unclear names becomes as hard to follow as scriptlets in the template. Helpers that emit large HTML fragments hide structure that should stay in the template. Do not use View Helper as a substitute for a proper view model when the adaptation is substantial.</p><h3>Where was View Helper first published?</h3><p>Core J2EE Patterns, Deepak Alur, John Crupi, Dan Malks, 2001.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/enterprise/">Enterprise application</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/j2ee/">Core J2EE Patterns</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

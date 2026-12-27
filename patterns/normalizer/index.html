@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/integration/">Integration</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/eip/">Enterprise Integration Patterns</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>A normalizer accepts messages that arrive in different formats and converts each one into a single common format. Routers detect the incoming type, send it through the matching translator, and emit the canonical shape. Downstream steps then see one schema regardless of which partner or legacy system produced the data. The normalizer is the funnel that makes a mixed inbound stream uniform.</p>
@@ -142,6 +138,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../canonical-data-model/">Canonical Data Model</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Normalizer?</h3><p>A normalizer accepts messages that arrive in different formats and converts each one into a single common format. Routers detect the incoming type, send it through the matching translator, and emit the canonical shape. Downstream steps then see one schema regardless of which partner or legacy system produced the data. The normalizer is the funnel that makes a mixed inbound stream uniform.</p><h3>What problem does Normalizer solve?</h3><p>Several producers may describe the same business fact in different layouts. If every consumer handles every inbound format, the compatibility matrix explodes. The design problem is to convert a heterogeneous inbound stream into one format before the rest of the integration has to care.</p><h3>When should I use Normalizer?</h3><p>The same business event arrives as XML from one partner and JSON from another. Consumers contain branches for each inbound format. A new producer with yet another layout would otherwise force every consumer to change. Routing and enrichment cannot run until the payload is in a known shape.</p><h3>When should I avoid Normalizer?</h3><p>A normalizer that maps distinct meanings onto the same field creates false uniformity. Unknown inbound formats must be rejected or quarantined, not guessed. If only one producer exists, a normalizer is an extra hop with no mixed input to justify it. The common format still needs versioning; normalizing onto an unstable schema just moves the pain downstream.</p><h3>Where was Normalizer first published?</h3><p>Enterprise Integration Patterns, Gregor Hohpe, Bobby Woolf, 2003.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/integration/">Integration</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/eip/">Enterprise Integration Patterns</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

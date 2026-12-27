@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/behavioral/">Behavioral</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/posa1/">POSA Volume 1: A System of Patterns</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>A dedicated handler opens, arranges, updates, and closes the views a system presents. Clients ask the handler for a view rather than constructing windows or pages themselves. The handler keeps the set of live views consistent with the underlying models and with each other. View lifetime becomes a managed concern instead of a side effect of random constructors.</p>
@@ -142,6 +138,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../model-view-controller/">Model-View-Controller</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is View Handler?</h3><p>A dedicated handler opens, arranges, updates, and closes the views a system presents. Clients ask the handler for a view rather than constructing windows or pages themselves. The handler keeps the set of live views consistent with the underlying models and with each other. View lifetime becomes a managed concern instead of a side effect of random constructors.</p><h3>What problem does View Handler solve?</h3><p>Applications with many screens often create and destroy views from scattered controllers. Duplicate windows appear, closed views stay registered as listeners, and layout policy lives in every opener. When several views show the same model, no single place knows which ones are alive. View management needs an owner.</p><h3>When should I use View Handler?</h3><p>Windows or pages are constructed from many call sites with inconsistent setup. Closed views remain subscribed to models and keep receiving updates. The system must open, tile, or replace views according to a central policy. Several views of the same model drift because no owner coordinates their lifetime.</p><h3>When should I avoid View Handler?</h3><p>A view handler that also contains presentation logic becomes a second controller layer. Centralizing every view open can make simple navigation slower to follow. If views hold the only references to models, the handler must define a clear disposal order. Platform window managers already provide some of this, and duplicating them creates two sources of truth.</p><h3>Where was View Handler first published?</h3><p>Pattern-Oriented Software Architecture Volume 1: A System of Patterns, Buschmann, Meunier, Rohnert, Sommerlad, Stal, 1996.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/behavioral/">Behavioral</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/posa1/">POSA Volume 1: A System of Patterns</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

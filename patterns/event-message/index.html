@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/integration/">Integration</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/eip/">Enterprise Integration Patterns</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>An event message announces that something already happened, such as an order being placed or a sensor crossing a threshold. The sender does not ask anyone to act; it records a fact and lets interested parties react. Timing is in the past tense: the event is a notification, not a request. Consumers can ignore it, fan it out, or start their own work without the publisher knowing who they are.</p>
@@ -137,6 +133,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../observer/">Observer</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Event Message?</h3><p>An event message announces that something already happened, such as an order being placed or a sensor crossing a threshold. The sender does not ask anyone to act; it records a fact and lets interested parties react. Timing is in the past tense: the event is a notification, not a request. Consumers can ignore it, fan it out, or start their own work without the publisher knowing who they are.</p><h3>What problem does Event Message solve?</h3><p>When a system issues commands to every interested party, it must know those parties and becomes responsible for their failures. Polling for changes wastes capacity and still lags. The design problem is to tell the rest of the estate that a state change occurred without coupling the source to each reaction.</p><h3>When should I use Event Message?</h3><p>Several downstream systems need to know that a business fact changed. The source should not wait for, or even know about, the consumers. Audit, cache, and notification flows all react to the same occurrence. New reactions are added often, and the producer cannot keep taking those dependencies.</p><h3>When should I avoid Event Message?</h3><p>An event that is really a disguised command leaves nobody clearly responsible for the required action. Consumers that assume events arrive once and in order will corrupt state under retries and reordering. Publishing an event before the source transaction commits can announce a change that later rolls back. Fine-grained events for every field tweak create noise that subscribers cannot usefully process.</p><h3>Where was Event Message first published?</h3><p>Enterprise Integration Patterns, Gregor Hohpe, Bobby Woolf, 2003.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/integration/">Integration</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/eip/">Enterprise Integration Patterns</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

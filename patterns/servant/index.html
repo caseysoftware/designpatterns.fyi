@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/behavioral/">Behavioral</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/wikipedia/">Wikipedia: Software design pattern</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Behavior that several classes need is moved into a helper that operates on those classes from the outside. The servant takes the target objects as arguments and performs the shared work. The served classes stay focused on their own data and identity. Common operations no longer have to be copied into each type or forced into a shared base class.</p>
@@ -137,6 +133,10 @@
           
           
           <section id="faq"><h2>FAQ</h2><h3>What is Servant?</h3><p>Behavior that several classes need is moved into a helper that operates on those classes from the outside. The servant takes the target objects as arguments and performs the shared work. The served classes stay focused on their own data and identity. Common operations no longer have to be copied into each type or forced into a shared base class.</p><h3>What problem does Servant solve?</h3><p>Unrelated classes sometimes need the same operation—move, persist, render, or compute a bounding box—yet they do not share a natural superclass. Copying the operation into each class duplicates logic. Pushing it into a common base invents a hierarchy that the domain does not support. The shared behavior needs a home that does not distort the class model.</p><h3>When should I use Servant?</h3><p>Several classes implement the same operation with nearly identical code. The classes that need the operation do not share a meaningful base type. A proposed common superclass would exist only to host one helper method. The shared operation needs to work on a group of objects at once.</p><h3>When should I avoid Servant?</h3><p>A servant that reaches into private fields forces the served classes to expose more than they should. If the operation is truly part of each type&#x27;s responsibility, moving it out weakens the model. A servant that grows many unrelated methods becomes a grab-bag utility class. Callers must remember to invoke the servant, so the behavior is easier to skip than a method on the object.</p><h3>Where was Servant first published?</h3><p>Patterns in Java, Volume 1, Grand, 1998.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/behavioral/">Behavioral</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/wikipedia/">Wikipedia: Software design pattern</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

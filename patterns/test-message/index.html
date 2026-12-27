@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/integration/">Integration</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/eip/">Enterprise Integration Patterns</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>A test message is an injected packet that confirms a component is healthy. The component recognizes the test, performs its normal processing or a safe subset of it, and emits a result that a monitor can check. Test messages travel the same path as production traffic, so they exercise the real wiring. They must be distinguishable so they do not create real business side effects.</p>
@@ -140,6 +136,10 @@
           
           
           <section id="faq"><h2>FAQ</h2><h3>What is Test Message?</h3><p>A test message is an injected packet that confirms a component is healthy. The component recognizes the test, performs its normal processing or a safe subset of it, and emits a result that a monitor can check. Test messages travel the same path as production traffic, so they exercise the real wiring. They must be distinguishable so they do not create real business side effects.</p><h3>What problem does Test Message solve?</h3><p>A component can be running and still be unable to process messages because a channel, mapping, or dependency is broken. Host-level health checks do not prove that the integration path works. The design problem is to send a probe through the live path and observe whether the component still does its job.</p><h3>When should I use Test Message?</h3><p>A consumer process is up, but messages are not being handled correctly. Health checks ping the host and miss a broken channel subscription. After a deploy, operators have no automatic proof that the pipeline still works. Failures are discovered only when a real business message is lost.</p><h3>When should I avoid Test Message?</h3><p>A test message that is not marked as a test can create real orders, charges, or emails. Probes that skip the real handler do not prove the component can process production traffic. Too-frequent test messages add load and noise to metrics and stores. If the monitor cannot distinguish a missing reply from a slow one, test messages produce false alarms.</p><h3>Where was Test Message first published?</h3><p>Enterprise Integration Patterns, Gregor Hohpe, Bobby Woolf, 2003.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/integration/">Integration</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/eip/">Enterprise Integration Patterns</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

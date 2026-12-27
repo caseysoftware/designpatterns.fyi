@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/structural/">Structural</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/wikipedia/">Wikipedia: Software design pattern</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Delegation lets an object extend its behavior by forwarding a request to a composed helper instead of inheriting that behavior from a parent class. The receiver keeps its own identity and state, and the helper performs a well-defined piece of work. Helpers can be replaced at runtime, which inheritance cannot do after construction. The pattern is the practical form of favoring composition when reuse is about behavior rather than type.</p>
@@ -132,6 +128,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../decorator/">Decorator</a></li><li><a href="../strategy/">Strategy</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Delegation?</h3><p>Delegation lets an object extend its behavior by forwarding a request to a composed helper instead of inheriting that behavior from a parent class. The receiver keeps its own identity and state, and the helper performs a well-defined piece of work. Helpers can be replaced at runtime, which inheritance cannot do after construction. The pattern is the practical form of favoring composition when reuse is about behavior rather than type.</p><h3>What problem does Delegation solve?</h3><p>Subclassing to reuse a few methods pulls in the parent&#x27;s entire contract, lifecycle, and protected state. Deep hierarchies become brittle: a change in the parent ripples into every child, and a child cannot switch the reused behavior after it is created. Copying the methods into each class duplicates bugs. The design needs a receiver that owns a helper and forwards selected requests to it.</p><h3>When should I use Delegation?</h3><p>A subclass exists only to reuse a handful of methods from an unrelated parent. Runtime needs require swapping an algorithm that inheritance fixed at construction. Parent-class changes break children that never used most of the inherited surface. Two types share behavior but cannot share a parent without a strained taxonomy.</p><h3>When should I avoid Delegation?</h3><p>Forwarding every method by hand is tedious and drifts when the helper interface grows. A delegate that calls back into the receiver can create cycles that are hard to follow. Delegation without a clear interface becomes an informal grab bag of helpers. Languages with strong inheritance tools still need discipline so delegates do not become hidden globals.</p><h3>Where was Delegation first published?</h3><p>Using Prototypical Objects to Implement Shared Behavior in Object-Oriented Systems, Lieberman, 1986.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/structural/">Structural</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/wikipedia/">Wikipedia: Software design pattern</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

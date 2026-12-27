@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/distributed/">Distributed and cloud</a>, <a href="../../categories/cloud/">Cloud Design Patterns</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/azure/">Azure Architecture Center: Cloud Design Patterns</a>, <a href="../../catalogs/ms-cloud-patterns/">Cloud Design Patterns (Microsoft patterns &amp; practices)</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>An index table stores lookup keys that point at the records a query needs. The primary store may be partitioned or keyed in a way that makes a given filter expensive. The index table is organized around that filter, so the query reads a small set of keys and then fetches the matching items. Writers must update the index when the underlying data changes.</p>
@@ -140,6 +136,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../entity-attribute-value/">Entity-Attribute-Value</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Index Table?</h3><p>An index table stores lookup keys that point at the records a query needs. The primary store may be partitioned or keyed in a way that makes a given filter expensive. The index table is organized around that filter, so the query reads a small set of keys and then fetches the matching items. Writers must update the index when the underlying data changes.</p><h3>What problem does Index Table solve?</h3><p>Many cloud stores retrieve items efficiently by primary key and poorly by other fields. Scanning every partition to find rows with a given status or tenant is slow and costly. Duplicating the entire record into every access pattern wastes storage and makes updates harder. Without a secondary lookup, product features that need those filters either scan or force a different primary store.</p><h3>When should I use Index Table?</h3><p>Queries filter on a field that is not the store&#x27;s primary key. Lookups scan large partitions or tables to find a few matching items. A new access path would require changing the primary key of existing data. Read cost grows with table size even when the result set is small.</p><h3>When should I avoid Index Table?</h3><p>Index tables can drift from the source data unless writes update both, or a reliable projector exists. Each extra index adds write cost and storage. An index that copies too much of the record becomes a second database to keep consistent. If the store already supports efficient secondary indexes, a hand-built table may be unnecessary.</p><h3>Where was Index Table first published?</h3><p>Cloud Design Patterns, Alex Homer, John Sharp, Larry Brader, Masashi Narumoto, and Trent Swanson, 2014.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/distributed/">Distributed and cloud</a>, <a href="../../categories/cloud/">Cloud Design Patterns</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/azure/">Azure Architecture Center: Cloud Design Patterns</a>, <a href="../../catalogs/ms-cloud-patterns/">Cloud Design Patterns (Microsoft patterns &amp; practices)</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

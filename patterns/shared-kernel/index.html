@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/domain-modeling/">Domain modeling</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/ddd/">Domain-Driven Design</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>A shared kernel is a small, jointly owned subset of a model that two teams agree to share. Changes to that subset require coordination, because both sides depend on the same types and rules. Everything outside the kernel remains private to each context. The pattern is a deliberate coupling, useful when duplication of a tightly related core would be worse than shared ownership.</p>
@@ -142,6 +138,10 @@
           
           
           <section id="faq"><h2>FAQ</h2><h3>What is Shared Kernel?</h3><p>A shared kernel is a small, jointly owned subset of a model that two teams agree to share. Changes to that subset require coordination, because both sides depend on the same types and rules. Everything outside the kernel remains private to each context. The pattern is a deliberate coupling, useful when duplication of a tightly related core would be worse than shared ownership.</p><h3>What problem does Shared Kernel solve?</h3><p>Two contexts sometimes need the same few concepts, such as a money type or a product identifier scheme, and copying them independently causes silent drift. Merging the two models entirely is worse: each team then waits on the other for unrelated changes. An informal shared library with no owners grows until it is a third system. The design problem is how to share a little without sharing everything.</p><h3>When should I use Shared Kernel?</h3><p>Two teams keep nearly identical copies of a small set of types and spend time reconciling accidental differences. A change to a shared identifier or money rule breaks both applications in the same release. A common library has started to absorb context-specific behavior because sharing had no size limit. Integration tests fail when one team deploys a kernel change the other team has not yet adopted.</p><h3>When should I avoid Shared Kernel?</h3><p>A shared kernel that keeps growing becomes a de facto enterprise model and erases the context boundary. Both teams must be able to veto kernel changes; a library owned by one side is just an upstream dependency. If the shared part is only a data format, a published language may be enough without sharing code. Continuous coordination has a cost; separate copies can be cheaper when the overlap is small and stable.</p><h3>Where was Shared Kernel first published?</h3><p>Domain-Driven Design: Tackling Complexity in the Heart of Software, Eric Evans, 2003.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/domain-modeling/">Domain modeling</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/ddd/">Domain-Driven Design</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

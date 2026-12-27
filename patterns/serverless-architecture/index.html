@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/cloud/">Cloud Design Patterns</a>, <a href="../../categories/architectural/">Architectural</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/medium-cloud/">Cloud Design Patterns: An Overview (Medium)</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Serverless architecture runs application logic on managed functions or backends that the platform scales and operates. The team deploys code or configuration, not servers. Invocations start on demand, and idle capacity is not reserved in the same way as an always-on fleet. State, identity, and integration usually live in other managed services.</p>
@@ -137,6 +133,10 @@
           
           
           <section id="faq"><h2>FAQ</h2><h3>What is Serverless Architecture?</h3><p>Serverless architecture runs application logic on managed functions or backends that the platform scales and operates. The team deploys code or configuration, not servers. Invocations start on demand, and idle capacity is not reserved in the same way as an always-on fleet. State, identity, and integration usually live in other managed services.</p><h3>What problem does Serverless Architecture solve?</h3><p>Many workloads have uneven traffic and a small operations team. Running a fleet of servers means paying for idle capacity, patching hosts, and sizing for peaks. A traditional always-on service is a poor fit for sporadic jobs, webhooks, and glue code. Moving to functions without designing for cold starts, time limits, and statelessness simply relocates the operational problems.</p><h3>When should I use Serverless Architecture?</h3><p>Servers sit idle most of the day and then fail to absorb short spikes. The team spends more time patching hosts than changing product behavior. Work arrives as events or short requests rather than long-lived sessions. Capacity planning is dominated by rare peaks.</p><h3>When should I avoid Serverless Architecture?</h3><p>Cold starts, execution time limits, and vendor APIs constrain what belongs on functions. Local state and long-running workflows need other services; functions are a poor place to hide them. Cost can rise under sustained high load compared with reserved compute. Debugging and local reproduction are harder when the runtime is fully managed.</p><h3>Where was Serverless Architecture first published?</h3><p>Serverless Architectures, Mike Roberts, 2016.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/cloud/">Cloud Design Patterns</a>, <a href="../../categories/architectural/">Architectural</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/medium-cloud/">Cloud Design Patterns: An Overview (Medium)</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

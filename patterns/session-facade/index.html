@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/enterprise/">Enterprise application</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/j2ee/">Core J2EE Patterns</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Session Facade exposes coarse-grained business operations and hides the fine-grained objects that implement them. A client invokes one facade method for a use case; the facade coordinates entities, services, and transactions behind that call. Remote clients especially benefit, because one network call replaces a chatter of fine-grained invocations. Local clients also gain a stable use-case API.</p>
@@ -137,6 +133,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../facade/">Facade</a></li><li><a href="../service-layer/">Service Layer</a></li><li><a href="../business-delegate/">Business Delegate</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Session Facade?</h3><p>Session Facade exposes coarse-grained business operations and hides the fine-grained objects that implement them. A client invokes one facade method for a use case; the facade coordinates entities, services, and transactions behind that call. Remote clients especially benefit, because one network call replaces a chatter of fine-grained invocations. Local clients also gain a stable use-case API.</p><h3>What problem does Session Facade solve?</h3><p>If clients call many fine-grained business objects directly, they must understand the object graph, manage transactions, and pay for each remote call. A naive remote wrapper around each entity multiplies network traffic and leaks the model. Session Facade offers one operation per use case and keeps the graph on the server.</p><h3>When should I use Session Facade?</h3><p>A single user action currently requires several remote calls to entity or service objects. Clients contain transaction and workflow logic that belongs on the server. The business object graph is exposed across a network boundary. Use cases need a coarse API while the implementation remains fine-grained.</p><h3>When should I avoid Session Facade?</h3><p>A Session Facade that becomes a dumping ground for unrelated operations is hard to evolve. Chatty facade methods that still return live remote graphs undo the coarseness. Putting all domain rules in the facade leaves business objects anemic. Local applications may prefer a Service Layer without the remote-session machinery.</p><h3>Where was Session Facade first published?</h3><p>Core J2EE Patterns, Deepak Alur, John Crupi, Dan Malks, 2001.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/enterprise/">Enterprise application</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/j2ee/">Core J2EE Patterns</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

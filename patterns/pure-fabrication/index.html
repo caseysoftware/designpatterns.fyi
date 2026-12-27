@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/responsibility/">Responsibility assignment</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/grasp/">GRASP</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Pure Fabrication invents a class that is not a concept from the domain when assigning a responsibility to a domain object would hurt coupling or cohesion. Persistence mappers, factories, and coordinators are typical fabrications. The class exists to serve the design, not to model a business noun. The guideline permits a departure from domain naming when a domain assignment would be worse.</p>
@@ -140,6 +136,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../domain-service/">Domain Service</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Pure Fabrication?</h3><p>Pure Fabrication invents a class that is not a concept from the domain when assigning a responsibility to a domain object would hurt coupling or cohesion. Persistence mappers, factories, and coordinators are typical fabrications. The class exists to serve the design, not to model a business noun. The guideline permits a departure from domain naming when a domain assignment would be worse.</p><h3>What problem does Pure Fabrication solve?</h3><p>If a Sale must also save itself, format a receipt, and talk to a payment gateway, it becomes coupled to infrastructure and loses cohesion. Forcing every responsibility onto a domain object because the object is &#x27;the expert&#x27; can still be the wrong design. Leaving those duties in UI code is worse, so the missing option is a dedicated class that the domain does not name.</p><h3>When should I use Pure Fabrication?</h3><p>A domain class is accumulating persistence, formatting, or integration duties. Assigning a responsibility to the information expert would couple the domain to infrastructure. No domain concept owns a necessary technical collaboration. Cohesion reviews keep flagging domain classes that do unrelated technical work.</p><h3>When should I avoid Pure Fabrication?</h3><p>Inventing fabrications for every operation produces an anemic domain and a pile of procedural services. A fabrication named after a technical layer can become a dumping ground if it is not kept focused. Do not fabricate a class when a domain object can own the responsibility cleanly. Fabrications still need clear interfaces; they are not a license for unstructured helper modules.</p><h3>Where was Pure Fabrication first published?</h3><p>Applying UML and Patterns, Craig Larman, 1997.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/responsibility/">Responsibility assignment</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/grasp/">GRASP</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

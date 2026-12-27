@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/cloud/">Cloud Design Patterns</a>, <a href="../../categories/distributed/">Distributed and cloud</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/medium-cloud/">Cloud Design Patterns: An Overview (Medium)</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>API composition answers a query by calling the services that own the pieces of data and joining the results in memory. A composer, often an API gateway or a dedicated query service, issues the calls and assembles the response. Clients see one query even though the data lives in several stores. The pattern is a query strategy for a database-per-service design.</p>
@@ -137,6 +133,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../api-gateway/">API Gateway</a></li><li><a href="../gateway-aggregation/">Gateway Aggregation</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is API Composition?</h3><p>API composition answers a query by calling the services that own the pieces of data and joining the results in memory. A composer, often an API gateway or a dedicated query service, issues the calls and assembles the response. Clients see one query even though the data lives in several stores. The pattern is a query strategy for a database-per-service design.</p><h3>What problem does API Composition solve?</h3><p>After each service owns its data, a join that used to be one SQL statement spans several APIs. Clients that perform the join themselves become chatty and coupled to the service split. Copying all data into one store may be the right long-term read model, but it is not always available yet. Without a composer, every consumer reimplements the same fan-out and merge.</p><h3>When should I use API Composition?</h3><p>A screen or API needs fields that live in more than one service. Clients issue several calls and merge the results themselves. A former SQL join no longer works because the tables moved to different services. Each new consumer reimplements the same aggregation.</p><h3>When should I avoid API Composition?</h3><p>In-memory joins of large datasets are inefficient; composition fits modest result sets. The composer waits on the slowest service and must define partial-failure behavior. Composition can hide the need for a dedicated read model or materialized view. The composer should not become the owner of the source data.</p><h3>Where was API Composition first published?</h3><p>Microservices Patterns, Chris Richardson, 2018.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/cloud/">Cloud Design Patterns</a>, <a href="../../categories/distributed/">Distributed and cloud</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/medium-cloud/">Cloud Design Patterns: An Overview (Medium)</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

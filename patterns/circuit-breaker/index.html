@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/distributed/">Distributed and cloud</a>, <a href="../../categories/cloud/">Cloud Design Patterns</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/azure/">Azure Architecture Center: Cloud Design Patterns</a>, <a href="../../catalogs/architecture-styles/">Architecture styles and patterns</a>, <a href="../../catalogs/ms-cloud-patterns/">Cloud Design Patterns (Microsoft patterns &amp; practices)</a>, <a href="../../catalogs/aws-cloud-patterns/">AWS Prescriptive Guidance: Cloud Design Patterns</a>, <a href="../../catalogs/medium-cloud/">Cloud Design Patterns: An Overview (Medium)</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>A circuit breaker wraps calls to a dependency and watches for repeated failure. While the dependency looks healthy, calls pass through; after a failure threshold, the breaker opens and later calls fail immediately without waiting. After a pause, it allows a trial call: success closes the circuit, and failure opens it again. Callers get a fast error instead of a pile-up of blocked threads.</p>
@@ -138,6 +134,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../retry/">Retry</a></li><li><a href="../bulkhead/">Bulkhead</a></li><li><a href="../chaos-engineering/">Chaos Engineering</a></li><li><a href="../retry-storm/">Retry Storm</a></li></ul></section>
           <section><h2>Comparisons</h2><ul class="plain"><li><a href="../../compare/circuit-breaker-vs-retry/">Circuit Breaker vs Retry</a></li></ul></section>
           <section id="faq"><h2>FAQ</h2><h3>What is Circuit Breaker?</h3><p>A circuit breaker wraps calls to a dependency and watches for repeated failure. While the dependency looks healthy, calls pass through; after a failure threshold, the breaker opens and later calls fail immediately without waiting. After a pause, it allows a trial call: success closes the circuit, and failure opens it again. Callers get a fast error instead of a pile-up of blocked threads.</p><h3>What problem does Circuit Breaker solve?</h3><p>When a remote service is down or overloaded, every caller still waits for a timeout. Threads, connections, and request queues fill with doomed work, and the caller becomes unhealthy too. Retrying immediately makes the dependency&#x27;s recovery harder. A naive timeout helps one call and still lets a flood of callers keep hammering a struggling service.</p><h3>When should I use Circuit Breaker?</h3><p>Callers block until timeout whenever a dependency slows down. Thread pools fill with requests waiting on one failing service. A brief dependency outage cascades into errors across unrelated features. The dependency cannot recover because traffic never drops.</p><h3>When should I avoid Circuit Breaker?</h3><p>A breaker that trips too easily turns a few errors into a self-inflicted outage. Open-circuit failures still need a fallback or a clear error; failing fast is not the same as succeeding. Shared breakers across unrelated operations can hide which call is actually failing. Breakers do not replace timeouts; a hung call still needs a deadline.</p><h3>Where was Circuit Breaker first published?</h3><p>Release It!, Michael T. Nygard, 2007.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/distributed/">Distributed and cloud</a>, <a href="../../categories/cloud/">Cloud Design Patterns</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/azure/">Azure Architecture Center: Cloud Design Patterns</a>, <a href="../../catalogs/architecture-styles/">Architecture styles and patterns</a>, <a href="../../catalogs/ms-cloud-patterns/">Cloud Design Patterns (Microsoft patterns &amp; practices)</a>, <a href="../../catalogs/aws-cloud-patterns/">AWS Prescriptive Guidance: Cloud Design Patterns</a>, <a href="../../catalogs/medium-cloud/">Cloud Design Patterns: An Overview (Medium)</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

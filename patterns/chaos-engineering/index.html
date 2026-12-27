@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/cloud/">Cloud Design Patterns</a>, <a href="../../categories/distributed/">Distributed and cloud</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/medium-cloud/">Cloud Design Patterns: An Overview (Medium)</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Chaos engineering runs controlled experiments that inject failure into a system to see whether it still behaves acceptably. The team states a hypothesis about steady-state behavior, introduces a realistic fault, and measures the outcome. Experiments start small and can later run in production with safeguards. The point is to learn how the system actually fails, not to cause outages for their own sake.</p>
@@ -138,6 +134,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../circuit-breaker/">Circuit Breaker</a></li><li><a href="../bulkhead/">Bulkhead</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Chaos Engineering?</h3><p>Chaos engineering runs controlled experiments that inject failure into a system to see whether it still behaves acceptably. The team states a hypothesis about steady-state behavior, introduces a realistic fault, and measures the outcome. Experiments start small and can later run in production with safeguards. The point is to learn how the system actually fails, not to cause outages for their own sake.</p><h3>What problem does Chaos Engineering solve?</h3><p>Distributed systems fail in combinations that unit tests and staging environments rarely reproduce. Teams assume retries, failover, and timeouts work until a real incident proves otherwise. Waiting for production accidents is an expensive way to discover missing bulkheads or broken health checks. Uncontrolled breakage, though, is not an experiment; without a hypothesis and a blast-radius limit it is just risk.</p><h3>When should I use Chaos Engineering?</h3><p>Failover and retry behavior have never been exercised under realistic faults. Incidents reveal assumptions that staging tests did not cover. The team cannot say what happens if a dependency, zone, or instance disappears. Resilience features exist in design documents but have no experimental evidence.</p><h3>When should I avoid Chaos Engineering?</h3><p>Experiments need a stop condition, a blast radius, and an owner who can abort. Running chaos in production without observability turns learning into an outage. Injecting failure before basic redundancy exists mostly proves that the system is fragile. Chaos engineering does not replace testing, monitoring, or incident response.</p><h3>Where was Chaos Engineering first published?</h3><p>Chaos Engineering, Ali Basiri, Niosha Behnam, Ruud de Rooij, Lorin Hochstein, Luke Kosewski, Justin Reynolds, and Casey Rosenthal, 2016.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/cloud/">Cloud Design Patterns</a>, <a href="../../categories/distributed/">Distributed and cloud</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/medium-cloud/">Cloud Design Patterns: An Overview (Medium)</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

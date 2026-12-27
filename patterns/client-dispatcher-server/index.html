@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/distributed/">Distributed and cloud</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/posa1/">POSA Volume 1: A System of Patterns</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Clients rarely know which machine currently hosts a service, or how to open a connection to it. A dispatcher sits between the two sides: it accepts a client request, locates a suitable server, and returns the information the client needs to talk to that server. After the lookup, the client and server can communicate directly, so the dispatcher is not on the hot path of every later call. The pattern keeps location and connection setup out of client code.</p>
@@ -137,6 +133,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../broker/">Broker</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Client-Dispatcher-Server?</h3><p>Clients rarely know which machine currently hosts a service, or how to open a connection to it. A dispatcher sits between the two sides: it accepts a client request, locates a suitable server, and returns the information the client needs to talk to that server. After the lookup, the client and server can communicate directly, so the dispatcher is not on the hot path of every later call. The pattern keeps location and connection setup out of client code.</p><h3>What problem does Client-Dispatcher-Server solve?</h3><p>In a distributed system the set of servers changes as instances start, fail, or move. If every client hard-codes addresses and connection rituals, a topology change forces a client release, and a failed lookup often looks like an application error. Putting discovery inside each client also duplicates protocol knowledge. A naive registry that clients poll without a dedicated dispatcher still leaves connection setup scattered and easy to get wrong.</p><h3>When should I use Client-Dispatcher-Server?</h3><p>Clients contain hostnames or ports that must change whenever a server is redeployed. Connection setup and service lookup are copied across several client applications. A server restart leaves clients talking to a stale address until someone edits configuration. New server instances cannot take traffic until every client is updated.</p><h3>When should I avoid Client-Dispatcher-Server?</h3><p>The dispatcher becomes an availability dependency; if it is down, clients cannot find servers even when those servers are healthy. A dispatcher that also forwards every request adds latency and can become a bottleneck. Stale location data is dangerous unless the dispatcher and clients have a clear refresh and failure policy. This pattern is unnecessary when the platform already provides stable service discovery and the clients can use it directly.</p><h3>Where was Client-Dispatcher-Server first published?</h3><p>Pattern-Oriented Software Architecture, Volume 1: A System of Patterns, Frank Buschmann, Regine Meunier, Hans Rohnert, Peter Sommerlad, and Michael Stal, 1996.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/distributed/">Distributed and cloud</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/posa1/">POSA Volume 1: A System of Patterns</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

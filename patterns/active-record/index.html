@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/enterprise/">Enterprise application</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/poeaa/">Patterns of Enterprise Application Architecture</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Active Record wraps a database row in an object that carries both the row&#x27;s data and the domain logic that belongs to that record. The same type can find rows, enforce simple rules, and save itself. Persistence and behavior share a class, which keeps the design small when the object model and the schema are nearly the same shape. Frameworks that generate these types from tables make the pattern especially common in CRUD-heavy applications.</p>
@@ -137,6 +133,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../data-mapper/">Data Mapper</a></li><li><a href="../row-data-gateway/">Row Data Gateway</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Active Record?</h3><p>Active Record wraps a database row in an object that carries both the row&#x27;s data and the domain logic that belongs to that record. The same type can find rows, enforce simple rules, and save itself. Persistence and behavior share a class, which keeps the design small when the object model and the schema are nearly the same shape. Frameworks that generate these types from tables make the pattern especially common in CRUD-heavy applications.</p><h3>What problem does Active Record solve?</h3><p>Separating a rich domain model from persistence is wasted effort when each business object maps cleanly onto one table and the rules are modest. A naive split still requires mappers, identity maps, and unit-of-work machinery for a schema that is already the model. Active Record keeps one object per row so developers can load, change, and save without a second mapping layer.</p><h3>When should I use Active Record?</h3><p>Each important table already corresponds to one business concept with a handful of methods. Developers spend more time on mapping configuration than on the rules the objects should enforce. CRUD screens dominate, and joins are simple enough that a row object can load its own associations. The team wants to save an object with a single call rather than coordinating a mapper and a unit of work.</p><h3>When should I avoid Active Record?</h3><p>Active Record couples the domain to the schema, so a normalized redesign forces changes through business types. Complex graphs, inheritance, and many-to-many associations quickly outgrow a one-row-one-object model. Business logic that spans several records tends to leak into controllers because no aggregate owns it. Testing domain rules often requires a database unless persistence is stubbed at a seam the pattern does not naturally provide.</p><h3>Where was Active Record first published?</h3><p>Patterns of Enterprise Application Architecture, Martin Fowler, 2002.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/enterprise/">Enterprise application</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/poeaa/">Patterns of Enterprise Application Architecture</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/domain-modeling/">Domain modeling</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/ddd/">Domain-Driven Design</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>A context map is a description of the bounded contexts in play and the relationships among them. It names each context, the points of contact, and the kind of relationship, such as shared kernel, customer-supplier, or separate ways. The map is a strategic artifact for people: it shows where translation happens and where one team depends on another. Without it, integration tends to happen ad hoc and the models bleed into each other.</p>
@@ -140,6 +136,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../bounded-context/">Bounded Context</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Context Map?</h3><p>A context map is a description of the bounded contexts in play and the relationships among them. It names each context, the points of contact, and the kind of relationship, such as shared kernel, customer-supplier, or separate ways. The map is a strategic artifact for people: it shows where translation happens and where one team depends on another. Without it, integration tends to happen ad hoc and the models bleed into each other.</p><h3>What problem does Context Map solve?</h3><p>Teams can name their own modules and still have no shared picture of how those modules depend on legacy systems, vendors, and each other. Integration work then proceeds one ticket at a time, and nobody notices that a downstream team is silently conforming to an upstream schema or that two contexts are duplicating the same capability. A box-and-line architecture diagram that ignores model relationships fails because the hard problems are linguistic and organizational, not just network topology.</p><h3>When should I use Context Map?</h3><p>Nobody can say which team owns a given term or which system is allowed to change a shared identifier. New integrations are designed from API docs alone, with no record of upstream and downstream power. Two contexts exchange data through a shared database, and the relationship is invisible on every architecture slide. Planning meetings discover late that a release in one team blocks another team&#x27;s delivery.</p><h3>When should I avoid Context Map?</h3><p>A context map that is drawn once and never updated becomes fiction as soon as a new integration appears. The map should stay at the level of models and team relationships; it is a poor substitute for a detailed interface catalog. Drawing every possible dependency as a line hides the few relationships that actually constrain design. A map without named relationship types records connectivity and still leaves the political and translation choices unstated.</p><h3>Where was Context Map first published?</h3><p>Domain-Driven Design: Tackling Complexity in the Heart of Software, Eric Evans, 2003.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/domain-modeling/">Domain modeling</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/ddd/">Domain-Driven Design</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

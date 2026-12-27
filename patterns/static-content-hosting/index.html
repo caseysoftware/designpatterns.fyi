@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/distributed/">Distributed and cloud</a>, <a href="../../categories/cloud/">Cloud Design Patterns</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/azure/">Azure Architecture Center: Cloud Design Patterns</a>, <a href="../../catalogs/ms-cloud-patterns/">Cloud Design Patterns (Microsoft patterns &amp; practices)</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Static content hosting serves files such as scripts, styles, images, and downloads from storage and a delivery network built for that job. Application servers no longer stream those bytes. Clients fetch static assets directly from the hosting endpoint, often cached close to the user. Dynamic requests stay on the application tier.</p>
@@ -138,6 +134,10 @@
           
           
           <section id="faq"><h2>FAQ</h2><h3>What is Static Content Hosting?</h3><p>Static content hosting serves files such as scripts, styles, images, and downloads from storage and a delivery network built for that job. Application servers no longer stream those bytes. Clients fetch static assets directly from the hosting endpoint, often cached close to the user. Dynamic requests stay on the application tier.</p><h3>What problem does Static Content Hosting solve?</h3><p>Application servers are expensive places to serve unchanging files. Each asset request occupies a worker that could have handled business logic. Scaling the app tier just to push images wastes money and still leaves users far from the origin. Mixing static and dynamic traffic also complicates caching, because the two have different lifetimes and security needs.</p><h3>When should I use Static Content Hosting?</h3><p>Application instances spend significant capacity serving images, scripts, or downloads. Page load time is dominated by asset delivery from the app origin. Scaling the web tier is driven by static traffic rather than dynamic requests. Cache headers and CDN behavior are hard to apply because assets share the app host.</p><h3>When should I avoid Static Content Hosting?</h3><p>Deploying assets separately means cache invalidation and versioned URLs must be part of the release. Private files still need authorization; public hosting is the wrong default for user data. A mismatch between app version and cached assets can break the UI after a deploy. Small internal tools may not repay the extra hosting path.</p><h3>Where was Static Content Hosting first published?</h3><p>Cloud Design Patterns, Alex Homer, John Sharp, Larry Brader, Masashi Narumoto, and Trent Swanson, 2014.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/distributed/">Distributed and cloud</a>, <a href="../../categories/cloud/">Cloud Design Patterns</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/azure/">Azure Architecture Center: Cloud Design Patterns</a>, <a href="../../catalogs/ms-cloud-patterns/">Cloud Design Patterns (Microsoft patterns &amp; practices)</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

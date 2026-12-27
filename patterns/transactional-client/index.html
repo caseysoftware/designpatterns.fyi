@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/integration/">Integration</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/eip/">Enterprise Integration Patterns</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>A transactional client controls transactions that span messaging operations, and sometimes a local database as well. It can send or receive several messages as one unit, or commit a database write together with a message send. If the transaction rolls back, the messages are not left half-applied. The client, not the broker alone, decides the boundary of atomic work.</p>
@@ -138,6 +134,10 @@
           
           
           <section id="faq"><h2>FAQ</h2><h3>What is Transactional Client?</h3><p>A transactional client controls transactions that span messaging operations, and sometimes a local database as well. It can send or receive several messages as one unit, or commit a database write together with a message send. If the transaction rolls back, the messages are not left half-applied. The client, not the broker alone, decides the boundary of atomic work.</p><h3>What problem does Transactional Client solve?</h3><p>A consumer that writes to a database and then acknowledges a message can crash between the two steps, leaving a duplicate or a lost update. Sending two related messages without a transaction can deliver one and not the other. The design problem is to group messaging actions, and often a local resource update, into a single commit or rollback.</p><h3>When should I use Transactional Client?</h3><p>A crash between a database write and a message acknowledgement causes duplicates or lost work. Two related messages must both be sent or neither should be visible. Consumers currently acknowledge before their local transaction commits. Operators replay messages and cannot tell whether the side effect already happened.</p><h3>When should I avoid Transactional Client?</h3><p>Distributed transactions across a broker and a database are operationally heavy and not always available. Holding a messaging transaction open during a slow remote call ties up broker resources. A transactional client does not make the consumer idempotent; retries after an uncertain commit still happen. If the work is naturally idempotent and cheap to repeat, a full transaction may be unnecessary cost.</p><h3>Where was Transactional Client first published?</h3><p>Enterprise Integration Patterns, Gregor Hohpe, Bobby Woolf, 2003.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/integration/">Integration</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/eip/">Enterprise Integration Patterns</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

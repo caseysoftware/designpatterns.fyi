@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/integration/">Integration</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/eip/">Enterprise Integration Patterns</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Guaranteed delivery stores each message on durable media before the sender is told the send succeeded. If the broker or a consumer crashes, the message is still there after restart. The guarantee is about not losing the packet, not about processing it exactly once. Persistence, acknowledgements, and recovery together keep in-flight work from vanishing with a process.</p>
@@ -137,6 +133,10 @@
           
           
           <section id="faq"><h2>FAQ</h2><h3>What is Guaranteed Delivery?</h3><p>Guaranteed delivery stores each message on durable media before the sender is told the send succeeded. If the broker or a consumer crashes, the message is still there after restart. The guarantee is about not losing the packet, not about processing it exactly once. Persistence, acknowledgements, and recovery together keep in-flight work from vanishing with a process.</p><h3>What problem does Guaranteed Delivery solve?</h3><p>In-memory queues are fast, but a power loss or broker restart drops every message that had not yet been consumed. For payments, orders, and other irreversible work, that loss is unacceptable. The design problem is to keep messages across failures of the messaging infrastructure itself.</p><h3>When should I use Guaranteed Delivery?</h3><p>A broker restart causes orders or payments to disappear from the queue. Producers treat a successful send as done, but consumers never see the message after a crash. The business requires an audit trail of accepted work even if processing is delayed. Failover to a standby broker currently loses the in-memory backlog.</p><h3>When should I avoid Guaranteed Delivery?</h3><p>Durable writes add latency and disk cost; not every telemetry ping needs this guarantee. Guaranteed delivery plus at-least-once redelivery still requires idempotent consumers. Persistence without replicated storage can still lose messages if the disk or node is destroyed. Acknowledging a message before the consumer has committed its work undoes the guarantee at the last hop.</p><h3>Where was Guaranteed Delivery first published?</h3><p>Enterprise Integration Patterns, Gregor Hohpe, Bobby Woolf, 2003.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/integration/">Integration</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/eip/">Enterprise Integration Patterns</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/architectural/">Architectural</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/architecture-styles/">Architecture styles and patterns</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Event-driven architecture has components communicate by producing events that describe something that already happened and by reacting to events they care about. Producers do not call consumers directly; a broker, bus, or log delivers the events. Consumers can be added or replaced without changing the producer. The style fits workflows that fan out, that must absorb bursts, or that should continue when one participant is temporarily down.</p>
@@ -142,6 +138,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../publisher-subscriber/">Publisher-Subscriber</a></li><li><a href="../event-sourcing/">Event Sourcing</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Event-Driven Architecture?</h3><p>Event-driven architecture has components communicate by producing events that describe something that already happened and by reacting to events they care about. Producers do not call consumers directly; a broker, bus, or log delivers the events. Consumers can be added or replaced without changing the producer. The style fits workflows that fan out, that must absorb bursts, or that should continue when one participant is temporarily down.</p><h3>What problem does Event-Driven Architecture solve?</h3><p>When every collaborator is invoked synchronously, the caller must know every downstream system and wait for the slowest one. Adding a new reaction means editing the producer. A failure or deploy in one consumer then blocks the original request, even if that consumer&#x27;s work could have happened later.</p><h3>When should I use Event-Driven Architecture?</h3><p>One business action must notify several independent downstream systems. Producers currently hard-code calls to every consumer. The system must absorb bursts without making callers wait for every reaction. New consumers keep appearing after the original producer has shipped.</p><h3>When should I avoid Event-Driven Architecture?</h3><p>Eventual consistency is harder to explain to users and to debug than a single transaction. Events that are really commands in disguise recreate request-response coupling. Without correlation, tracing, and idempotent consumers, duplicate or out-of-order events cause subtle bugs. A simple linear workflow with one caller and one callee rarely needs a broker.</p><h3>Where was Event-Driven Architecture first published?</h3><p>Event-Driven Architecture Overview, Brenda M. Michelson, 2006.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/architectural/">Architectural</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/architecture-styles/">Architecture styles and patterns</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

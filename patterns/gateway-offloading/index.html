@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/distributed/">Distributed and cloud</a>, <a href="../../categories/cloud/">Cloud Design Patterns</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/azure/">Azure Architecture Center: Cloud Design Patterns</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Gateway offloading moves shared edge work out of individual services and onto a gateway. TLS termination, certificate handling, authentication, compression, and request logging are typical candidates. Backend services then see simpler requests and can focus on business behavior. Policy changes happen at the edge instead of in every service.</p>
@@ -137,6 +133,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../api-gateway/">API Gateway</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Gateway Offloading?</h3><p>Gateway offloading moves shared edge work out of individual services and onto a gateway. TLS termination, certificate handling, authentication, compression, and request logging are typical candidates. Backend services then see simpler requests and can focus on business behavior. Policy changes happen at the edge instead of in every service.</p><h3>What problem does Gateway Offloading solve?</h3><p>When every service terminates TLS, validates tokens, and emits the same access logs, that work is copied and drifts. Certificate rotation becomes a fleet-wide chore. Services written in different languages implement the same checks differently, and one weak implementation becomes the hole. Leaving all of that on the backends also exposes more code to unauthenticated traffic.</p><h3>When should I use Gateway Offloading?</h3><p>Each service implements its own TLS, token validation, or compression. Certificate rotation requires redeploying many backends. Security checks differ across services that share one public API. Backend logs lack a consistent record of who called what at the edge.</p><h3>When should I avoid Gateway Offloading?</h3><p>Offloaded authentication must still be enforced; backends should not trust unsigned headers from the open network. The gateway becomes a critical dependency for every request. Some work, such as fine-grained authorization, still belongs in the service that owns the resource. Debugging can get harder if the gateway mutates requests without clear logs.</p><h3>Where was Gateway Offloading first published?</h3><p>Gateway Offloading pattern, Microsoft Azure Architecture Center, 2017.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/distributed/">Distributed and cloud</a>, <a href="../../categories/cloud/">Cloud Design Patterns</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/azure/">Azure Architecture Center: Cloud Design Patterns</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

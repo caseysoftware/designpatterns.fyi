@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/distributed/">Distributed and cloud</a>, <a href="../../categories/cloud/">Cloud Design Patterns</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/azure/">Azure Architecture Center: Cloud Design Patterns</a>, <a href="../../catalogs/architecture-styles/">Architecture styles and patterns</a>, <a href="../../catalogs/ms-cloud-patterns/">Cloud Design Patterns (Microsoft patterns &amp; practices)</a>, <a href="../../catalogs/aws-cloud-patterns/">AWS Prescriptive Guidance: Cloud Design Patterns</a>, <a href="../../catalogs/medium-cloud/">Cloud Design Patterns: An Overview (Medium)</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Retry repeats an operation that failed for a reason that may be temporary. The caller waits, tries again, and stops after a limit. Backoff and jitter spread attempts so many clients do not retry in lockstep. Retry is appropriate only when the operation is safe to repeat or is made safe with idempotency.</p>
@@ -141,6 +137,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../circuit-breaker/">Circuit Breaker</a></li><li><a href="../retry-storm/">Retry Storm</a></li></ul></section>
           <section><h2>Comparisons</h2><ul class="plain"><li><a href="../../compare/circuit-breaker-vs-retry/">Circuit Breaker vs Retry</a></li></ul></section>
           <section id="faq"><h2>FAQ</h2><h3>What is Retry?</h3><p>Retry repeats an operation that failed for a reason that may be temporary. The caller waits, tries again, and stops after a limit. Backoff and jitter spread attempts so many clients do not retry in lockstep. Retry is appropriate only when the operation is safe to repeat or is made safe with idempotency.</p><h3>What problem does Retry solve?</h3><p>Networks drop packets, services restart, and brief overloads return errors that succeed a moment later. Failing the user on the first blip makes the system look less reliable than it is. Blind immediate retries, though, can amplify load and duplicate side effects. Treating every error as retryable also hides permanent faults such as bad input or revoked credentials.</p><h3>When should I use Retry?</h3><p>Users see failures that succeed when they click again a second later. Transient network errors abort work that is otherwise valid. Callers have no policy for how long to wait or when to give up. Logs show brief dependency blips that become user-visible incidents.</p><h3>When should I avoid Retry?</h3><p>Retrying a non-idempotent operation can charge a card or create a record twice. Retries without backoff and a cap can overload a struggling dependency. Permanent errors should fail immediately; retrying them wastes time and capacity. The total retry budget must fit inside the caller&#x27;s deadline.</p><h3>Where was Retry first published?</h3><p>Cloud Design Patterns, Alex Homer, John Sharp, Larry Brader, Masashi Narumoto, and Trent Swanson, 2014.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/distributed/">Distributed and cloud</a>, <a href="../../categories/cloud/">Cloud Design Patterns</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/azure/">Azure Architecture Center: Cloud Design Patterns</a>, <a href="../../catalogs/architecture-styles/">Architecture styles and patterns</a>, <a href="../../catalogs/ms-cloud-patterns/">Cloud Design Patterns (Microsoft patterns &amp; practices)</a>, <a href="../../catalogs/aws-cloud-patterns/">AWS Prescriptive Guidance: Cloud Design Patterns</a>, <a href="../../catalogs/medium-cloud/">Cloud Design Patterns: An Overview (Medium)</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

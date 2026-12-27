@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/architectural/">Architectural</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/posa2/">POSA Volume 2: Concurrent and Networked Objects</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Component Configurator lets an application load, initialize, suspend, resume, and unload component implementations while the process is running. A configurator reads a description of which components should be active and wires them through stable interfaces. The rest of the application keeps calling those interfaces and does not recompile when an implementation changes. The pattern is aimed at long-lived services that must be patched or retuned without a full restart.</p>
@@ -147,6 +143,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../plugin/">Plugin</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Component Configurator?</h3><p>Component Configurator lets an application load, initialize, suspend, resume, and unload component implementations while the process is running. A configurator reads a description of which components should be active and wires them through stable interfaces. The rest of the application keeps calling those interfaces and does not recompile when an implementation changes. The pattern is aimed at long-lived services that must be patched or retuned without a full restart.</p><h3>What problem does Component Configurator solve?</h3><p>Linking every implementation at build time forces a restart, and often a redeploy, whenever a component must be replaced or temporarily disabled. Operators then schedule outages for changes that should be local. Hand-written dynamic loading without a lifecycle protocol leaves half-initialized components, dangling callbacks, and no safe way to swap one implementation for another.</p><h3>When should I use Component Configurator?</h3><p>The service must stay up while a component implementation is replaced or patched. Different deployments need different component sets without separate binaries. Startup currently hard-codes which implementations are constructed. Operators already stop the whole process to change one plugin-like module.</p><h3>When should I avoid Component Configurator?</h3><p>Hot swap is unsafe if in-flight calls still hold the old implementation. Dynamic loading widens the attack surface unless component origins and versions are controlled. A configurator that exposes every internal type as replaceable makes the runtime harder to reason about. If components never change after deploy, static linking is simpler and easier to test.</p><h3>Where was Component Configurator first published?</h3><p>Pattern-Oriented Software Architecture Volume 2: Patterns for Concurrent and Networked Objects, Schmidt, Stal, Rohnert, Buschmann, 2000.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/architectural/">Architectural</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/posa2/">POSA Volume 2: Concurrent and Networked Objects</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

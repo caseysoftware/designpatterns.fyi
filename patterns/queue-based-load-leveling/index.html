@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/distributed/">Distributed and cloud</a>, <a href="../../categories/cloud/">Cloud Design Patterns</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/azure/">Azure Architecture Center: Cloud Design Patterns</a>, <a href="../../catalogs/architecture-styles/">Architecture styles and patterns</a>, <a href="../../catalogs/ms-cloud-patterns/">Cloud Design Patterns (Microsoft patterns &amp; practices)</a>, <a href="../../catalogs/medium-cloud/">Cloud Design Patterns: An Overview (Medium)</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Queue-based load leveling places a queue between producers and consumers. Producers enqueue work at whatever rate traffic arrives. Consumers pull at a rate they can sustain. The queue absorbs bursts so a spike does not have to be handled in the same second it arrives, and the service behind the queue sees a smoother load.</p>
@@ -137,6 +133,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../competing-consumers/">Competing Consumers</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Queue-Based Load Leveling?</h3><p>Queue-based load leveling places a queue between producers and consumers. Producers enqueue work at whatever rate traffic arrives. Consumers pull at a rate they can sustain. The queue absorbs bursts so a spike does not have to be handled in the same second it arrives, and the service behind the queue sees a smoother load.</p><h3>What problem does Queue-Based Load Leveling solve?</h3><p>Interactive or bursty producers can emit work faster than a backend can process it. If the backend is called synchronously, the spike becomes timeouts, rejected requests, or autoscaling that arrives too late. Dropping the excess work loses business actions. Scaling the backend for the peak is expensive when the average load is much lower.</p><h3>When should I use Queue-Based Load Leveling?</h3><p>Traffic arrives in bursts that overwhelm a downstream service. Users see timeouts during peaks even though average load is modest. Autoscaling lags behind sudden spikes. Producers and consumers are tightly coupled to each other&#x27;s availability.</p><h3>When should I avoid Queue-Based Load Leveling?</h3><p>The queue adds delay; callers that need an immediate result need another pattern. An unbounded queue can grow until storage or latency becomes the new failure. Consumers must be idempotent if the queue can redeliver. Poison messages can block progress unless dead-letter handling exists.</p><h3>Where was Queue-Based Load Leveling first published?</h3><p>Cloud Design Patterns, Alex Homer, John Sharp, Larry Brader, Masashi Narumoto, and Trent Swanson, 2014.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/distributed/">Distributed and cloud</a>, <a href="../../categories/cloud/">Cloud Design Patterns</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/azure/">Azure Architecture Center: Cloud Design Patterns</a>, <a href="../../catalogs/architecture-styles/">Architecture styles and patterns</a>, <a href="../../catalogs/ms-cloud-patterns/">Cloud Design Patterns (Microsoft patterns &amp; practices)</a>, <a href="../../catalogs/medium-cloud/">Cloud Design Patterns: An Overview (Medium)</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

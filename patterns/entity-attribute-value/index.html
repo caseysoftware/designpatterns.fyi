@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/enterprise/">Enterprise application</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/wikipedia-eav/">Wikipedia: Entity–attribute–value model</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Entity-Attribute-Value stores each fact as a row with three parts: the entity being described, the attribute that applies, and the value of that attribute. Only attributes that actually have a value occupy space, so a record can carry a small, changing subset of a very large attribute set. Attribute names, types, and validation rules usually live in metadata tables rather than as columns in the schema. The model is also called an open schema, a vertical database, or an object-attribute-value model.</p>
@@ -149,6 +145,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../entity/">Entity</a></li><li><a href="../serialized-lob/">Serialized LOB</a></li><li><a href="../metadata-mapping/">Metadata Mapping</a></li><li><a href="../single-table-inheritance/">Single Table Inheritance</a></li><li><a href="../index-table/">Index Table</a></li><li><a href="../materialized-view/">Materialized View</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Entity-Attribute-Value?</h3><p>Entity-Attribute-Value stores each fact as a row with three parts: the entity being described, the attribute that applies, and the value of that attribute. Only attributes that actually have a value occupy space, so a record can carry a small, changing subset of a very large attribute set. Attribute names, types, and validation rules usually live in metadata tables rather than as columns in the schema. The model is also called an open schema, a vertical database, or an object-attribute-value model.</p><h3>What problem does Entity-Attribute-Value solve?</h3><p>A fixed table with one column per attribute fails when the possible attributes are numerous, sparse, or still being invented. Most cells stay empty, new findings force schema changes, and user-defined fields cannot be added without a migration. Putting every optional field on the entity row also makes queries and constraints awkward once the attribute list keeps growing. Entity-Attribute-Value records only the facts that exist and lets new attributes appear as data.</p><h3>When should I use Entity-Attribute-Value?</h3><p>Each instance uses only a small fraction of a large, shared attribute catalog. Users or domain experts need to define new fields without a schema migration. The same attribute can appear more than once for an entity, such as repeated measurements over time. A conventional table would be mostly nulls, or the design would need a new table for every rare attribute group.</p><h3>When should I avoid Entity-Attribute-Value?</h3><p>The database engine cannot enforce types, ranges, or required fields on a generic value column; that work moves into metadata and application code. Queries that expect one column per attribute must pivot the rows, which is slower and more complex than reading a conventional table. Use Entity-Attribute-Value only for the sparse or volatile slice of a schema; demographics, billing, and other dense records still belong in ordinary tables. A Serialized LOB or JSON column can be a better fit when each entity has a modest set of nested fields that are always loaded together.</p><h3>Where was Entity-Attribute-Value first published?</h3><p>Wikipedia: Entity–attribute–value model, Wikipedia contributors, 2006.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/enterprise/">Enterprise application</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/wikipedia-eav/">Wikipedia: Entity–attribute–value model</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

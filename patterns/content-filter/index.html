@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/integration/">Integration</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/eip/">Enterprise Integration Patterns</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>A content filter removes fields from a message that the next consumer does not need. The outbound packet keeps the identity and the relevant data, and drops the rest. This shrinks payloads, hides sensitive fields, and simplifies the consumer&#x27;s contract. Filtering is about the contents of one message, not about dropping the message itself.</p>
@@ -137,6 +133,10 @@
           
           
           <section id="faq"><h2>FAQ</h2><h3>What is Content Filter?</h3><p>A content filter removes fields from a message that the next consumer does not need. The outbound packet keeps the identity and the relevant data, and drops the rest. This shrinks payloads, hides sensitive fields, and simplifies the consumer&#x27;s contract. Filtering is about the contents of one message, not about dropping the message itself.</p><h3>What problem does Content Filter solve?</h3><p>Producers often emit a wide document because several consumers share it. A given consumer may need only a few fields, and some fields may be confidential. Passing the whole document everywhere wastes bandwidth and leaks data. The design problem is to trim a message to what the next hop is allowed and required to see.</p><h3>When should I use Content Filter?</h3><p>Consumers receive large payloads and ignore most of the fields. A downstream partner must not see internal prices, notes, or personal data. Schema changes in unused fields keep breaking a consumer that never reads them. Bandwidth or storage costs are driven by fields that only one of several consumers needs.</p><h3>When should I avoid Content Filter?</h3><p>Removing a field that a later hop still needs causes failures far from the filter. Content filtering is not access control by itself; unauthorized readers of the unfiltered channel still see everything. Over-filtering can strip correlation ids or type marks that intermediaries require. If the consumer needs the full document, a filter only adds a hop and a mapping to maintain.</p><h3>Where was Content Filter first published?</h3><p>Enterprise Integration Patterns, Gregor Hohpe, Bobby Woolf, 2003.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/integration/">Integration</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/eip/">Enterprise Integration Patterns</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

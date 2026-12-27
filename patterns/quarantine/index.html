@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/distributed/">Distributed and cloud</a>, <a href="../../categories/cloud/">Cloud Design Patterns</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/azure/">Azure Architecture Center: Cloud Design Patterns</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Quarantine holds an external asset until it meets an agreed quality or security bar. Packages, container images, datasets, or third-party binaries land in a holding area first. Scanners, tests, and reviewers inspect them there. Only assets that pass are promoted into the stores that production systems consume.</p>
@@ -137,6 +133,10 @@
           
           
           <section id="faq"><h2>FAQ</h2><h3>What is Quarantine?</h3><p>Quarantine holds an external asset until it meets an agreed quality or security bar. Packages, container images, datasets, or third-party binaries land in a holding area first. Scanners, tests, and reviewers inspect them there. Only assets that pass are promoted into the stores that production systems consume.</p><h3>What problem does Quarantine solve?</h3><p>Pulling dependencies straight from the public internet into production trusts every publisher and every mirror. A compromised package or a malformed dataset can spread before anyone notices. Ad hoc checks on developer laptops are inconsistent and easy to skip. Blocking all external input is unrealistic; the missing piece is a controlled intake path.</p><h3>When should I use Quarantine?</h3><p>Production builds pull packages or images directly from public registries. A third-party artifact reached production before malware or license checks ran. Teams disagree about which scans are required before an asset is trusted. Incident response cannot tell which unverified inputs a release consumed.</p><h3>When should I avoid Quarantine?</h3><p>Quarantine slows intake; emergency patches need a documented exception path. Scanners produce false positives and can stall delivery if nobody owns the review queue. A holding area that is never cleaned becomes an untrusted junk drawer. Promotion must be the only path into production, or the quarantine is optional in practice.</p><h3>Where was Quarantine first published?</h3><p>Quarantine pattern, Microsoft Azure Architecture Center, 2025.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/distributed/">Distributed and cloud</a>, <a href="../../categories/cloud/">Cloud Design Patterns</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/azure/">Azure Architecture Center: Cloud Design Patterns</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

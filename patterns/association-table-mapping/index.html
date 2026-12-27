@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/enterprise/">Enterprise application</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/poeaa/">Patterns of Enterprise Application Architecture</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Association Table Mapping persists a many-to-many link as its own table whose rows are pairs of foreign keys. Neither participant table needs a column for the other side. The mapper reads that link table to rebuild collections on one or both objects, and writes inserts or deletes there when the association changes. Extra columns on the link table can hold attributes of the relationship itself, such as a role or a start date.</p>
@@ -143,6 +139,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../foreign-key-mapping/">Foreign Key Mapping</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Association Table Mapping?</h3><p>Association Table Mapping persists a many-to-many link as its own table whose rows are pairs of foreign keys. Neither participant table needs a column for the other side. The mapper reads that link table to rebuild collections on one or both objects, and writes inserts or deletes there when the association changes. Extra columns on the link table can hold attributes of the relationship itself, such as a role or a start date.</p><h3>What problem does Association Table Mapping solve?</h3><p>A many-to-many association cannot be stored as a single foreign key on either participant without duplicating rows or limiting cardinality. A naive comma-separated list of identifiers in one column cannot be queried, constrained, or updated safely. Association Table Mapping gives the relationship a first-class table that the database can index and enforce.</p><h3>When should I use Association Table Mapping?</h3><p>Objects on both sides hold collections of the other type, and the schema has no place for those links. Developers store related identifiers in a delimited string or a serialized blob. Queries need to find all parents of a child and all children of a parent with ordinary joins. The relationship itself has attributes that belong to neither participant alone.</p><h3>When should I avoid Association Table Mapping?</h3><p>Updating a many-to-many collection by deleting all links and reinserting them can break concurrent editors and audit history. Loading both sides of the association without care creates cycles and duplicate objects. A link table with no primary key or uniqueness constraint allows duplicate pairs that confuse the mapper. If the relationship has become an entity with its own lifecycle, model it as a class rather than a hidden join.</p><h3>Where was Association Table Mapping first published?</h3><p>Patterns of Enterprise Application Architecture, Martin Fowler, 2002.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/enterprise/">Enterprise application</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/poeaa/">Patterns of Enterprise Application Architecture</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

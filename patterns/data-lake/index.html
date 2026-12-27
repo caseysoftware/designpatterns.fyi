@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/cloud/">Cloud Design Patterns</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/medium-cloud/">Cloud Design Patterns: An Overview (Medium)</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>A data lake stores large volumes of data in native form, including structured tables, logs, and files, so later analysis can ask questions that were not known at ingest time. Data is kept close to its original grain rather than forced into a warehouse schema on arrival. Consumers read from the lake with the tools that fit the job. Governance, cataloging, and quality checks decide whether the lake stays usable.</p>
@@ -137,6 +133,10 @@
           
           
           <section id="faq"><h2>FAQ</h2><h3>What is Data Lake?</h3><p>A data lake stores large volumes of data in native form, including structured tables, logs, and files, so later analysis can ask questions that were not known at ingest time. Data is kept close to its original grain rather than forced into a warehouse schema on arrival. Consumers read from the lake with the tools that fit the job. Governance, cataloging, and quality checks decide whether the lake stays usable.</p><h3>What problem does Data Lake solve?</h3><p>Warehouses and marts require a schema and a set of questions up front. Data that does not fit, or questions that appear later, are discarded or delayed. Copying only aggregates loses the detail needed for new analysis. Dumping files into cheap storage without catalog or ownership, though, produces a swamp that nobody can trust or find.</p><h3>When should I use Data Lake?</h3><p>Analysts cannot answer new questions because only pre-aggregated data was kept. Raw logs and extracts are deleted after a narrow ETL job finishes. Several teams keep private copies of the same source extracts. Schema-on-write pipelines block ingest of useful but irregular data.</p><h3>When should I avoid Data Lake?</h3><p>A lake without catalog, ownership, and quality rules becomes unusable. Storing everything forever has cost, privacy, and retention consequences. Operational applications should not query the lake as their system of record. Schema-on-read shifts work to consumers; some datasets still need curated tables.</p><h3>Where was Data Lake first published?</h3><p>Pentaho, Hadoop, and Data Lakes, James Dixon, 2010.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/cloud/">Cloud Design Patterns</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/medium-cloud/">Cloud Design Patterns: An Overview (Medium)</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

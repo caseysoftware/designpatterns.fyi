@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/integration/">Integration</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/eip/">Enterprise Integration Patterns</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>A point-to-point channel delivers each message to exactly one receiver, even when several consumers are listening. The channel is a queue of work: once a consumer takes a message, the others do not see it. This matches commands and jobs that must be processed once. Competing consumers can share the queue to scale throughput without duplicating side effects.</p>
@@ -137,6 +133,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../publish-subscribe-channel/">Publish-Subscribe Channel</a></li><li><a href="../message-channel/">Message Channel</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Point-to-Point Channel?</h3><p>A point-to-point channel delivers each message to exactly one receiver, even when several consumers are listening. The channel is a queue of work: once a consumer takes a message, the others do not see it. This matches commands and jobs that must be processed once. Competing consumers can share the queue to scale throughput without duplicating side effects.</p><h3>What problem does Point-to-Point Channel solve?</h3><p>If a work item is copied to every listener, two workers may charge the same card or ship the same order. Broadcast is the wrong delivery rule when the message represents a task rather than a fact. The design problem is to hand each message to one processor while still allowing several processors to share the load.</p><h3>When should I use Point-to-Point Channel?</h3><p>A command must be executed once, not once per subscriber. Several worker instances should share a backlog of jobs. Duplicate processing appears because the same message was fanned out to every consumer. The producer does not care which worker runs the job, only that one of them does.</p><h3>When should I avoid Point-to-Point Channel?</h3><p>Point-to-point delivery does not notify other systems that the work happened; they need a separate event. If a consumer takes a message and then crashes before finishing, the channel must redeliver or the work is lost. A single consumer on a busy queue becomes a bottleneck; scale-out needs competing consumers and idempotent handlers. Using a queue for facts that many readers need forces awkward polling or extra copies.</p><h3>Where was Point-to-Point Channel first published?</h3><p>Enterprise Integration Patterns, Gregor Hohpe, Bobby Woolf, 2003.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/integration/">Integration</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/eip/">Enterprise Integration Patterns</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

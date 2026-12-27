@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/enterprise/">Enterprise application</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/poeaa/">Patterns of Enterprise Application Architecture</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Mapper sets up communication between two independent objects that should not know about each other. A third object, the mapper, knows both sides and translates or copies information between them. Neither collaborator depends on the mapper&#x27;s existence beyond the fact that something keeps them in sync. Data Mapper is the persistence-specific form of this more general idea.</p>
@@ -132,6 +128,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../data-mapper/">Data Mapper</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Mapper?</h3><p>Mapper sets up communication between two independent objects that should not know about each other. A third object, the mapper, knows both sides and translates or copies information between them. Neither collaborator depends on the mapper&#x27;s existence beyond the fact that something keeps them in sync. Data Mapper is the persistence-specific form of this more general idea.</p><h3>What problem does Mapper solve?</h3><p>If two subsystems import each other&#x27;s types, a change on one side forces changes on the other. A naive shared DTO can help, but someone still has to copy fields and keep the copies aligned. Mapper isolates that translation so each subsystem keeps its own model.</p><h3>When should I use Mapper?</h3><p>Two layers currently reference each other&#x27;s concrete types just to exchange data. A third party must keep two models consistent without either model knowing the other. The same translation logic is copied at several boundaries. You need to substitute one side, such as a test double, without changing the other.</p><h3>When should I avoid Mapper?</h3><p>A Mapper that both sides depend on becomes a hidden coupling point. Bidirectional mapping without a clear owner of truth produces oscillating updates. Putting business rules into the mapper hides decisions from both subsystems. If the two objects already share a stable interface, a mapper may be unnecessary indirection.</p><h3>Where was Mapper first published?</h3><p>Patterns of Enterprise Application Architecture, Martin Fowler, 2002.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/enterprise/">Enterprise application</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/poeaa/">Patterns of Enterprise Application Architecture</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

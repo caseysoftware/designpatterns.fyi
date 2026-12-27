@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/architectural/">Architectural</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/architecture-styles/">Architecture styles and patterns</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Service-Oriented Architecture exposes reusable business capabilities as services with explicit contracts. Consumers discover and call those services without depending on the provider&#x27;s internal design. An enterprise service bus or similar mediation layer often handles routing, transformation, and policy, though the essential idea is the contract and the capability boundary. The style aims at reuse across applications rather than at a single product&#x27;s internal modules.</p>
@@ -142,6 +138,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../microservices/">Microservices</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Service-Oriented Architecture?</h3><p>Service-Oriented Architecture exposes reusable business capabilities as services with explicit contracts. Consumers discover and call those services without depending on the provider&#x27;s internal design. An enterprise service bus or similar mediation layer often handles routing, transformation, and policy, though the essential idea is the contract and the capability boundary. The style aims at reuse across applications rather than at a single product&#x27;s internal modules.</p><h3>What problem does Service-Oriented Architecture solve?</h3><p>Large organizations accumulate applications that each reimplement customer, billing, or inventory rules behind private APIs. Point-to-point integrations then multiply, and a change in one system breaks several others. Sharing a database among applications couples their schemas and makes it unsafe for any one team to evolve its model.</p><h3>When should I use Service-Oriented Architecture?</h3><p>Several applications reimplement the same business capability. Point-to-point integrations have become a mesh that no one can inventory. The organization needs stable contracts between independently owned systems. Reuse is blocked because capabilities are trapped inside application silos.</p><h3>When should I avoid Service-Oriented Architecture?</h3><p>A heavy enterprise bus can become a central bottleneck and a governance chokepoint. Services that wrap existing silos without a real capability boundary do not create reuse. Chatty contracts and shared canonical models often recreate coupling at a larger scale. SOA governance that is slower than product change will be bypassed by teams.</p><h3>Where was Service-Oriented Architecture first published?</h3><p>Service-Oriented Architecture: Concepts, Technology, and Design, Thomas Erl, 2005.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/architectural/">Architectural</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/architecture-styles/">Architecture styles and patterns</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

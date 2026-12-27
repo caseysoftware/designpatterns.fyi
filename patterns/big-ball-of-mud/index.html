@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/domain-modeling/">Domain modeling</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/ddd/">Domain-Driven Design</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>A big ball of mud is a system whose structure is dictated by expediency rather than by clear boundaries. Modules share data freely, responsibilities overlap, and changes ripple unpredictably. Recognizing the condition is the first step: you can contain it, isolate new work behind a boundary, or plan a replacement. The name is a diagnosis of the architecture that actually shipped, which is often more useful than a diagram of the architecture someone once intended.</p>
@@ -142,6 +138,10 @@
           
           
           <section id="faq"><h2>FAQ</h2><h3>What is Big Ball of Mud?</h3><p>A big ball of mud is a system whose structure is dictated by expediency rather than by clear boundaries. Modules share data freely, responsibilities overlap, and changes ripple unpredictably. Recognizing the condition is the first step: you can contain it, isolate new work behind a boundary, or plan a replacement. The name is a diagnosis of the architecture that actually shipped, which is often more useful than a diagram of the architecture someone once intended.</p><h3>What problem does Big Ball of Mud solve?</h3><p>Many production systems grow by patches, shared tables, and copy-paste, because delivery pressure rewards the next fix more than a lasting structure. After enough cycles, nobody can say which module owns a rule, and a small change requires reading most of the codebase. Pretending the system still matches an old layered diagram makes estimates optimistic and repairs more dangerous. The design problem is to see the mud clearly enough to stop it from spreading.</p><h3>When should I use Big Ball of Mud?</h3><p>A change in one feature regularly breaks unrelated features that share tables, globals, or utility modules. New developers cannot find a boundary that matches the boxes on the architecture slide. Business rules are duplicated in UI, batch jobs, and stored procedures, and the copies have drifted. The safest way to add behavior is to append another special case rather than to extend a named model.</p><h3>When should I avoid Big Ball of Mud?</h3><p>Calling a system a big ball of mud is a diagnosis, not a license to rewrite everything at once. A rewrite that copies the same missing boundaries will recreate the mud in a new language. Some expedient systems are still the right economic choice for a short-lived or low-change product. Containment needs a real boundary, such as an anti-corruption layer around new work; a new folder name is not enough.</p><h3>Where was Big Ball of Mud first published?</h3><p>Big Ball of Mud, Brian Foote and Joseph Yoder, 1997.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/domain-modeling/">Domain modeling</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/ddd/">Domain-Driven Design</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

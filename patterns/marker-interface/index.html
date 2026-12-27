@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/structural/">Structural</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/wikipedia/">Wikipedia: Software design pattern</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>A marker interface declares no methods and exists only so a type can claim membership in a role. Utilities and frameworks test for that role with an ordinary type check. Because the marker is a type, method parameters can require it and the compiler can reject unmarked arguments. The pattern is a way to attach a capability flag that participates in the type system.</p>
@@ -137,6 +133,10 @@
           
           
           <section id="faq"><h2>FAQ</h2><h3>What is Marker Interface?</h3><p>A marker interface declares no methods and exists only so a type can claim membership in a role. Utilities and frameworks test for that role with an ordinary type check. Because the marker is a type, method parameters can require it and the compiler can reject unmarked arguments. The pattern is a way to attach a capability flag that participates in the type system.</p><h3>What problem does Marker Interface solve?</h3><p>A utility sometimes needs to know that an object belongs to a category, such as serializable or remotely accessible, without requiring a shared base class or a set of methods. Encoding the category as a boolean on a common parent forces every type to carry the flag. Encoding it as a runtime annotation may skip compile-time checks. The design needs an empty type that classes can implement to opt into the category.</p><h3>When should I use Marker Interface?</h3><p>A framework branches on class names or package names to decide whether an object is eligible. Callers pass objects that fail later because a required role was only documented. A boolean flag on a wide base type is ignored by most implementers. Reflection looks for a naming convention instead of a declared role.</p><h3>When should I avoid Marker Interface?</h3><p>A marker that later needs methods forces every implementer to change, so add methods only when the role truly requires them. Markers on classes that cannot implement interfaces, or on methods and fields, need annotations instead. Too many markers turn the type hierarchy into a bag of flags with no behavior. A marker that implies a contract without documenting that contract misleads implementers.</p><h3>Where was Marker Interface first published?</h3><p>Patterns in Java, Volume 1: A Catalog of Reusable Design Patterns Illustrated with UML, Grand, 1998.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/structural/">Structural</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/wikipedia/">Wikipedia: Software design pattern</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

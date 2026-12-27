@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/integration/">Integration</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/eip/">Enterprise Integration Patterns</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>When a receiver gets a message it cannot parse or accept, it moves that message onto an invalid message channel instead of crashing or silently dropping it. The main flow continues with the next item. Operators or a dedicated handler inspect the rejected packets, fix the cause, and decide whether to replay. The invalid channel is a quarantine for messages that reached a consumer but failed its checks.</p>
@@ -138,6 +134,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../dead-letter-channel/">Dead Letter Channel</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Invalid Message Channel?</h3><p>When a receiver gets a message it cannot parse or accept, it moves that message onto an invalid message channel instead of crashing or silently dropping it. The main flow continues with the next item. Operators or a dedicated handler inspect the rejected packets, fix the cause, and decide whether to replay. The invalid channel is a quarantine for messages that reached a consumer but failed its checks.</p><h3>What problem does Invalid Message Channel solve?</h3><p>A poison payload on a queue can block a consumer if the only options are retry forever or discard without a trace. Logging the error and acknowledging the message loses the evidence needed to repair the producer. The design problem is to isolate messages that a receiver cannot process while keeping the rest of the stream moving.</p><h3>When should I use Invalid Message Channel?</h3><p>A consumer loops on the same malformed message and stops processing the queue. Parse failures are logged, then the message is acknowledged and gone. Producers occasionally emit payloads that violate the agreed schema. Support needs the original bytes of a rejected message to diagnose a partner feed.</p><h3>When should I avoid Invalid Message Channel?</h3><p>An invalid channel that nobody watches becomes a silent graveyard of lost business. Retrying an invalid message without changing it will only fill the quarantine faster. Do not confuse invalid messages with undeliverable ones; dead-letter handling is a different failure. Putting invalid traffic back on the main channel without a fix recreates the poison-message loop.</p><h3>Where was Invalid Message Channel first published?</h3><p>Enterprise Integration Patterns, Gregor Hohpe, Bobby Woolf, 2003.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/integration/">Integration</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/eip/">Enterprise Integration Patterns</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

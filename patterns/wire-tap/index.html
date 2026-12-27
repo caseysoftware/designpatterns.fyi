@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/integration/">Integration</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/eip/">Enterprise Integration Patterns</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>A wire tap copies each message to a second channel for inspection without disturbing the main flow. The primary consumer still receives the original message. The tap feeds a logger, an auditor, or a diagnostic tool. Because the copy is a side path, tapping can be added without changing the business consumer.</p>
@@ -138,6 +134,10 @@
           
           
           <section id="faq"><h2>FAQ</h2><h3>What is Wire Tap?</h3><p>A wire tap copies each message to a second channel for inspection without disturbing the main flow. The primary consumer still receives the original message. The tap feeds a logger, an auditor, or a diagnostic tool. Because the copy is a side path, tapping can be added without changing the business consumer.</p><h3>What problem does Wire Tap solve?</h3><p>Operators and auditors need to see the traffic that passes a hop, but inserting a consumer on the main channel would steal or delay the message. Logging inside each component produces inconsistent records. The design problem is to observe messages in flight without changing who processes them or whether they continue.</p><h3>When should I use Wire Tap?</h3><p>Support cannot see the payload that passed between two components. Adding a logger currently requires changing the producer or the consumer. Audit needs a copy of each message while the business flow continues unchanged. A diagnostic consumer on the main queue is competing with the real handler.</p><h3>When should I avoid Wire Tap?</h3><p>A wire tap that copies sensitive payloads into a loosely protected channel is a data leak. If the tap destination is slow and the copy is synchronous, the main path stalls. Tapping every hop without retention limits creates a second, unmanaged archive. A tap observes; it should not become a hidden place where business decisions are made.</p><h3>Where was Wire Tap first published?</h3><p>Enterprise Integration Patterns, Gregor Hohpe, Bobby Woolf, 2003.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/integration/">Integration</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/eip/">Enterprise Integration Patterns</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

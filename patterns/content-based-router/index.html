@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/integration/">Integration</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/eip/">Enterprise Integration Patterns</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>A content-based router inspects fields inside the message and chooses the destination from those values. An order for one region goes to that region&#x27;s fulfillment queue; a high-value claim goes to a specialist path. The sender publishes to one channel and stays unaware of the split. Routing policy lives in one place and can be tested against sample payloads.</p>
@@ -137,6 +133,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../message-router/">Message Router</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Content-Based Router?</h3><p>A content-based router inspects fields inside the message and chooses the destination from those values. An order for one region goes to that region&#x27;s fulfillment queue; a high-value claim goes to a specialist path. The sender publishes to one channel and stays unaware of the split. Routing policy lives in one place and can be tested against sample payloads.</p><h3>What problem does Content-Based Router solve?</h3><p>Destinations often depend on data the producer already has, such as country, product line, or priority. If the producer picks the queue, every producer must know the current map of destinations. The design problem is to steer messages using their contents without spreading that map across senders.</p><h3>When should I use Content-Based Router?</h3><p>The same message type must be handled by different systems depending on a field value. Producers hard-code queue names based on region, tenant, or product. A new destination is added for a subset of messages and every sender must change. Consumers receive mixed traffic and discard most of it after reading the payload.</p><h3>When should I avoid Content-Based Router?</h3><p>Routing on payload fields couples the router to the message schema; a field rename breaks the policy. Complex predicates buried in router code are hard to audit; keep the rules visible. If the needed field is missing, the router must have an explicit failure or default path. Content-based routing is a poor substitute for a process manager when the next step depends on conversation state.</p><h3>Where was Content-Based Router first published?</h3><p>Enterprise Integration Patterns, Gregor Hohpe, Bobby Woolf, 2003.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/integration/">Integration</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/eip/">Enterprise Integration Patterns</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

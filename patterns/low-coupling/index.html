@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/responsibility/">Responsibility assignment</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/grasp/">GRASP</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Low Coupling assigns responsibilities so that dependencies between elements stay weak and few. A class should know as little as practical about other classes&#x27; internals, concrete types, and existence. Weaker coupling makes a change in one place less likely to force changes elsewhere. The guideline is used to compare design alternatives, not as a demand for zero dependencies.</p>
@@ -137,6 +133,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../high-cohesion/">High Cohesion</a></li><li><a href="../information-expert/">Information Expert</a></li><li><a href="../creator/">Creator</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Low Coupling?</h3><p>Low Coupling assigns responsibilities so that dependencies between elements stay weak and few. A class should know as little as practical about other classes&#x27; internals, concrete types, and existence. Weaker coupling makes a change in one place less likely to force changes elsewhere. The guideline is used to compare design alternatives, not as a demand for zero dependencies.</p><h3>What problem does Low Coupling solve?</h3><p>When classes reach into each other&#x27;s fields, construct concrete collaborators, and share mutable structures, a local change becomes a cascade. Reuse is blocked because a class drags a large neighborhood with it. Designs that maximize convenience in the short term often create this web, and later features pay for it.</p><h3>When should I use Low Coupling?</h3><p>A change in one class repeatedly breaks several others. Classes depend on concrete types rather than on small interfaces. Objects navigate long chains of associations to do simple work. A module cannot be tested or reused without bringing most of the system with it.</p><h3>When should I avoid Low Coupling?</h3><p>Driving coupling to zero can scatter a simple collaboration across too many intermediaries. Low coupling is not a reason to hide necessary dependencies behind globals or service locators. Evaluating coupling without looking at cohesion can produce many tiny, chatty classes. Some coupling is essential; the goal is to keep it intentional and narrow.</p><h3>Where was Low Coupling first published?</h3><p>Applying UML and Patterns, Craig Larman, 1997.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/responsibility/">Responsibility assignment</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/grasp/">GRASP</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">

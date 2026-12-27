@@ -76,10 +76,6 @@
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <dl class="meta">
-            <div><dt>Categories</dt><dd><a href="../../categories/domain-modeling/">Domain modeling</a></dd></div>
-            <div><dt>Catalogs</dt><dd><a href="../../catalogs/poeaa/">Patterns of Enterprise Application Architecture</a></dd></div>
-          </dl>
           <section id="definition">
             <h2>Definition</h2>
             <p>Money is a dedicated type that pairs a numeric amount with the currency it is denominated in. Arithmetic, comparison, allocation, and rounding live on that type so callers cannot combine incompatible units or drop a fraction of the smallest currency unit. Two amounts are equal when both the figure and the currency match, which makes Money a specialized value object. Conversion, if allowed at all, is an explicit operation that takes a rate rather than an implicit cast.</p>
@@ -137,6 +133,10 @@
           <section><h2>Related patterns</h2><ul class="plain"><li><a href="../value-object/">Value Object</a></li></ul></section>
           
           <section id="faq"><h2>FAQ</h2><h3>What is Money?</h3><p>Money is a dedicated type that pairs a numeric amount with the currency it is denominated in. Arithmetic, comparison, allocation, and rounding live on that type so callers cannot combine incompatible units or drop a fraction of the smallest currency unit. Two amounts are equal when both the figure and the currency match, which makes Money a specialized value object. Conversion, if allowed at all, is an explicit operation that takes a rate rather than an implicit cast.</p><h3>What problem does Money solve?</h3><p>Financial code that stores prices as floats or bare decimals eventually adds dollars to yen, rounds at the wrong step, or loses a cent when splitting a total across line items. Each team invents its own scale and rounding mode, so reports disagree even when they start from the same inputs. A naive decimal field also cannot refuse a currency mismatch, so the error appears later as a reconciliation failure instead of at the calculation that caused it.</p><h3>When should I use Money?</h3><p>Totals drift by a cent after tax, discount, or allocation because rounding happens in several places with different rules. A report adds amounts from more than one currency without an explicit conversion step. Price, fee, and balance fields are plain numbers, and currency lives in a comment or a nearby column that callers forget to check. Splitting an invoice across payees leaves a remainder that nobody&#x27;s code is responsible for placing.</p><h3>When should I avoid Money?</h3><p>A Money type does not remove the need for an agreed rounding policy; it only gives that policy one home. Do not hide foreign-exchange conversion inside ordinary addition or comparison. Floating-point storage still loses precision even if a Money class wraps the value at the edges. Currency-specific cash rounding, tax rules, and ledger posting often need more than a generic amount-plus-code pair.</p><h3>Where was Money first published?</h3><p>Patterns of Enterprise Application Architecture, Martin Fowler, 2002.</p></section>
+          <dl class="meta">
+            <div><dt>Categories</dt><dd><a href="../../categories/domain-modeling/">Domain modeling</a></dd></div>
+            <div><dt>Catalogs</dt><dd><a href="../../catalogs/poeaa/">Patterns of Enterprise Application Architecture</a></dd></div>
+          </dl>
         
   </main>
   <footer class="site-footer">
