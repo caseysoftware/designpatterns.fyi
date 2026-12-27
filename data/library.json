@@ -152,7 +152,9 @@
         "gof",
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [
+        "Kit"
+      ]
     },
     {
       "slug": "builder",
@@ -180,7 +182,9 @@
         "gof",
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [
+        "Virtual Constructor"
+      ]
     },
     {
       "slug": "prototype",
@@ -194,7 +198,9 @@
         "gof",
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [
+        "Clone"
+      ]
     },
     {
       "slug": "singleton",
@@ -221,7 +227,9 @@
       "catalogs": [
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [
+        "DI"
+      ]
     },
     {
       "slug": "lazy-initialization",
@@ -309,7 +317,9 @@
         "gof",
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [
+        "Handle/Body"
+      ]
     },
     {
       "slug": "composite",
@@ -380,7 +390,9 @@
         "wikipedia",
         "posa1"
       ],
-      "aliases": []
+      "aliases": [
+        "Surrogate"
+      ]
     },
     {
       "slug": "delegation",
@@ -475,7 +487,9 @@
         "gof",
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [
+        "CoR"
+      ]
     },
     {
       "slug": "command",
@@ -517,7 +531,9 @@
         "gof",
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [
+        "Cursor"
+      ]
     },
     {
       "slug": "mediator",
@@ -545,7 +561,9 @@
         "gof",
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [
+        "Snapshot"
+      ]
     },
     {
       "slug": "observer",
@@ -560,7 +578,7 @@
         "wikipedia"
       ],
       "aliases": [
-        "Publish-subscribe"
+        "Dependents"
       ]
     },
     {
@@ -575,7 +593,9 @@
         "gof",
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [
+        "Objects for States"
+      ]
     },
     {
       "slug": "strategy",
@@ -589,7 +609,9 @@
         "gof",
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [
+        "Policy"
+      ]
     },
     {
       "slug": "template-method",
@@ -750,7 +772,9 @@
         "wikipedia",
         "posa2"
       ],
-      "aliases": []
+      "aliases": [
+        "DCL"
+      ]
     },
     {
       "slug": "event-based-asynchronous",
@@ -856,7 +880,9 @@
       "catalogs": [
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [
+        "Readers-Writer Lock"
+      ]
     },
     {
       "slug": "scheduler",
@@ -896,7 +922,9 @@
         "wikipedia",
         "posa2"
       ],
-      "aliases": []
+      "aliases": [
+        "Thread Local Storage"
+      ]
     },
     {
       "slug": "scoped-locking",
@@ -1070,9 +1098,7 @@
         "architecture-styles",
         "ddd"
       ],
-      "aliases": [
-        "Layered architecture"
-      ]
+      "aliases": []
     },
     {
       "slug": "pipes-and-filters",
@@ -1133,7 +1159,9 @@
       "catalogs": [
         "posa1"
       ],
-      "aliases": []
+      "aliases": [
+        "PAC"
+      ]
     },
     {
       "slug": "microkernel",
@@ -1147,7 +1175,9 @@
         "posa1",
         "architecture-styles"
       ],
-      "aliases": []
+      "aliases": [
+        "Plug-in Architecture"
+      ]
     },
     {
       "slug": "reflection",
@@ -1255,7 +1285,10 @@
         "architecture-styles",
         "aws-cloud-patterns"
       ],
-      "aliases": []
+      "aliases": [
+        "Pub/Sub",
+        "Publish-Subscribe"
+      ]
     },
     {
       "slug": "counted-pointer",
@@ -1326,7 +1359,9 @@
       "catalogs": [
         "architecture-styles"
       ],
-      "aliases": []
+      "aliases": [
+        "SOA"
+      ]
     },
     {
       "slug": "service-based-architecture",
@@ -1365,7 +1400,9 @@
       "catalogs": [
         "architecture-styles"
       ],
-      "aliases": []
+      "aliases": [
+        "EDA"
+      ]
     },
     {
       "slug": "client-server",
@@ -1391,7 +1428,9 @@
       "catalogs": [
         "architecture-styles"
       ],
-      "aliases": []
+      "aliases": [
+        "P2P"
+      ]
     },
     {
       "slug": "model-view-presenter",
@@ -1404,7 +1443,9 @@
       "catalogs": [
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [
+        "MVP"
+      ]
     },
     {
       "slug": "model-view-viewmodel",
@@ -1417,7 +1458,9 @@
       "catalogs": [
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [
+        "MVVM"
+      ]
     },
     {
       "slug": "transaction-script",
@@ -1541,7 +1584,9 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [
+        "UoW"
+      ]
     },
     {
       "slug": "identity-map",
@@ -1567,7 +1612,9 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [
+        "Lazy Loading"
+      ]
     },
     {
       "slug": "identity-field",
@@ -1885,7 +1932,8 @@
         "j2ee"
       ],
       "aliases": [
-        "Transfer Object"
+        "Transfer Object",
+        "DTO"
       ]
     },
     {
@@ -2303,7 +2351,9 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [
+        "RPC"
+      ]
     },
     {
       "slug": "messaging",
@@ -2485,7 +2535,9 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [
+        "Pub/Sub Channel"
+      ]
     },
     {
       "slug": "datatype-channel",
@@ -2524,7 +2576,10 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [
+        "Dead Letter Queue",
+        "DLQ"
+      ]
     },
     {
       "slug": "guaranteed-delivery",
@@ -3142,7 +3197,9 @@
         "azure",
         "aws-cloud-patterns"
       ],
-      "aliases": []
+      "aliases": [
+        "ACL"
+      ]
     },
     {
       "slug": "asynchronous-request-reply",
@@ -3285,7 +3342,9 @@
         "azure",
         "ms-cloud-patterns"
       ],
-      "aliases": []
+      "aliases": [
+        "Command Query Responsibility Segregation"
+      ]
     },
     {
       "slug": "deployment-stamps",
@@ -3448,7 +3507,9 @@
         "azure",
         "ms-cloud-patterns"
       ],
-      "aliases": []
+      "aliases": [
+        "Health Check"
+      ]
     },
     {
       "slug": "index-table",
@@ -3637,7 +3698,8 @@
         "medium-cloud"
       ],
       "aliases": [
-        "Data Sharding"
+        "Data Sharding",
+        "Horizontal partitioning"
       ]
     },
     {
@@ -3686,7 +3748,8 @@
         "medium-cloud"
       ],
       "aliases": [
-        "Strangler Pattern"
+        "Strangler Pattern",
+        "Strangler Fig Application"
       ]
     },
     {
@@ -3734,7 +3797,8 @@
         "aws-cloud-patterns"
       ],
       "aliases": [
-        "Transactional Outbox"
+        "Transactional Outbox",
+        "Outbox"
       ]
     },
     {
@@ -3904,9 +3968,7 @@
       "catalogs": [
         "ddd"
       ],
-      "aliases": [
-        "Service"
-      ]
+      "aliases": []
     },
     {
       "slug": "factory",
@@ -4356,7 +4418,8 @@
         "medium-cloud"
       ],
       "aliases": [
-        "Function as a Service"
+        "Function as a Service",
+        "FaaS"
       ]
     },
     {

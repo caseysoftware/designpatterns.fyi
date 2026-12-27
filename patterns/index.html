@@ -71,7 +71,7 @@
                 <h2><a href="./api-gateway/">API Gateway</a></h2>
                 <p>Provide a single entry point that routes, aggregates, and offloads work for clients.</p>
               </article>
-<article class="card" data-name="abstract factory" data-aliases="" data-categories="creational" data-catalogs="gof wikipedia">
+<article class="card" data-name="abstract factory" data-aliases="kit" data-categories="creational" data-catalogs="gof wikipedia">
                 <p class="kicker">Creational</p>
                 <h2><a href="./abstract-factory/">Abstract Factory</a></h2>
                 <p>Create families of related objects without naming their concrete classes.</p>
@@ -111,7 +111,7 @@
                 <h2><a href="./ambassador/">Ambassador</a></h2>
                 <p>Send network requests through a helper process that handles retries, logging, or security.</p>
               </article>
-<article class="card" data-name="anti-corruption layer" data-aliases="" data-categories="domain-modeling cloud" data-catalogs="ddd azure aws-cloud-patterns">
+<article class="card" data-name="anti-corruption layer" data-aliases="acl" data-categories="domain-modeling cloud" data-catalogs="ddd azure aws-cloud-patterns">
                 <p class="kicker">Domain modeling · Cloud Design Patterns</p>
                 <h2><a href="./anti-corruption-layer/">Anti-Corruption Layer</a></h2>
                 <p>Translate between a new model and a legacy or foreign model so the new model stays clean.</p>
@@ -166,7 +166,7 @@
                 <h2><a href="./bounded-context/">Bounded Context</a></h2>
                 <p>Draw an explicit boundary around a model and the language that belongs to it.</p>
               </article>
-<article class="card" data-name="bridge" data-aliases="" data-categories="structural" data-catalogs="gof wikipedia">
+<article class="card" data-name="bridge" data-aliases="handle/body" data-categories="structural" data-catalogs="gof wikipedia">
                 <p class="kicker">Structural</p>
                 <h2><a href="./bridge/">Bridge</a></h2>
                 <p>Split an abstraction from its implementation so each can vary independently.</p>
@@ -196,7 +196,7 @@
                 <h2><a href="./business-object/">Business Object</a></h2>
                 <p>Model a domain concept with its data and behavior as a business-tier object.</p>
               </article>
-<article class="card" data-name="cqrs" data-aliases="" data-categories="distributed cloud" data-catalogs="azure ms-cloud-patterns">
+<article class="card" data-name="cqrs" data-aliases="command query responsibility segregation" data-categories="distributed cloud" data-catalogs="azure ms-cloud-patterns">
                 <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
                 <h2><a href="./cqrs/">CQRS</a></h2>
                 <p>Use different models for reading data and for updating it.</p>
@@ -216,7 +216,7 @@
                 <h2><a href="./canonical-data-model/">Canonical Data Model</a></h2>
                 <p>Agree on one data format that every application translates to and from.</p>
               </article>
-<article class="card" data-name="chain of responsibility" data-aliases="" data-categories="behavioral" data-catalogs="gof wikipedia">
+<article class="card" data-name="chain of responsibility" data-aliases="cor" data-categories="behavioral" data-catalogs="gof wikipedia">
                 <p class="kicker">Behavioral</p>
                 <h2><a href="./chain-of-responsibility/">Chain of Responsibility</a></h2>
                 <p>Pass a request along a chain of handlers until one of them handles it.</p>
@@ -416,7 +416,7 @@
                 <h2><a href="./data-mapper/">Data Mapper</a></h2>
                 <p>Move data between objects and a database while keeping each independent of the other.</p>
               </article>
-<article class="card" data-name="data transfer object" data-aliases="transfer object" data-categories="distributed" data-catalogs="poeaa j2ee">
+<article class="card" data-name="data transfer object" data-aliases="transfer object dto" data-categories="distributed" data-catalogs="poeaa j2ee">
                 <p class="kicker">Distributed and cloud</p>
                 <h2><a href="./data-transfer-object/">Data Transfer Object</a></h2>
                 <p>Carry a bundle of data between processes in one call.</p>
@@ -431,7 +431,7 @@
                 <h2><a href="./datatype-channel/">Datatype Channel</a></h2>
                 <p>Use a separate channel for each data type.</p>
               </article>
-<article class="card" data-name="dead letter channel" data-aliases="" data-categories="integration" data-catalogs="eip">
+<article class="card" data-name="dead letter channel" data-aliases="dead letter queue dlq" data-categories="integration" data-catalogs="eip">
                 <p class="kicker">Integration</p>
                 <h2><a href="./dead-letter-channel/">Dead Letter Channel</a></h2>
                 <p>Move messages that cannot be delivered to a channel for later inspection.</p>
@@ -446,7 +446,7 @@
                 <h2><a href="./delegation/">Delegation</a></h2>
                 <p>Extend behavior by forwarding work to a composed object instead of subclassing.</p>
               </article>
-<article class="card" data-name="dependency injection" data-aliases="" data-categories="creational" data-catalogs="wikipedia">
+<article class="card" data-name="dependency injection" data-aliases="di" data-categories="creational" data-catalogs="wikipedia">
                 <p class="kicker">Creational</p>
                 <h2><a href="./dependency-injection/">Dependency Injection</a></h2>
                 <p>Supply an object with its collaborators from the outside instead of constructing them internally.</p>
@@ -486,7 +486,7 @@
                 <h2><a href="./domain-model/">Domain Model</a></h2>
                 <p>Represent the domain as objects that combine behavior and data.</p>
               </article>
-<article class="card" data-name="domain service" data-aliases="service" data-categories="domain-modeling" data-catalogs="ddd">
+<article class="card" data-name="domain service" data-aliases="" data-categories="domain-modeling" data-catalogs="ddd">
                 <p class="kicker">Domain modeling</p>
                 <h2><a href="./domain-service/">Domain Service</a></h2>
                 <p>Place a domain operation on a standalone service when it does not belong to an entity or value object.</p>
@@ -496,7 +496,7 @@
                 <h2><a href="./domain-store/">Domain Store</a></h2>
                 <p>Persist a domain object model with a separate persistence mechanism.</p>
               </article>
-<article class="card" data-name="double-checked locking" data-aliases="" data-categories="concurrency" data-catalogs="wikipedia posa2">
+<article class="card" data-name="double-checked locking" data-aliases="dcl" data-categories="concurrency" data-catalogs="wikipedia posa2">
                 <p class="kicker">Concurrency</p>
                 <h2><a href="./double-checked-locking/">Double-Checked Locking</a></h2>
                 <p>Avoid locking on the common path by checking a condition before and after acquiring the lock.</p>
@@ -551,7 +551,7 @@
                 <h2><a href="./event-based-asynchronous/">Event-Based Asynchronous</a></h2>
                 <p>Report completion of asynchronous work through events rather than blocking waits.</p>
               </article>
-<article class="card" data-name="event-driven architecture" data-aliases="" data-categories="architectural" data-catalogs="architecture-styles">
+<article class="card" data-name="event-driven architecture" data-aliases="eda" data-categories="architectural" data-catalogs="architecture-styles">
                 <p class="kicker">Architectural</p>
                 <h2><a href="./event-driven-architecture/">Event-Driven Architecture</a></h2>
                 <p>Have components communicate by producing and reacting to events.</p>
@@ -591,7 +591,7 @@
                 <h2><a href="./factory/">Factory</a></h2>
                 <p>Encapsulate creation of a complex object or aggregate.</p>
               </article>
-<article class="card" data-name="factory method" data-aliases="" data-categories="creational" data-catalogs="gof wikipedia">
+<article class="card" data-name="factory method" data-aliases="virtual constructor" data-categories="creational" data-catalogs="gof wikipedia">
                 <p class="kicker">Creational</p>
                 <h2><a href="./factory-method/">Factory Method</a></h2>
                 <p>Define a creation interface and let subclasses choose the concrete class to instantiate.</p>
@@ -701,7 +701,7 @@
                 <h2><a href="./half-sync-half-async/">Half-Sync/Half-Async</a></h2>
                 <p>Split a system into synchronous and asynchronous layers joined by a queue.</p>
               </article>
-<article class="card" data-name="health endpoint monitoring" data-aliases="" data-categories="distributed cloud" data-catalogs="azure ms-cloud-patterns">
+<article class="card" data-name="health endpoint monitoring" data-aliases="health check" data-categories="distributed cloud" data-catalogs="azure ms-cloud-patterns">
                 <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
                 <h2><a href="./health-endpoint-monitoring/">Health Endpoint Monitoring</a></h2>
                 <p>Expose endpoints that external tools can poll to check application health.</p>
@@ -746,7 +746,7 @@
                 <h2><a href="./implicit-lock/">Implicit Lock</a></h2>
                 <p>Let framework or supertype code acquire offline locks on behalf of application code.</p>
               </article>
-<article class="card" data-name="inbox and outbox" data-aliases="transactional outbox" data-categories="distributed cloud" data-catalogs="architecture-styles aws-cloud-patterns">
+<article class="card" data-name="inbox and outbox" data-aliases="transactional outbox outbox" data-categories="distributed cloud" data-catalogs="architecture-styles aws-cloud-patterns">
                 <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
                 <h2><a href="./inbox-and-outbox/">Inbox and Outbox</a></h2>
                 <p>Persist incoming and outgoing messages with local state so delivery stays reliable.</p>
@@ -791,7 +791,7 @@
                 <h2><a href="./invalid-message-channel/">Invalid Message Channel</a></h2>
                 <p>Route messages a receiver cannot process onto a dedicated channel.</p>
               </article>
-<article class="card" data-name="iterator" data-aliases="" data-categories="behavioral" data-catalogs="gof wikipedia">
+<article class="card" data-name="iterator" data-aliases="cursor" data-categories="behavioral" data-catalogs="gof wikipedia">
                 <p class="kicker">Behavioral</p>
                 <h2><a href="./iterator/">Iterator</a></h2>
                 <p>Walk through a collection without exposing how the collection is stored.</p>
@@ -811,7 +811,7 @@
                 <h2><a href="./layered-architecture/">Layered Architecture</a></h2>
                 <p>Isolate the domain layer from UI, application, and infrastructure concerns.</p>
               </article>
-<article class="card" data-name="layers" data-aliases="layered architecture" data-categories="architectural" data-catalogs="posa1 architecture-styles ddd">
+<article class="card" data-name="layers" data-aliases="" data-categories="architectural" data-catalogs="posa1 architecture-styles ddd">
                 <p class="kicker">Architectural</p>
                 <h2><a href="./layers/">Layers</a></h2>
                 <p>Organize a system into levels of abstraction, each using the services of the level below.</p>
@@ -826,7 +826,7 @@
                 <h2><a href="./lazy-initialization/">Lazy Initialization</a></h2>
                 <p>Delay creating an object or computing a value until it is first needed.</p>
               </article>
-<article class="card" data-name="lazy load" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+<article class="card" data-name="lazy load" data-aliases="lazy loading" data-categories="enterprise" data-catalogs="poeaa">
                 <p class="kicker">Enterprise application</p>
                 <h2><a href="./lazy-load/">Lazy Load</a></h2>
                 <p>Return an object that does not yet hold all its data, and fetch the rest when needed.</p>
@@ -886,7 +886,7 @@
                 <h2><a href="./mediator/">Mediator</a></h2>
                 <p>Centralize communication so colleagues do not refer to each other directly.</p>
               </article>
-<article class="card" data-name="memento" data-aliases="" data-categories="behavioral" data-catalogs="gof wikipedia">
+<article class="card" data-name="memento" data-aliases="snapshot" data-categories="behavioral" data-catalogs="gof wikipedia">
                 <p class="kicker">Behavioral</p>
                 <h2><a href="./memento/">Memento</a></h2>
                 <p>Capture an object&#x27;s state so it can be restored later without breaking encapsulation.</p>
@@ -981,7 +981,7 @@
                 <h2><a href="./metadata-mapping/">Metadata Mapping</a></h2>
                 <p>Hold object-relational mapping details in metadata rather than code.</p>
               </article>
-<article class="card" data-name="microkernel" data-aliases="" data-categories="architectural" data-catalogs="posa1 architecture-styles">
+<article class="card" data-name="microkernel" data-aliases="plug-in architecture" data-categories="architectural" data-catalogs="posa1 architecture-styles">
                 <p class="kicker">Architectural</p>
                 <h2><a href="./microkernel/">Microkernel</a></h2>
                 <p>Keep a minimal core and plug extended or customer-specific services into it.</p>
@@ -996,12 +996,12 @@
                 <h2><a href="./model-view-controller/">Model-View-Controller</a></h2>
                 <p>Separate domain state, presentation, and input handling in an interactive application.</p>
               </article>
-<article class="card" data-name="model-view-presenter" data-aliases="" data-categories="architectural" data-catalogs="wikipedia">
+<article class="card" data-name="model-view-presenter" data-aliases="mvp" data-categories="architectural" data-catalogs="wikipedia">
                 <p class="kicker">Architectural</p>
                 <h2><a href="./model-view-presenter/">Model-View-Presenter</a></h2>
                 <p>Keep a passive view and put presentation logic in a presenter.</p>
               </article>
-<article class="card" data-name="model-view-viewmodel" data-aliases="" data-categories="architectural" data-catalogs="wikipedia">
+<article class="card" data-name="model-view-viewmodel" data-aliases="mvvm" data-categories="architectural" data-catalogs="wikipedia">
                 <p class="kicker">Architectural</p>
                 <h2><a href="./model-view-viewmodel/">Model-View-ViewModel</a></h2>
                 <p>Bind a view to a view-model that exposes presentation state and commands.</p>
@@ -1051,7 +1051,7 @@
                 <h2><a href="./object-pool/">Object Pool</a></h2>
                 <p>Reuse a set of expensive objects instead of creating and destroying them on demand.</p>
               </article>
-<article class="card" data-name="observer" data-aliases="publish-subscribe" data-categories="behavioral" data-catalogs="gof wikipedia">
+<article class="card" data-name="observer" data-aliases="dependents" data-categories="behavioral" data-catalogs="gof wikipedia">
                 <p class="kicker">Behavioral</p>
                 <h2><a href="./observer/">Observer</a></h2>
                 <p>Notify dependents automatically when a subject changes.</p>
@@ -1086,7 +1086,7 @@
                 <h2><a href="./path-routing/">Path Routing</a></h2>
                 <p>Expose each API service as a path under a shared hostname.</p>
               </article>
-<article class="card" data-name="peer-to-peer" data-aliases="" data-categories="architectural" data-catalogs="architecture-styles">
+<article class="card" data-name="peer-to-peer" data-aliases="p2p" data-categories="architectural" data-catalogs="architecture-styles">
                 <p class="kicker">Architectural</p>
                 <h2><a href="./peer-to-peer/">Peer-to-Peer</a></h2>
                 <p>Let nodes act as both clients and servers without a central coordinator.</p>
@@ -1121,7 +1121,7 @@
                 <h2><a href="./polymorphism/">Polymorphism</a></h2>
                 <p>Handle type-based variation with polymorphic operations instead of explicit branching.</p>
               </article>
-<article class="card" data-name="presentation-abstraction-control" data-aliases="" data-categories="architectural" data-catalogs="posa1">
+<article class="card" data-name="presentation-abstraction-control" data-aliases="pac" data-categories="architectural" data-catalogs="posa1">
                 <p class="kicker">Architectural</p>
                 <h2><a href="./presentation-abstraction-control/">Presentation-Abstraction-Control</a></h2>
                 <p>Structure an interactive system as a hierarchy of agents, each with presentation, abstraction, and control.</p>
@@ -1151,17 +1151,17 @@
                 <h2><a href="./protected-variations/">Protected Variations</a></h2>
                 <p>Wrap predicted points of change behind a stable interface.</p>
               </article>
-<article class="card" data-name="prototype" data-aliases="" data-categories="creational" data-catalogs="gof wikipedia">
+<article class="card" data-name="prototype" data-aliases="clone" data-categories="creational" data-catalogs="gof wikipedia">
                 <p class="kicker">Creational</p>
                 <h2><a href="./prototype/">Prototype</a></h2>
                 <p>Create new objects by copying a prototypical instance.</p>
               </article>
-<article class="card" data-name="proxy" data-aliases="" data-categories="structural" data-catalogs="gof wikipedia posa1">
+<article class="card" data-name="proxy" data-aliases="surrogate" data-categories="structural" data-catalogs="gof wikipedia posa1">
                 <p class="kicker">Structural</p>
                 <h2><a href="./proxy/">Proxy</a></h2>
                 <p>Stand in for another object to control access, defer work, or hide location.</p>
               </article>
-<article class="card" data-name="publish-subscribe channel" data-aliases="" data-categories="integration" data-catalogs="eip">
+<article class="card" data-name="publish-subscribe channel" data-aliases="pub/sub channel" data-categories="integration" data-catalogs="eip">
                 <p class="kicker">Integration</p>
                 <h2><a href="./publish-subscribe-channel/">Publish-Subscribe Channel</a></h2>
                 <p>Deliver a copy of each message to every interested subscriber.</p>
@@ -1171,7 +1171,7 @@
                 <h2><a href="./published-language/">Published Language</a></h2>
                 <p>Use a well-documented shared language for communication between contexts.</p>
               </article>
-<article class="card" data-name="publisher-subscriber" data-aliases="" data-categories="integration cloud" data-catalogs="posa1 azure architecture-styles aws-cloud-patterns">
+<article class="card" data-name="publisher-subscriber" data-aliases="pub/sub publish-subscribe" data-categories="integration cloud" data-catalogs="posa1 azure architecture-styles aws-cloud-patterns">
                 <p class="kicker">Integration · Cloud Design Patterns</p>
                 <h2><a href="./publisher-subscriber/">Publisher-Subscriber</a></h2>
                 <p>Propagate state changes from one publisher to any number of subscribers.</p>
@@ -1211,7 +1211,7 @@
                 <h2><a href="./reactor/">Reactor</a></h2>
                 <p>Demultiplex incoming events and dispatch them to the handlers that registered for them.</p>
               </article>
-<article class="card" data-name="read-write lock" data-aliases="" data-categories="concurrency" data-catalogs="wikipedia">
+<article class="card" data-name="read-write lock" data-aliases="readers-writer lock" data-categories="concurrency" data-catalogs="wikipedia">
                 <p class="kicker">Concurrency</p>
                 <h2><a href="./read-write-lock/">Read-Write Lock</a></h2>
                 <p>Allow many concurrent readers, but give writers exclusive access.</p>
@@ -1241,7 +1241,7 @@
                 <h2><a href="./remote-facade/">Remote Facade</a></h2>
                 <p>Offer a coarse-grained facade over fine-grained objects to cut network chatter.</p>
               </article>
-<article class="card" data-name="remote procedure invocation" data-aliases="" data-categories="integration" data-catalogs="eip">
+<article class="card" data-name="remote procedure invocation" data-aliases="rpc" data-categories="integration" data-catalogs="eip">
                 <p class="kicker">Integration</p>
                 <h2><a href="./remote-procedure-invocation/">Remote Procedure Invocation</a></h2>
                 <p>Have one application call a procedure in another application and wait for the result.</p>
@@ -1361,7 +1361,7 @@
                 <h2><a href="./server-session-state/">Server Session State</a></h2>
                 <p>Keep session state on the server in serialized form.</p>
               </article>
-<article class="card" data-name="serverless architecture" data-aliases="function as a service" data-categories="cloud architectural" data-catalogs="medium-cloud">
+<article class="card" data-name="serverless architecture" data-aliases="function as a service faas" data-categories="cloud architectural" data-catalogs="medium-cloud">
                 <p class="kicker">Cloud Design Patterns · Architectural</p>
                 <h2><a href="./serverless-architecture/">Serverless Architecture</a></h2>
                 <p>Run application logic as managed functions that scale with demand and hide server operations.</p>
@@ -1396,7 +1396,7 @@
                 <h2><a href="./service-based-architecture/">Service-Based Architecture</a></h2>
                 <p>Split a system into a handful of coarse-grained domain services, often sharing a database.</p>
               </article>
-<article class="card" data-name="service-oriented architecture" data-aliases="" data-categories="architectural" data-catalogs="architecture-styles">
+<article class="card" data-name="service-oriented architecture" data-aliases="soa" data-categories="architectural" data-catalogs="architecture-styles">
                 <p class="kicker">Architectural</p>
                 <h2><a href="./service-oriented-architecture/">Service-Oriented Architecture</a></h2>
                 <p>Expose reusable business capabilities as services with explicit contracts.</p>
@@ -1406,7 +1406,7 @@
                 <h2><a href="./session-facade/">Session Facade</a></h2>
                 <p>Expose coarse-grained business services and hide the objects behind them.</p>
               </article>
-<article class="card" data-name="sharding" data-aliases="data sharding" data-categories="distributed cloud" data-catalogs="azure ms-cloud-patterns medium-cloud">
+<article class="card" data-name="sharding" data-aliases="data sharding horizontal partitioning" data-categories="distributed cloud" data-catalogs="azure ms-cloud-patterns medium-cloud">
                 <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
                 <h2><a href="./sharding/">Sharding</a></h2>
                 <p>Split a data store into horizontal partitions.</p>
@@ -1466,7 +1466,7 @@
                 <h2><a href="./splitter/">Splitter</a></h2>
                 <p>Break a composite message into a sequence of individual messages.</p>
               </article>
-<article class="card" data-name="state" data-aliases="" data-categories="behavioral" data-catalogs="gof wikipedia">
+<article class="card" data-name="state" data-aliases="objects for states" data-categories="behavioral" data-catalogs="gof wikipedia">
                 <p class="kicker">Behavioral</p>
                 <h2><a href="./state/">State</a></h2>
                 <p>Let an object change its behavior when its internal state changes.</p>
@@ -1476,7 +1476,7 @@
                 <h2><a href="./static-content-hosting/">Static Content Hosting</a></h2>
                 <p>Serve static assets from storage built for direct client delivery.</p>
               </article>
-<article class="card" data-name="strangler fig" data-aliases="strangler pattern" data-categories="distributed cloud" data-catalogs="azure architecture-styles aws-cloud-patterns medium-cloud">
+<article class="card" data-name="strangler fig" data-aliases="strangler pattern strangler fig application" data-categories="distributed cloud" data-catalogs="azure architecture-styles aws-cloud-patterns medium-cloud">
                 <p class="kicker">Distributed and cloud · Cloud Design Patterns</p>
                 <h2><a href="./strangler-fig/">Strangler Fig</a></h2>
                 <p>Replace a legacy system gradually by routing more functionality to a new system.</p>
@@ -1486,7 +1486,7 @@
                 <h2><a href="./strategized-locking/">Strategized Locking</a></h2>
                 <p>Parameterize a component with the locking strategy it should use.</p>
               </article>
-<article class="card" data-name="strategy" data-aliases="" data-categories="behavioral" data-catalogs="gof wikipedia">
+<article class="card" data-name="strategy" data-aliases="policy" data-categories="behavioral" data-catalogs="gof wikipedia">
                 <p class="kicker">Behavioral</p>
                 <h2><a href="./strategy/">Strategy</a></h2>
                 <p>Encapsulate a family of algorithms and make them interchangeable.</p>
@@ -1526,7 +1526,7 @@
                 <h2><a href="./thread-safe-interface/">Thread-Safe Interface</a></h2>
                 <p>Have public methods lock, then call unlocked implementation methods to avoid self-deadlock.</p>
               </article>
-<article class="card" data-name="thread-specific storage" data-aliases="" data-categories="concurrency" data-catalogs="wikipedia posa2">
+<article class="card" data-name="thread-specific storage" data-aliases="thread local storage" data-categories="concurrency" data-catalogs="wikipedia posa2">
                 <p class="kicker">Concurrency</p>
                 <h2><a href="./thread-specific-storage/">Thread-Specific Storage</a></h2>
                 <p>Give each thread its own copy of otherwise global data.</p>
@@ -1571,7 +1571,7 @@
                 <h2><a href="./ubiquitous-language/">Ubiquitous Language</a></h2>
                 <p>Use one shared language among domain experts and developers inside a bounded context.</p>
               </article>
-<article class="card" data-name="unit of work" data-aliases="" data-categories="enterprise" data-catalogs="poeaa">
+<article class="card" data-name="unit of work" data-aliases="uow" data-categories="enterprise" data-catalogs="poeaa">
                 <p class="kicker">Enterprise application</p>
                 <h2><a href="./unit-of-work/">Unit of Work</a></h2>
                 <p>Track objects changed in a business transaction and write them out together.</p>

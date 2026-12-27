@@ -18,10 +18,30 @@ from writeups import assert_writeups, load_writeups
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG_PATH = ROOT / "data" / "catalog.mjs"
 AFFILIATE_PATH = ROOT / "data" / "affiliate-books.json"
+ALIASES_PATH = ROOT / "data" / "aliases.json"
 
 
 def normalize_title(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", value.lower()).strip()
+
+
+def load_extra_aliases() -> dict[str, list[str]]:
+    if not ALIASES_PATH.exists():
+        return {}
+    payload = json.loads(ALIASES_PATH.read_text())
+    return {slug: list(aliases) for slug, aliases in payload.items()}
+
+
+def merge_aliases(pattern: dict, extra: dict[str, list[str]]) -> None:
+    merged: list[str] = []
+    seen = {pattern["name"].lower()}
+    for alias in [*pattern["aliases"], *extra.get(pattern["slug"], [])]:
+        key = alias.lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        merged.append(alias)
+    pattern["aliases"] = merged
 
 
 def load_affiliate_index() -> dict[str, str]:
@@ -264,6 +284,21 @@ def build() -> None:
     assert_catalog(categories, catalogs, patterns)
     writeups = load_writeups()
     assert_writeups(patterns, writeups)
+    extra_aliases = load_extra_aliases()
+    unknown_alias_slugs = sorted(set(extra_aliases) - {p["slug"] for p in patterns})
+    if unknown_alias_slugs:
+        raise SystemExit("Unknown alias slugs: " + ", ".join(unknown_alias_slugs))
+    for pattern in patterns:
+        merge_aliases(pattern, extra_aliases)
+    names = {p["name"].lower(): p["slug"] for p in patterns}
+    collisions = []
+    for pattern in patterns:
+        for alias in pattern["aliases"]:
+            other = names.get(alias.lower())
+            if other and other != pattern["slug"]:
+                collisions.append(f"{pattern['slug']} alias {alias!r} matches {other}")
+    if collisions:
+        raise SystemExit("Alias collisions:\n  " + "\n  ".join(collisions))
     affiliates = load_affiliate_index()
     gof_affiliate = affiliates[normalize_title("Design Patterns")]
 

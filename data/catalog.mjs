@@ -296,7 +296,7 @@ export const patterns = [
   p("Iterator", "behavioral", "Walk through a collection without exposing how the collection is stored.", ["gof", "wikipedia"], { related: ["composite"], categories: ["behavioral"] }),
   p("Mediator", "behavioral", "Centralize communication so colleagues do not refer to each other directly.", ["gof", "wikipedia"], { related: ["observer", "facade"], categories: ["behavioral"] }),
   p("Memento", "behavioral", "Capture an object's state so it can be restored later without breaking encapsulation.", ["gof", "wikipedia"], { related: ["command"], categories: ["behavioral"] }),
-  p("Observer", "behavioral", "Notify dependents automatically when a subject changes.", ["gof", "wikipedia"], { aliases: ["Publish-subscribe"], related: ["publisher-subscriber", "mediator"], categories: ["behavioral"] }),
+  p("Observer", "behavioral", "Notify dependents automatically when a subject changes.", ["gof", "wikipedia"], { related: ["publisher-subscriber", "mediator"], categories: ["behavioral"] }),
   p("State", "behavioral", "Let an object change its behavior when its internal state changes.", ["gof", "wikipedia"], { related: ["strategy"], categories: ["behavioral"] }),
   p("Strategy", "behavioral", "Encapsulate a family of algorithms and make them interchangeable.", ["gof", "wikipedia"], { related: ["state", "bridge"], categories: ["behavioral"] }),
   p("Template Method", "behavioral", "Define an algorithm skeleton and let subclasses fill in selected steps.", ["gof", "wikipedia"], { related: ["strategy", "factory-method"], categories: ["behavioral"] }),
@@ -340,7 +340,7 @@ export const patterns = [
   p("Future", "concurrency", "Return a placeholder for a result that will be available later.", ["wikipedia"], { related: ["active-object"], categories: ["concurrency"] }),
 
   // --- POSA1 architectural / design ---
-  p("Layers", "architectural", "Organize a system into levels of abstraction, each using the services of the level below.", ["posa1", "architecture-styles", "ddd"], { aliases: ["Layered architecture"], related: ["hexagonal-architecture"], categories: ["architectural"] }),
+  p("Layers", "architectural", "Organize a system into levels of abstraction, each using the services of the level below.", ["posa1", "architecture-styles", "ddd"], { related: ["hexagonal-architecture", "layered-architecture"], categories: ["architectural"] }),
   p("Pipes and Filters", ["architectural", "cloud"], "Process a stream of data through independent filters connected by pipes.", ["posa1", "eip", "azure", "architecture-styles", "ms-cloud-patterns"], { related: ["message-router"], categories: ["architectural", "cloud"] }),
   p("Broker", "architectural", "Coordinate remote service invocation so distributed components stay decoupled.", ["posa1"], { related: ["message-broker", "client-dispatcher-server"], categories: ["architectural"] }),
   p("Model-View-Controller", "architectural", "Separate domain state, presentation, and input handling in an interactive application.", ["posa1", "poeaa", "architecture-styles"], { aliases: ["MVC"], related: ["model-view-presenter", "model-view-viewmodel", "presentation-abstraction-control"], categories: ["architectural"] }),
@@ -568,7 +568,7 @@ export const patterns = [
   p("Entity", "domain-modeling", "Model an object whose identity stays the same even as its attributes change.", ["ddd"], { related: ["value-object", "aggregate", "entity-attribute-value"], categories: ["domain-modeling"] }),
   p("Aggregate", "domain-modeling", "Cluster entities and value objects behind a root that enforces invariants.", ["ddd"], { related: ["entity", "repository"], categories: ["domain-modeling"] }),
   p("Domain Event", "domain-modeling", "Record something meaningful that happened in the domain.", ["ddd"], { related: ["event-sourcing", "observer"], categories: ["domain-modeling"] }),
-  p("Domain Service", "domain-modeling", "Place a domain operation on a standalone service when it does not belong to an entity or value object.", ["ddd"], { aliases: ["Service"], related: ["pure-fabrication"], categories: ["domain-modeling"] }),
+  p("Domain Service", "domain-modeling", "Place a domain operation on a standalone service when it does not belong to an entity or value object.", ["ddd"], { related: ["pure-fabrication"], categories: ["domain-modeling"] }),
   p("Factory", "creational", "Encapsulate creation of a complex object or aggregate.", ["ddd"], { related: ["factory-method", "abstract-factory"], categories: ["creational"] }),
   p("Bounded Context", "domain-modeling", "Draw an explicit boundary around a model and the language that belongs to it.", ["ddd"], { related: ["context-map"], categories: ["domain-modeling"] }),
   p("Context Map", "domain-modeling", "Describe the relationships among bounded contexts.", ["ddd"], { related: ["bounded-context"], categories: ["domain-modeling"] }),
