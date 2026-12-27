@@ -226,7 +226,7 @@ def page(
     extra_head: str = "",
     json_ld: dict | list | None = None,
 ) -> str:
-    depth = 0 if path == "/" else len([part for part in path.split("/") if part])
+    depth = 0 if path in {"/", "/404.html"} else len([part for part in path.split("/") if part])
     prefix = "." if depth == 0 else "/".join([".."] * depth)
     canonical = canonical_url(path)
     return f"""<!DOCTYPE html>
