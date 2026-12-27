@@ -154,6 +154,11 @@
       ],
       "aliases": [
         "Kit"
+      ],
+      "related": [
+        "factory-method",
+        "builder",
+        "factory"
       ]
     },
     {
@@ -168,7 +173,11 @@
         "gof",
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "abstract-factory",
+        "fluent-interface"
+      ]
     },
     {
       "slug": "factory-method",
@@ -184,6 +193,12 @@
       ],
       "aliases": [
         "Virtual Constructor"
+      ],
+      "related": [
+        "abstract-factory",
+        "template-method",
+        "prototype",
+        "factory"
       ]
     },
     {
@@ -200,6 +215,9 @@
       ],
       "aliases": [
         "Clone"
+      ],
+      "related": [
+        "factory-method"
       ]
     },
     {
@@ -214,7 +232,12 @@
         "gof",
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "multiton",
+        "registry",
+        "double-checked-locking"
+      ]
     },
     {
       "slug": "dependency-injection",
@@ -229,6 +252,11 @@
       ],
       "aliases": [
         "DI"
+      ],
+      "related": [
+        "plugin",
+        "service-locator",
+        "separated-interface"
       ]
     },
     {
@@ -242,7 +270,12 @@
       "catalogs": [
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "lazy-load",
+        "lazy-acquisition",
+        "proxy"
+      ]
     },
     {
       "slug": "multiton",
@@ -255,7 +288,11 @@
       "catalogs": [
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "singleton",
+        "registry"
+      ]
     },
     {
       "slug": "object-pool",
@@ -271,6 +308,11 @@
       ],
       "aliases": [
         "Pooling"
+      ],
+      "related": [
+        "thread-pool",
+        "caching",
+        "flyweight"
       ]
     },
     {
@@ -286,6 +328,9 @@
       ],
       "aliases": [
         "Resource Acquisition Is Initialization"
+      ],
+      "related": [
+        "scoped-locking"
       ]
     },
     {
@@ -303,6 +348,18 @@
       "aliases": [
         "Wrapper",
         "Translator"
+      ],
+      "related": [
+        "facade",
+        "bridge",
+        "anti-corruption-layer",
+        "proxy",
+        "wrapper-facade",
+        "gateway",
+        "channel-adapter",
+        "message-translator",
+        "indirection",
+        "protected-variations"
       ]
     },
     {
@@ -319,6 +376,10 @@
       ],
       "aliases": [
         "Handle/Body"
+      ],
+      "related": [
+        "adapter",
+        "strategy"
       ]
     },
     {
@@ -333,7 +394,15 @@
         "gof",
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "decorator",
+        "composite-view",
+        "interpreter",
+        "iterator",
+        "visitor",
+        "whole-part"
+      ]
     },
     {
       "slug": "decorator",
@@ -347,7 +416,13 @@
         "gof",
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "composite",
+        "proxy",
+        "delegation",
+        "interceptor"
+      ]
     },
     {
       "slug": "facade",
@@ -361,7 +436,18 @@
         "gof",
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "adapter",
+        "session-facade",
+        "remote-facade",
+        "module",
+        "mediator",
+        "wrapper-facade",
+        "whole-part",
+        "anti-corruption-layer",
+        "controller"
+      ]
     },
     {
       "slug": "flyweight",
@@ -375,7 +461,10 @@
         "gof",
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "object-pool"
+      ]
     },
     {
       "slug": "proxy",
@@ -392,6 +481,15 @@
       ],
       "aliases": [
         "Surrogate"
+      ],
+      "related": [
+        "decorator",
+        "adapter",
+        "lazy-initialization",
+        "counted-pointer",
+        "lazy-load",
+        "smart-proxy",
+        "ambassador"
       ]
     },
     {
@@ -405,7 +503,11 @@
       "catalogs": [
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "decorator",
+        "strategy"
+      ]
     },
     {
       "slug": "extension-object",
@@ -418,7 +520,11 @@
       "catalogs": [
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "extension-interface",
+        "visitor"
+      ]
     },
     {
       "slug": "marker-interface",
@@ -433,7 +539,8 @@
       ],
       "aliases": [
         "Marker"
-      ]
+      ],
+      "related": []
     },
     {
       "slug": "module",
@@ -447,7 +554,10 @@
         "wikipedia",
         "ddd"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "facade"
+      ]
     },
     {
       "slug": "twin",
@@ -460,7 +570,8 @@
       "catalogs": [
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "private-class-data",
@@ -473,7 +584,8 @@
       "catalogs": [
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "chain-of-responsibility",
@@ -489,6 +601,10 @@
       ],
       "aliases": [
         "CoR"
+      ],
+      "related": [
+        "command",
+        "interceptor"
       ]
     },
     {
@@ -503,7 +619,14 @@
         "gof",
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "command-processor",
+        "memento",
+        "chain-of-responsibility",
+        "active-object",
+        "command-message"
+      ]
     },
     {
       "slug": "interpreter",
@@ -517,7 +640,11 @@
         "gof",
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "composite",
+        "visitor"
+      ]
     },
     {
       "slug": "iterator",
@@ -533,6 +660,10 @@
       ],
       "aliases": [
         "Cursor"
+      ],
+      "related": [
+        "composite",
+        "visitor"
       ]
     },
     {
@@ -547,7 +678,12 @@
         "gof",
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "observer",
+        "facade",
+        "indirection"
+      ]
     },
     {
       "slug": "memento",
@@ -563,6 +699,10 @@
       ],
       "aliases": [
         "Snapshot"
+      ],
+      "related": [
+        "command",
+        "command-processor"
       ]
     },
     {
@@ -579,6 +719,15 @@
       ],
       "aliases": [
         "Dependents"
+      ],
+      "related": [
+        "publisher-subscriber",
+        "mediator",
+        "blackboard",
+        "binding-properties",
+        "reactor",
+        "event-message",
+        "domain-event"
       ]
     },
     {
@@ -595,6 +744,9 @@
       ],
       "aliases": [
         "Objects for States"
+      ],
+      "related": [
+        "strategy"
       ]
     },
     {
@@ -611,6 +763,15 @@
       ],
       "aliases": [
         "Policy"
+      ],
+      "related": [
+        "state",
+        "bridge",
+        "delegation",
+        "template-method",
+        "specification",
+        "strategized-locking",
+        "polymorphism"
       ]
     },
     {
@@ -625,7 +786,11 @@
         "gof",
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "strategy",
+        "factory-method"
+      ]
     },
     {
       "slug": "visitor",
@@ -639,7 +804,13 @@
         "gof",
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "composite",
+        "iterator",
+        "extension-object",
+        "interpreter"
+      ]
     },
     {
       "slug": "blackboard",
@@ -653,7 +824,10 @@
         "wikipedia",
         "posa1"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "observer"
+      ]
     },
     {
       "slug": "fluent-interface",
@@ -666,7 +840,10 @@
       "catalogs": [
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "builder"
+      ]
     },
     {
       "slug": "null-object",
@@ -679,7 +856,10 @@
       "catalogs": [
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "special-case"
+      ]
     },
     {
       "slug": "servant",
@@ -692,7 +872,8 @@
       "catalogs": [
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "specification",
@@ -705,7 +886,10 @@
       "catalogs": [
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "strategy"
+      ]
     },
     {
       "slug": "naked-objects",
@@ -718,7 +902,8 @@
       "catalogs": [
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "active-object",
@@ -732,7 +917,13 @@
         "wikipedia",
         "posa2"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "command",
+        "future",
+        "scheduler",
+        "half-sync-half-async"
+      ]
     },
     {
       "slug": "balking",
@@ -745,7 +936,10 @@
       "catalogs": [
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "guarded-suspension"
+      ]
     },
     {
       "slug": "binding-properties",
@@ -758,7 +952,10 @@
       "catalogs": [
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "observer"
+      ]
     },
     {
       "slug": "double-checked-locking",
@@ -774,6 +971,9 @@
       ],
       "aliases": [
         "DCL"
+      ],
+      "related": [
+        "singleton"
       ]
     },
     {
@@ -787,7 +987,8 @@
       "catalogs": [
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "guarded-suspension",
@@ -800,7 +1001,11 @@
       "catalogs": [
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "balking",
+        "monitor-object"
+      ]
     },
     {
       "slug": "join",
@@ -813,7 +1018,8 @@
       "catalogs": [
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "lock",
@@ -826,7 +1032,11 @@
       "catalogs": [
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "read-write-lock",
+        "monitor-object"
+      ]
     },
     {
       "slug": "monitor-object",
@@ -840,7 +1050,12 @@
         "wikipedia",
         "posa2"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "lock",
+        "guarded-suspension",
+        "thread-safe-interface"
+      ]
     },
     {
       "slug": "reactor",
@@ -854,7 +1069,13 @@
         "wikipedia",
         "posa2"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "proactor",
+        "observer",
+        "leader-followers",
+        "acceptor-connector"
+      ]
     },
     {
       "slug": "proactor",
@@ -867,7 +1088,11 @@
       "catalogs": [
         "posa2"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "reactor",
+        "asynchronous-completion-token"
+      ]
     },
     {
       "slug": "read-write-lock",
@@ -882,6 +1107,9 @@
       ],
       "aliases": [
         "Readers-Writer Lock"
+      ],
+      "related": [
+        "lock"
       ]
     },
     {
@@ -895,7 +1123,10 @@
       "catalogs": [
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "active-object"
+      ]
     },
     {
       "slug": "thread-pool",
@@ -908,7 +1139,12 @@
       "catalogs": [
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "object-pool",
+        "half-sync-half-async",
+        "leader-followers"
+      ]
     },
     {
       "slug": "thread-specific-storage",
@@ -924,7 +1160,8 @@
       ],
       "aliases": [
         "Thread Local Storage"
-      ]
+      ],
+      "related": []
     },
     {
       "slug": "scoped-locking",
@@ -937,7 +1174,11 @@
       "catalogs": [
         "posa2"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "raii",
+        "strategized-locking"
+      ]
     },
     {
       "slug": "strategized-locking",
@@ -950,7 +1191,11 @@
       "catalogs": [
         "posa2"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "strategy",
+        "scoped-locking"
+      ]
     },
     {
       "slug": "thread-safe-interface",
@@ -963,7 +1208,10 @@
       "catalogs": [
         "posa2"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "monitor-object"
+      ]
     },
     {
       "slug": "half-sync-half-async",
@@ -976,7 +1224,11 @@
       "catalogs": [
         "posa2"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "thread-pool",
+        "active-object"
+      ]
     },
     {
       "slug": "leader-followers",
@@ -989,7 +1241,13 @@
       "catalogs": [
         "posa2"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "reactor",
+        "thread-pool",
+        "master-slave",
+        "leader-election"
+      ]
     },
     {
       "slug": "asynchronous-completion-token",
@@ -1002,7 +1260,10 @@
       "catalogs": [
         "posa2"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "proactor"
+      ]
     },
     {
       "slug": "acceptor-connector",
@@ -1015,7 +1276,10 @@
       "catalogs": [
         "posa2"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "reactor"
+      ]
     },
     {
       "slug": "wrapper-facade",
@@ -1028,7 +1292,11 @@
       "catalogs": [
         "posa2"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "facade",
+        "adapter"
+      ]
     },
     {
       "slug": "component-configurator",
@@ -1041,7 +1309,10 @@
       "catalogs": [
         "posa2"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "plugin"
+      ]
     },
     {
       "slug": "interceptor",
@@ -1057,6 +1328,10 @@
       ],
       "aliases": [
         "Intercepting Filter"
+      ],
+      "related": [
+        "decorator",
+        "chain-of-responsibility"
       ]
     },
     {
@@ -1070,7 +1345,10 @@
       "catalogs": [
         "posa2"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "extension-object"
+      ]
     },
     {
       "slug": "future",
@@ -1083,7 +1361,10 @@
       "catalogs": [
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "active-object"
+      ]
     },
     {
       "slug": "layers",
@@ -1098,7 +1379,14 @@
         "architecture-styles",
         "ddd"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "hexagonal-architecture",
+        "layered-architecture",
+        "microkernel",
+        "modular-monolith",
+        "layer-supertype"
+      ]
     },
     {
       "slug": "pipes-and-filters",
@@ -1116,7 +1404,10 @@
         "architecture-styles",
         "ms-cloud-patterns"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "message-router"
+      ]
     },
     {
       "slug": "broker",
@@ -1129,7 +1420,13 @@
       "catalogs": [
         "posa1"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "message-broker",
+        "client-dispatcher-server",
+        "forwarder-receiver",
+        "web-service-broker"
+      ]
     },
     {
       "slug": "model-view-controller",
@@ -1146,6 +1443,12 @@
       ],
       "aliases": [
         "MVC"
+      ],
+      "related": [
+        "model-view-presenter",
+        "model-view-viewmodel",
+        "presentation-abstraction-control",
+        "view-handler"
       ]
     },
     {
@@ -1161,6 +1464,9 @@
       ],
       "aliases": [
         "PAC"
+      ],
+      "related": [
+        "model-view-controller"
       ]
     },
     {
@@ -1177,6 +1483,10 @@
       ],
       "aliases": [
         "Plug-in Architecture"
+      ],
+      "related": [
+        "plugin",
+        "layers"
       ]
     },
     {
@@ -1190,7 +1500,8 @@
       "catalogs": [
         "posa1"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "whole-part",
@@ -1203,7 +1514,11 @@
       "catalogs": [
         "posa1"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "composite",
+        "facade"
+      ]
     },
     {
       "slug": "master-slave",
@@ -1216,7 +1531,10 @@
       "catalogs": [
         "posa1"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "leader-followers"
+      ]
     },
     {
       "slug": "command-processor",
@@ -1229,7 +1547,11 @@
       "catalogs": [
         "posa1"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "command",
+        "memento"
+      ]
     },
     {
       "slug": "view-handler",
@@ -1242,7 +1564,10 @@
       "catalogs": [
         "posa1"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "model-view-controller"
+      ]
     },
     {
       "slug": "forwarder-receiver",
@@ -1255,7 +1580,11 @@
       "catalogs": [
         "posa1"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "broker",
+        "peer-to-peer"
+      ]
     },
     {
       "slug": "client-dispatcher-server",
@@ -1268,7 +1597,10 @@
       "catalogs": [
         "posa1"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "broker"
+      ]
     },
     {
       "slug": "publisher-subscriber",
@@ -1288,6 +1620,11 @@
       "aliases": [
         "Pub/Sub",
         "Publish-Subscribe"
+      ],
+      "related": [
+        "observer",
+        "publish-subscribe-channel",
+        "event-driven-architecture"
       ]
     },
     {
@@ -1301,7 +1638,10 @@
       "catalogs": [
         "posa1"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "proxy"
+      ]
     },
     {
       "slug": "hexagonal-architecture",
@@ -1318,6 +1658,11 @@
       ],
       "aliases": [
         "Ports and Adapters"
+      ],
+      "related": [
+        "layers",
+        "anti-corruption-layer",
+        "layered-architecture"
       ]
     },
     {
@@ -1333,7 +1678,13 @@
         "architecture-styles",
         "medium-cloud"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "service-oriented-architecture",
+        "api-gateway",
+        "modular-monolith",
+        "service-based-architecture"
+      ]
     },
     {
       "slug": "modular-monolith",
@@ -1346,7 +1697,11 @@
       "catalogs": [
         "architecture-styles"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "microservices",
+        "layers"
+      ]
     },
     {
       "slug": "service-oriented-architecture",
@@ -1361,6 +1716,9 @@
       ],
       "aliases": [
         "SOA"
+      ],
+      "related": [
+        "microservices"
       ]
     },
     {
@@ -1374,7 +1732,10 @@
       "catalogs": [
         "architecture-styles"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "microservices"
+      ]
     },
     {
       "slug": "space-based-architecture",
@@ -1387,7 +1748,8 @@
       "catalogs": [
         "architecture-styles"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "event-driven-architecture",
@@ -1402,6 +1764,10 @@
       ],
       "aliases": [
         "EDA"
+      ],
+      "related": [
+        "publisher-subscriber",
+        "event-sourcing"
       ]
     },
     {
@@ -1415,7 +1781,8 @@
       "catalogs": [
         "architecture-styles"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "peer-to-peer",
@@ -1430,6 +1797,9 @@
       ],
       "aliases": [
         "P2P"
+      ],
+      "related": [
+        "forwarder-receiver"
       ]
     },
     {
@@ -1445,6 +1815,9 @@
       ],
       "aliases": [
         "MVP"
+      ],
+      "related": [
+        "model-view-controller"
       ]
     },
     {
@@ -1460,6 +1833,9 @@
       ],
       "aliases": [
         "MVVM"
+      ],
+      "related": [
+        "model-view-controller"
       ]
     },
     {
@@ -1473,7 +1849,11 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "domain-model",
+        "table-module"
+      ]
     },
     {
       "slug": "domain-model",
@@ -1487,7 +1867,13 @@
         "poeaa",
         "ddd"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "transaction-script",
+        "service-layer",
+        "table-module",
+        "business-object"
+      ]
     },
     {
       "slug": "table-module",
@@ -1500,7 +1886,11 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "transaction-script",
+        "domain-model"
+      ]
     },
     {
       "slug": "service-layer",
@@ -1516,6 +1906,11 @@
       ],
       "aliases": [
         "Application Service"
+      ],
+      "related": [
+        "domain-model",
+        "remote-facade",
+        "session-facade"
       ]
     },
     {
@@ -1529,7 +1924,11 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "row-data-gateway",
+        "data-mapper"
+      ]
     },
     {
       "slug": "row-data-gateway",
@@ -1542,7 +1941,11 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "active-record",
+        "table-data-gateway"
+      ]
     },
     {
       "slug": "active-record",
@@ -1555,7 +1958,11 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "data-mapper",
+        "row-data-gateway"
+      ]
     },
     {
       "slug": "data-mapper",
@@ -1571,6 +1978,16 @@
       ],
       "aliases": [
         "Data Access Object"
+      ],
+      "related": [
+        "active-record",
+        "repository",
+        "table-data-gateway",
+        "unit-of-work",
+        "gateway",
+        "mapper",
+        "domain-store",
+        "messaging-mapper"
       ]
     },
     {
@@ -1586,6 +2003,10 @@
       ],
       "aliases": [
         "UoW"
+      ],
+      "related": [
+        "identity-map",
+        "data-mapper"
       ]
     },
     {
@@ -1599,7 +2020,11 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "identity-field",
+        "unit-of-work"
+      ]
     },
     {
       "slug": "lazy-load",
@@ -1614,6 +2039,10 @@
       ],
       "aliases": [
         "Lazy Loading"
+      ],
+      "related": [
+        "lazy-initialization",
+        "proxy"
       ]
     },
     {
@@ -1627,7 +2056,10 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "identity-map"
+      ]
     },
     {
       "slug": "foreign-key-mapping",
@@ -1640,7 +2072,10 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "association-table-mapping"
+      ]
     },
     {
       "slug": "association-table-mapping",
@@ -1653,7 +2088,10 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "foreign-key-mapping"
+      ]
     },
     {
       "slug": "dependent-mapping",
@@ -1666,7 +2104,8 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "embedded-value",
@@ -1679,7 +2118,10 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "value-object"
+      ]
     },
     {
       "slug": "serialized-lob",
@@ -1692,7 +2134,10 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "entity-attribute-value"
+      ]
     },
     {
       "slug": "single-table-inheritance",
@@ -1705,7 +2150,13 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "class-table-inheritance",
+        "concrete-table-inheritance",
+        "entity-attribute-value",
+        "inheritance-mappers"
+      ]
     },
     {
       "slug": "class-table-inheritance",
@@ -1718,7 +2169,10 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "single-table-inheritance"
+      ]
     },
     {
       "slug": "concrete-table-inheritance",
@@ -1731,7 +2185,10 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "single-table-inheritance"
+      ]
     },
     {
       "slug": "inheritance-mappers",
@@ -1744,7 +2201,10 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "single-table-inheritance"
+      ]
     },
     {
       "slug": "metadata-mapping",
@@ -1757,7 +2217,10 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "entity-attribute-value"
+      ]
     },
     {
       "slug": "query-object",
@@ -1770,7 +2233,10 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "repository"
+      ]
     },
     {
       "slug": "repository",
@@ -1784,7 +2250,12 @@
         "poeaa",
         "ddd"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "data-mapper",
+        "query-object",
+        "aggregate"
+      ]
     },
     {
       "slug": "page-controller",
@@ -1797,7 +2268,10 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "front-controller"
+      ]
     },
     {
       "slug": "front-controller",
@@ -1812,7 +2286,12 @@
         "j2ee",
         "wikipedia"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "page-controller",
+        "application-controller",
+        "controller"
+      ]
     },
     {
       "slug": "template-view",
@@ -1825,7 +2304,12 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "transform-view",
+        "two-step-view",
+        "view-helper"
+      ]
     },
     {
       "slug": "transform-view",
@@ -1838,7 +2322,10 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "template-view"
+      ]
     },
     {
       "slug": "two-step-view",
@@ -1851,7 +2338,10 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "template-view"
+      ]
     },
     {
       "slug": "application-controller",
@@ -1865,7 +2355,10 @@
         "poeaa",
         "j2ee"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "front-controller"
+      ]
     },
     {
       "slug": "view-helper",
@@ -1878,7 +2371,10 @@
       "catalogs": [
         "j2ee"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "template-view"
+      ]
     },
     {
       "slug": "composite-view",
@@ -1891,7 +2387,10 @@
       "catalogs": [
         "j2ee"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "composite"
+      ]
     },
     {
       "slug": "context-object",
@@ -1904,7 +2403,8 @@
       "catalogs": [
         "j2ee"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "remote-facade",
@@ -1917,7 +2417,12 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "facade",
+        "data-transfer-object",
+        "service-layer"
+      ]
     },
     {
       "slug": "data-transfer-object",
@@ -1934,6 +2439,10 @@
       "aliases": [
         "Transfer Object",
         "DTO"
+      ],
+      "related": [
+        "remote-facade",
+        "transfer-object-assembler"
       ]
     },
     {
@@ -1947,7 +2456,10 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "pessimistic-offline-lock"
+      ]
     },
     {
       "slug": "pessimistic-offline-lock",
@@ -1960,7 +2472,11 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "optimistic-offline-lock",
+        "coarse-grained-lock"
+      ]
     },
     {
       "slug": "coarse-grained-lock",
@@ -1973,7 +2489,10 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "pessimistic-offline-lock"
+      ]
     },
     {
       "slug": "implicit-lock",
@@ -1986,7 +2505,8 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "client-session-state",
@@ -1999,7 +2519,10 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "server-session-state"
+      ]
     },
     {
       "slug": "server-session-state",
@@ -2012,7 +2535,11 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "database-session-state",
+        "client-session-state"
+      ]
     },
     {
       "slug": "database-session-state",
@@ -2025,7 +2552,10 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "server-session-state"
+      ]
     },
     {
       "slug": "gateway",
@@ -2038,7 +2568,13 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "adapter",
+        "data-mapper",
+        "messaging-gateway",
+        "gatekeeper"
+      ]
     },
     {
       "slug": "service-stub",
@@ -2051,7 +2587,8 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "record-set",
@@ -2064,7 +2601,8 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "mapper",
@@ -2077,7 +2615,10 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "data-mapper"
+      ]
     },
     {
       "slug": "layer-supertype",
@@ -2090,7 +2631,10 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "layers"
+      ]
     },
     {
       "slug": "separated-interface",
@@ -2103,7 +2647,11 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "plugin",
+        "dependency-injection"
+      ]
     },
     {
       "slug": "registry",
@@ -2116,7 +2664,13 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "singleton",
+        "service-locator",
+        "multiton",
+        "lookup"
+      ]
     },
     {
       "slug": "value-object",
@@ -2130,7 +2684,13 @@
         "poeaa",
         "ddd"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "money",
+        "entity",
+        "embedded-value",
+        "side-effect-free-functions"
+      ]
     },
     {
       "slug": "money",
@@ -2143,7 +2703,10 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "value-object"
+      ]
     },
     {
       "slug": "special-case",
@@ -2156,7 +2719,10 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "null-object"
+      ]
     },
     {
       "slug": "plugin",
@@ -2169,7 +2735,13 @@
       "catalogs": [
         "poeaa"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "separated-interface",
+        "dependency-injection",
+        "component-configurator",
+        "microkernel"
+      ]
     },
     {
       "slug": "business-delegate",
@@ -2182,7 +2754,11 @@
       "catalogs": [
         "j2ee"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "service-locator",
+        "session-facade"
+      ]
     },
     {
       "slug": "service-locator",
@@ -2195,7 +2771,13 @@
       "catalogs": [
         "j2ee"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "registry",
+        "dependency-injection",
+        "business-delegate",
+        "lookup"
+      ]
     },
     {
       "slug": "session-facade",
@@ -2208,7 +2790,12 @@
       "catalogs": [
         "j2ee"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "facade",
+        "service-layer",
+        "business-delegate"
+      ]
     },
     {
       "slug": "business-object",
@@ -2221,7 +2808,10 @@
       "catalogs": [
         "j2ee"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "domain-model"
+      ]
     },
     {
       "slug": "composite-entity",
@@ -2234,7 +2824,10 @@
       "catalogs": [
         "j2ee"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "aggregate"
+      ]
     },
     {
       "slug": "transfer-object-assembler",
@@ -2247,7 +2840,10 @@
       "catalogs": [
         "j2ee"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "data-transfer-object"
+      ]
     },
     {
       "slug": "value-list-handler",
@@ -2260,7 +2856,8 @@
       "catalogs": [
         "j2ee"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "domain-store",
@@ -2273,7 +2870,10 @@
       "catalogs": [
         "j2ee"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "data-mapper"
+      ]
     },
     {
       "slug": "web-service-broker",
@@ -2286,7 +2886,10 @@
       "catalogs": [
         "j2ee"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "broker"
+      ]
     },
     {
       "slug": "dispatcher-view",
@@ -2299,7 +2902,10 @@
       "catalogs": [
         "j2ee"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "service-to-worker"
+      ]
     },
     {
       "slug": "service-to-worker",
@@ -2312,7 +2918,10 @@
       "catalogs": [
         "j2ee"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "dispatcher-view"
+      ]
     },
     {
       "slug": "file-transfer",
@@ -2325,7 +2934,11 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "shared-database",
+        "messaging"
+      ]
     },
     {
       "slug": "shared-database",
@@ -2338,7 +2951,11 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "file-transfer",
+        "messaging"
+      ]
     },
     {
       "slug": "remote-procedure-invocation",
@@ -2353,6 +2970,9 @@
       ],
       "aliases": [
         "RPC"
+      ],
+      "related": [
+        "messaging"
       ]
     },
     {
@@ -2366,7 +2986,13 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "message-channel",
+        "file-transfer",
+        "shared-database",
+        "remote-procedure-invocation"
+      ]
     },
     {
       "slug": "message",
@@ -2379,7 +3005,8 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "command-message",
@@ -2392,7 +3019,10 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "command"
+      ]
     },
     {
       "slug": "document-message",
@@ -2405,7 +3035,8 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "event-message",
@@ -2418,7 +3049,10 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "observer"
+      ]
     },
     {
       "slug": "request-reply",
@@ -2431,7 +3065,12 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "return-address",
+        "correlation-identifier",
+        "asynchronous-request-reply"
+      ]
     },
     {
       "slug": "return-address",
@@ -2444,7 +3083,10 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "request-reply"
+      ]
     },
     {
       "slug": "correlation-identifier",
@@ -2457,7 +3099,10 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "request-reply"
+      ]
     },
     {
       "slug": "message-sequence",
@@ -2470,7 +3115,11 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "splitter",
+        "aggregator"
+      ]
     },
     {
       "slug": "message-expiration",
@@ -2483,7 +3132,8 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "format-indicator",
@@ -2496,7 +3146,8 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "message-channel",
@@ -2509,7 +3160,12 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "point-to-point-channel",
+        "publish-subscribe-channel",
+        "messaging"
+      ]
     },
     {
       "slug": "point-to-point-channel",
@@ -2522,7 +3178,11 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "publish-subscribe-channel",
+        "message-channel"
+      ]
     },
     {
       "slug": "publish-subscribe-channel",
@@ -2537,6 +3197,11 @@
       ],
       "aliases": [
         "Pub/Sub Channel"
+      ],
+      "related": [
+        "publisher-subscriber",
+        "message-channel",
+        "point-to-point-channel"
       ]
     },
     {
@@ -2550,7 +3215,8 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "invalid-message-channel",
@@ -2563,7 +3229,10 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "dead-letter-channel"
+      ]
     },
     {
       "slug": "dead-letter-channel",
@@ -2579,6 +3248,9 @@
       "aliases": [
         "Dead Letter Queue",
         "DLQ"
+      ],
+      "related": [
+        "invalid-message-channel"
       ]
     },
     {
@@ -2592,7 +3264,8 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "channel-adapter",
@@ -2605,7 +3278,10 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "adapter"
+      ]
     },
     {
       "slug": "messaging-bridge",
@@ -2620,7 +3296,8 @@
         "eip",
         "azure"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "message-bus",
@@ -2633,7 +3310,8 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "message-router",
@@ -2646,7 +3324,11 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "content-based-router",
+        "pipes-and-filters"
+      ]
     },
     {
       "slug": "content-based-router",
@@ -2659,7 +3341,10 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "message-router"
+      ]
     },
     {
       "slug": "message-filter",
@@ -2672,7 +3357,8 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "dynamic-router",
@@ -2685,7 +3371,8 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "recipient-list",
@@ -2698,7 +3385,8 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "splitter",
@@ -2711,7 +3399,12 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "aggregator",
+        "message-sequence",
+        "composed-message-processor"
+      ]
     },
     {
       "slug": "aggregator",
@@ -2724,7 +3417,12 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "splitter",
+        "message-sequence",
+        "composed-message-processor"
+      ]
     },
     {
       "slug": "resequencer",
@@ -2737,7 +3435,8 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "composed-message-processor",
@@ -2750,7 +3449,11 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "splitter",
+        "aggregator"
+      ]
     },
     {
       "slug": "scatter-gather",
@@ -2765,7 +3468,8 @@
         "eip",
         "aws-cloud-patterns"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "routing-slip",
@@ -2778,7 +3482,10 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "process-manager"
+      ]
     },
     {
       "slug": "process-manager",
@@ -2791,7 +3498,13 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "saga",
+        "routing-slip",
+        "choreography",
+        "saga-orchestration"
+      ]
     },
     {
       "slug": "message-broker",
@@ -2804,7 +3517,10 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "broker"
+      ]
     },
     {
       "slug": "message-translator",
@@ -2817,7 +3533,10 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "adapter"
+      ]
     },
     {
       "slug": "envelope-wrapper",
@@ -2830,7 +3549,8 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "content-enricher",
@@ -2843,7 +3563,8 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "content-filter",
@@ -2856,7 +3577,8 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "claim-check",
@@ -2871,7 +3593,8 @@
         "eip",
         "azure"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "normalizer",
@@ -2884,7 +3607,10 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "canonical-data-model"
+      ]
     },
     {
       "slug": "canonical-data-model",
@@ -2897,7 +3623,10 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "normalizer"
+      ]
     },
     {
       "slug": "messaging-endpoint",
@@ -2910,7 +3639,8 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "messaging-gateway",
@@ -2923,7 +3653,10 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "gateway"
+      ]
     },
     {
       "slug": "messaging-mapper",
@@ -2936,7 +3669,10 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "data-mapper"
+      ]
     },
     {
       "slug": "transactional-client",
@@ -2949,7 +3685,8 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "polling-consumer",
@@ -2962,7 +3699,10 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "event-driven-consumer"
+      ]
     },
     {
       "slug": "event-driven-consumer",
@@ -2975,7 +3715,10 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "polling-consumer"
+      ]
     },
     {
       "slug": "competing-consumers",
@@ -2992,7 +3735,11 @@
         "architecture-styles",
         "ms-cloud-patterns"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "message-dispatcher",
+        "queue-based-load-leveling"
+      ]
     },
     {
       "slug": "message-dispatcher",
@@ -3005,7 +3752,10 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "competing-consumers"
+      ]
     },
     {
       "slug": "selective-consumer",
@@ -3018,7 +3768,8 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "durable-subscriber",
@@ -3031,7 +3782,8 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "idempotent-receiver",
@@ -3048,6 +3800,9 @@
       ],
       "aliases": [
         "Idempotent Consumer"
+      ],
+      "related": [
+        "inbox-and-outbox"
       ]
     },
     {
@@ -3062,7 +3817,8 @@
         "eip",
         "j2ee"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "control-bus",
@@ -3075,7 +3831,8 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "detour",
@@ -3088,7 +3845,8 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "wire-tap",
@@ -3101,7 +3859,8 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "message-history",
@@ -3114,7 +3873,8 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "message-store",
@@ -3127,7 +3887,8 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "smart-proxy",
@@ -3140,7 +3901,10 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "proxy"
+      ]
     },
     {
       "slug": "test-message",
@@ -3153,7 +3917,8 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "channel-purger",
@@ -3166,7 +3931,8 @@
       "catalogs": [
         "eip"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "ambassador",
@@ -3181,7 +3947,11 @@
         "azure",
         "medium-cloud"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "sidecar",
+        "proxy"
+      ]
     },
     {
       "slug": "anti-corruption-layer",
@@ -3199,6 +3969,12 @@
       ],
       "aliases": [
         "ACL"
+      ],
+      "related": [
+        "adapter",
+        "facade",
+        "hexagonal-architecture",
+        "conformist"
       ]
     },
     {
@@ -3213,7 +3989,10 @@
       "catalogs": [
         "azure"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "request-reply"
+      ]
     },
     {
       "slug": "backends-for-frontends",
@@ -3231,6 +4010,9 @@
       ],
       "aliases": [
         "BFF"
+      ],
+      "related": [
+        "api-gateway"
       ]
     },
     {
@@ -3246,7 +4028,11 @@
         "azure",
         "medium-cloud"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "circuit-breaker",
+        "chaos-engineering"
+      ]
     },
     {
       "slug": "cache-aside",
@@ -3262,7 +4048,10 @@
         "ms-cloud-patterns",
         "medium-cloud"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "caching"
+      ]
     },
     {
       "slug": "choreography",
@@ -3279,6 +4068,11 @@
       ],
       "aliases": [
         "Saga Choreography"
+      ],
+      "related": [
+        "saga",
+        "process-manager",
+        "saga-orchestration"
       ]
     },
     {
@@ -3297,7 +4091,13 @@
         "aws-cloud-patterns",
         "medium-cloud"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "retry",
+        "bulkhead",
+        "chaos-engineering",
+        "retry-storm"
+      ]
     },
     {
       "slug": "compensating-transaction",
@@ -3312,7 +4112,10 @@
         "azure",
         "ms-cloud-patterns"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "saga"
+      ]
     },
     {
       "slug": "compute-resource-consolidation",
@@ -3327,7 +4130,8 @@
         "azure",
         "ms-cloud-patterns"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "cqrs",
@@ -3344,6 +4148,10 @@
       ],
       "aliases": [
         "Command Query Responsibility Segregation"
+      ],
+      "related": [
+        "event-sourcing",
+        "materialized-view"
       ]
     },
     {
@@ -3358,7 +4166,10 @@
       "catalogs": [
         "azure"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "sharding"
+      ]
     },
     {
       "slug": "event-sourcing",
@@ -3375,7 +4186,13 @@
         "aws-cloud-patterns",
         "medium-cloud"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "cqrs",
+        "event-driven-architecture",
+        "inbox-and-outbox",
+        "domain-event"
+      ]
     },
     {
       "slug": "external-configuration-store",
@@ -3391,7 +4208,10 @@
         "ms-cloud-patterns",
         "medium-cloud"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "runtime-reconfiguration"
+      ]
     },
     {
       "slug": "federated-identity",
@@ -3406,7 +4226,8 @@
         "azure",
         "ms-cloud-patterns"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "gatekeeper",
@@ -3421,7 +4242,10 @@
         "azure",
         "ms-cloud-patterns"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "gateway"
+      ]
     },
     {
       "slug": "gateway-aggregation",
@@ -3435,7 +4259,11 @@
       "catalogs": [
         "azure"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "api-gateway",
+        "api-composition"
+      ]
     },
     {
       "slug": "gateway-offloading",
@@ -3449,7 +4277,10 @@
       "catalogs": [
         "azure"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "api-gateway"
+      ]
     },
     {
       "slug": "gateway-routing",
@@ -3463,7 +4294,10 @@
       "catalogs": [
         "azure"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "api-gateway"
+      ]
     },
     {
       "slug": "api-gateway",
@@ -3478,7 +4312,18 @@
         "architecture-styles",
         "medium-cloud"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "gateway-routing",
+        "backends-for-frontends",
+        "api-composition",
+        "hostname-routing",
+        "path-routing",
+        "http-header-routing",
+        "microservices",
+        "gateway-aggregation",
+        "gateway-offloading"
+      ]
     },
     {
       "slug": "geode",
@@ -3492,7 +4337,10 @@
       "catalogs": [
         "azure"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "geo-replication"
+      ]
     },
     {
       "slug": "health-endpoint-monitoring",
@@ -3509,7 +4357,8 @@
       ],
       "aliases": [
         "Health Check"
-      ]
+      ],
+      "related": []
     },
     {
       "slug": "index-table",
@@ -3524,7 +4373,10 @@
         "azure",
         "ms-cloud-patterns"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "entity-attribute-value"
+      ]
     },
     {
       "slug": "leader-election",
@@ -3539,7 +4391,10 @@
         "azure",
         "ms-cloud-patterns"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "leader-followers"
+      ]
     },
     {
       "slug": "materialized-view",
@@ -3554,7 +4409,11 @@
         "azure",
         "ms-cloud-patterns"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "cqrs",
+        "entity-attribute-value"
+      ]
     },
     {
       "slug": "priority-queue",
@@ -3569,7 +4428,8 @@
         "azure",
         "ms-cloud-patterns"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "queue-based-load-leveling",
@@ -3586,7 +4446,10 @@
         "ms-cloud-patterns",
         "medium-cloud"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "competing-consumers"
+      ]
     },
     {
       "slug": "quarantine",
@@ -3600,7 +4463,8 @@
       "catalogs": [
         "azure"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "rate-limiting",
@@ -3615,7 +4479,10 @@
         "azure",
         "architecture-styles"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "throttling"
+      ]
     },
     {
       "slug": "retry",
@@ -3635,6 +4502,10 @@
       ],
       "aliases": [
         "Retry with Backoff"
+      ],
+      "related": [
+        "circuit-breaker",
+        "retry-storm"
       ]
     },
     {
@@ -3652,7 +4523,13 @@
         "aws-cloud-patterns",
         "medium-cloud"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "compensating-transaction",
+        "process-manager",
+        "saga-orchestration",
+        "choreography"
+      ]
     },
     {
       "slug": "scheduler-agent-supervisor",
@@ -3667,7 +4544,8 @@
         "azure",
         "ms-cloud-patterns"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "sequential-convoy",
@@ -3681,7 +4559,8 @@
       "catalogs": [
         "azure"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "sharding",
@@ -3700,6 +4579,9 @@
       "aliases": [
         "Data Sharding",
         "Horizontal partitioning"
+      ],
+      "related": [
+        "deployment-stamps"
       ]
     },
     {
@@ -3715,7 +4597,10 @@
         "azure",
         "medium-cloud"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "ambassador"
+      ]
     },
     {
       "slug": "static-content-hosting",
@@ -3730,7 +4615,8 @@
         "azure",
         "ms-cloud-patterns"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "strangler-fig",
@@ -3750,7 +4636,8 @@
       "aliases": [
         "Strangler Pattern",
         "Strangler Fig Application"
-      ]
+      ],
+      "related": []
     },
     {
       "slug": "throttling",
@@ -3766,7 +4653,10 @@
         "architecture-styles",
         "ms-cloud-patterns"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "rate-limiting"
+      ]
     },
     {
       "slug": "valet-key",
@@ -3781,7 +4671,8 @@
         "azure",
         "ms-cloud-patterns"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "inbox-and-outbox",
@@ -3799,6 +4690,10 @@
       "aliases": [
         "Transactional Outbox",
         "Outbox"
+      ],
+      "related": [
+        "idempotent-receiver",
+        "event-sourcing"
       ]
     },
     {
@@ -3812,7 +4707,11 @@
       "catalogs": [
         "posa3"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "registry",
+        "service-locator"
+      ]
     },
     {
       "slug": "lazy-acquisition",
@@ -3825,7 +4724,11 @@
       "catalogs": [
         "posa3"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "eager-acquisition",
+        "lazy-initialization"
+      ]
     },
     {
       "slug": "eager-acquisition",
@@ -3838,7 +4741,10 @@
       "catalogs": [
         "posa3"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "lazy-acquisition"
+      ]
     },
     {
       "slug": "partial-acquisition",
@@ -3851,7 +4757,8 @@
       "catalogs": [
         "posa3"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "caching",
@@ -3864,7 +4771,12 @@
       "catalogs": [
         "posa3"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "object-pool",
+        "cache-aside",
+        "evictor"
+      ]
     },
     {
       "slug": "coordinator",
@@ -3877,7 +4789,8 @@
       "catalogs": [
         "posa3"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "resource-lifecycle-manager",
@@ -3890,7 +4803,8 @@
       "catalogs": [
         "posa3"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "leasing",
@@ -3903,7 +4817,10 @@
       "catalogs": [
         "posa3"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "evictor"
+      ]
     },
     {
       "slug": "evictor",
@@ -3916,7 +4833,11 @@
       "catalogs": [
         "posa3"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "leasing",
+        "caching"
+      ]
     },
     {
       "slug": "entity",
@@ -3929,7 +4850,12 @@
       "catalogs": [
         "ddd"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "value-object",
+        "aggregate",
+        "entity-attribute-value"
+      ]
     },
     {
       "slug": "aggregate",
@@ -3942,7 +4868,12 @@
       "catalogs": [
         "ddd"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "entity",
+        "repository",
+        "composite-entity"
+      ]
     },
     {
       "slug": "domain-event",
@@ -3955,7 +4886,11 @@
       "catalogs": [
         "ddd"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "event-sourcing",
+        "observer"
+      ]
     },
     {
       "slug": "domain-service",
@@ -3968,7 +4903,10 @@
       "catalogs": [
         "ddd"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "pure-fabrication"
+      ]
     },
     {
       "slug": "factory",
@@ -3981,7 +4919,12 @@
       "catalogs": [
         "ddd"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "factory-method",
+        "abstract-factory",
+        "creator"
+      ]
     },
     {
       "slug": "bounded-context",
@@ -3994,7 +4937,10 @@
       "catalogs": [
         "ddd"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "context-map"
+      ]
     },
     {
       "slug": "context-map",
@@ -4007,7 +4953,10 @@
       "catalogs": [
         "ddd"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "bounded-context"
+      ]
     },
     {
       "slug": "shared-kernel",
@@ -4020,7 +4969,8 @@
       "catalogs": [
         "ddd"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "customer-supplier",
@@ -4033,7 +4983,8 @@
       "catalogs": [
         "ddd"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "conformist",
@@ -4046,7 +4997,10 @@
       "catalogs": [
         "ddd"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "anti-corruption-layer"
+      ]
     },
     {
       "slug": "open-host-service",
@@ -4059,7 +5013,10 @@
       "catalogs": [
         "ddd"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "published-language"
+      ]
     },
     {
       "slug": "published-language",
@@ -4072,7 +5029,10 @@
       "catalogs": [
         "ddd"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "open-host-service"
+      ]
     },
     {
       "slug": "separate-ways",
@@ -4085,7 +5045,8 @@
       "catalogs": [
         "ddd"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "partnership",
@@ -4098,7 +5059,8 @@
       "catalogs": [
         "ddd"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "core-domain",
@@ -4111,7 +5073,8 @@
       "catalogs": [
         "ddd"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "generic-subdomain",
@@ -4124,7 +5087,8 @@
       "catalogs": [
         "ddd"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "intention-revealing-interfaces",
@@ -4137,7 +5101,8 @@
       "catalogs": [
         "ddd"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "side-effect-free-functions",
@@ -4150,7 +5115,10 @@
       "catalogs": [
         "ddd"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "value-object"
+      ]
     },
     {
       "slug": "ubiquitous-language",
@@ -4163,7 +5131,8 @@
       "catalogs": [
         "ddd"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "layered-architecture",
@@ -4176,7 +5145,11 @@
       "catalogs": [
         "ddd"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "layers",
+        "hexagonal-architecture"
+      ]
     },
     {
       "slug": "big-ball-of-mud",
@@ -4189,7 +5162,8 @@
       "catalogs": [
         "ddd"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "information-expert",
@@ -4202,7 +5176,11 @@
       "catalogs": [
         "grasp"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "low-coupling",
+        "high-cohesion"
+      ]
     },
     {
       "slug": "creator",
@@ -4215,7 +5193,11 @@
       "catalogs": [
         "grasp"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "factory",
+        "low-coupling"
+      ]
     },
     {
       "slug": "controller",
@@ -4228,7 +5210,11 @@
       "catalogs": [
         "grasp"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "facade",
+        "front-controller"
+      ]
     },
     {
       "slug": "indirection",
@@ -4241,7 +5227,11 @@
       "catalogs": [
         "grasp"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "mediator",
+        "adapter"
+      ]
     },
     {
       "slug": "low-coupling",
@@ -4254,7 +5244,12 @@
       "catalogs": [
         "grasp"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "high-cohesion",
+        "information-expert",
+        "creator"
+      ]
     },
     {
       "slug": "high-cohesion",
@@ -4267,7 +5262,11 @@
       "catalogs": [
         "grasp"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "low-coupling",
+        "information-expert"
+      ]
     },
     {
       "slug": "polymorphism",
@@ -4280,7 +5279,11 @@
       "catalogs": [
         "grasp"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "strategy",
+        "protected-variations"
+      ]
     },
     {
       "slug": "protected-variations",
@@ -4293,7 +5296,11 @@
       "catalogs": [
         "grasp"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "polymorphism",
+        "adapter"
+      ]
     },
     {
       "slug": "pure-fabrication",
@@ -4306,7 +5313,10 @@
       "catalogs": [
         "grasp"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "domain-service"
+      ]
     },
     {
       "slug": "runtime-reconfiguration",
@@ -4320,7 +5330,10 @@
       "catalogs": [
         "ms-cloud-patterns"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "external-configuration-store"
+      ]
     },
     {
       "slug": "hostname-routing",
@@ -4334,7 +5347,12 @@
       "catalogs": [
         "aws-cloud-patterns"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "path-routing",
+        "http-header-routing",
+        "api-gateway"
+      ]
     },
     {
       "slug": "path-routing",
@@ -4348,7 +5366,12 @@
       "catalogs": [
         "aws-cloud-patterns"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "hostname-routing",
+        "http-header-routing",
+        "api-gateway"
+      ]
     },
     {
       "slug": "http-header-routing",
@@ -4362,7 +5385,12 @@
       "catalogs": [
         "aws-cloud-patterns"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "hostname-routing",
+        "path-routing",
+        "api-gateway"
+      ]
     },
     {
       "slug": "saga-orchestration",
@@ -4376,7 +5404,12 @@
       "catalogs": [
         "aws-cloud-patterns"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "saga",
+        "choreography",
+        "process-manager"
+      ]
     },
     {
       "slug": "api-composition",
@@ -4390,7 +5423,11 @@
       "catalogs": [
         "medium-cloud"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "api-gateway",
+        "gateway-aggregation"
+      ]
     },
     {
       "slug": "data-lake",
@@ -4403,7 +5440,8 @@
       "catalogs": [
         "medium-cloud"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "serverless-architecture",
@@ -4420,7 +5458,8 @@
       "aliases": [
         "Function as a Service",
         "FaaS"
-      ]
+      ],
+      "related": []
     },
     {
       "slug": "geo-replication",
@@ -4434,7 +5473,10 @@
       "catalogs": [
         "medium-cloud"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "geode"
+      ]
     },
     {
       "slug": "chaos-engineering",
@@ -4448,7 +5490,11 @@
       "catalogs": [
         "medium-cloud"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "circuit-breaker",
+        "bulkhead"
+      ]
     },
     {
       "slug": "retry-storm",
@@ -4462,7 +5508,11 @@
       "catalogs": [
         "medium-cloud"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": [
+        "retry",
+        "circuit-breaker"
+      ]
     },
     {
       "slug": "immutable-infrastructure",
@@ -4475,7 +5525,8 @@
       "catalogs": [
         "medium-cloud"
       ],
-      "aliases": []
+      "aliases": [],
+      "related": []
     },
     {
       "slug": "entity-attribute-value",
@@ -4493,6 +5544,14 @@
         "Entity\u2013attribute\u2013value",
         "Open schema",
         "Vertical database model"
+      ],
+      "related": [
+        "entity",
+        "serialized-lob",
+        "metadata-mapping",
+        "single-table-inheritance",
+        "index-table",
+        "materialized-view"
       ]
     }
   ]

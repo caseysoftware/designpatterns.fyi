@@ -639,6 +639,7 @@ def build() -> None:
                 "summary": p["summary"],
                 "catalogs": p["catalogs"],
                 "aliases": p["aliases"],
+                "related": related_by_slug[p["slug"]],
             }
             for p in patterns
         ],
