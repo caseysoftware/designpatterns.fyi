@@ -337,6 +337,12 @@ def build() -> None:
     category_by_slug = {c["slug"]: c for c in categories}
     catalog_by_slug = {c["slug"]: c for c in catalogs}
     pattern_by_slug = {p["slug"]: p for p in patterns}
+    related_by_slug = {p["slug"]: list(p["related"]) for p in patterns}
+    for pattern in patterns:
+        for related_slug in pattern["related"]:
+            reverse = related_by_slug[related_slug]
+            if pattern["slug"] not in reverse:
+                reverse.append(pattern["slug"])
 
     comparisons = json.loads(COMPARISONS_PATH.read_text())
     comparison_by_pattern: dict[str, list[dict]] = {}
@@ -697,7 +703,7 @@ def build() -> None:
 
     for pattern in patterns:
         writeup = writeups[pattern["slug"]]
-        related = [pattern_by_slug[slug] for slug in pattern["related"] if slug in pattern_by_slug]
+        related = [pattern_by_slug[slug] for slug in related_by_slug[pattern["slug"]] if slug in pattern_by_slug]
         category_links = ", ".join(
             f'<a href="../../categories/{slug}/">{escape(category_by_slug[slug]["name"])}</a>'
             for slug in pattern["categories"]
