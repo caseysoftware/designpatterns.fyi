@@ -193,6 +193,13 @@ def clip_description(text: str, limit: int = 155) -> str:
     return f"{clipped}…"
 
 
+def pattern_description(pattern: dict) -> str:
+    summary = pattern["summary"].rstrip(".")
+    return clip_description(
+        f"{pattern['name']}: {summary}. Definition, problem, symptoms, warnings, and source."
+    )
+
+
 def pattern_title(name: str) -> str:
     if re.search(r"\bpattern\b", name, re.I):
         return f"{name} · designpatterns.fyi"
@@ -277,6 +284,9 @@ def page(
     depth = 0 if path in {"/", "/404.html"} else len([part for part in path.split("/") if part])
     prefix = "." if depth == 0 else "/".join([".."] * depth)
     canonical = canonical_url(path)
+    robots_tag = (
+        f'  <meta name="robots" content="{escape(robots)}">\n' if robots else ""
+    )
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -291,8 +301,7 @@ def page(
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{escape(title)}</title>
   <meta name="description" content="{escape(description)}">
-  {f'<meta name="robots" content="{escape(robots)}">' if robots else ""}
-  <link rel="canonical" href="{escape(canonical)}">
+{robots_tag}  <link rel="canonical" href="{escape(canonical)}">
   <link rel="icon" href="{prefix}/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="{escape(og_type)}">
   <meta property="og:site_name" content="designpatterns.fyi">
@@ -526,7 +535,7 @@ def build() -> None:
         "about/index.html",
         page(
             "What is a design pattern? · designpatterns.fyi",
-            clip_description("What a software design pattern is, and how this site documents one."),
+            clip_description("What a software design pattern is, how a pattern page is organized, and how designpatterns.fyi chooses sources."),
             "/about/",
             f"""
         <p class="kicker">About</p>
@@ -580,7 +589,7 @@ def build() -> None:
         "why/index.html",
         page(
             "Why use design patterns? · designpatterns.fyi",
-            clip_description("Why software teams use design patterns."),
+            clip_description("Why software teams use design patterns: shared vocabulary, proven structure, visible trade-offs, and the cost of applying a pattern by habit."),
             "/why/",
             """
         <p class="kicker">About</p>
@@ -618,7 +627,7 @@ def build() -> None:
         "categories/index.html",
         page(
             "Categories · designpatterns.fyi",
-            clip_description("Categories of software design patterns."),
+            clip_description("Twelve families of software design patterns, from object creation to architecture, cloud, integration, and domain modeling."),
             "/categories/",
             f"""
         <p class="kicker">Library</p>
@@ -692,7 +701,9 @@ def build() -> None:
             f"categories/{category['slug']}/index.html",
             page(
                 category_title(category["name"]),
-                clip_description(category["summary"]),
+                clip_description(
+                    f"{category['name']} design patterns. {category['summary']}"
+                ),
                 f"/categories/{category['slug']}/",
                 f"""
           <p class="kicker"><a href="../">Categories</a></p>
@@ -761,7 +772,9 @@ def build() -> None:
         "patterns/index.html",
         page(
             "Pattern library · designpatterns.fyi",
-            clip_description("The library of software design patterns."),
+            clip_description(
+                "Search the designpatterns.fyi library by name, alias, symptom, or problem, then open a pattern page for the definition, problem, symptoms, warnings, diagram, and source."
+            ),
             "/patterns/",
             f"""
         <p class="kicker">Library</p>
@@ -910,7 +923,7 @@ def build() -> None:
             f"patterns/{pattern['slug']}/index.html",
             page(
                 pattern_title(pattern["name"]),
-                clip_description(pattern["summary"]),
+                pattern_description(pattern),
                 f"/patterns/{pattern['slug']}/",
                 f"""
           <p class="kicker"><a href="../">Library</a> · {crumb_links}</p>
@@ -1020,7 +1033,9 @@ def build() -> None:
         "catalogs/index.html",
         page(
             "Catalogs · designpatterns.fyi",
-            clip_description("Source catalogs used to build the library."),
+            clip_description(
+                "Source catalogs used to build the designpatterns.fyi library, from Gang of Four and POSA to enterprise, messaging, and cloud catalogs."
+            ),
             "/catalogs/",
             f"""
         <p class="kicker">Sources</p>
@@ -1065,7 +1080,9 @@ def build() -> None:
             f"catalogs/{catalog['slug']}/index.html",
             page(
                 catalog_title(catalog),
-                clip_description(catalog["summary"]),
+                clip_description(
+                    f"{catalog.get('shortName') or catalog['name']}: {catalog['summary']}"
+                ),
                 f"/catalogs/{catalog['slug']}/",
                 f"""
           <p class="kicker"><a href="../">Catalogs</a></p>
@@ -1194,7 +1211,9 @@ def build() -> None:
         "glossary/index.html",
         page(
             "Glossary · designpatterns.fyi",
-            clip_description("Definitions of the terms used on designpatterns.fyi."),
+            clip_description(
+                "Definitions of the design-pattern terms used on designpatterns.fyi, including category, catalog, symptom, and warning."
+            ),
             "/glossary/",
             """
         <p class="kicker">Site</p>
@@ -1258,7 +1277,9 @@ def build() -> None:
         "sitemap/index.html",
         page(
             "Sitemap · designpatterns.fyi",
-            clip_description("Sitemap for designpatterns.fyi."),
+            clip_description(
+                "Sitemap for designpatterns.fyi, listing categories, catalogs, comparisons, and every pattern page in the library."
+            ),
             "/sitemap/",
             f"""
         <p class="kicker">Site</p>
@@ -1360,7 +1381,9 @@ def build() -> None:
         "404.html",
         page(
             "Page not found · designpatterns.fyi",
-            clip_description("The requested designpatterns.fyi page was not found."),
+            clip_description(
+                "The requested designpatterns.fyi page was not found. Start from the pattern library or the sitemap."
+            ),
             "/404.html",
             """
         <p class="kicker">Missing page</p>
