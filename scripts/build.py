@@ -173,7 +173,9 @@ def assert_catalog(categories, catalogs, patterns) -> None:
 
 SITE_ORIGIN = "https://designpatterns.fyi"
 PUBLISHER = "CaseySoftware, LLC"
+PUBLISHED = "2026-12-27"
 UPDATED = "2026-12-27"
+OG_IMAGE = "/og.png"
 UPDATED_LABEL = "27 December 2026"
 
 
@@ -244,6 +246,14 @@ def js_href(prefix: str, name: str) -> str:
     return f"{prefix}/js/{name}?v={digest}"
 
 
+def publisher_ld() -> dict:
+    return {
+        "@type": "Organization",
+        "name": PUBLISHER,
+        "url": canonical_url("/"),
+    }
+
+
 def page(
     title: str,
     description: str,
@@ -251,6 +261,7 @@ def page(
     body: str,
     extra_head: str = "",
     json_ld: dict | list | None = None,
+    og_type: str = "website",
 ) -> str:
     depth = 0 if path in {"/", "/404.html"} else len([part for part in path.split("/") if part])
     prefix = "." if depth == 0 else "/".join([".."] * depth)
@@ -271,14 +282,18 @@ def page(
   <meta name="description" content="{escape(description)}">
   <link rel="canonical" href="{escape(canonical)}">
   <link rel="icon" href="{prefix}/favicon.svg" type="image/svg+xml">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{escape(og_type)}">
   <meta property="og:site_name" content="designpatterns.fyi">
   <meta property="og:title" content="{escape(title)}">
   <meta property="og:description" content="{escape(description)}">
   <meta property="og:url" content="{escape(canonical)}">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="{escape(canonical_url(OG_IMAGE))}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{escape(title)}">
   <meta name="twitter:description" content="{escape(description)}">
+  <meta name="twitter:image" content="{escape(canonical_url(OG_IMAGE))}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -472,11 +487,17 @@ def build() -> None:
                         "name": "designpatterns.fyi",
                         "url": canonical_url("/"),
                         "description": "A clearing house of software design patterns.",
-                        "publisher": {
-                            "@type": "Organization",
-                            "name": PUBLISHER,
-                        },
+                        "publisher": publisher_ld(),
+                        "datePublished": PUBLISHED,
                         "dateModified": UPDATED,
+                        "potentialAction": {
+                            "@type": "SearchAction",
+                            "target": {
+                                "@type": "EntryPoint",
+                                "urlTemplate": f"{SITE_ORIGIN}/patterns/?q={{search_term_string}}",
+                            },
+                            "query-input": "required name=search_term_string",
+                        },
                     },
                     {
                         "@type": "CollectionPage",
@@ -862,6 +883,15 @@ def build() -> None:
         source_note = (
             f"<p>{escape(source['note'])}</p>" if source.get("note") else ""
         )
+        citation_url = citations.get(normalize_title(source["title"]))
+        citation_ld = {
+            "@type": "CreativeWork",
+            "name": source["title"],
+            "author": source["authors"],
+            "datePublished": str(source["year"]),
+        }
+        if citation_url:
+            citation_ld["url"] = citation_url
         diagram_svg = render_diagram(writeup["diagram"])
         write_page(
             f"patterns/{pattern['slug']}/index.html",
@@ -933,11 +963,11 @@ def build() -> None:
                             "name": pattern["name"],
                             "description": writeup["definition"],
                             "url": canonical_url(f"/patterns/{pattern['slug']}/"),
+                            "image": canonical_url(OG_IMAGE),
+                            "datePublished": PUBLISHED,
                             "dateModified": UPDATED,
-                            "publisher": {
-                                "@type": "Organization",
-                                "name": PUBLISHER,
-                            },
+                            "citation": citation_ld,
+                            "publisher": publisher_ld(),
                             "about": {
                                 "@type": "DefinedTerm",
                                 "name": pattern["name"],
@@ -969,6 +999,7 @@ def build() -> None:
                         ),
                     ],
                 },
+                og_type="article",
             ),
         )
 

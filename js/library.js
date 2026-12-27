@@ -41,3 +41,9 @@ for (const el of [q, category, catalog]) {
   el.addEventListener("input", applyFilters);
   el.addEventListener("change", applyFilters);
 }
+
+const initialQuery = new URLSearchParams(window.location.search).get("q");
+if (initialQuery) {
+  q.value = initialQuery;
+  applyFilters();
+}
