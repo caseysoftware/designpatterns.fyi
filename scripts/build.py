@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG_PATH = ROOT / "data" / "catalog.mjs"
 AFFILIATE_PATH = ROOT / "data" / "affiliate-books.json"
 ALIASES_PATH = ROOT / "data" / "aliases.json"
+COMPARISONS_PATH = ROOT / "data" / "comparisons.json"
 
 
 def normalize_title(value: str) -> str:
@@ -306,7 +307,15 @@ def build() -> None:
     catalog_by_slug = {c["slug"]: c for c in catalogs}
     pattern_by_slug = {p["slug"]: p for p in patterns}
 
-    for rel in ["index.html", "about", "why", "categories", "patterns", "catalogs", "sitemap"]:
+    comparisons = json.loads(COMPARISONS_PATH.read_text())
+    comparison_by_pattern: dict[str, list[dict]] = {}
+    for comparison in comparisons:
+        for slug in comparison["patterns"]:
+            if slug not in pattern_by_slug:
+                raise SystemExit(f"Comparison {comparison['slug']} names unknown pattern {slug}")
+            comparison_by_pattern.setdefault(slug, []).append(comparison)
+
+    for rel in ["index.html", "about", "why", "categories", "patterns", "catalogs", "sitemap", "compare"]:
         target = ROOT / rel
         if target.is_dir():
             shutil.rmtree(target)
@@ -675,6 +684,17 @@ def build() -> None:
                 )
                 + "</ul></section>"
             )
+        comparison_html = ""
+        linked = comparison_by_pattern.get(pattern["slug"], [])
+        if linked:
+            comparison_html = (
+                "<section><h2>Comparisons</h2><ul class=\"plain\">"
+                + "".join(
+                    f'<li><a href="../../compare/{item["slug"]}/">{escape(item["title"])}</a></li>'
+                    for item in linked
+                )
+                + "</ul></section>"
+            )
         catalog_links = ", ".join(
             f'<a href="../../catalogs/{slug}/">{escape(catalog_by_slug[slug]["name"])}</a>'
             for slug in pattern["catalogs"]
@@ -774,6 +794,7 @@ def build() -> None:
             {source_note}
           </section>
           {related_html}
+          {comparison_html}
           {faq_html}
         """,
                 json_ld={
@@ -901,6 +922,98 @@ def build() -> None:
             ),
         )
 
+    comparison_cards = "\n".join(
+        f"""<article class="card">
+              <h2><a href="./{item['slug']}/">{escape(item['title'])}</a></h2>
+              <p>{escape(item['summary'])}</p>
+            </article>"""
+        for item in comparisons
+    )
+    write_page(
+        "compare/index.html",
+        page(
+            "Pattern comparisons · designpatterns.fyi",
+            clip_description("Side-by-side comparisons of software design patterns that are easy to mix up."),
+            "/compare/",
+            f"""
+        <p class="kicker">Library</p>
+        <h1>Pattern comparisons</h1>
+        <p class="lede">These pages separate patterns that share a vocabulary but solve different problems.</p>
+        <div class="grid two">
+          {comparison_cards}
+        </div>
+      """,
+            json_ld={
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "CollectionPage",
+                        "name": "Pattern comparisons",
+                        "url": canonical_url("/compare/"),
+                        "description": "Side-by-side comparisons of software design patterns that are easy to mix up.",
+                    },
+                    breadcrumb_ld([("Home", "/"), ("Comparisons", "/compare/")]),
+                ],
+            },
+        ),
+    )
+
+    for comparison in comparisons:
+        headers = "".join(
+            f'<th><a href="../../patterns/{slug}/">{escape(pattern_by_slug[slug]["name"])}</a></th>'
+            for slug in comparison["patterns"]
+        )
+        rows = "\n".join(
+            "<tr><th>"
+            + escape(row["label"])
+            + "</th>"
+            + "".join(f"<td>{escape(value)}</td>" for value in row["values"])
+            + "</tr>"
+            for row in comparison["rows"]
+        )
+        write_page(
+            f"compare/{comparison['slug']}/index.html",
+            page(
+                f"{comparison['title']} · designpatterns.fyi",
+                clip_description(comparison["summary"]),
+                f"/compare/{comparison['slug']}/",
+                f"""
+          <p class="kicker"><a href="../">Comparisons</a></p>
+          <h1>{escape(comparison['title'])}</h1>
+          <p class="lede">{escape(comparison['summary'])}</p>
+          <section class="answer">
+            <h2>Short answer</h2>
+            <p>{escape(comparison['question'])}</p>
+            <p>{escape(comparison['guidance'])}</p>
+          </section>
+          <table class="compare">
+            <thead><tr><th></th>{headers}</tr></thead>
+            <tbody>
+              {rows}
+            </tbody>
+          </table>
+        """,
+                json_ld={
+                    "@context": "https://schema.org",
+                    "@graph": [
+                        {
+                            "@type": "WebPage",
+                            "name": comparison["title"],
+                            "url": canonical_url(f"/compare/{comparison['slug']}/"),
+                            "description": comparison["summary"],
+                        },
+                        breadcrumb_ld(
+                            [
+                                ("Home", "/"),
+                                ("Comparisons", "/compare/"),
+                                (comparison["title"], f"/compare/{comparison['slug']}/"),
+                            ]
+                        ),
+                    ],
+                },
+            ),
+        )
+
     sitemap_sections = [
         (
             "Site",
@@ -910,6 +1023,7 @@ def build() -> None:
                 ("/why/", "Why we use patterns"),
                 ("/categories/", "Categories"),
                 ("/patterns/", "Pattern library"),
+                ("/compare/", "Pattern comparisons"),
                 ("/catalogs/", "Catalogs"),
                 ("/sitemap/", "Sitemap"),
             ],
@@ -979,9 +1093,11 @@ def build() -> None:
         "/why/",
         "/categories/",
         "/patterns/",
+        "/compare/",
         "/catalogs/",
         "/sitemap/",
         *[f"/categories/{c['slug']}/" for c in categories],
+        *[f"/compare/{item['slug']}/" for item in comparisons],
         *[f"/catalogs/{c['slug']}/" for c in catalogs],
         *[f"/patterns/{p['slug']}/" for p in patterns],
     ]

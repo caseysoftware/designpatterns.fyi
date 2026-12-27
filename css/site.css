@@ -193,6 +193,22 @@ input, select {
   margin: 1.1rem 0 0.35rem;
 }
 
+.compare {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  background: var(--card);
+}
+
+.compare th, .compare td {
+  border: 1px solid var(--rule);
+  padding: 0.7rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.compare thead th { font-family: Fraunces, Georgia, serif; }
+
 .section-nav {
   display: flex;
   flex-wrap: wrap;

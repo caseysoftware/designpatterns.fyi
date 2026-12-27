@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NC6Z2C8H');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pattern comparisons · designpatterns.fyi</title>
+  <meta name="description" content="Side-by-side comparisons of software design patterns that are easy to mix up.">
+  <link rel="canonical" href="https://designpatterns.fyi/compare/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "Pattern comparisons", "url": "https://designpatterns.fyi/compare/", "description": "Side-by-side comparisons of software design patterns that are easy to mix up."}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Comparisons", "item": "https://designpatterns.fyi/compare/"}]}]}</script>
+  
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC6Z2C8H"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../">designpatterns.fyi</a>
+      <nav aria-label="Primary">
+        <a href="../patterns/">Library</a>
+        <a href="../categories/">Categories</a>
+        <a href="../categories/cloud/">Cloud</a>
+        <a href="../catalogs/">Catalogs</a>
+        <a href="../about/">About</a>
+        <a href="../sitemap/">Sitemap</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    
+        <p class="kicker">Library</p>
+        <h1>Pattern comparisons</h1>
+        <p class="lede">These pages separate patterns that share a vocabulary but solve different problems.</p>
+        <div class="grid two">
+          <article class="card">
+              <h2><a href="./observer-vs-publisher-subscriber/">Observer vs Publisher-Subscriber</a></h2>
+              <p>Observer couples a subject to its dependents. Publisher-Subscriber inserts a channel or broker so publishers and subscribers need not know each other.</p>
+            </article>
+<article class="card">
+              <h2><a href="./layers-vs-layered-architecture/">Layers vs Layered Architecture</a></h2>
+              <p>Layers is the POSA architectural pattern for stacked levels of abstraction. Layered Architecture is the Domain-Driven Design rule that domain code stays isolated from UI and infrastructure.</p>
+            </article>
+<article class="card">
+              <h2><a href="./factory-vs-factory-method/">Factory vs Factory Method</a></h2>
+              <p>Factory Method is the GoF creation pattern that lets subclasses choose a concrete class. Factory in Domain-Driven Design is a domain object that creates aggregates or entities.</p>
+            </article>
+<article class="card">
+              <h2><a href="./gateway-vs-api-gateway/">Gateway vs API Gateway</a></h2>
+              <p>Gateway wraps an external resource behind a local interface. API Gateway is the single entry point that routes, aggregates, and protects calls into a set of services.</p>
+            </article>
+<article class="card">
+              <h2><a href="./strategy-vs-state/">Strategy vs State</a></h2>
+              <p>Strategy swaps an algorithm the client chooses. State changes behavior because the object itself moved to a new condition.</p>
+            </article>
+<article class="card">
+              <h2><a href="./adapter-vs-facade-vs-bridge/">Adapter vs Facade vs Bridge</a></h2>
+              <p>Adapter converts one interface into another. Facade simplifies a subsystem. Bridge splits an abstraction from its implementation so each can vary.</p>
+            </article>
+<article class="card">
+              <h2><a href="./repository-vs-data-mapper/">Repository vs Data Mapper</a></h2>
+              <p>Repository gives the domain a collection-like interface for aggregates. Data Mapper moves data between objects and tables while keeping each independent.</p>
+            </article>
+<article class="card">
+              <h2><a href="./mvc-vs-mvp-vs-mvvm/">MVC vs MVP vs MVVM</a></h2>
+              <p>MVC, MVP, and MVVM all separate presentation from domain state. They differ in who handles input and how the view stays in sync.</p>
+            </article>
+<article class="card">
+              <h2><a href="./saga-orchestration-vs-choreography/">Saga Orchestration vs Choreography</a></h2>
+              <p>Both coordinate a long-running business operation across services. Orchestration uses a central coordinator. Choreography lets each service react to events.</p>
+            </article>
+<article class="card">
+              <h2><a href="./circuit-breaker-vs-retry/">Circuit Breaker vs Retry</a></h2>
+              <p>Retry repeats a call that may succeed next time. Circuit Breaker stops calling a dependency that is already failing, then probes later.</p>
+            </article>
+        </div>
+      
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A clearing house of software design patterns.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -5,6 +5,7 @@
   <url><loc>https://designpatterns.fyi/why/</loc></url>
   <url><loc>https://designpatterns.fyi/categories/</loc></url>
   <url><loc>https://designpatterns.fyi/patterns/</loc></url>
+  <url><loc>https://designpatterns.fyi/compare/</loc></url>
   <url><loc>https://designpatterns.fyi/catalogs/</loc></url>
   <url><loc>https://designpatterns.fyi/sitemap/</loc></url>
   <url><loc>https://designpatterns.fyi/categories/creational/</loc></url>
@@ -19,6 +20,16 @@
   <url><loc>https://designpatterns.fyi/categories/resource-management/</loc></url>
   <url><loc>https://designpatterns.fyi/categories/domain-modeling/</loc></url>
   <url><loc>https://designpatterns.fyi/categories/responsibility/</loc></url>
+  <url><loc>https://designpatterns.fyi/compare/observer-vs-publisher-subscriber/</loc></url>
+  <url><loc>https://designpatterns.fyi/compare/layers-vs-layered-architecture/</loc></url>
+  <url><loc>https://designpatterns.fyi/compare/factory-vs-factory-method/</loc></url>
+  <url><loc>https://designpatterns.fyi/compare/gateway-vs-api-gateway/</loc></url>
+  <url><loc>https://designpatterns.fyi/compare/strategy-vs-state/</loc></url>
+  <url><loc>https://designpatterns.fyi/compare/adapter-vs-facade-vs-bridge/</loc></url>
+  <url><loc>https://designpatterns.fyi/compare/repository-vs-data-mapper/</loc></url>
+  <url><loc>https://designpatterns.fyi/compare/mvc-vs-mvp-vs-mvvm/</loc></url>
+  <url><loc>https://designpatterns.fyi/compare/saga-orchestration-vs-choreography/</loc></url>
+  <url><loc>https://designpatterns.fyi/compare/circuit-breaker-vs-retry/</loc></url>
   <url><loc>https://designpatterns.fyi/catalogs/gof/</loc></url>
   <url><loc>https://designpatterns.fyi/catalogs/wikipedia/</loc></url>
   <url><loc>https://designpatterns.fyi/catalogs/posa1/</loc></url>

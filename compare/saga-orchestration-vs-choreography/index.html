@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NC6Z2C8H');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saga Orchestration vs Choreography · designpatterns.fyi</title>
+  <meta name="description" content="Both coordinate a long-running business operation across services. Orchestration uses a central coordinator. Choreography lets each service react to…">
+  <link rel="canonical" href="https://designpatterns.fyi/compare/saga-orchestration-vs-choreography/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Saga Orchestration vs Choreography", "url": "https://designpatterns.fyi/compare/saga-orchestration-vs-choreography/", "description": "Both coordinate a long-running business operation across services. Orchestration uses a central coordinator. Choreography lets each service react to events."}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Comparisons", "item": "https://designpatterns.fyi/compare/"}, {"@type": "ListItem", "position": 3, "name": "Saga Orchestration vs Choreography", "item": "https://designpatterns.fyi/compare/saga-orchestration-vs-choreography/"}]}]}</script>
+  
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC6Z2C8H"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../">designpatterns.fyi</a>
+      <nav aria-label="Primary">
+        <a href="../../patterns/">Library</a>
+        <a href="../../categories/">Categories</a>
+        <a href="../../categories/cloud/">Cloud</a>
+        <a href="../../catalogs/">Catalogs</a>
+        <a href="../../about/">About</a>
+        <a href="../../sitemap/">Sitemap</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    
+          <p class="kicker"><a href="../">Comparisons</a></p>
+          <h1>Saga Orchestration vs Choreography</h1>
+          <p class="lede">Both coordinate a long-running business operation across services. Orchestration uses a central coordinator. Choreography lets each service react to events.</p>
+          <section class="answer">
+            <h2>Short answer</h2>
+            <p>Should one coordinator own the workflow, or should services react to each other?</p>
+            <p>Start with choreography for a short, obvious flow. Move to orchestration or a process manager when the path, compensation, or visibility becomes hard to follow.</p>
+          </section>
+          <table class="compare">
+            <thead><tr><th></th><th><a href="../../patterns/saga/">Saga</a></th><th><a href="../../patterns/saga-orchestration/">Saga Orchestration</a></th><th><a href="../../patterns/choreography/">Choreography</a></th><th><a href="../../patterns/process-manager/">Process Manager</a></th></tr></thead>
+            <tbody>
+              <tr><th>Control</th><td>A saga keeps the business transaction consistent across services.</td><td>One orchestrator tells each participant what to do next.</td><td>Each service listens for events and decides its own next step.</td><td>A process manager stores the workflow state and routes the next command.</td></tr>
+<tr><th>Use when</th><td>A business operation spans services and needs compensating actions.</td><td>The workflow is complex and needs one place to see progress.</td><td>Services should stay loosely coupled and the flow is simple.</td><td>The flow has branches, timeouts, and a durable conversation state.</td></tr>
+            </tbody>
+          </table>
+        
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A clearing house of software design patterns.</p>
+    </div>
+  </footer>
+</body>
+</html>

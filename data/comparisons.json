@@ -1,0 +1,260 @@
+[
+  {
+    "slug": "observer-vs-publisher-subscriber",
+    "title": "Observer vs Publisher-Subscriber",
+    "summary": "Observer couples a subject to its dependents. Publisher-Subscriber inserts a channel or broker so publishers and subscribers need not know each other.",
+    "question": "Do the interested parties know each other, or do they only know a channel?",
+    "patterns": ["observer", "publisher-subscriber", "publish-subscribe-channel"],
+    "rows": [
+      {
+        "label": "Coupling",
+        "values": [
+          "The subject keeps the observer list.",
+          "Publishers and subscribers meet through a broker or event channel.",
+          "The channel is the meeting point; publishers do not name subscribers."
+        ]
+      },
+      {
+        "label": "Use when",
+        "values": [
+          "One object must notify a known set of dependents inside a process.",
+          "Many publishers and subscribers should stay anonymous to each other.",
+          "Messages of one kind should fan out to every current subscriber."
+        ]
+      }
+    ],
+    "guidance": "Choose Observer when the subject and its dependents live in one design and the subject can hold the list. Choose Publisher-Subscriber, or a Publish-Subscribe Channel, when the parties should come and go without editing each other."
+  },
+  {
+    "slug": "layers-vs-layered-architecture",
+    "title": "Layers vs Layered Architecture",
+    "summary": "Layers is the POSA architectural pattern for stacked levels of abstraction. Layered Architecture is the Domain-Driven Design rule that domain code stays isolated from UI and infrastructure.",
+    "question": "Are you stacking any system, or protecting a domain model?",
+    "patterns": ["layers", "layered-architecture"],
+    "rows": [
+      {
+        "label": "Focus",
+        "values": [
+          "Each layer uses only the layer below and serves the layer above.",
+          "The domain layer stays free of UI, persistence, and transport details."
+        ]
+      },
+      {
+        "label": "Use when",
+        "values": [
+          "A system needs a stable stack of abstraction levels.",
+          "Business rules must survive changes to frameworks and databases."
+        ]
+      }
+    ],
+    "guidance": "Use Layers when the design problem is the stack itself. Use Layered Architecture when the design problem is keeping a domain model independent of the surrounding application."
+  },
+  {
+    "slug": "factory-vs-factory-method",
+    "title": "Factory vs Factory Method",
+    "summary": "Factory Method is the GoF creation pattern that lets subclasses choose a concrete class. Factory in Domain-Driven Design is a domain object that creates aggregates or entities.",
+    "question": "Are you hiding a constructor behind polymorphism, or placing creation inside the domain?",
+    "patterns": ["factory-method", "factory", "abstract-factory"],
+    "rows": [
+      {
+        "label": "Intent",
+        "values": [
+          "A creator method returns a product; subclasses decide the concrete type.",
+          "A domain factory builds a valid aggregate or entity from raw parts.",
+          "A factory produces a matching family of products."
+        ]
+      },
+      {
+        "label": "Use when",
+        "values": [
+          "A framework or base class must create collaborators it cannot name.",
+          "Construction rules belong with the domain, not with application services.",
+          "Several products must be created together as one family."
+        ]
+      }
+    ],
+    "guidance": "Say Factory Method when the mechanism is an overridable creation method. Say Factory when a domain object is responsible for assembling another domain object. Use Abstract Factory when the problem is a family of related products."
+  },
+  {
+    "slug": "gateway-vs-api-gateway",
+    "title": "Gateway vs API Gateway",
+    "summary": "Gateway wraps an external resource behind a local interface. API Gateway is the single entry point that routes, aggregates, and protects calls into a set of services.",
+    "question": "Are you isolating one external system, or fronting many internal services?",
+    "patterns": ["gateway", "api-gateway", "remote-facade"],
+    "rows": [
+      {
+        "label": "Boundary",
+        "values": [
+          "One awkward external API, database, or vendor library.",
+          "The public edge of a service landscape.",
+          "A coarse remote interface over fine-grained domain objects."
+        ]
+      },
+      {
+        "label": "Use when",
+        "values": [
+          "Callers should not know the vendor protocol.",
+          "Clients need one address for routing, auth, and aggregation.",
+          "Remote clients should not chat with many small domain methods."
+        ]
+      }
+    ],
+    "guidance": "Use Gateway to hide one external dependency. Use API Gateway when many clients enter a service system through one managed edge. Use Remote Facade when the issue is chatty remote calls to your own domain."
+  },
+  {
+    "slug": "strategy-vs-state",
+    "title": "Strategy vs State",
+    "summary": "Strategy swaps an algorithm the client chooses. State changes behavior because the object itself moved to a new condition.",
+    "question": "Who decides the next behavior: the client, or the object’s own lifecycle?",
+    "patterns": ["strategy", "state"],
+    "rows": [
+      {
+        "label": "Who switches",
+        "values": [
+          "The client picks the algorithm.",
+          "The context changes state as events arrive."
+        ]
+      },
+      {
+        "label": "Use when",
+        "values": [
+          "Several interchangeable policies should stay outside the caller.",
+          "An object’s allowed operations depend on its current mode."
+        ]
+      }
+    ],
+    "guidance": "Use Strategy when the variation is a policy the caller selects. Use State when the variation is a lifecycle the object manages for itself."
+  },
+  {
+    "slug": "adapter-vs-facade-vs-bridge",
+    "title": "Adapter vs Facade vs Bridge",
+    "summary": "Adapter converts one interface into another. Facade simplifies a subsystem. Bridge splits an abstraction from its implementation so each can vary.",
+    "question": "Are you converting, simplifying, or decoupling two dimensions of change?",
+    "patterns": ["adapter", "facade", "bridge"],
+    "rows": [
+      {
+        "label": "Intent",
+        "values": [
+          "Make an existing type look like the interface clients already use.",
+          "Give clients one entry point to a complicated subsystem.",
+          "Let abstraction and implementation grow independently."
+        ]
+      },
+      {
+        "label": "Use when",
+        "values": [
+          "A useful class has the wrong interface.",
+          "Clients know too much about a cluster of classes.",
+          "Two axes of variation would otherwise explode into many subclasses."
+        ]
+      }
+    ],
+    "guidance": "Use Adapter for a mismatch, Facade for a simplification, and Bridge when both the front and the back of a design need to vary."
+  },
+  {
+    "slug": "repository-vs-data-mapper",
+    "title": "Repository vs Data Mapper",
+    "summary": "Repository gives the domain a collection-like interface for aggregates. Data Mapper moves data between objects and tables while keeping each independent.",
+    "question": "Are you talking to the domain, or mapping objects to a database?",
+    "patterns": ["repository", "data-mapper", "table-data-gateway"],
+    "rows": [
+      {
+        "label": "Audience",
+        "values": [
+          "Domain code that wants to add, find, and remove aggregates.",
+          "A mapping layer that loads and saves objects without leaking SQL into them.",
+          "Callers that want table-shaped queries and record sets."
+        ]
+      },
+      {
+        "label": "Use when",
+        "values": [
+          "The domain should query in its own language.",
+          "Objects and schema must evolve separately.",
+          "The application is table-centric and objects add little."
+        ]
+      }
+    ],
+    "guidance": "A Repository often sits in front of a Data Mapper. Use Table Data Gateway when the design is organized around tables rather than a domain model."
+  },
+  {
+    "slug": "mvc-vs-mvp-vs-mvvm",
+    "title": "MVC vs MVP vs MVVM",
+    "summary": "MVC, MVP, and MVVM all separate presentation from domain state. They differ in who handles input and how the view stays in sync.",
+    "question": "Who owns input handling, and how does the view learn about changes?",
+    "patterns": ["model-view-controller", "model-view-presenter", "model-view-viewmodel"],
+    "rows": [
+      {
+        "label": "Input",
+        "values": [
+          "The controller handles input and updates the model.",
+          "The presenter handles input and updates the view.",
+          "The view-model exposes bindable state and commands."
+        ]
+      },
+      {
+        "label": "Use when",
+        "values": [
+          "A UI toolkit already thinks in models, views, and controllers.",
+          "The view should stay passive and easy to replace in tests.",
+          "The UI platform supports data binding."
+        ]
+      }
+    ],
+    "guidance": "Pick the variant that matches the UI toolkit. The shared rule is that domain state does not live in widgets."
+  },
+  {
+    "slug": "saga-orchestration-vs-choreography",
+    "title": "Saga Orchestration vs Choreography",
+    "summary": "Both coordinate a long-running business operation across services. Orchestration uses a central coordinator. Choreography lets each service react to events.",
+    "question": "Should one coordinator own the workflow, or should services react to each other?",
+    "patterns": ["saga", "saga-orchestration", "choreography", "process-manager"],
+    "rows": [
+      {
+        "label": "Control",
+        "values": [
+          "A saga keeps the business transaction consistent across services.",
+          "One orchestrator tells each participant what to do next.",
+          "Each service listens for events and decides its own next step.",
+          "A process manager stores the workflow state and routes the next command."
+        ]
+      },
+      {
+        "label": "Use when",
+        "values": [
+          "A business operation spans services and needs compensating actions.",
+          "The workflow is complex and needs one place to see progress.",
+          "Services should stay loosely coupled and the flow is simple.",
+          "The flow has branches, timeouts, and a durable conversation state."
+        ]
+      }
+    ],
+    "guidance": "Start with choreography for a short, obvious flow. Move to orchestration or a process manager when the path, compensation, or visibility becomes hard to follow."
+  },
+  {
+    "slug": "circuit-breaker-vs-retry",
+    "title": "Circuit Breaker vs Retry",
+    "summary": "Retry repeats a call that may succeed next time. Circuit Breaker stops calling a dependency that is already failing, then probes later.",
+    "question": "Is the failure likely to clear on the next attempt, or is the dependency down?",
+    "patterns": ["retry", "circuit-breaker", "retry-storm"],
+    "rows": [
+      {
+        "label": "Response to failure",
+        "values": [
+          "Try again, usually with backoff.",
+          "Open the circuit and fail fast until a probe succeeds.",
+          "Uncoordinated retries amplify an outage."
+        ]
+      },
+      {
+        "label": "Use when",
+        "values": [
+          "The fault is transient, such as a brief network blip.",
+          "A dependency is unhealthy and further calls make recovery harder.",
+          "Many clients retry at once and overload the recovering service."
+        ]
+      }
+    ],
+    "guidance": "Retry a transient fault. Trip a circuit breaker when the dependency is failing steadily. Cap retries and add jitter so recovery does not become a retry storm."
+  }
+]
