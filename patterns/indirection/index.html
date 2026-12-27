@@ -29,7 +29,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/site.css?v=d92d224110">
+  <link rel="stylesheet" href="../../css/site.css?v=7a8d6cf563">
+  <script src="/js/chrome.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Indirection", "name": "Indirection", "description": "Indirection inserts an intermediate object so two other objects are not directly coupled. The intermediary may adapt an interface, look up a service, or mediate a collaboration. Each side then depends on the intermediary's contract rather than on the other's concrete type or location. The guideline is the general reason behind adapters, facades, and many other mediating designs.", "url": "https://designpatterns.fyi/patterns/indirection/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Applying UML and Patterns", "author": "Craig Larman", "datePublished": "1997", "url": "https://en.wikipedia.org/wiki/Applying_UML_and_Patterns"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Indirection", "description": "Indirection inserts an intermediate object so two other objects are not directly coupled. The intermediary may adapt an interface, look up a service, or mediate a collaboration. Each side then depends on the intermediary's contract rather than on the other's concrete type or location. The guideline is the general reason behind adapters, facades, and many other mediating designs.", "alternateName": ["GRASP Indirection"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Indirection?", "acceptedAnswer": {"@type": "Answer", "text": "Indirection inserts an intermediate object so two other objects are not directly coupled. The intermediary may adapt an interface, look up a service, or mediate a collaboration. Each side then depends on the intermediary's contract rather than on the other's concrete type or location. The guideline is the general reason behind adapters, facades, and many other mediating designs."}}, {"@type": "Question", "name": "What problem does Indirection solve?", "acceptedAnswer": {"@type": "Answer", "text": "Direct references from domain code to a vendor API, a remote stub, or a volatile collaborator force every client to change when that collaborator changes. Tests must construct the real dependency. Copying the vendor calls into each client spreads the coupling instead of isolating it."}}, {"@type": "Question", "name": "When should I use Indirection?", "acceptedAnswer": {"@type": "Answer", "text": "Domain or UI code imports a concrete infrastructure or vendor type. A change in one collaborator forces edits in many unrelated callers. Tests cannot substitute a fake because the dependency is constructed inline. Two subsystems know each other's internal types."}}, {"@type": "Question", "name": "When should I avoid Indirection?", "acceptedAnswer": {"@type": "Answer", "text": "An intermediary that only forwards calls without adapting or protecting anything is extra noise. Too many layers of indirection make a simple call hard to follow. The intermediary becomes a new coupling point if every client depends on its concrete class. Indirection cannot fix a responsibility that was assigned to the wrong object in the first place."}}, {"@type": "Question", "name": "Where was Indirection first published?", "acceptedAnswer": {"@type": "Answer", "text": "Applying UML and Patterns, Craig Larman, 1997."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Indirection", "item": "https://designpatterns.fyi/patterns/indirection/"}]}]}</script>
   
 </head>
@@ -39,19 +40,7 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-row">
-      <a class="brand" href="../../">designpatterns.fyi</a>
-      <nav aria-label="Primary">
-        <a href="../../patterns/">Library</a>
-        <a href="../../compare/">Compare</a>
-        <a href="../../categories/">Categories</a>
-        <a href="../../about/">About</a>
-        <a href="../../why/">Why</a>
-        <a href="../../glossary/">Glossary</a>
-      </nav>
-    </div>
-  </header>
+  <header class="site-header" id="site-header"></header>
   <main id="content" class="wrap">
     
           <p class="kicker"><a href="../">Library</a> · <a href="../../categories/responsibility/">Responsibility assignment</a></p>
@@ -141,22 +130,6 @@
           </dl>
         
   </main>
-  <footer class="site-footer">
-    <div class="wrap">
-      <nav aria-label="Footer">
-        <a href="../../patterns/">Library</a>
-        <a href="../../compare/">Compare</a>
-        <a href="../../categories/">Categories</a>
-        <a href="../../categories/cloud/">Cloud</a>
-        <a href="../../catalogs/">Catalogs</a>
-        <a href="../../about/">About</a>
-        <a href="../../why/">Why</a>
-        <a href="../../glossary/">Glossary</a>
-        <a href="../../sitemap/">Sitemap</a>
-      </nav>
-      <p>A clearing house of software design patterns.</p>
-      <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
-    </div>
-  </footer>
+  <footer class="site-footer" id="site-footer"></footer>
 </body>
 </html>

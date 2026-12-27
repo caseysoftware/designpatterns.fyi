@@ -29,7 +29,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/site.css?v=d92d224110">
+  <link rel="stylesheet" href="../../css/site.css?v=7a8d6cf563">
+  <script src="/js/chrome.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Broker", "name": "Broker", "description": "A Broker sits between distributed clients and servers so neither side must know the other's location, transport, or lifecycle details. Clients send requests to the broker; the broker locates a server, marshals the call, and returns the result. Servers register the services they offer and remain replaceable behind that registration. The pattern is the architectural form of remote invocation with location transparency.", "url": "https://designpatterns.fyi/patterns/broker/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Pattern-Oriented Software Architecture Volume 1: A System of Patterns", "author": "Buschmann, Meunier, Rohnert, Sommerlad, Stal", "datePublished": "1996", "url": "https://en.wikipedia.org/wiki/Pattern-Oriented_Software_Architecture"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Broker", "description": "A Broker sits between distributed clients and servers so neither side must know the other's location, transport, or lifecycle details. Clients send requests to the broker; the broker locates a server, marshals the call, and returns the result. Servers register the services they offer and remain replaceable behind that registration. The pattern is the architectural form of remote invocation with location transparency.", "alternateName": ["Object broker"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Broker?", "acceptedAnswer": {"@type": "Answer", "text": "A Broker sits between distributed clients and servers so neither side must know the other's location, transport, or lifecycle details. Clients send requests to the broker; the broker locates a server, marshals the call, and returns the result. Servers register the services they offer and remain replaceable behind that registration. The pattern is the architectural form of remote invocation with location transparency."}}, {"@type": "Question", "name": "What problem does Broker solve?", "acceptedAnswer": {"@type": "Answer", "text": "When every client hard-codes server addresses, protocols, and failure handling, moving a service or adding a replica becomes a fleet-wide change. Clients also accumulate transport code that has nothing to do with their domain work. Direct sockets without a broker leave discovery, marshalling, and error mapping reinvented in each caller."}}, {"@type": "Question", "name": "When should I use Broker?", "acceptedAnswer": {"@type": "Answer", "text": "Clients embed host names, ports, or protocol details for remote services. Servers move or scale and every caller must be updated. Several clients reimplement the same marshalling and timeout logic. The team needs to add servers without rewriting client call sites."}}, {"@type": "Question", "name": "When should I avoid Broker?", "acceptedAnswer": {"@type": "Answer", "text": "The broker is a central dependency; if it fails, clients cannot find servers. Hiding the network can tempt callers to treat remote calls as local and ignore latency and partial failure. A broker that also accumulates business logic becomes a bottleneck and a change magnet. A small system with one client and one server rarely needs this machinery."}}, {"@type": "Question", "name": "Where was Broker first published?", "acceptedAnswer": {"@type": "Answer", "text": "Pattern-Oriented Software Architecture Volume 1: A System of Patterns, Buschmann, Meunier, Rohnert, Sommerlad, Stal, 1996."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Broker", "item": "https://designpatterns.fyi/patterns/broker/"}]}]}</script>
   
 </head>
@@ -39,19 +40,7 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-row">
-      <a class="brand" href="../../">designpatterns.fyi</a>
-      <nav aria-label="Primary">
-        <a href="../../patterns/">Library</a>
-        <a href="../../compare/">Compare</a>
-        <a href="../../categories/">Categories</a>
-        <a href="../../about/">About</a>
-        <a href="../../why/">Why</a>
-        <a href="../../glossary/">Glossary</a>
-      </nav>
-    </div>
-  </header>
+  <header class="site-header" id="site-header"></header>
   <main id="content" class="wrap">
     
           <p class="kicker"><a href="../">Library</a> · <a href="../../categories/architectural/">Architectural</a></p>
@@ -148,22 +137,6 @@
           </dl>
         
   </main>
-  <footer class="site-footer">
-    <div class="wrap">
-      <nav aria-label="Footer">
-        <a href="../../patterns/">Library</a>
-        <a href="../../compare/">Compare</a>
-        <a href="../../categories/">Categories</a>
-        <a href="../../categories/cloud/">Cloud</a>
-        <a href="../../catalogs/">Catalogs</a>
-        <a href="../../about/">About</a>
-        <a href="../../why/">Why</a>
-        <a href="../../glossary/">Glossary</a>
-        <a href="../../sitemap/">Sitemap</a>
-      </nav>
-      <p>A clearing house of software design patterns.</p>
-      <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
-    </div>
-  </footer>
+  <footer class="site-footer" id="site-footer"></footer>
 </body>
 </html>

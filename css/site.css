@@ -47,6 +47,7 @@ a:hover { color: var(--ink); }
   background: rgba(244, 239, 228, 0.92);
   position: sticky;
   top: 0;
+  min-height: 3.4rem;
 }
 
 .header-row {
@@ -253,6 +254,7 @@ input, select {
   border-top: 1px solid var(--rule);
   padding: 1.25rem 0 2rem;
   color: var(--muted);
+  min-height: 7rem;
 }
 
 .site-footer nav {

@@ -29,7 +29,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/site.css?v=d92d224110">
+  <link rel="stylesheet" href="../../css/site.css?v=7a8d6cf563">
+  <script src="/js/chrome.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Information Expert", "name": "Information Expert", "description": "Information Expert assigns a responsibility to the class that already holds the information needed to fulfill it. If a total depends on line items, the object that knows those items should compute the total. The guideline keeps behavior next to the data it uses and reduces the need for other objects to pull fields out and calculate. It is a starting rule for placing methods, not a claim that every data holder must own every related operation.", "url": "https://designpatterns.fyi/patterns/information-expert/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Applying UML and Patterns", "author": "Craig Larman", "datePublished": "1997", "url": "https://en.wikipedia.org/wiki/Applying_UML_and_Patterns"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Information Expert", "description": "Information Expert assigns a responsibility to the class that already holds the information needed to fulfill it. If a total depends on line items, the object that knows those items should compute the total. The guideline keeps behavior next to the data it uses and reduces the need for other objects to pull fields out and calculate. It is a starting rule for placing methods, not a claim that every data holder must own every related operation.", "alternateName": ["Expert"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Information Expert?", "acceptedAnswer": {"@type": "Answer", "text": "Information Expert assigns a responsibility to the class that already holds the information needed to fulfill it. If a total depends on line items, the object that knows those items should compute the total. The guideline keeps behavior next to the data it uses and reduces the need for other objects to pull fields out and calculate. It is a starting rule for placing methods, not a claim that every data holder must own every related operation."}}, {"@type": "Question", "name": "What problem does Information Expert solve?", "acceptedAnswer": {"@type": "Answer", "text": "When a controller or helper reads an object's fields and performs the calculation itself, the same formula is copied wherever those fields are visible. The data holder becomes a bag of properties, and a change to the rule must be hunted down in callers. Putting the operation on an object that lacks the needed data forces that object to ask several others for fields and then compute anyway."}}, {"@type": "Question", "name": "When should I use Information Expert?", "acceptedAnswer": {"@type": "Answer", "text": "Callers extract fields from an object only to compute a value the object could compute. The same calculation appears in several services that all read the same data. A class holds the data for a rule but exposes only getters. Responsibility discussions stall because no one asked who already has the information."}}, {"@type": "Question", "name": "When should I avoid Information Expert?", "acceptedAnswer": {"@type": "Answer", "text": "The expert may be the wrong owner if the operation would overload that class or couple it to unrelated concerns. Persistence or formatting responsibilities often belong outside the information holder. Following Expert blindly can put I/O or UI work on a domain object that merely has the data. When the needed information is spread across many objects, a coordinator may be a better home."}}, {"@type": "Question", "name": "Where was Information Expert first published?", "acceptedAnswer": {"@type": "Answer", "text": "Applying UML and Patterns, Craig Larman, 1997."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Information Expert", "item": "https://designpatterns.fyi/patterns/information-expert/"}]}]}</script>
   
 </head>
@@ -39,19 +40,7 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-row">
-      <a class="brand" href="../../">designpatterns.fyi</a>
-      <nav aria-label="Primary">
-        <a href="../../patterns/">Library</a>
-        <a href="../../compare/">Compare</a>
-        <a href="../../categories/">Categories</a>
-        <a href="../../about/">About</a>
-        <a href="../../why/">Why</a>
-        <a href="../../glossary/">Glossary</a>
-      </nav>
-    </div>
-  </header>
+  <header class="site-header" id="site-header"></header>
   <main id="content" class="wrap">
     
           <p class="kicker"><a href="../">Library</a> · <a href="../../categories/responsibility/">Responsibility assignment</a></p>
@@ -140,22 +129,6 @@
           </dl>
         
   </main>
-  <footer class="site-footer">
-    <div class="wrap">
-      <nav aria-label="Footer">
-        <a href="../../patterns/">Library</a>
-        <a href="../../compare/">Compare</a>
-        <a href="../../categories/">Categories</a>
-        <a href="../../categories/cloud/">Cloud</a>
-        <a href="../../catalogs/">Catalogs</a>
-        <a href="../../about/">About</a>
-        <a href="../../why/">Why</a>
-        <a href="../../glossary/">Glossary</a>
-        <a href="../../sitemap/">Sitemap</a>
-      </nav>
-      <p>A clearing house of software design patterns.</p>
-      <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
-    </div>
-  </footer>
+  <footer class="site-footer" id="site-footer"></footer>
 </body>
 </html>

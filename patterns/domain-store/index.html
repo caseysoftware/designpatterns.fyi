@@ -29,7 +29,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/site.css?v=d92d224110">
+  <link rel="stylesheet" href="../../css/site.css?v=7a8d6cf563">
+  <script src="/js/chrome.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Domain Store", "name": "Domain Store", "description": "Domain Store persists a domain object model through a separate persistence mechanism so business objects do not contain storage code. The store may use transparent persistence, a mapping layer, or custom data access, but the domain objects remain focused on behavior. Application services load and save through the store rather than through entity-component APIs. The pattern is the J2EE framing of keeping persistence out of the object model.", "url": "https://designpatterns.fyi/patterns/domain-store/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Core J2EE Patterns", "author": "Deepak Alur, John Crupi, Dan Malks", "datePublished": "2003", "url": "https://en.wikipedia.org/wiki/Core_J2EE_Patterns"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Domain Store", "description": "Domain Store persists a domain object model through a separate persistence mechanism so business objects do not contain storage code. The store may use transparent persistence, a mapping layer, or custom data access, but the domain objects remain focused on behavior. Application services load and save through the store rather than through entity-component APIs. The pattern is the J2EE framing of keeping persistence out of the object model.", "alternateName": ["Persistent domain store"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Domain Store?", "acceptedAnswer": {"@type": "Answer", "text": "Domain Store persists a domain object model through a separate persistence mechanism so business objects do not contain storage code. The store may use transparent persistence, a mapping layer, or custom data access, but the domain objects remain focused on behavior. Application services load and save through the store rather than through entity-component APIs. The pattern is the J2EE framing of keeping persistence out of the object model."}}, {"@type": "Question", "name": "What problem does Domain Store solve?", "acceptedAnswer": {"@type": "Answer", "text": "When business objects are also persistence components, the domain model inherits container lifecycle, remote interfaces, and storage constraints. A naive data-access object per table still leaves services reconstructing objects by hand. Domain Store lets the object model stay a model while a dedicated mechanism handles persistence."}}, {"@type": "Question", "name": "When should I use Domain Store?", "acceptedAnswer": {"@type": "Answer", "text": "Business objects extend persistence base classes or carry container callbacks. The application runs in a web container without an entity-component runtime. The object model uses inheritance and associations that a table-per-component mapping handles poorly. Developers want to test domain objects without a persistence container."}}, {"@type": "Question", "name": "When should I avoid Domain Store?", "acceptedAnswer": {"@type": "Answer", "text": "Transparent persistence can hide expensive loads and writes behind ordinary field access. A Domain Store that leaks query APIs into the domain recreates the coupling it was meant to remove. Custom persistence is costly to build; use it only when a mapper or ORM cannot carry the model. The store still needs identity, transactions, and concurrency control; those problems do not disappear."}}, {"@type": "Question", "name": "Where was Domain Store first published?", "acceptedAnswer": {"@type": "Answer", "text": "Core J2EE Patterns, Deepak Alur, John Crupi, Dan Malks, 2003."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Domain Store", "item": "https://designpatterns.fyi/patterns/domain-store/"}]}]}</script>
   
 </head>
@@ -39,19 +40,7 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-row">
-      <a class="brand" href="../../">designpatterns.fyi</a>
-      <nav aria-label="Primary">
-        <a href="../../patterns/">Library</a>
-        <a href="../../compare/">Compare</a>
-        <a href="../../categories/">Categories</a>
-        <a href="../../about/">About</a>
-        <a href="../../why/">Why</a>
-        <a href="../../glossary/">Glossary</a>
-      </nav>
-    </div>
-  </header>
+  <header class="site-header" id="site-header"></header>
   <main id="content" class="wrap">
     
           <p class="kicker"><a href="../">Library</a> · <a href="../../categories/enterprise/">Enterprise application</a></p>
@@ -141,22 +130,6 @@
           </dl>
         
   </main>
-  <footer class="site-footer">
-    <div class="wrap">
-      <nav aria-label="Footer">
-        <a href="../../patterns/">Library</a>
-        <a href="../../compare/">Compare</a>
-        <a href="../../categories/">Categories</a>
-        <a href="../../categories/cloud/">Cloud</a>
-        <a href="../../catalogs/">Catalogs</a>
-        <a href="../../about/">About</a>
-        <a href="../../why/">Why</a>
-        <a href="../../glossary/">Glossary</a>
-        <a href="../../sitemap/">Sitemap</a>
-      </nav>
-      <p>A clearing house of software design patterns.</p>
-      <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
-    </div>
-  </footer>
+  <footer class="site-footer" id="site-footer"></footer>
 </body>
 </html>

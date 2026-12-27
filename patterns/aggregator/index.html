@@ -29,7 +29,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/site.css?v=d92d224110">
+  <link rel="stylesheet" href="../../css/site.css?v=7a8d6cf563">
+  <script src="/js/chrome.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Aggregator", "name": "Aggregator", "description": "An aggregator collects related messages until a completeness condition is met, then emits one combined message. Relatedness is usually a correlation id; completeness may be a count, a timeout, or an end marker. The aggregator holds partial state while it waits. Downstream steps then see one result instead of a scattered set of fragments.", "url": "https://designpatterns.fyi/patterns/aggregator/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Enterprise Integration Patterns", "author": "Gregor Hohpe, Bobby Woolf", "datePublished": "2003", "url": "https://www.enterpriseintegrationpatterns.com/"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Aggregator", "description": "An aggregator collects related messages until a completeness condition is met, then emits one combined message. Relatedness is usually a correlation id; completeness may be a count, a timeout, or an end marker. The aggregator holds partial state while it waits. Downstream steps then see one result instead of a scattered set of fragments.", "alternateName": ["Message Aggregator"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Aggregator?", "acceptedAnswer": {"@type": "Answer", "text": "An aggregator collects related messages until a completeness condition is met, then emits one combined message. Relatedness is usually a correlation id; completeness may be a count, a timeout, or an end marker. The aggregator holds partial state while it waits. Downstream steps then see one result instead of a scattered set of fragments."}}, {"@type": "Question", "name": "What problem does Aggregator solve?", "acceptedAnswer": {"@type": "Answer", "text": "After a split, a scatter, or a set of parallel replies, later steps often need the whole picture. Processing each fragment alone cannot compute a total, a combined document, or a go/no-go decision. The design problem is to wait for the right group of messages and publish a single aggregate without blocking unrelated traffic."}}, {"@type": "Question", "name": "When should I use Aggregator?", "acceptedAnswer": {"@type": "Answer", "text": "A later step cannot proceed until several related replies have arrived. Split line items must be recombined into one order result. Partial results currently overwrite each other in a shared record. Timeouts are needed because one missing fragment would otherwise wait forever."}}, {"@type": "Question", "name": "When should I avoid Aggregator?", "acceptedAnswer": {"@type": "Answer", "text": "Aggregator state must be durable if a crash would otherwise lose collected fragments. A completeness rule that never fires leaks memory; timeouts and poison handling are required. Aggregating on the wrong key mixes unrelated conversations. Waiting for every fragment when a partial result would do adds latency for little gain."}}, {"@type": "Question", "name": "Where was Aggregator first published?", "acceptedAnswer": {"@type": "Answer", "text": "Enterprise Integration Patterns, Gregor Hohpe, Bobby Woolf, 2003."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Aggregator", "item": "https://designpatterns.fyi/patterns/aggregator/"}]}]}</script>
   
 </head>
@@ -39,19 +40,7 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-row">
-      <a class="brand" href="../../">designpatterns.fyi</a>
-      <nav aria-label="Primary">
-        <a href="../../patterns/">Library</a>
-        <a href="../../compare/">Compare</a>
-        <a href="../../categories/">Categories</a>
-        <a href="../../about/">About</a>
-        <a href="../../why/">Why</a>
-        <a href="../../glossary/">Glossary</a>
-      </nav>
-    </div>
-  </header>
+  <header class="site-header" id="site-header"></header>
   <main id="content" class="wrap">
     
           <p class="kicker"><a href="../">Library</a> · <a href="../../categories/integration/">Integration</a></p>
@@ -141,22 +130,6 @@
           </dl>
         
   </main>
-  <footer class="site-footer">
-    <div class="wrap">
-      <nav aria-label="Footer">
-        <a href="../../patterns/">Library</a>
-        <a href="../../compare/">Compare</a>
-        <a href="../../categories/">Categories</a>
-        <a href="../../categories/cloud/">Cloud</a>
-        <a href="../../catalogs/">Catalogs</a>
-        <a href="../../about/">About</a>
-        <a href="../../why/">Why</a>
-        <a href="../../glossary/">Glossary</a>
-        <a href="../../sitemap/">Sitemap</a>
-      </nav>
-      <p>A clearing house of software design patterns.</p>
-      <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
-    </div>
-  </footer>
+  <footer class="site-footer" id="site-footer"></footer>
 </body>
 </html>

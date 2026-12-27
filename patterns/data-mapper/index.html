@@ -29,7 +29,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/site.css?v=d92d224110">
+  <link rel="stylesheet" href="../../css/site.css?v=7a8d6cf563">
+  <script src="/js/chrome.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Data Mapper", "name": "Data Mapper", "description": "Data Mapper moves data between in-memory objects and a database while keeping each side ignorant of the other. Domain types do not contain SQL, and the mapper does not contain business rules. The mapper knows how to load an object graph, translate associations, and write changes back. This split lets the domain evolve on its own schedule and lets persistence be tested or replaced without rewriting business logic.", "url": "https://designpatterns.fyi/patterns/data-mapper/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Patterns of Enterprise Application Architecture", "author": "Martin Fowler", "datePublished": "2002", "url": "https://martinfowler.com/books/eaa.html"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Data Mapper", "description": "Data Mapper moves data between in-memory objects and a database while keeping each side ignorant of the other. Domain types do not contain SQL, and the mapper does not contain business rules. The mapper knows how to load an object graph, translate associations, and write changes back. This split lets the domain evolve on its own schedule and lets persistence be tested or replaced without rewriting business logic.", "alternateName": ["Data Access Object", "DAO"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Data Mapper?", "acceptedAnswer": {"@type": "Answer", "text": "Data Mapper moves data between in-memory objects and a database while keeping each side ignorant of the other. Domain types do not contain SQL, and the mapper does not contain business rules. The mapper knows how to load an object graph, translate associations, and write changes back. This split lets the domain evolve on its own schedule and lets persistence be tested or replaced without rewriting business logic."}}, {"@type": "Question", "name": "What problem does Data Mapper solve?", "acceptedAnswer": {"@type": "Answer", "text": "When domain objects issue their own SQL, every schema change and every persistence optimization leaks into business code. A naive Active Record design is simpler, but it forces the object model to follow the tables even when the two should diverge. Data Mapper inserts a translator so objects can be designed for behavior and tables can be designed for storage."}}, {"@type": "Question", "name": "When should I use Data Mapper?", "acceptedAnswer": {"@type": "Answer", "text": "Domain classes contain connection objects, SQL strings, or ORM annotations that dominate the type. The object model needs inheritance or value objects that do not match table layout. Unit tests of business rules currently require a live database. The same objects must be persisted to more than one store or loaded from a legacy schema."}}, {"@type": "Question", "name": "When should I avoid Data Mapper?", "acceptedAnswer": {"@type": "Answer", "text": "Hand-written mappers are expensive; for simple CRUD, Active Record or a gateway may be enough. A mapper that returns half-initialized objects forces callers to know about lazy-loading internals. Mapping code that also enforces business rules recreates the coupling the pattern was meant to remove. Without identity mapping and a unit of work, repeated loads of the same row produce duplicate in-memory objects."}}, {"@type": "Question", "name": "Where was Data Mapper first published?", "acceptedAnswer": {"@type": "Answer", "text": "Patterns of Enterprise Application Architecture, Martin Fowler, 2002."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Data Mapper", "item": "https://designpatterns.fyi/patterns/data-mapper/"}]}]}</script>
   
 </head>
@@ -39,19 +40,7 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-row">
-      <a class="brand" href="../../">designpatterns.fyi</a>
-      <nav aria-label="Primary">
-        <a href="../../patterns/">Library</a>
-        <a href="../../compare/">Compare</a>
-        <a href="../../categories/">Categories</a>
-        <a href="../../about/">About</a>
-        <a href="../../why/">Why</a>
-        <a href="../../glossary/">Glossary</a>
-      </nav>
-    </div>
-  </header>
+  <header class="site-header" id="site-header"></header>
   <main id="content" class="wrap">
     
           <p class="kicker"><a href="../">Library</a> · <a href="../../categories/enterprise/">Enterprise application</a></p>
@@ -141,22 +130,6 @@
           </dl>
         
   </main>
-  <footer class="site-footer">
-    <div class="wrap">
-      <nav aria-label="Footer">
-        <a href="../../patterns/">Library</a>
-        <a href="../../compare/">Compare</a>
-        <a href="../../categories/">Categories</a>
-        <a href="../../categories/cloud/">Cloud</a>
-        <a href="../../catalogs/">Catalogs</a>
-        <a href="../../about/">About</a>
-        <a href="../../why/">Why</a>
-        <a href="../../glossary/">Glossary</a>
-        <a href="../../sitemap/">Sitemap</a>
-      </nav>
-      <p>A clearing house of software design patterns.</p>
-      <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
-    </div>
-  </footer>
+  <footer class="site-footer" id="site-footer"></footer>
 </body>
 </html>

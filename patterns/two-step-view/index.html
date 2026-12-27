@@ -29,7 +29,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/site.css?v=d92d224110">
+  <link rel="stylesheet" href="../../css/site.css?v=7a8d6cf563">
+  <script src="/js/chrome.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Two Step View", "name": "Two Step View", "description": "Two Step View renders a page in two stages. The first stage turns domain data into a logical presentation model that describes screens, fields, and tables without committing to HTML. The second stage turns that logical model into a concrete format such as HTML or a device-specific layout. Global look-and-feel can change in the second stage without rewriting every screen's first stage.", "url": "https://designpatterns.fyi/patterns/two-step-view/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Patterns of Enterprise Application Architecture", "author": "Martin Fowler", "datePublished": "2002", "url": "https://martinfowler.com/books/eaa.html"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Two Step View", "description": "Two Step View renders a page in two stages. The first stage turns domain data into a logical presentation model that describes screens, fields, and tables without committing to HTML. The second stage turns that logical model into a concrete format such as HTML or a device-specific layout. Global look-and-feel can change in the second stage without rewriting every screen's first stage.", "alternateName": ["Two-stage view"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Two Step View?", "acceptedAnswer": {"@type": "Answer", "text": "Two Step View renders a page in two stages. The first stage turns domain data into a logical presentation model that describes screens, fields, and tables without committing to HTML. The second stage turns that logical model into a concrete format such as HTML or a device-specific layout. Global look-and-feel can change in the second stage without rewriting every screen's first stage."}}, {"@type": "Question", "name": "What problem does Two Step View solve?", "acceptedAnswer": {"@type": "Answer", "text": "When every page template hard-codes both the logical structure and the visual style, a site-wide redesign means editing every template. A naive CSS-only approach cannot change the markup structure or support a second output format. Two Step View separates what the page means from how it is drawn."}}, {"@type": "Question", "name": "When should I use Two Step View?", "acceptedAnswer": {"@type": "Answer", "text": "A rebrand requires editing dozens of templates that each encode the same layout conventions. The same screens must render as HTML and as another format. Logical page structure is stable, but visual design changes often. Developers copy header, table, and form markup into every view."}}, {"@type": "Question", "name": "When should I avoid Two Step View?", "acceptedAnswer": {"@type": "Answer", "text": "Two stages add indirection that a small site with a stable design does not need. A logical model that is too close to HTML gains little over a single template. Debugging a rendering bug now requires inspecting both the logical page and the second-stage transform. If only colors and fonts change, ordinary templates plus a stylesheet are enough."}}, {"@type": "Question", "name": "Where was Two Step View first published?", "acceptedAnswer": {"@type": "Answer", "text": "Patterns of Enterprise Application Architecture, Martin Fowler, 2002."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Two Step View", "item": "https://designpatterns.fyi/patterns/two-step-view/"}]}]}</script>
   
 </head>
@@ -39,19 +40,7 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-row">
-      <a class="brand" href="../../">designpatterns.fyi</a>
-      <nav aria-label="Primary">
-        <a href="../../patterns/">Library</a>
-        <a href="../../compare/">Compare</a>
-        <a href="../../categories/">Categories</a>
-        <a href="../../about/">About</a>
-        <a href="../../why/">Why</a>
-        <a href="../../glossary/">Glossary</a>
-      </nav>
-    </div>
-  </header>
+  <header class="site-header" id="site-header"></header>
   <main id="content" class="wrap">
     
           <p class="kicker"><a href="../">Library</a> · <a href="../../categories/enterprise/">Enterprise application</a></p>
@@ -140,22 +129,6 @@
           </dl>
         
   </main>
-  <footer class="site-footer">
-    <div class="wrap">
-      <nav aria-label="Footer">
-        <a href="../../patterns/">Library</a>
-        <a href="../../compare/">Compare</a>
-        <a href="../../categories/">Categories</a>
-        <a href="../../categories/cloud/">Cloud</a>
-        <a href="../../catalogs/">Catalogs</a>
-        <a href="../../about/">About</a>
-        <a href="../../why/">Why</a>
-        <a href="../../glossary/">Glossary</a>
-        <a href="../../sitemap/">Sitemap</a>
-      </nav>
-      <p>A clearing house of software design patterns.</p>
-      <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
-    </div>
-  </footer>
+  <footer class="site-footer" id="site-footer"></footer>
 </body>
 </html>

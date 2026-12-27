@@ -29,7 +29,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/site.css?v=d92d224110">
+  <link rel="stylesheet" href="../../css/site.css?v=7a8d6cf563">
+  <script src="/js/chrome.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Immutable Infrastructure", "name": "Immutable Infrastructure", "description": "Immutable infrastructure treats servers, images, or containers as replaceable units. After an instance is created, nobody patches or edits it in place. A change means building a new image and replacing the old instances. The running fleet stays close to a known-good artifact, and rollback is a matter of deploying the previous image.", "url": "https://designpatterns.fyi/patterns/immutable-infrastructure/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Trash Your Servers and Burn Your Code: Immutable Infrastructure and Disposable Components", "author": "Chad Fowler", "datePublished": "2013", "url": "https://chadfowler.com/articles/trash-your-servers-and-burn-your-code.html"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Immutable Infrastructure", "description": "Immutable infrastructure treats servers, images, or containers as replaceable units. After an instance is created, nobody patches or edits it in place. A change means building a new image and replacing the old instances. The running fleet stays close to a known-good artifact, and rollback is a matter of deploying the previous image.", "alternateName": ["Immutable servers"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Immutable Infrastructure?", "acceptedAnswer": {"@type": "Answer", "text": "Immutable infrastructure treats servers, images, or containers as replaceable units. After an instance is created, nobody patches or edits it in place. A change means building a new image and replacing the old instances. The running fleet stays close to a known-good artifact, and rollback is a matter of deploying the previous image."}}, {"@type": "Question", "name": "What problem does Immutable Infrastructure solve?", "acceptedAnswer": {"@type": "Answer", "text": "Long-lived servers accumulate manual fixes, leftover packages, and configuration drift. Two instances that started from the same recipe no longer match, and only one of them can be reproduced. In-place upgrades fail halfway and leave a machine in an unknown state. Configuration management helps, but it still mutates live systems and can leave partial changes behind."}}, {"@type": "Question", "name": "When should I use Immutable Infrastructure?", "acceptedAnswer": {"@type": "Answer", "text": "Production hosts differ from each other and from the documented baseline. Emergency edits on live servers never make it back into automation. A failed in-place upgrade leaves instances that cannot be trusted or rebuilt. Nobody can recreate the current production machine from source control alone."}}, {"@type": "Question", "name": "When should I avoid Immutable Infrastructure?", "acceptedAnswer": {"@type": "Answer", "text": "Immutable replacement requires automated image builds and a deploy path that can drain traffic. Stateful hosts and local disks need a separate data strategy; replacing the machine must not lose data. Image sprawl and slow builds can make small changes expensive. Emergency break-glass access will recreate drift unless those changes are rebuilt into the next image."}}, {"@type": "Question", "name": "Where was Immutable Infrastructure first published?", "acceptedAnswer": {"@type": "Answer", "text": "Trash Your Servers and Burn Your Code: Immutable Infrastructure and Disposable Components, Chad Fowler, 2013."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Immutable Infrastructure", "item": "https://designpatterns.fyi/patterns/immutable-infrastructure/"}]}]}</script>
   
 </head>
@@ -39,19 +40,7 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-row">
-      <a class="brand" href="../../">designpatterns.fyi</a>
-      <nav aria-label="Primary">
-        <a href="../../patterns/">Library</a>
-        <a href="../../compare/">Compare</a>
-        <a href="../../categories/">Categories</a>
-        <a href="../../about/">About</a>
-        <a href="../../why/">Why</a>
-        <a href="../../glossary/">Glossary</a>
-      </nav>
-    </div>
-  </header>
+  <header class="site-header" id="site-header"></header>
   <main id="content" class="wrap">
     
           <p class="kicker"><a href="../">Library</a> · <a href="../../categories/cloud/">Cloud Design Patterns</a></p>
@@ -140,22 +129,6 @@
           </dl>
         
   </main>
-  <footer class="site-footer">
-    <div class="wrap">
-      <nav aria-label="Footer">
-        <a href="../../patterns/">Library</a>
-        <a href="../../compare/">Compare</a>
-        <a href="../../categories/">Categories</a>
-        <a href="../../categories/cloud/">Cloud</a>
-        <a href="../../catalogs/">Catalogs</a>
-        <a href="../../about/">About</a>
-        <a href="../../why/">Why</a>
-        <a href="../../glossary/">Glossary</a>
-        <a href="../../sitemap/">Sitemap</a>
-      </nav>
-      <p>A clearing house of software design patterns.</p>
-      <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
-    </div>
-  </footer>
+  <footer class="site-footer" id="site-footer"></footer>
 </body>
 </html>

@@ -29,7 +29,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/site.css?v=d92d224110">
+  <link rel="stylesheet" href="../../css/site.css?v=7a8d6cf563">
+  <script src="/js/chrome.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Domain Service", "name": "Domain Service", "description": "A domain service holds a domain operation that does not naturally belong to one entity or value object. The operation still speaks the ubiquitous language and encodes business rules, but it coordinates several objects or depends on information none of them owns. The service is typically stateless with respect to the domain. It is a home for behavior, not a substitute for a rich model or a place to hide application workflow.", "url": "https://designpatterns.fyi/patterns/domain-service/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Domain-Driven Design: Tackling Complexity in the Heart of Software", "author": "Eric Evans", "datePublished": "2003", "url": "https://www.domainlanguage.com/ddd/"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Domain Service", "description": "A domain service holds a domain operation that does not naturally belong to one entity or value object. The operation still speaks the ubiquitous language and encodes business rules, but it coordinates several objects or depends on information none of them owns. The service is typically stateless with respect to the domain. It is a home for behavior, not a substitute for a rich model or a place to hide application workflow.", "alternateName": ["Domain Services"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Domain Service?", "acceptedAnswer": {"@type": "Answer", "text": "A domain service holds a domain operation that does not naturally belong to one entity or value object. The operation still speaks the ubiquitous language and encodes business rules, but it coordinates several objects or depends on information none of them owns. The service is typically stateless with respect to the domain. It is a home for behavior, not a substitute for a rich model or a place to hide application workflow."}}, {"@type": "Question", "name": "What problem does Domain Service solve?", "acceptedAnswer": {"@type": "Answer", "text": "Some rules involve two aggregates, a pricing policy, or a calculation that no single object can perform without reaching into another's internals. Forcing that behavior onto one entity distorts its responsibility and creates awkward dependencies. Putting the same logic in an application service mixes business decisions with transactions, authorization, and I/O. A grab-bag helper module then becomes the real model, while the entities shrink to data holders."}}, {"@type": "Question", "name": "When should I use Domain Service?", "acceptedAnswer": {"@type": "Answer", "text": "A business operation needs two or more aggregates, and neither one can own the rule without loading the other. Entity methods have grown parameters for repositories, clocks, or other objects they should not know about. The same multi-object calculation is copied into several application services. Domain experts describe a named activity, such as transferring funds or scoring a bid, that is not a property of one noun in the model."}}, {"@type": "Question", "name": "When should I avoid Domain Service?", "acceptedAnswer": {"@type": "Answer", "text": "A domain service that only forwards getters and setters is a sign the model has become anemic. Keep infrastructure, transactions, and user-session concerns in application services rather than in the domain service. If one entity clearly owns the data and the rule, put the operation there instead of inventing a service. Stateless does not mean free of dependencies; injected policies and repositories still need a narrow, explicit interface."}}, {"@type": "Question", "name": "Where was Domain Service first published?", "acceptedAnswer": {"@type": "Answer", "text": "Domain-Driven Design: Tackling Complexity in the Heart of Software, Eric Evans, 2003."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Domain Service", "item": "https://designpatterns.fyi/patterns/domain-service/"}]}]}</script>
   
 </head>
@@ -39,19 +40,7 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-row">
-      <a class="brand" href="../../">designpatterns.fyi</a>
-      <nav aria-label="Primary">
-        <a href="../../patterns/">Library</a>
-        <a href="../../compare/">Compare</a>
-        <a href="../../categories/">Categories</a>
-        <a href="../../about/">About</a>
-        <a href="../../why/">Why</a>
-        <a href="../../glossary/">Glossary</a>
-      </nav>
-    </div>
-  </header>
+  <header class="site-header" id="site-header"></header>
   <main id="content" class="wrap">
     
           <p class="kicker"><a href="../">Library</a> · <a href="../../categories/domain-modeling/">Domain modeling</a></p>
@@ -140,22 +129,6 @@
           </dl>
         
   </main>
-  <footer class="site-footer">
-    <div class="wrap">
-      <nav aria-label="Footer">
-        <a href="../../patterns/">Library</a>
-        <a href="../../compare/">Compare</a>
-        <a href="../../categories/">Categories</a>
-        <a href="../../categories/cloud/">Cloud</a>
-        <a href="../../catalogs/">Catalogs</a>
-        <a href="../../about/">About</a>
-        <a href="../../why/">Why</a>
-        <a href="../../glossary/">Glossary</a>
-        <a href="../../sitemap/">Sitemap</a>
-      </nav>
-      <p>A clearing house of software design patterns.</p>
-      <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
-    </div>
-  </footer>
+  <footer class="site-footer" id="site-footer"></footer>
 </body>
 </html>

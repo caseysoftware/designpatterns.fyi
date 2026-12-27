@@ -29,7 +29,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/site.css?v=d92d224110">
+  <link rel="stylesheet" href="../../css/site.css?v=7a8d6cf563">
+  <script src="/js/chrome.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Content-Based Router", "name": "Content-Based Router", "description": "A content-based router inspects fields inside the message and chooses the destination from those values. An order for one region goes to that region's fulfillment queue; a high-value claim goes to a specialist path. The sender publishes to one channel and stays unaware of the split. Routing policy lives in one place and can be tested against sample payloads.", "url": "https://designpatterns.fyi/patterns/content-based-router/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Enterprise Integration Patterns", "author": "Gregor Hohpe, Bobby Woolf", "datePublished": "2003", "url": "https://www.enterpriseintegrationpatterns.com/"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Content-Based Router", "description": "A content-based router inspects fields inside the message and chooses the destination from those values. An order for one region goes to that region's fulfillment queue; a high-value claim goes to a specialist path. The sender publishes to one channel and stays unaware of the split. Routing policy lives in one place and can be tested against sample payloads.", "alternateName": ["CBR"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Content-Based Router?", "acceptedAnswer": {"@type": "Answer", "text": "A content-based router inspects fields inside the message and chooses the destination from those values. An order for one region goes to that region's fulfillment queue; a high-value claim goes to a specialist path. The sender publishes to one channel and stays unaware of the split. Routing policy lives in one place and can be tested against sample payloads."}}, {"@type": "Question", "name": "What problem does Content-Based Router solve?", "acceptedAnswer": {"@type": "Answer", "text": "Destinations often depend on data the producer already has, such as country, product line, or priority. If the producer picks the queue, every producer must know the current map of destinations. The design problem is to steer messages using their contents without spreading that map across senders."}}, {"@type": "Question", "name": "When should I use Content-Based Router?", "acceptedAnswer": {"@type": "Answer", "text": "The same message type must be handled by different systems depending on a field value. Producers hard-code queue names based on region, tenant, or product. A new destination is added for a subset of messages and every sender must change. Consumers receive mixed traffic and discard most of it after reading the payload."}}, {"@type": "Question", "name": "When should I avoid Content-Based Router?", "acceptedAnswer": {"@type": "Answer", "text": "Routing on payload fields couples the router to the message schema; a field rename breaks the policy. Complex predicates buried in router code are hard to audit; keep the rules visible. If the needed field is missing, the router must have an explicit failure or default path. Content-based routing is a poor substitute for a process manager when the next step depends on conversation state."}}, {"@type": "Question", "name": "Where was Content-Based Router first published?", "acceptedAnswer": {"@type": "Answer", "text": "Enterprise Integration Patterns, Gregor Hohpe, Bobby Woolf, 2003."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Content-Based Router", "item": "https://designpatterns.fyi/patterns/content-based-router/"}]}]}</script>
   
 </head>
@@ -39,19 +40,7 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-row">
-      <a class="brand" href="../../">designpatterns.fyi</a>
-      <nav aria-label="Primary">
-        <a href="../../patterns/">Library</a>
-        <a href="../../compare/">Compare</a>
-        <a href="../../categories/">Categories</a>
-        <a href="../../about/">About</a>
-        <a href="../../why/">Why</a>
-        <a href="../../glossary/">Glossary</a>
-      </nav>
-    </div>
-  </header>
+  <header class="site-header" id="site-header"></header>
   <main id="content" class="wrap">
     
           <p class="kicker"><a href="../">Library</a> · <a href="../../categories/integration/">Integration</a></p>
@@ -140,22 +129,6 @@
           </dl>
         
   </main>
-  <footer class="site-footer">
-    <div class="wrap">
-      <nav aria-label="Footer">
-        <a href="../../patterns/">Library</a>
-        <a href="../../compare/">Compare</a>
-        <a href="../../categories/">Categories</a>
-        <a href="../../categories/cloud/">Cloud</a>
-        <a href="../../catalogs/">Catalogs</a>
-        <a href="../../about/">About</a>
-        <a href="../../why/">Why</a>
-        <a href="../../glossary/">Glossary</a>
-        <a href="../../sitemap/">Sitemap</a>
-      </nav>
-      <p>A clearing house of software design patterns.</p>
-      <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
-    </div>
-  </footer>
+  <footer class="site-footer" id="site-footer"></footer>
 </body>
 </html>

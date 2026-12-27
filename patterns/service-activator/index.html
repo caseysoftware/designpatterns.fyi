@@ -29,7 +29,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/site.css?v=d92d224110">
+  <link rel="stylesheet" href="../../css/site.css?v=7a8d6cf563">
+  <script src="/js/chrome.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Service Activator", "name": "Service Activator", "description": "A service activator invokes an application service when a message arrives. The activator receives the message, extracts the arguments, and calls the service method. The service itself can stay unaware of channels and brokers. Messaging becomes a way to trigger existing application operations rather than a new programming model inside the domain.", "url": "https://designpatterns.fyi/patterns/service-activator/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Enterprise Integration Patterns", "author": "Gregor Hohpe, Bobby Woolf", "datePublished": "2003", "url": "https://www.enterpriseintegrationpatterns.com/"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Service Activator", "description": "A service activator invokes an application service when a message arrives. The activator receives the message, extracts the arguments, and calls the service method. The service itself can stay unaware of channels and brokers. Messaging becomes a way to trigger existing application operations rather than a new programming model inside the domain.", "alternateName": ["Service Activator pattern"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Service Activator?", "acceptedAnswer": {"@type": "Answer", "text": "A service activator invokes an application service when a message arrives. The activator receives the message, extracts the arguments, and calls the service method. The service itself can stay unaware of channels and brokers. Messaging becomes a way to trigger existing application operations rather than a new programming model inside the domain."}}, {"@type": "Question", "name": "What problem does Service Activator solve?", "acceptedAnswer": {"@type": "Answer", "text": "Application services are often written as ordinary methods, while the integration layer speaks messages. If every service also contains receive loops and acknowledgement code, domain logic and messaging mix. The design problem is to connect a channel to a service invocation without rewriting the service as a messaging client."}}, {"@type": "Question", "name": "When should I use Service Activator?", "acceptedAnswer": {"@type": "Answer", "text": "A domain service already implements the operation, but work arrives on a queue. Handlers duplicate argument extraction and error mapping for each service call. The same service must be reachable from both a synchronous API and a message channel. Messaging client code has leaked into classes that should only contain business operations."}}, {"@type": "Question", "name": "When should I avoid Service Activator?", "acceptedAnswer": {"@type": "Answer", "text": "An activator that maps every failure to a retry can loop forever on a permanent business error. Blocking a messaging thread on a slow service call reduces consumer throughput. If the service method is not idempotent, redelivery through the activator repeats the side effect. An activator is a thin adapter; putting workflow or routing inside it hides those concerns."}}, {"@type": "Question", "name": "Where was Service Activator first published?", "acceptedAnswer": {"@type": "Answer", "text": "Enterprise Integration Patterns, Gregor Hohpe, Bobby Woolf, 2003."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Service Activator", "item": "https://designpatterns.fyi/patterns/service-activator/"}]}]}</script>
   
 </head>
@@ -39,19 +40,7 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-row">
-      <a class="brand" href="../../">designpatterns.fyi</a>
-      <nav aria-label="Primary">
-        <a href="../../patterns/">Library</a>
-        <a href="../../compare/">Compare</a>
-        <a href="../../categories/">Categories</a>
-        <a href="../../about/">About</a>
-        <a href="../../why/">Why</a>
-        <a href="../../glossary/">Glossary</a>
-      </nav>
-    </div>
-  </header>
+  <header class="site-header" id="site-header"></header>
   <main id="content" class="wrap">
     
           <p class="kicker"><a href="../">Library</a> · <a href="../../categories/integration/">Integration</a></p>
@@ -136,22 +125,6 @@
           </dl>
         
   </main>
-  <footer class="site-footer">
-    <div class="wrap">
-      <nav aria-label="Footer">
-        <a href="../../patterns/">Library</a>
-        <a href="../../compare/">Compare</a>
-        <a href="../../categories/">Categories</a>
-        <a href="../../categories/cloud/">Cloud</a>
-        <a href="../../catalogs/">Catalogs</a>
-        <a href="../../about/">About</a>
-        <a href="../../why/">Why</a>
-        <a href="../../glossary/">Glossary</a>
-        <a href="../../sitemap/">Sitemap</a>
-      </nav>
-      <p>A clearing house of software design patterns.</p>
-      <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
-    </div>
-  </footer>
+  <footer class="site-footer" id="site-footer"></footer>
 </body>
 </html>

@@ -319,6 +319,7 @@ def page(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{css_href(prefix)}">
+  <script src="/js/chrome.js" defer></script>
   {json_ld_script(json_ld) if json_ld else ""}
   {extra_head}
 </head>
@@ -328,39 +329,11 @@ def page(
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-row">
-      <a class="brand" href="{prefix}/">designpatterns.fyi</a>
-      <nav aria-label="Primary">
-        <a href="{prefix}/patterns/">Library</a>
-        <a href="{prefix}/compare/">Compare</a>
-        <a href="{prefix}/categories/">Categories</a>
-        <a href="{prefix}/about/">About</a>
-        <a href="{prefix}/why/">Why</a>
-        <a href="{prefix}/glossary/">Glossary</a>
-      </nav>
-    </div>
-  </header>
+  <header class="site-header" id="site-header"></header>
   <main id="content" class="wrap">
     {body}
   </main>
-  <footer class="site-footer">
-    <div class="wrap">
-      <nav aria-label="Footer">
-        <a href="{prefix}/patterns/">Library</a>
-        <a href="{prefix}/compare/">Compare</a>
-        <a href="{prefix}/categories/">Categories</a>
-        <a href="{prefix}/categories/cloud/">Cloud</a>
-        <a href="{prefix}/catalogs/">Catalogs</a>
-        <a href="{prefix}/about/">About</a>
-        <a href="{prefix}/why/">Why</a>
-        <a href="{prefix}/glossary/">Glossary</a>
-        <a href="{prefix}/sitemap/">Sitemap</a>
-      </nav>
-      <p>A clearing house of software design patterns.</p>
-      <p>Published by {escape(PUBLISHER)}. Updated {escape(UPDATED_LABEL)}.</p>
-    </div>
-  </footer>
+  <footer class="site-footer" id="site-footer"></footer>
 </body>
 </html>
 """

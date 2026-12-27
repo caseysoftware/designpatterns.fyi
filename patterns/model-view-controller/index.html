@@ -29,7 +29,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/site.css?v=d92d224110">
+  <link rel="stylesheet" href="../../css/site.css?v=7a8d6cf563">
+  <script src="/js/chrome.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Model-View-Controller", "name": "Model-View-Controller", "description": "Model-View-Controller separates an interactive application into three collaborating roles: the model holds domain state and rules, views render that state, and controllers interpret user input and ask the model to change. Views observe the model so a change can refresh every presentation without the model knowing which screens exist. The split lets the same domain state appear in more than one display and keeps input handling out of the widgets themselves.", "url": "https://designpatterns.fyi/patterns/model-view-controller/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Models-Views-Controllers", "author": "Trygve Reenskaug", "datePublished": "1979", "url": "https://folk.universitetetioslo.no/trygver/1979/mvc-2/1979-12-MVC.pdf"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Model-View-Controller", "description": "Model-View-Controller separates an interactive application into three collaborating roles: the model holds domain state and rules, views render that state, and controllers interpret user input and ask the model to change. Views observe the model so a change can refresh every presentation without the model knowing which screens exist. The split lets the same domain state appear in more than one display and keeps input handling out of the widgets themselves.", "alternateName": ["MVC"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Model-View-Controller?", "acceptedAnswer": {"@type": "Answer", "text": "Model-View-Controller separates an interactive application into three collaborating roles: the model holds domain state and rules, views render that state, and controllers interpret user input and ask the model to change. Views observe the model so a change can refresh every presentation without the model knowing which screens exist. The split lets the same domain state appear in more than one display and keeps input handling out of the widgets themselves."}}, {"@type": "Question", "name": "What problem does Model-View-Controller solve?", "acceptedAnswer": {"@type": "Answer", "text": "When widgets both display data and decide what a click means, the same rule is copied into every screen and a new presentation requires rewriting input handling. Domain state trapped inside a form cannot be reused by another view or by a non-UI client. A single window class that owns data, drawing, and events becomes untestable as soon as the interaction grows past a few controls."}}, {"@type": "Question", "name": "When should I use Model-View-Controller?", "acceptedAnswer": {"@type": "Answer", "text": "The same domain data must appear in more than one view. UI event handlers contain business rules that other screens also need. Changing a widget layout currently risks changing application behavior. Tests cannot exercise domain updates without driving the user interface."}}, {"@type": "Question", "name": "When should I avoid Model-View-Controller?", "acceptedAnswer": {"@type": "Answer", "text": "MVC variants disagree about who updates the view; mixing them in one codebase causes confusion. A controller that grows into a dumping ground for all application logic recreates the original tangle. Fine-grained observer updates can flood the UI unless change notifications are batched. A static page with no evolving model does not need three collaborating roles."}}, {"@type": "Question", "name": "Where was Model-View-Controller first published?", "acceptedAnswer": {"@type": "Answer", "text": "Models-Views-Controllers, Trygve Reenskaug, 1979."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Model-View-Controller", "item": "https://designpatterns.fyi/patterns/model-view-controller/"}]}]}</script>
   
 </head>
@@ -39,19 +40,7 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-row">
-      <a class="brand" href="../../">designpatterns.fyi</a>
-      <nav aria-label="Primary">
-        <a href="../../patterns/">Library</a>
-        <a href="../../compare/">Compare</a>
-        <a href="../../categories/">Categories</a>
-        <a href="../../about/">About</a>
-        <a href="../../why/">Why</a>
-        <a href="../../glossary/">Glossary</a>
-      </nav>
-    </div>
-  </header>
+  <header class="site-header" id="site-header"></header>
   <main id="content" class="wrap">
     
           <p class="kicker"><a href="../">Library</a> · <a href="../../categories/architectural/">Architectural</a></p>
@@ -146,22 +135,6 @@
           </dl>
         
   </main>
-  <footer class="site-footer">
-    <div class="wrap">
-      <nav aria-label="Footer">
-        <a href="../../patterns/">Library</a>
-        <a href="../../compare/">Compare</a>
-        <a href="../../categories/">Categories</a>
-        <a href="../../categories/cloud/">Cloud</a>
-        <a href="../../catalogs/">Catalogs</a>
-        <a href="../../about/">About</a>
-        <a href="../../why/">Why</a>
-        <a href="../../glossary/">Glossary</a>
-        <a href="../../sitemap/">Sitemap</a>
-      </nav>
-      <p>A clearing house of software design patterns.</p>
-      <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
-    </div>
-  </footer>
+  <footer class="site-footer" id="site-footer"></footer>
 </body>
 </html>

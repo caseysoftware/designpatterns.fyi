@@ -29,7 +29,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/site.css?v=d92d224110">
+  <link rel="stylesheet" href="../../css/site.css?v=7a8d6cf563">
+  <script src="/js/chrome.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Normalizer", "name": "Normalizer", "description": "A normalizer accepts messages that arrive in different formats and converts each one into a single common format. Routers detect the incoming type, send it through the matching translator, and emit the canonical shape. Downstream steps then see one schema regardless of which partner or legacy system produced the data. The normalizer is the funnel that makes a mixed inbound stream uniform.", "url": "https://designpatterns.fyi/patterns/normalizer/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Enterprise Integration Patterns", "author": "Gregor Hohpe, Bobby Woolf", "datePublished": "2003", "url": "https://www.enterpriseintegrationpatterns.com/"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Normalizer", "description": "A normalizer accepts messages that arrive in different formats and converts each one into a single common format. Routers detect the incoming type, send it through the matching translator, and emit the canonical shape. Downstream steps then see one schema regardless of which partner or legacy system produced the data. The normalizer is the funnel that makes a mixed inbound stream uniform.", "alternateName": ["Message Normalizer"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Normalizer?", "acceptedAnswer": {"@type": "Answer", "text": "A normalizer accepts messages that arrive in different formats and converts each one into a single common format. Routers detect the incoming type, send it through the matching translator, and emit the canonical shape. Downstream steps then see one schema regardless of which partner or legacy system produced the data. The normalizer is the funnel that makes a mixed inbound stream uniform."}}, {"@type": "Question", "name": "What problem does Normalizer solve?", "acceptedAnswer": {"@type": "Answer", "text": "Several producers may describe the same business fact in different layouts. If every consumer handles every inbound format, the compatibility matrix explodes. The design problem is to convert a heterogeneous inbound stream into one format before the rest of the integration has to care."}}, {"@type": "Question", "name": "When should I use Normalizer?", "acceptedAnswer": {"@type": "Answer", "text": "The same business event arrives as XML from one partner and JSON from another. Consumers contain branches for each inbound format. A new producer with yet another layout would otherwise force every consumer to change. Routing and enrichment cannot run until the payload is in a known shape."}}, {"@type": "Question", "name": "When should I avoid Normalizer?", "acceptedAnswer": {"@type": "Answer", "text": "A normalizer that maps distinct meanings onto the same field creates false uniformity. Unknown inbound formats must be rejected or quarantined, not guessed. If only one producer exists, a normalizer is an extra hop with no mixed input to justify it. The common format still needs versioning; normalizing onto an unstable schema just moves the pain downstream."}}, {"@type": "Question", "name": "Where was Normalizer first published?", "acceptedAnswer": {"@type": "Answer", "text": "Enterprise Integration Patterns, Gregor Hohpe, Bobby Woolf, 2003."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Normalizer", "item": "https://designpatterns.fyi/patterns/normalizer/"}]}]}</script>
   
 </head>
@@ -39,19 +40,7 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-row">
-      <a class="brand" href="../../">designpatterns.fyi</a>
-      <nav aria-label="Primary">
-        <a href="../../patterns/">Library</a>
-        <a href="../../compare/">Compare</a>
-        <a href="../../categories/">Categories</a>
-        <a href="../../about/">About</a>
-        <a href="../../why/">Why</a>
-        <a href="../../glossary/">Glossary</a>
-      </nav>
-    </div>
-  </header>
+  <header class="site-header" id="site-header"></header>
   <main id="content" class="wrap">
     
           <p class="kicker"><a href="../">Library</a> · <a href="../../categories/integration/">Integration</a></p>
@@ -145,22 +134,6 @@
           </dl>
         
   </main>
-  <footer class="site-footer">
-    <div class="wrap">
-      <nav aria-label="Footer">
-        <a href="../../patterns/">Library</a>
-        <a href="../../compare/">Compare</a>
-        <a href="../../categories/">Categories</a>
-        <a href="../../categories/cloud/">Cloud</a>
-        <a href="../../catalogs/">Catalogs</a>
-        <a href="../../about/">About</a>
-        <a href="../../why/">Why</a>
-        <a href="../../glossary/">Glossary</a>
-        <a href="../../sitemap/">Sitemap</a>
-      </nav>
-      <p>A clearing house of software design patterns.</p>
-      <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
-    </div>
-  </footer>
+  <footer class="site-footer" id="site-footer"></footer>
 </body>
 </html>
