@@ -277,6 +277,7 @@ def page(
         <a href="{prefix}/catalogs/">Catalogs</a>
         <a href="{prefix}/about/">About</a>
         <a href="{prefix}/why/">Why</a>
+        <a href="{prefix}/glossary/">Glossary</a>
         <a href="{prefix}/sitemap/">Sitemap</a>
       </nav>
     </div>
@@ -352,7 +353,7 @@ def build() -> None:
                 raise SystemExit(f"Comparison {comparison['slug']} names unknown pattern {slug}")
             comparison_by_pattern.setdefault(slug, []).append(comparison)
 
-    for rel in ["index.html", "about", "why", "categories", "patterns", "catalogs", "sitemap", "compare"]:
+    for rel in ["index.html", "about", "why", "categories", "patterns", "catalogs", "sitemap", "compare", "glossary"]:
         target = ROOT / rel
         if target.is_dir():
             shutil.rmtree(target)
@@ -1068,6 +1069,40 @@ def build() -> None:
             ),
         )
 
+    write_page(
+        "glossary/index.html",
+        page(
+            "Glossary · designpatterns.fyi",
+            clip_description("Definitions of the terms used on designpatterns.fyi."),
+            "/glossary/",
+            """
+        <p class="kicker">Site</p>
+        <h1>Glossary</h1>
+        <p class="lede">These are the terms this site uses on every pattern page.</p>
+        <dl class="meta">
+          <div><dt>Pattern</dt><dd>A named, reusable approach to a recurring design problem. It is a description and a template, not a library.</dd></div>
+          <div><dt>Catalog</dt><dd>A published collection that recorded one or more patterns, such as a book, paper, or public reference.</dd></div>
+          <div><dt>Category</dt><dd>A family used to browse patterns by the kind of problem they address. A pattern may belong to more than one family.</dd></div>
+          <div><dt>Alias</dt><dd>Another name people use for the same pattern.</dd></div>
+          <div><dt>Symptom</dt><dd>A sign that the pattern may be necessary.</dd></div>
+          <div><dt>Warning</dt><dd>A reason not to use the pattern, or a cost it introduces.</dd></div>
+          <div><dt>Related pattern</dt><dd>A neighboring pattern that is often confused with this one or used beside it.</dd></div>
+        </dl>
+      """,
+            json_ld={
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "DefinedTermSet",
+                        "name": "designpatterns.fyi glossary",
+                        "url": canonical_url("/glossary/"),
+                    },
+                    breadcrumb_ld([("Home", "/"), ("Glossary", "/glossary/")]),
+                ],
+            },
+        ),
+    )
+
     sitemap_sections = [
         (
             "Site",
@@ -1079,6 +1114,7 @@ def build() -> None:
                 ("/patterns/", "Pattern library"),
                 ("/compare/", "Pattern comparisons"),
                 ("/catalogs/", "Catalogs"),
+                ("/glossary/", "Glossary"),
                 ("/sitemap/", "Sitemap"),
             ],
         ),
@@ -1149,6 +1185,7 @@ def build() -> None:
         "/patterns/",
         "/compare/",
         "/catalogs/",
+        "/glossary/",
         "/sitemap/",
         *[f"/categories/{c['slug']}/" for c in categories],
         *[f"/compare/{item['slug']}/" for item in comparisons],
@@ -1176,6 +1213,7 @@ def build() -> None:
         f"- [Pattern library]({canonical_url('/patterns/')}): Searchable list of every pattern",
         f"- [Comparisons]({canonical_url('/compare/')}): Patterns that are easy to mix up",
         f"- [Catalogs]({canonical_url('/catalogs/')}): Source catalogs used to build the library",
+        f"- [Glossary]({canonical_url('/glossary/')}): Terms used on this site",
         f"- [Sitemap]({canonical_url('/sitemap/')}): Full site map",
         "",
         "## Categories",

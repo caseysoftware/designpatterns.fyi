@@ -10,6 +10,7 @@
 - [Pattern library](https://designpatterns.fyi/patterns/): Searchable list of every pattern
 - [Comparisons](https://designpatterns.fyi/compare/): Patterns that are easy to mix up
 - [Catalogs](https://designpatterns.fyi/catalogs/): Source catalogs used to build the library
+- [Glossary](https://designpatterns.fyi/glossary/): Terms used on this site
 - [Sitemap](https://designpatterns.fyi/sitemap/): Full site map
 
 ## Categories
