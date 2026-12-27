@@ -1,0 +1,372 @@
+# designpatterns.fyi
+
+> A clearing house of software design patterns. Each pattern page gives a definition, the problem, symptoms, warnings, a diagram, and the earliest or best-known source.
+
+## Site
+- [Home](https://designpatterns.fyi/): Library overview
+- [What a design pattern is](https://designpatterns.fyi/about/): Definition and page structure
+- [Why we use patterns](https://designpatterns.fyi/why/): Vocabulary, trade-offs, and costs
+- [Categories](https://designpatterns.fyi/categories/): Twelve families of patterns
+- [Pattern library](https://designpatterns.fyi/patterns/): Searchable list of every pattern
+- [Comparisons](https://designpatterns.fyi/compare/): Patterns that are easy to mix up
+- [Catalogs](https://designpatterns.fyi/catalogs/): Source catalogs used to build the library
+- [Sitemap](https://designpatterns.fyi/sitemap/): Full site map
+
+## Categories
+- [Creational](https://designpatterns.fyi/categories/creational/): Patterns that decide how objects, aggregates, and families of objects come into existence.
+- [Structural](https://designpatterns.fyi/categories/structural/): Patterns that compose classes and objects into larger structures while keeping those structures flexible.
+- [Behavioral](https://designpatterns.fyi/categories/behavioral/): Patterns that assign responsibilities and describe how objects collaborate.
+- [Concurrency](https://designpatterns.fyi/categories/concurrency/): Patterns for threads, locks, asynchronous work, and safe sharing of mutable state.
+- [Architectural](https://designpatterns.fyi/categories/architectural/): System-level structures and styles: layers, pipelines, brokers, and the overall shape of an application.
+- [Enterprise application](https://designpatterns.fyi/categories/enterprise/): Patterns for data-rich business applications: domain logic, persistence, web presentation, and session state.
+- [Integration](https://designpatterns.fyi/categories/integration/): Patterns for connecting independent applications, especially through asynchronous messaging.
+- [Distributed and cloud](https://designpatterns.fyi/categories/distributed/): Patterns for remote calls, partial failure, scaling, and coordination across machines.
+- [Cloud Design Patterns](https://designpatterns.fyi/categories/cloud/): Patterns for applications that run on cloud platforms: elasticity, tenancy, managed services, and the failures those environments make routine.
+- [Resource management](https://designpatterns.fyi/categories/resource-management/): Patterns for acquiring, sharing, caching, pooling, and releasing scarce resources.
+- [Domain modeling](https://designpatterns.fyi/categories/domain-modeling/): Patterns for expressing a domain model and for drawing boundaries between models.
+- [Responsibility assignment](https://designpatterns.fyi/categories/responsibility/): GRASP principles for deciding which object should own a given responsibility.
+
+## Comparisons
+- [Observer vs Publisher-Subscriber](https://designpatterns.fyi/compare/observer-vs-publisher-subscriber/): Observer couples a subject to its dependents. Publisher-Subscriber inserts a channel or broker so publishers and subscribers need not know each other.
+- [Layers vs Layered Architecture](https://designpatterns.fyi/compare/layers-vs-layered-architecture/): Layers is the POSA architectural pattern for stacked levels of abstraction. Layered Architecture is the Domain-Driven Design rule that domain code stays isolated from UI and infrastructure.
+- [Factory vs Factory Method](https://designpatterns.fyi/compare/factory-vs-factory-method/): Factory Method is the GoF creation pattern that lets subclasses choose a concrete class. Factory in Domain-Driven Design is a domain object that creates aggregates or entities.
+- [Gateway vs API Gateway](https://designpatterns.fyi/compare/gateway-vs-api-gateway/): Gateway wraps an external resource behind a local interface. API Gateway is the single entry point that routes, aggregates, and protects calls into a set of services.
+- [Strategy vs State](https://designpatterns.fyi/compare/strategy-vs-state/): Strategy swaps an algorithm the client chooses. State changes behavior because the object itself moved to a new condition.
+- [Adapter vs Facade vs Bridge](https://designpatterns.fyi/compare/adapter-vs-facade-vs-bridge/): Adapter converts one interface into another. Facade simplifies a subsystem. Bridge splits an abstraction from its implementation so each can vary.
+- [Repository vs Data Mapper](https://designpatterns.fyi/compare/repository-vs-data-mapper/): Repository gives the domain a collection-like interface for aggregates. Data Mapper moves data between objects and tables while keeping each independent.
+- [MVC vs MVP vs MVVM](https://designpatterns.fyi/compare/mvc-vs-mvp-vs-mvvm/): MVC, MVP, and MVVM all separate presentation from domain state. They differ in who handles input and how the view stays in sync.
+- [Saga Orchestration vs Choreography](https://designpatterns.fyi/compare/saga-orchestration-vs-choreography/): Both coordinate a long-running business operation across services. Orchestration uses a central coordinator. Choreography lets each service react to events.
+- [Circuit Breaker vs Retry](https://designpatterns.fyi/compare/circuit-breaker-vs-retry/): Retry repeats a call that may succeed next time. Circuit Breaker stops calling a dependency that is already failing, then probes later.
+
+## Catalogs
+- [Design Patterns (Gang of Four)](https://designpatterns.fyi/catalogs/gof/): The 23 classic object-oriented patterns, grouped as creational, structural, and behavioral.
+- [Wikipedia: Software design pattern](https://designpatterns.fyi/catalogs/wikipedia/): A public survey of GoF patterns plus later creational, structural, behavioral, and concurrency patterns.
+- [POSA Volume 1: A System of Patterns](https://designpatterns.fyi/catalogs/posa1/): Architectural patterns, design patterns, and idioms spanning structural decomposition, distribution, and interactive systems.
+- [POSA Volume 2: Concurrent and Networked Objects](https://designpatterns.fyi/catalogs/posa2/): Seventeen patterns for service access, event handling, synchronization, and concurrency.
+- [POSA Volume 3: Resource Management](https://designpatterns.fyi/catalogs/posa3/): Ten patterns covering resource acquisition, lifecycle, and release.
+- [Patterns of Enterprise Application Architecture](https://designpatterns.fyi/catalogs/poeaa/): Fifty-one patterns for domain logic, object-relational mapping, web presentation, distribution, concurrency, and session state.
+- [Core J2EE Patterns](https://designpatterns.fyi/catalogs/j2ee/): Twenty-one patterns for presentation, business, and integration tiers of enterprise Java applications.
+- [Enterprise Integration Patterns](https://designpatterns.fyi/catalogs/eip/): Sixty-five messaging patterns for channels, construction, routing, transformation, endpoints, and system management.
+- [Cloud Design Patterns (Microsoft patterns & practices)](https://designpatterns.fyi/catalogs/ms-cloud-patterns/): Twenty-four cloud patterns from the 2014 Microsoft guide, covering availability, data, messaging, resiliency, and management.
+- [Azure Architecture Center: Cloud Design Patterns](https://designpatterns.fyi/catalogs/azure/): The current Azure catalog of technology-agnostic cloud patterns, organized around Well-Architected Framework pillars.
+- [AWS Prescriptive Guidance: Cloud Design Patterns](https://designpatterns.fyi/catalogs/aws-cloud-patterns/): AWS modernization patterns for microservices, including API routing, saga variants, retry with backoff, and transactional outbox.
+- [Cloud Design Patterns: An Overview (Medium)](https://designpatterns.fyi/catalogs/medium-cloud/): A practitioner overview grouping cloud patterns into architecture, storage, compute, and resiliency.
+- [Domain-Driven Design](https://designpatterns.fyi/catalogs/ddd/): Tactical building blocks and strategic patterns for modeling a domain and mapping contexts.
+- [GRASP](https://designpatterns.fyi/catalogs/grasp/): Nine responsibility-assignment patterns for object-oriented design.
+- [Architecture styles and patterns](https://designpatterns.fyi/catalogs/architecture-styles/): Named architecture styles and system-level patterns such as microservices, hexagonal architecture, and circuit breaker.
+- [Wikipedia: Entity–attribute–value model](https://designpatterns.fyi/catalogs/wikipedia-eav/): A public description of the entity–attribute–value data model for sparse or user-defined attributes.
+
+## Patterns
+- [API Composition](https://designpatterns.fyi/patterns/api-composition/): Assemble a client response by calling several services and combining their results.
+- [API Gateway](https://designpatterns.fyi/patterns/api-gateway/): Provide a single entry point that routes, aggregates, and offloads work for clients.
+- [Abstract Factory](https://designpatterns.fyi/patterns/abstract-factory/): Create families of related objects without naming their concrete classes.
+- [Acceptor-Connector](https://designpatterns.fyi/patterns/acceptor-connector/): Separate connection setup from the service that runs after a connection is established.
+- [Active Object](https://designpatterns.fyi/patterns/active-object/): Decouple method invocation from execution by running the object on its own thread.
+- [Active Record](https://designpatterns.fyi/patterns/active-record/): Wrap a database row in an object that carries both data and domain logic.
+- [Adapter](https://designpatterns.fyi/patterns/adapter/): Convert one interface into another that clients already expect.
+- [Aggregate](https://designpatterns.fyi/patterns/aggregate/): Cluster entities and value objects behind a root that enforces invariants.
+- [Aggregator](https://designpatterns.fyi/patterns/aggregator/): Collect related messages and combine them into one.
+- [Ambassador](https://designpatterns.fyi/patterns/ambassador/): Send network requests through a helper process that handles retries, logging, or security.
+- [Anti-Corruption Layer](https://designpatterns.fyi/patterns/anti-corruption-layer/): Translate between a new model and a legacy or foreign model so the new model stays clean.
+- [Application Controller](https://designpatterns.fyi/patterns/application-controller/): Centralize screen navigation and the flow of an application.
+- [Association Table Mapping](https://designpatterns.fyi/patterns/association-table-mapping/): Store a many-to-many association as a table of foreign keys.
+- [Asynchronous Completion Token](https://designpatterns.fyi/patterns/asynchronous-completion-token/): Carry the state needed to finish an asynchronous operation when it later completes.
+- [Asynchronous Request-Reply](https://designpatterns.fyi/patterns/asynchronous-request-reply/): Accept a request immediately and let the client poll or wait for the result.
+- [Backends for Frontends](https://designpatterns.fyi/patterns/backends-for-frontends/): Give each frontend its own backend tailored to that client's needs.
+- [Balking](https://designpatterns.fyi/patterns/balking/): Skip an action when the object is not in a state that can accept it.
+- [Big Ball of Mud](https://designpatterns.fyi/patterns/big-ball-of-mud/): Recognize a system with no clear boundaries so it can be contained or replaced.
+- [Binding Properties](https://designpatterns.fyi/patterns/binding-properties/): Keep properties on different objects synchronized through coordinated observers.
+- [Blackboard](https://designpatterns.fyi/patterns/blackboard/): Let independent specialists contribute knowledge to a shared store until a solution emerges.
+- [Bounded Context](https://designpatterns.fyi/patterns/bounded-context/): Draw an explicit boundary around a model and the language that belongs to it.
+- [Bridge](https://designpatterns.fyi/patterns/bridge/): Split an abstraction from its implementation so each can vary independently.
+- [Broker](https://designpatterns.fyi/patterns/broker/): Coordinate remote service invocation so distributed components stay decoupled.
+- [Builder](https://designpatterns.fyi/patterns/builder/): Construct a complex object step by step, separating construction from representation.
+- [Bulkhead](https://designpatterns.fyi/patterns/bulkhead/): Isolate resources into pools so a failure in one pool does not sink the rest.
+- [Business Delegate](https://designpatterns.fyi/patterns/business-delegate/): Give presentation code a local stand-in for remote business services.
+- [Business Object](https://designpatterns.fyi/patterns/business-object/): Model a domain concept with its data and behavior as a business-tier object.
+- [CQRS](https://designpatterns.fyi/patterns/cqrs/): Use different models for reading data and for updating it.
+- [Cache-Aside](https://designpatterns.fyi/patterns/cache-aside/): Load data into a cache on demand and keep the cache and store loosely coupled.
+- [Caching](https://designpatterns.fyi/patterns/caching/): Keep frequently used resources close at hand and preserve their identity.
+- [Canonical Data Model](https://designpatterns.fyi/patterns/canonical-data-model/): Agree on one data format that every application translates to and from.
+- [Chain of Responsibility](https://designpatterns.fyi/patterns/chain-of-responsibility/): Pass a request along a chain of handlers until one of them handles it.
+- [Channel Adapter](https://designpatterns.fyi/patterns/channel-adapter/): Connect an application to a messaging system through an adapter.
+- [Channel Purger](https://designpatterns.fyi/patterns/channel-purger/): Remove leftover messages from a channel.
+- [Chaos Engineering](https://designpatterns.fyi/patterns/chaos-engineering/): Inject controlled failures to learn how a system behaves under fault.
+- [Choreography](https://designpatterns.fyi/patterns/choreography/): Let each service decide the next step of a business operation without a central orchestrator.
+- [Circuit Breaker](https://designpatterns.fyi/patterns/circuit-breaker/): Stop calling a failing dependency for a while so it can recover and callers fail fast.
+- [Claim Check](https://designpatterns.fyi/patterns/claim-check/): Store a large payload and send a token that can retrieve it later.
+- [Class Table Inheritance](https://designpatterns.fyi/patterns/class-table-inheritance/): Store an inheritance hierarchy with one table per class.
+- [Client Session State](https://designpatterns.fyi/patterns/client-session-state/): Store session state on the client.
+- [Client-Dispatcher-Server](https://designpatterns.fyi/patterns/client-dispatcher-server/): Use a dispatcher to locate servers and hide connection setup from clients.
+- [Client-Server](https://designpatterns.fyi/patterns/client-server/): Split requesters and providers so clients ask servers for services.
+- [Coarse-Grained Lock](https://designpatterns.fyi/patterns/coarse-grained-lock/): Lock a set of related objects with a single lock.
+- [Command](https://designpatterns.fyi/patterns/command/): Encapsulate a request as an object so it can be queued, logged, or undone.
+- [Command Message](https://designpatterns.fyi/patterns/command-message/): Send a message whose purpose is to invoke a procedure on the receiver.
+- [Command Processor](https://designpatterns.fyi/patterns/command-processor/): Manage command objects, including scheduling and undo.
+- [Compensating Transaction](https://designpatterns.fyi/patterns/compensating-transaction/): Undo completed steps when a later step of an eventually consistent operation fails.
+- [Competing Consumers](https://designpatterns.fyi/patterns/competing-consumers/): Let several consumers pull from the same channel so work is shared.
+- [Component Configurator](https://designpatterns.fyi/patterns/component-configurator/): Link and unlink component implementations at runtime without rewriting the application.
+- [Composed Message Processor](https://designpatterns.fyi/patterns/composed-message-processor/): Split a message, route the parts, and reaggregate the results.
+- [Composite](https://designpatterns.fyi/patterns/composite/): Treat individual objects and compositions of objects through the same interface.
+- [Composite Entity](https://designpatterns.fyi/patterns/composite-entity/): Represent a graph of related persistent objects as one coarse-grained entity.
+- [Composite View](https://designpatterns.fyi/patterns/composite-view/): Build a page from smaller view fragments.
+- [Compute Resource Consolidation](https://designpatterns.fyi/patterns/compute-resource-consolidation/): Combine several tasks into one computational unit to reduce overhead.
+- [Concrete Table Inheritance](https://designpatterns.fyi/patterns/concrete-table-inheritance/): Store an inheritance hierarchy with one table per concrete class.
+- [Conformist](https://designpatterns.fyi/patterns/conformist/): Adopt the upstream model as-is when translation is not worth the cost.
+- [Content Enricher](https://designpatterns.fyi/patterns/content-enricher/): Add missing data to a message before it continues.
+- [Content Filter](https://designpatterns.fyi/patterns/content-filter/): Remove unneeded data from a message.
+- [Content-Based Router](https://designpatterns.fyi/patterns/content-based-router/): Route a message according to fields inside the message.
+- [Context Map](https://designpatterns.fyi/patterns/context-map/): Describe the relationships among bounded contexts.
+- [Context Object](https://designpatterns.fyi/patterns/context-object/): Carry request or protocol state in a form the rest of the application can use without depending on the container.
+- [Control Bus](https://designpatterns.fyi/patterns/control-bus/): Use a separate messaging path to administer and monitor the integration solution.
+- [Controller](https://designpatterns.fyi/patterns/controller/): Give system-event handling to a non-UI object that represents a use case or the system.
+- [Coordinator](https://designpatterns.fyi/patterns/coordinator/): Coordinate access to resources that several participants share.
+- [Core Domain](https://designpatterns.fyi/patterns/core-domain/): Identify the part of the model that is the product's distinctive value.
+- [Correlation Identifier](https://designpatterns.fyi/patterns/correlation-identifier/): Mark a reply with an identifier that matches it to the original request.
+- [Counted Pointer](https://designpatterns.fyi/patterns/counted-pointer/): Share a dynamically allocated object through handles that maintain a reference count.
+- [Creator](https://designpatterns.fyi/patterns/creator/): Assign creation of an object to a class that contains, records, or closely uses it.
+- [Customer-Supplier](https://designpatterns.fyi/patterns/customer-supplier/): Make the downstream team's needs an explicit input to the upstream team's planning.
+- [Data Lake](https://designpatterns.fyi/patterns/data-lake/): Store large volumes of structured and unstructured data in native form for later analysis.
+- [Data Mapper](https://designpatterns.fyi/patterns/data-mapper/): Move data between objects and a database while keeping each independent of the other.
+- [Data Transfer Object](https://designpatterns.fyi/patterns/data-transfer-object/): Carry a bundle of data between processes in one call.
+- [Database Session State](https://designpatterns.fyi/patterns/database-session-state/): Store session data as committed data in the database.
+- [Datatype Channel](https://designpatterns.fyi/patterns/datatype-channel/): Use a separate channel for each data type.
+- [Dead Letter Channel](https://designpatterns.fyi/patterns/dead-letter-channel/): Move messages that cannot be delivered to a channel for later inspection.
+- [Decorator](https://designpatterns.fyi/patterns/decorator/): Attach extra responsibilities to an object at runtime while keeping its interface.
+- [Delegation](https://designpatterns.fyi/patterns/delegation/): Extend behavior by forwarding work to a composed object instead of subclassing.
+- [Dependency Injection](https://designpatterns.fyi/patterns/dependency-injection/): Supply an object with its collaborators from the outside instead of constructing them internally.
+- [Dependent Mapping](https://designpatterns.fyi/patterns/dependent-mapping/): Let one class perform the database mapping for a child class.
+- [Deployment Stamps](https://designpatterns.fyi/patterns/deployment-stamps/): Deploy independent copies of an application, including its data stores, as stamps.
+- [Detour](https://designpatterns.fyi/patterns/detour/): Send a message through extra validation or diagnostic steps when a condition is met.
+- [Dispatcher View](https://designpatterns.fyi/patterns/dispatcher-view/): Let a controller dispatch to a view, with business processing deferred until view rendering.
+- [Document Message](https://designpatterns.fyi/patterns/document-message/): Send a message whose purpose is to pass a data document.
+- [Domain Event](https://designpatterns.fyi/patterns/domain-event/): Record something meaningful that happened in the domain.
+- [Domain Model](https://designpatterns.fyi/patterns/domain-model/): Represent the domain as objects that combine behavior and data.
+- [Domain Service](https://designpatterns.fyi/patterns/domain-service/): Place a domain operation on a standalone service when it does not belong to an entity or value object.
+- [Domain Store](https://designpatterns.fyi/patterns/domain-store/): Persist a domain object model with a separate persistence mechanism.
+- [Double-Checked Locking](https://designpatterns.fyi/patterns/double-checked-locking/): Avoid locking on the common path by checking a condition before and after acquiring the lock.
+- [Durable Subscriber](https://designpatterns.fyi/patterns/durable-subscriber/): Keep a subscription alive so a consumer still receives messages sent while it was offline.
+- [Dynamic Router](https://designpatterns.fyi/patterns/dynamic-router/): Let routing rules change while the system is running.
+- [Eager Acquisition](https://designpatterns.fyi/patterns/eager-acquisition/): Acquire resources up front so later access is predictable.
+- [Embedded Value](https://designpatterns.fyi/patterns/embedded-value/): Map a value object onto columns of its owner's table.
+- [Entity](https://designpatterns.fyi/patterns/entity/): Model an object whose identity stays the same even as its attributes change.
+- [Entity-Attribute-Value](https://designpatterns.fyi/patterns/entity-attribute-value/): Store sparse or user-defined attributes as entity, attribute, and value rows.
+- [Envelope Wrapper](https://designpatterns.fyi/patterns/envelope-wrapper/): Wrap a message with headers or encryption required by the next hop.
+- [Event Message](https://designpatterns.fyi/patterns/event-message/): Send a message that announces that something happened.
+- [Event Sourcing](https://designpatterns.fyi/patterns/event-sourcing/): Store every change as an event and rebuild state by replaying those events.
+- [Event-Based Asynchronous](https://designpatterns.fyi/patterns/event-based-asynchronous/): Report completion of asynchronous work through events rather than blocking waits.
+- [Event-Driven Architecture](https://designpatterns.fyi/patterns/event-driven-architecture/): Have components communicate by producing and reacting to events.
+- [Event-Driven Consumer](https://designpatterns.fyi/patterns/event-driven-consumer/): Have the messaging system deliver a message as soon as it arrives.
+- [Evictor](https://designpatterns.fyi/patterns/evictor/): Decide when and which unused resources to release.
+- [Extension Interface](https://designpatterns.fyi/patterns/extension-interface/): Export multiple interfaces from a component so it can grow without breaking clients.
+- [Extension Object](https://designpatterns.fyi/patterns/extension-object/): Add optional interfaces to an object without changing its core type.
+- [External Configuration Store](https://designpatterns.fyi/patterns/external-configuration-store/): Keep configuration outside the deployment package in a central store.
+- [Facade](https://designpatterns.fyi/patterns/facade/): Offer a simple, unified interface to a larger subsystem.
+- [Factory](https://designpatterns.fyi/patterns/factory/): Encapsulate creation of a complex object or aggregate.
+- [Factory Method](https://designpatterns.fyi/patterns/factory-method/): Define a creation interface and let subclasses choose the concrete class to instantiate.
+- [Federated Identity](https://designpatterns.fyi/patterns/federated-identity/): Delegate authentication to an external identity provider.
+- [File Transfer](https://designpatterns.fyi/patterns/file-transfer/): Have one application write a file that another application later reads.
+- [Fluent Interface](https://designpatterns.fyi/patterns/fluent-interface/): Design an API so method calls chain and read as a small language.
+- [Flyweight](https://designpatterns.fyi/patterns/flyweight/): Share common state so a large number of similar objects stay cheap.
+- [Foreign Key Mapping](https://designpatterns.fyi/patterns/foreign-key-mapping/): Map an object association to a foreign key between tables.
+- [Format Indicator](https://designpatterns.fyi/patterns/format-indicator/): Mark a message with the format of its data.
+- [Forwarder-Receiver](https://designpatterns.fyi/patterns/forwarder-receiver/): Decouple peers from the details of sending and receiving messages.
+- [Front Controller](https://designpatterns.fyi/patterns/front-controller/): Send all requests through one handler that coordinates the response.
+- [Future](https://designpatterns.fyi/patterns/future/): Return a placeholder for a result that will be available later.
+- [Gatekeeper](https://designpatterns.fyi/patterns/gatekeeper/): Validate and sanitize requests on a dedicated host before they reach private backends.
+- [Gateway](https://designpatterns.fyi/patterns/gateway/): Encapsulate access to an external system or resource.
+- [Gateway Aggregation](https://designpatterns.fyi/patterns/gateway-aggregation/): Have a gateway combine several backend calls into one client request.
+- [Gateway Offloading](https://designpatterns.fyi/patterns/gateway-offloading/): Move shared work such as TLS termination or authentication onto a gateway.
+- [Gateway Routing](https://designpatterns.fyi/patterns/gateway-routing/): Expose one endpoint that routes requests to the right backend service.
+- [Generic Subdomain](https://designpatterns.fyi/patterns/generic-subdomain/): Treat supporting capabilities that are not distinctive as generic subdomains.
+- [Geo-Replication](https://designpatterns.fyi/patterns/geo-replication/): Copy data across regions so reads stay local and a region failure does not lose the dataset.
+- [Geode](https://designpatterns.fyi/patterns/geode/): Run backend nodes in several geographies, each able to serve any client.
+- [Guaranteed Delivery](https://designpatterns.fyi/patterns/guaranteed-delivery/): Persist messages so they survive a crash of the messaging system.
+- [Guarded Suspension](https://designpatterns.fyi/patterns/guarded-suspension/): Wait until both a lock and a precondition are available before proceeding.
+- [HTTP Header Routing](https://designpatterns.fyi/patterns/http-header-routing/): Route API requests by an HTTP header rather than by hostname or path.
+- [Half-Sync/Half-Async](https://designpatterns.fyi/patterns/half-sync-half-async/): Split a system into synchronous and asynchronous layers joined by a queue.
+- [Health Endpoint Monitoring](https://designpatterns.fyi/patterns/health-endpoint-monitoring/): Expose endpoints that external tools can poll to check application health.
+- [Hexagonal Architecture](https://designpatterns.fyi/patterns/hexagonal-architecture/): Put the domain at the center and attach UI, storage, and other adapters through ports.
+- [High Cohesion](https://designpatterns.fyi/patterns/high-cohesion/): Keep the responsibilities of a class or subsystem focused and related.
+- [Hostname Routing](https://designpatterns.fyi/patterns/hostname-routing/): Expose each API service on its own hostname.
+- [Idempotent Receiver](https://designpatterns.fyi/patterns/idempotent-receiver/): Make repeated delivery of the same message safe.
+- [Identity Field](https://designpatterns.fyi/patterns/identity-field/): Store a database identity on an object so memory and row stay matched.
+- [Identity Map](https://designpatterns.fyi/patterns/identity-map/): Load each object once and look it up from a map on later references.
+- [Immutable Infrastructure](https://designpatterns.fyi/patterns/immutable-infrastructure/): Replace servers or images instead of changing them in place.
+- [Implicit Lock](https://designpatterns.fyi/patterns/implicit-lock/): Let framework or supertype code acquire offline locks on behalf of application code.
+- [Inbox and Outbox](https://designpatterns.fyi/patterns/inbox-and-outbox/): Persist incoming and outgoing messages with local state so delivery stays reliable.
+- [Index Table](https://designpatterns.fyi/patterns/index-table/): Maintain indexes over fields that queries frequently filter on.
+- [Indirection](https://designpatterns.fyi/patterns/indirection/): Insert an intermediate object so two other objects are not directly coupled.
+- [Information Expert](https://designpatterns.fyi/patterns/information-expert/): Assign a responsibility to the class that has the information needed to fulfill it.
+- [Inheritance Mappers](https://designpatterns.fyi/patterns/inheritance-mappers/): Organize mappers that persist an inheritance hierarchy.
+- [Intention-Revealing Interfaces](https://designpatterns.fyi/patterns/intention-revealing-interfaces/): Name types and operations so they say what they do in the ubiquitous language.
+- [Interceptor](https://designpatterns.fyi/patterns/interceptor/): Insert services transparently into a framework's request path.
+- [Interpreter](https://designpatterns.fyi/patterns/interpreter/): Represent a grammar and evaluate sentences written in that language.
+- [Invalid Message Channel](https://designpatterns.fyi/patterns/invalid-message-channel/): Route messages a receiver cannot process onto a dedicated channel.
+- [Iterator](https://designpatterns.fyi/patterns/iterator/): Walk through a collection without exposing how the collection is stored.
+- [Join](https://designpatterns.fyi/patterns/join/): Coordinate concurrent work by waiting for a set of messages or tasks to arrive together.
+- [Layer Supertype](https://designpatterns.fyi/patterns/layer-supertype/): Give every type in a layer a common supertype.
+- [Layered Architecture](https://designpatterns.fyi/patterns/layered-architecture/): Isolate the domain layer from UI, application, and infrastructure concerns.
+- [Layers](https://designpatterns.fyi/patterns/layers/): Organize a system into levels of abstraction, each using the services of the level below.
+- [Lazy Acquisition](https://designpatterns.fyi/patterns/lazy-acquisition/): Acquire a resource only when it is first needed.
+- [Lazy Initialization](https://designpatterns.fyi/patterns/lazy-initialization/): Delay creating an object or computing a value until it is first needed.
+- [Lazy Load](https://designpatterns.fyi/patterns/lazy-load/): Return an object that does not yet hold all its data, and fetch the rest when needed.
+- [Leader Election](https://designpatterns.fyi/patterns/leader-election/): Elect one instance to coordinate work among a set of peers.
+- [Leader/Followers](https://designpatterns.fyi/patterns/leader-followers/): Let a pool of threads take turns waiting for events and promoting a new leader.
+- [Leasing](https://designpatterns.fyi/patterns/leasing/): Grant time-limited access to a resource and reclaim it when the lease expires.
+- [Lock](https://designpatterns.fyi/patterns/lock/): Give one thread exclusive access to a resource while others wait.
+- [Lookup](https://designpatterns.fyi/patterns/lookup/): Find a resource through a lookup service instead of hard-wiring its location.
+- [Low Coupling](https://designpatterns.fyi/patterns/low-coupling/): Assign responsibilities so dependencies between elements stay weak.
+- [Mapper](https://designpatterns.fyi/patterns/mapper/): Set up communication between two independent objects.
+- [Marker Interface](https://designpatterns.fyi/patterns/marker-interface/): Use an empty interface to attach metadata or a role to a class.
+- [Master-Slave](https://designpatterns.fyi/patterns/master-slave/): Have a master split work among identical slaves and combine their results.
+- [Materialized View](https://designpatterns.fyi/patterns/materialized-view/): Keep a precomputed view of data shaped for the queries that read it.
+- [Mediator](https://designpatterns.fyi/patterns/mediator/): Centralize communication so colleagues do not refer to each other directly.
+- [Memento](https://designpatterns.fyi/patterns/memento/): Capture an object's state so it can be restored later without breaking encapsulation.
+- [Message](https://designpatterns.fyi/patterns/message/): Package data as a message that can travel through a messaging system.
+- [Message Broker](https://designpatterns.fyi/patterns/message-broker/): Decouple senders and receivers through a central broker.
+- [Message Bus](https://designpatterns.fyi/patterns/message-bus/): Give applications a shared communication backbone with a common command set.
+- [Message Channel](https://designpatterns.fyi/patterns/message-channel/): Connect applications through a virtual pipe that carries messages.
+- [Message Dispatcher](https://designpatterns.fyi/patterns/message-dispatcher/): Have one consumer receive messages and hand them to a pool of performers.
+- [Message Expiration](https://designpatterns.fyi/patterns/message-expiration/): Give a message a lifetime after which it should be discarded.
+- [Message Filter](https://designpatterns.fyi/patterns/message-filter/): Drop messages that do not match a criterion.
+- [Message History](https://designpatterns.fyi/patterns/message-history/): Record the path a message took through the system.
+- [Message Router](https://designpatterns.fyi/patterns/message-router/): Consume from one channel and republish to another based on conditions.
+- [Message Sequence](https://designpatterns.fyi/patterns/message-sequence/): Split a large payload into a numbered sequence of messages.
+- [Message Store](https://designpatterns.fyi/patterns/message-store/): Keep a copy of messages for later audit or replay.
+- [Message Translator](https://designpatterns.fyi/patterns/message-translator/): Convert a message from one format to another.
+- [Messaging](https://designpatterns.fyi/patterns/messaging/): Have applications communicate by sending messages through a common messaging system.
+- [Messaging Bridge](https://designpatterns.fyi/patterns/messaging-bridge/): Connect two messaging systems so messages can cross between them.
+- [Messaging Endpoint](https://designpatterns.fyi/patterns/messaging-endpoint/): Connect an application to a messaging channel.
+- [Messaging Gateway](https://designpatterns.fyi/patterns/messaging-gateway/): Hide messaging behind a domain-specific interface.
+- [Messaging Mapper](https://designpatterns.fyi/patterns/messaging-mapper/): Move data between domain objects and messages.
+- [Metadata Mapping](https://designpatterns.fyi/patterns/metadata-mapping/): Hold object-relational mapping details in metadata rather than code.
+- [Microkernel](https://designpatterns.fyi/patterns/microkernel/): Keep a minimal core and plug extended or customer-specific services into it.
+- [Microservices](https://designpatterns.fyi/patterns/microservices/): Decompose a system into independently deployable services organized around business capabilities.
+- [Model-View-Controller](https://designpatterns.fyi/patterns/model-view-controller/): Separate domain state, presentation, and input handling in an interactive application.
+- [Model-View-Presenter](https://designpatterns.fyi/patterns/model-view-presenter/): Keep a passive view and put presentation logic in a presenter.
+- [Model-View-ViewModel](https://designpatterns.fyi/patterns/model-view-viewmodel/): Bind a view to a view-model that exposes presentation state and commands.
+- [Modular Monolith](https://designpatterns.fyi/patterns/modular-monolith/): Keep one deployable unit while enforcing module boundaries inside it.
+- [Module](https://designpatterns.fyi/patterns/module/): Group related classes and operations into one named unit with a clear boundary.
+- [Money](https://designpatterns.fyi/patterns/money/): Represent a monetary amount together with its currency.
+- [Monitor Object](https://designpatterns.fyi/patterns/monitor-object/): Allow only one thread at a time to execute an object's synchronized methods.
+- [Multiton](https://designpatterns.fyi/patterns/multiton/): Keep a named set of instances and provide access to each by key.
+- [Naked Objects](https://designpatterns.fyi/patterns/naked-objects/): Expose domain objects directly as the user interface, with behavior on the objects themselves.
+- [Normalizer](https://designpatterns.fyi/patterns/normalizer/): Convert messages that arrive in different formats into one common format.
+- [Null Object](https://designpatterns.fyi/patterns/null-object/): Provide a do-nothing object so callers can avoid null checks.
+- [Object Pool](https://designpatterns.fyi/patterns/object-pool/): Reuse a set of expensive objects instead of creating and destroying them on demand.
+- [Observer](https://designpatterns.fyi/patterns/observer/): Notify dependents automatically when a subject changes.
+- [Open Host Service](https://designpatterns.fyi/patterns/open-host-service/): Publish a protocol that other contexts can use to integrate.
+- [Optimistic Offline Lock](https://designpatterns.fyi/patterns/optimistic-offline-lock/): Detect conflicting business transactions and roll back the loser.
+- [Page Controller](https://designpatterns.fyi/patterns/page-controller/): Handle a request for one page or action with a dedicated controller.
+- [Partial Acquisition](https://designpatterns.fyi/patterns/partial-acquisition/): Acquire only the part of a resource that is needed now.
+- [Partnership](https://designpatterns.fyi/patterns/partnership/): Have two teams coordinate planning so their contexts succeed or fail together.
+- [Path Routing](https://designpatterns.fyi/patterns/path-routing/): Expose each API service as a path under a shared hostname.
+- [Peer-to-Peer](https://designpatterns.fyi/patterns/peer-to-peer/): Let nodes act as both clients and servers without a central coordinator.
+- [Pessimistic Offline Lock](https://designpatterns.fyi/patterns/pessimistic-offline-lock/): Allow only one business transaction at a time to work with a piece of data.
+- [Pipes and Filters](https://designpatterns.fyi/patterns/pipes-and-filters/): Process a stream of data through independent filters connected by pipes.
+- [Plugin](https://designpatterns.fyi/patterns/plugin/): Link implementations during configuration rather than compilation.
+- [Point-to-Point Channel](https://designpatterns.fyi/patterns/point-to-point-channel/): Deliver each message on a channel to exactly one receiver.
+- [Polling Consumer](https://designpatterns.fyi/patterns/polling-consumer/): Have the consumer ask for the next message when it is ready.
+- [Polymorphism](https://designpatterns.fyi/patterns/polymorphism/): Handle type-based variation with polymorphic operations instead of explicit branching.
+- [Presentation-Abstraction-Control](https://designpatterns.fyi/patterns/presentation-abstraction-control/): Structure an interactive system as a hierarchy of agents, each with presentation, abstraction, and control.
+- [Priority Queue](https://designpatterns.fyi/patterns/priority-queue/): Process higher-priority requests before lower-priority ones.
+- [Private Class Data](https://designpatterns.fyi/patterns/private-class-data/): Restrict write access to an object's attributes by exposing them through a separate data holder.
+- [Proactor](https://designpatterns.fyi/patterns/proactor/): Complete asynchronous operations first, then dispatch the finished results to handlers.
+- [Process Manager](https://designpatterns.fyi/patterns/process-manager/): Keep the state of a multi-step process and decide the next message.
+- [Protected Variations](https://designpatterns.fyi/patterns/protected-variations/): Wrap predicted points of change behind a stable interface.
+- [Prototype](https://designpatterns.fyi/patterns/prototype/): Create new objects by copying a prototypical instance.
+- [Proxy](https://designpatterns.fyi/patterns/proxy/): Stand in for another object to control access, defer work, or hide location.
+- [Publish-Subscribe Channel](https://designpatterns.fyi/patterns/publish-subscribe-channel/): Deliver a copy of each message to every interested subscriber.
+- [Published Language](https://designpatterns.fyi/patterns/published-language/): Use a well-documented shared language for communication between contexts.
+- [Publisher-Subscriber](https://designpatterns.fyi/patterns/publisher-subscriber/): Propagate state changes from one publisher to any number of subscribers.
+- [Pure Fabrication](https://designpatterns.fyi/patterns/pure-fabrication/): Invent a class that is not a domain concept when that assignment better serves coupling and cohesion.
+- [Quarantine](https://designpatterns.fyi/patterns/quarantine/): Hold external assets until they meet an agreed quality or security bar.
+- [Query Object](https://designpatterns.fyi/patterns/query-object/): Represent a database query as an object.
+- [Queue-Based Load Leveling](https://designpatterns.fyi/patterns/queue-based-load-leveling/): Put a queue between producers and consumers to smooth bursts of load.
+- [RAII](https://designpatterns.fyi/patterns/raii/): Tie a resource's lifetime to an object's lifetime so acquisition and release stay paired.
+- [Rate Limiting](https://designpatterns.fyi/patterns/rate-limiting/): Cap how quickly a client or service may consume a resource.
+- [Reactor](https://designpatterns.fyi/patterns/reactor/): Demultiplex incoming events and dispatch them to the handlers that registered for them.
+- [Read-Write Lock](https://designpatterns.fyi/patterns/read-write-lock/): Allow many concurrent readers, but give writers exclusive access.
+- [Recipient List](https://designpatterns.fyi/patterns/recipient-list/): Send a message to a computed list of recipients.
+- [Record Set](https://designpatterns.fyi/patterns/record-set/): Represent tabular data in memory.
+- [Reflection](https://designpatterns.fyi/patterns/reflection/): Split a system into a base level and a meta level that can inspect and change the base.
+- [Registry](https://designpatterns.fyi/patterns/registry/): Provide a well-known object that others use to find shared services.
+- [Remote Facade](https://designpatterns.fyi/patterns/remote-facade/): Offer a coarse-grained facade over fine-grained objects to cut network chatter.
+- [Remote Procedure Invocation](https://designpatterns.fyi/patterns/remote-procedure-invocation/): Have one application call a procedure in another application and wait for the result.
+- [Repository](https://designpatterns.fyi/patterns/repository/): Mediate between the domain and mapping layers with a collection-like interface.
+- [Request-Reply](https://designpatterns.fyi/patterns/request-reply/): Pair a request message with a reply so the sender can receive a result.
+- [Resequencer](https://designpatterns.fyi/patterns/resequencer/): Put a stream of out-of-order messages back into sequence.
+- [Resource Lifecycle Manager](https://designpatterns.fyi/patterns/resource-lifecycle-manager/): Manage the full lifecycle of resources on behalf of users.
+- [Retry](https://designpatterns.fyi/patterns/retry/): Repeat a failed operation when the failure is likely to be temporary.
+- [Retry Storm](https://designpatterns.fyi/patterns/retry-storm/): A failure mode in which many clients retry at once and overload an already struggling service.
+- [Return Address](https://designpatterns.fyi/patterns/return-address/): Tell the receiver where to send the reply.
+- [Routing Slip](https://designpatterns.fyi/patterns/routing-slip/): Attach the route to the message so each step knows the next hop.
+- [Row Data Gateway](https://designpatterns.fyi/patterns/row-data-gateway/): Use one object as the gateway to a single record.
+- [Runtime Reconfiguration](https://designpatterns.fyi/patterns/runtime-reconfiguration/): Change an application's configuration without redeploying or restarting it.
+- [Saga](https://designpatterns.fyi/patterns/saga/): Coordinate a long-running business transaction as a sequence of local transactions.
+- [Saga Orchestration](https://designpatterns.fyi/patterns/saga-orchestration/): Use a central orchestrator to drive a saga and trigger compensation when a step fails.
+- [Scatter-Gather](https://designpatterns.fyi/patterns/scatter-gather/): Broadcast a request and aggregate the replies.
+- [Scheduler](https://designpatterns.fyi/patterns/scheduler/): Control explicitly when threads may run a piece of work.
+- [Scheduler Agent Supervisor](https://designpatterns.fyi/patterns/scheduler-agent-supervisor/): Coordinate distributed actions with a scheduler, agents, and a supervisor.
+- [Scoped Locking](https://designpatterns.fyi/patterns/scoped-locking/): Acquire a lock on scope entry and release it automatically on scope exit.
+- [Selective Consumer](https://designpatterns.fyi/patterns/selective-consumer/): Let a consumer accept only messages that match a criterion.
+- [Separate Ways](https://designpatterns.fyi/patterns/separate-ways/): Keep two contexts independent when integration costs more than duplication.
+- [Separated Interface](https://designpatterns.fyi/patterns/separated-interface/): Define an interface in a different package from its implementation.
+- [Sequential Convoy](https://designpatterns.fyi/patterns/sequential-convoy/): Process related messages in order without blocking unrelated groups.
+- [Serialized LOB](https://designpatterns.fyi/patterns/serialized-lob/): Save a graph of objects by serializing it into one large database field.
+- [Servant](https://designpatterns.fyi/patterns/servant/): Put shared behavior in a helper that operates on a group of classes.
+- [Server Session State](https://designpatterns.fyi/patterns/server-session-state/): Keep session state on the server in serialized form.
+- [Serverless Architecture](https://designpatterns.fyi/patterns/serverless-architecture/): Run application logic as managed functions that scale with demand and hide server operations.
+- [Service Activator](https://designpatterns.fyi/patterns/service-activator/): Invoke a service when a message arrives.
+- [Service Layer](https://designpatterns.fyi/patterns/service-layer/): Define the application's boundary as a set of operations that coordinate a response.
+- [Service Locator](https://designpatterns.fyi/patterns/service-locator/): Hide lookup of services and components behind one locator.
+- [Service Stub](https://designpatterns.fyi/patterns/service-stub/): Replace a problematic service with a stub during testing.
+- [Service to Worker](https://designpatterns.fyi/patterns/service-to-worker/): Perform business processing first, then dispatch to a view.
+- [Service-Based Architecture](https://designpatterns.fyi/patterns/service-based-architecture/): Split a system into a handful of coarse-grained domain services, often sharing a database.
+- [Service-Oriented Architecture](https://designpatterns.fyi/patterns/service-oriented-architecture/): Expose reusable business capabilities as services with explicit contracts.
+- [Session Facade](https://designpatterns.fyi/patterns/session-facade/): Expose coarse-grained business services and hide the objects behind them.
+- [Sharding](https://designpatterns.fyi/patterns/sharding/): Split a data store into horizontal partitions.
+- [Shared Database](https://designpatterns.fyi/patterns/shared-database/): Have applications integrate by reading and writing a common database.
+- [Shared Kernel](https://designpatterns.fyi/patterns/shared-kernel/): Share a small, carefully managed subset of the model between two teams.
+- [Side-Effect-Free Functions](https://designpatterns.fyi/patterns/side-effect-free-functions/): Put queries and calculations in operations that do not change observable state.
+- [Sidecar](https://designpatterns.fyi/patterns/sidecar/): Deploy a helper component beside an application to provide supporting features.
+- [Single Table Inheritance](https://designpatterns.fyi/patterns/single-table-inheritance/): Store an inheritance hierarchy in one table with columns for every subclass field.
+- [Singleton](https://designpatterns.fyi/patterns/singleton/): Ensure a class has one instance and provide a well-known access point to it.
+- [Smart Proxy](https://designpatterns.fyi/patterns/smart-proxy/): Track request-reply pairs on behalf of a service that cannot store return addresses.
+- [Space-Based Architecture](https://designpatterns.fyi/patterns/space-based-architecture/): Remove the central database bottleneck by keeping processing and data together in memory grids.
+- [Special Case](https://designpatterns.fyi/patterns/special-case/): Provide a subclass with special behavior for particular cases.
+- [Specification](https://designpatterns.fyi/patterns/specification/): Express business rules as combinable boolean objects.
+- [Splitter](https://designpatterns.fyi/patterns/splitter/): Break a composite message into a sequence of individual messages.
+- [State](https://designpatterns.fyi/patterns/state/): Let an object change its behavior when its internal state changes.
+- [Static Content Hosting](https://designpatterns.fyi/patterns/static-content-hosting/): Serve static assets from storage built for direct client delivery.
+- [Strangler Fig](https://designpatterns.fyi/patterns/strangler-fig/): Replace a legacy system gradually by routing more functionality to a new system.
+- [Strategized Locking](https://designpatterns.fyi/patterns/strategized-locking/): Parameterize a component with the locking strategy it should use.
+- [Strategy](https://designpatterns.fyi/patterns/strategy/): Encapsulate a family of algorithms and make them interchangeable.
+- [Table Data Gateway](https://designpatterns.fyi/patterns/table-data-gateway/): Use one object as the gateway to all rows of a database table.
+- [Table Module](https://designpatterns.fyi/patterns/table-module/): Handle business logic for all rows of a table or view in one instance.
+- [Template Method](https://designpatterns.fyi/patterns/template-method/): Define an algorithm skeleton and let subclasses fill in selected steps.
+- [Template View](https://designpatterns.fyi/patterns/template-view/): Render HTML by embedding markers in a page template.
+- [Test Message](https://designpatterns.fyi/patterns/test-message/): Inject a message that confirms a component is healthy.
+- [Thread Pool](https://designpatterns.fyi/patterns/thread-pool/): Keep a set of worker threads that pull tasks from a queue.
+- [Thread-Safe Interface](https://designpatterns.fyi/patterns/thread-safe-interface/): Have public methods lock, then call unlocked implementation methods to avoid self-deadlock.
+- [Thread-Specific Storage](https://designpatterns.fyi/patterns/thread-specific-storage/): Give each thread its own copy of otherwise global data.
+- [Throttling](https://designpatterns.fyi/patterns/throttling/): Control resource consumption by applications, tenants, or services.
+- [Transaction Script](https://designpatterns.fyi/patterns/transaction-script/): Organize business logic as procedures, one per request from the presentation.
+- [Transactional Client](https://designpatterns.fyi/patterns/transactional-client/): Let a client control transactions with the messaging system.
+- [Transfer Object Assembler](https://designpatterns.fyi/patterns/transfer-object-assembler/): Build a composite transfer object from several sources.
+- [Transform View](https://designpatterns.fyi/patterns/transform-view/): Transform domain data element by element into HTML.
+- [Twin](https://designpatterns.fyi/patterns/twin/): Model multiple inheritance by pairing two cooperating objects in a language that lacks it.
+- [Two Step View](https://designpatterns.fyi/patterns/two-step-view/): Turn domain data into a logical page first, then render that page as HTML.
+- [Ubiquitous Language](https://designpatterns.fyi/patterns/ubiquitous-language/): Use one shared language among domain experts and developers inside a bounded context.
+- [Unit of Work](https://designpatterns.fyi/patterns/unit-of-work/): Track objects changed in a business transaction and write them out together.
+- [Valet Key](https://designpatterns.fyi/patterns/valet-key/): Issue a limited token that lets a client access a specific resource directly.
+- [Value List Handler](https://designpatterns.fyi/patterns/value-list-handler/): Run a query, cache the results, and let the client page through them.
+- [Value Object](https://designpatterns.fyi/patterns/value-object/): Model a small object whose equality is based on attributes, not identity.
+- [View Handler](https://designpatterns.fyi/patterns/view-handler/): Open, coordinate, and dispose of the views a system presents.
+- [View Helper](https://designpatterns.fyi/patterns/view-helper/): Keep formatting and presentation helpers out of the view's core markup.
+- [Visitor](https://designpatterns.fyi/patterns/visitor/): Add operations to an object structure without changing the classes of the elements.
+- [Web Service Broker](https://designpatterns.fyi/patterns/web-service-broker/): Expose services through XML web services and hide the details of invocation.
+- [Whole-Part](https://designpatterns.fyi/patterns/whole-part/): Aggregate parts into a whole that presents one interface and hides the parts.
+- [Wire Tap](https://designpatterns.fyi/patterns/wire-tap/): Copy each message to a second channel for inspection without disturbing the main flow.
+- [Wrapper Facade](https://designpatterns.fyi/patterns/wrapper-facade/): Wrap low-level functions and data in a concise, type-safe object interface.

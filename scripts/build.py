@@ -1106,6 +1106,45 @@ def build() -> None:
     xml.append("</urlset>\n")
     (ROOT / "sitemap.xml").write_text("\n".join(xml))
 
+    llms = [
+        "# designpatterns.fyi",
+        "",
+        "> A clearing house of software design patterns. Each pattern page gives a definition, the problem, symptoms, warnings, a diagram, and the earliest or best-known source.",
+        "",
+        "## Site",
+        f"- [Home]({canonical_url('/')}): Library overview",
+        f"- [What a design pattern is]({canonical_url('/about/')}): Definition and page structure",
+        f"- [Why we use patterns]({canonical_url('/why/')}): Vocabulary, trade-offs, and costs",
+        f"- [Categories]({canonical_url('/categories/')}): Twelve families of patterns",
+        f"- [Pattern library]({canonical_url('/patterns/')}): Searchable list of every pattern",
+        f"- [Comparisons]({canonical_url('/compare/')}): Patterns that are easy to mix up",
+        f"- [Catalogs]({canonical_url('/catalogs/')}): Source catalogs used to build the library",
+        f"- [Sitemap]({canonical_url('/sitemap/')}): Full site map",
+        "",
+        "## Categories",
+    ]
+    llms.extend(
+        f"- [{category['name']}]({canonical_url('/categories/' + category['slug'] + '/')}): {category['summary']}"
+        for category in categories
+    )
+    llms.extend(["", "## Comparisons"])
+    llms.extend(
+        f"- [{item['title']}]({canonical_url('/compare/' + item['slug'] + '/')}): {item['summary']}"
+        for item in comparisons
+    )
+    llms.extend(["", "## Catalogs"])
+    llms.extend(
+        f"- [{catalog['name']}]({canonical_url('/catalogs/' + catalog['slug'] + '/')}): {catalog['summary']}"
+        for catalog in catalogs
+    )
+    llms.extend(["", "## Patterns"])
+    llms.extend(
+        f"- [{pattern['name']}]({canonical_url('/patterns/' + pattern['slug'] + '/')}): {pattern['summary']}"
+        for pattern in sorted(patterns, key=lambda item: item["name"])
+    )
+    llms.append("")
+    (ROOT / "llms.txt").write_text("\n".join(llms))
+
     print(f"Built {len(patterns)} patterns, {len(categories)} categories, {len(catalogs)} catalogs.")
 
 
