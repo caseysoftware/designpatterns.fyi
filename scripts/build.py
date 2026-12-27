@@ -1185,6 +1185,24 @@ def build() -> None:
     llms.append("")
     (ROOT / "llms.txt").write_text("\n".join(llms))
 
+    write_page(
+        "404.html",
+        page(
+            "Page not found · designpatterns.fyi",
+            clip_description("The requested designpatterns.fyi page was not found."),
+            "/404.html",
+            """
+        <p class="kicker">Missing page</p>
+        <h1>That page is not in the library</h1>
+        <p class="lede">The address may be mistyped, or the page may have moved. Start from the library or the sitemap.</p>
+        <p class="actions">
+          <a class="button" href="./patterns/">Browse the library</a>
+          <a class="button secondary" href="./sitemap/">See the sitemap</a>
+        </p>
+      """,
+        ),
+    )
+
     print(f"Built {len(patterns)} patterns, {len(categories)} categories, {len(catalogs)} catalogs.")
 
 
