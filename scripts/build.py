@@ -1144,7 +1144,10 @@ def build() -> None:
         *[f"/patterns/{p['slug']}/" for p in patterns],
     ]
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    xml.extend(f"  <url><loc>https://designpatterns.fyi{loc}</loc></url>" for loc in urls)
+    xml.extend(
+        f"  <url><loc>https://designpatterns.fyi{loc}</loc><lastmod>{UPDATED}</lastmod></url>"
+        for loc in urls
+    )
     xml.append("</urlset>\n")
     (ROOT / "sitemap.xml").write_text("\n".join(xml))
 
