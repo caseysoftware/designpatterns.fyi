@@ -72,7 +72,7 @@
             <a href="#symptoms">Symptoms</a>
             <a href="#warnings">Warnings</a>
             <a href="#diagram">Diagram</a>
-            
+            <a href="#example">Example</a>
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
@@ -130,7 +130,7 @@
               <figcaption>Domain work registers changed objects; at commit the unit of work writes them in dependency order.</figcaption>
             </figure>
           </section>
-          
+          <section id="example"><h2>Example</h2><p>A checkout request loads an order and two line items, changes them, and commits once. The unit of work tracks those objects and writes them in a single transaction.</p></section>
           <section id="source">
             <h2>Source</h2>
             <p><cite><a href="https://martinfowler.com/books/eaa.html">Patterns of Enterprise Application Architecture</a></cite>, Martin Fowler, 2002. <a href="https://link.amazon/B02egczYS" rel="sponsored noopener">Buy</a></p>

@@ -72,7 +72,7 @@
             <a href="#symptoms">Symptoms</a>
             <a href="#warnings">Warnings</a>
             <a href="#diagram">Diagram</a>
-            
+            <a href="#example">Example</a>
             <a href="#source">Source</a>
             <a href="#faq">FAQ</a>
           </nav>
@@ -129,7 +129,7 @@
               <figcaption>Local transactions write outbox and inbox rows; a relay publishes and consumers dedupe.</figcaption>
             </figure>
           </section>
-          
+          <section id="example"><h2>Example</h2><p>Checkout writes the order and an outbox row in one transaction. A relay later publishes the outbox row, so a crash cannot save the order and lose the event.</p></section>
           <section id="source">
             <h2>Source</h2>
             <p><cite><a href="https://microservices.io/book">Microservices Patterns</a></cite>, Chris Richardson, 2018. <a href="https://link.amazon/B07RabGXM" rel="sponsored noopener">Buy</a></p>
