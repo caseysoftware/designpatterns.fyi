@@ -134,9 +134,19 @@ def assert_catalog(categories, catalogs, patterns) -> None:
         raise SystemExit("Missing related slugs:\n  " + "\n  ".join(missing))
 
 
+SITE_ORIGIN = "https://designpatterns.fyi"
+
+
+def canonical_url(path: str) -> str:
+    if path == "/":
+        return f"{SITE_ORIGIN}/"
+    return f"{SITE_ORIGIN}{path}"
+
+
 def page(title: str, description: str, path: str, body: str, extra_head: str = "") -> str:
     depth = 0 if path == "/" else len([part for part in path.split("/") if part])
     prefix = "." if depth == 0 else "/".join([".."] * depth)
+    canonical = canonical_url(path)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -151,6 +161,7 @@ def page(title: str, description: str, path: str, body: str, extra_head: str = "
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{escape(title)}</title>
   <meta name="description" content="{escape(description)}">
+  <link rel="canonical" href="{escape(canonical)}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">

@@ -12,6 +12,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Unit of Work · designpatterns.fyi</title>
   <meta name="description" content="Unit of Work tracks every object that a business transaction loads or changes, then writes those changes to the database in one coordinated flush. Callers register new, dirty, and removed objects instead of issuing SQL at each mutation. At commit time the unit of work orders inserts, updates, and deletes so foreign keys stay valid. It also gives the application a single place to decide whether the whole set of changes succeeds or rolls back.">
+  <link rel="canonical" href="https://designpatterns.fyi/patterns/unit-of-work/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">

@@ -12,6 +12,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Thread-Specific Storage · designpatterns.fyi</title>
   <meta name="description" content="Each thread receives its own copy of a value that would otherwise be a process-wide global. Access goes through a key or slot that the runtime resolves to the calling thread&#x27;s copy. Threads can use familiar global-style APIs without locking, because they never share the instance. Cleanup must still run when the thread ends.">
+  <link rel="canonical" href="https://designpatterns.fyi/patterns/thread-specific-storage/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">

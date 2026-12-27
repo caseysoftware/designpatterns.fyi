@@ -12,6 +12,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Forwarder-Receiver · designpatterns.fyi</title>
   <meta name="description" content="Peers that talk across a process or machine boundary still have to marshal payloads, pick a transport, and handle timeouts. Forwarder-Receiver puts a local proxy on each side of that hop so application code calls a familiar interface while the proxies own the wire protocol. The forwarder turns an outbound call into a transport message; the receiver unpacks it and invokes the real peer. The pair can be swapped when the network stack changes without rewriting the business objects that use it.">
+  <link rel="canonical" href="https://designpatterns.fyi/patterns/forwarder-receiver/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">

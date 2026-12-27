@@ -12,6 +12,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Double-Checked Locking · designpatterns.fyi</title>
   <meta name="description" content="A lazy initialization path first tests a condition without taking a lock, then takes the lock and tests again before creating the resource. After the resource exists, later callers skip the lock on the common path. The second check prevents two threads that both saw the empty state from both constructing it. The pattern is an optimization around a rarer locked path.">
+  <link rel="canonical" href="https://designpatterns.fyi/patterns/double-checked-locking/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">

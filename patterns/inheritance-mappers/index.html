@@ -12,6 +12,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Inheritance Mappers · designpatterns.fyi</title>
   <meta name="description" content="Inheritance Mappers organize the persistence code that loads and saves an inheritance hierarchy. A mapper structure parallels the class structure: a base mapper handles shared fields, and subclass mappers handle extra fields and type-specific SQL. The arrangement depends on which inheritance mapping the schema uses, but the goal is the same: keep polymorphic load and save logic out of the domain classes. Callers ask for a base type and receive the correct subclass instance.">
+  <link rel="canonical" href="https://designpatterns.fyi/patterns/inheritance-mappers/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">

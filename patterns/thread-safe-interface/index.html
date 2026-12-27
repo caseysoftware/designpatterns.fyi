@@ -12,6 +12,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Thread-Safe Interface · designpatterns.fyi</title>
   <meta name="description" content="Public methods of a component acquire the lock and then call private implementation methods that assume the lock is already held. Implementation methods can call each other without re-entering the lock. Self-deadlock on a non-reentrant mutex is avoided because locking happens only at the interface. The internal methods stay free of lock bookkeeping.">
+  <link rel="canonical" href="https://designpatterns.fyi/patterns/thread-safe-interface/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">

@@ -12,6 +12,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Space-Based Architecture · designpatterns.fyi</title>
   <meta name="description" content="Space-based architecture removes the central database as the request bottleneck by keeping processing units that hold both application logic and an in-memory data grid. Incoming load is spread across those units, and the grid replicates or partitions the working set. A backing store may still persist data asynchronously, but the hot path does not wait on a shared disk database. The style targets highly variable, high-volume workloads such as ticketing or bidding.">
+  <link rel="canonical" href="https://designpatterns.fyi/patterns/space-based-architecture/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
