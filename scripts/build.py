@@ -464,14 +464,19 @@ def build() -> None:
         <p>Every pattern page uses the same sections:</p>
         <ol>
           <li>Name</li>
+          <li>Short answer</li>
           <li>Definition</li>
           <li>Problem it solves</li>
           <li>Symptoms that the pattern may be necessary</li>
           <li>Warnings on when not to use it</li>
           <li>An original diagram</li>
+          <li>A worked example, when one is written</li>
           <li>The earliest or best-known source</li>
+          <li>FAQ</li>
         </ol>
         <p>The page also records the categories and catalogs that cite the pattern, plus related patterns.</p>
+        <h2>How sources are chosen</h2>
+        <p>Each pattern page cites the earliest or best-known published source used to include that pattern in the library. When a book has both a public citation page and a purchase link, the citation is the source and the purchase link is marked as a buy link. Wikipedia is used when it is the catalog that recorded the pattern, including Entity-Attribute-Value.</p>
         <p>designpatterns.fyi is published by {escape(PUBLISHER)}. This edition was updated on {escape(UPDATED_LABEL)}.</p>
       """,
             json_ld={
