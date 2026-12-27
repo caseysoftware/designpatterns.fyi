@@ -275,6 +275,7 @@ def page(
         <a href="{prefix}/categories/cloud/">Cloud</a>
         <a href="{prefix}/catalogs/">Catalogs</a>
         <a href="{prefix}/about/">About</a>
+        <a href="{prefix}/why/">Why</a>
         <a href="{prefix}/sitemap/">Sitemap</a>
       </nav>
     </div>
