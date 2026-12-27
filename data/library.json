@@ -137,6 +137,10 @@
     {
       "slug": "wikipedia-eav",
       "name": "Wikipedia: Entity\u2013attribute\u2013value model"
+    },
+    {
+      "slug": "adr",
+      "name": "Action Domain Responder"
     }
   ],
   "patterns": [
@@ -1598,7 +1602,8 @@
         "model-view-viewmodel",
         "presentation-abstraction-control",
         "naked-objects",
-        "view-handler"
+        "view-handler",
+        "action-domain-responder"
       ]
     },
     {
@@ -2044,7 +2049,8 @@
       ],
       "related": [
         "domain-model",
-        "table-module"
+        "table-module",
+        "action-domain-responder"
       ]
     },
     {
@@ -2107,7 +2113,8 @@
       "related": [
         "domain-model",
         "remote-facade",
-        "session-facade"
+        "session-facade",
+        "action-domain-responder"
       ]
     },
     {
@@ -2513,7 +2520,8 @@
         "Page Controller pattern"
       ],
       "related": [
-        "front-controller"
+        "front-controller",
+        "action-domain-responder"
       ]
     },
     {
@@ -2535,7 +2543,8 @@
       "related": [
         "page-controller",
         "application-controller",
-        "controller"
+        "controller",
+        "action-domain-responder"
       ]
     },
     {
@@ -2555,7 +2564,8 @@
       "related": [
         "transform-view",
         "two-step-view",
-        "view-helper"
+        "view-helper",
+        "action-domain-responder"
       ]
     },
     {
@@ -2573,7 +2583,8 @@
         "XSLT view"
       ],
       "related": [
-        "template-view"
+        "template-view",
+        "action-domain-responder"
       ]
     },
     {
@@ -2591,7 +2602,8 @@
         "Two-stage view"
       ],
       "related": [
-        "template-view"
+        "template-view",
+        "action-domain-responder"
       ]
     },
     {
@@ -6424,6 +6436,33 @@
         "single-table-inheritance",
         "index-table",
         "materialized-view"
+      ]
+    },
+    {
+      "slug": "action-domain-responder",
+      "name": "Action-Domain-Responder",
+      "category": "enterprise",
+      "categories": [
+        "enterprise",
+        "architectural"
+      ],
+      "summary": "Split one HTTP interaction into an Action, a Domain entry point, and a Responder that builds the response.",
+      "catalogs": [
+        "adr"
+      ],
+      "aliases": [
+        "ADR",
+        "Action Domain Responder"
+      ],
+      "related": [
+        "model-view-controller",
+        "page-controller",
+        "front-controller",
+        "service-layer",
+        "transaction-script",
+        "template-view",
+        "transform-view",
+        "two-step-view"
       ]
     }
   ]

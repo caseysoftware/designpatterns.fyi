@@ -51,6 +51,7 @@
   <url><loc>https://designpatterns.fyi/catalogs/grasp/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://designpatterns.fyi/catalogs/architecture-styles/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://designpatterns.fyi/catalogs/wikipedia-eav/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://designpatterns.fyi/catalogs/adr/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://designpatterns.fyi/patterns/abstract-factory/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://designpatterns.fyi/patterns/builder/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://designpatterns.fyi/patterns/factory-method/</loc><lastmod>2026-12-27</lastmod></url>
@@ -364,4 +365,5 @@
   <url><loc>https://designpatterns.fyi/patterns/retry-storm/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://designpatterns.fyi/patterns/immutable-infrastructure/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://designpatterns.fyi/patterns/entity-attribute-value/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://designpatterns.fyi/patterns/action-domain-responder/</loc><lastmod>2026-12-27</lastmod></url>
 </urlset>

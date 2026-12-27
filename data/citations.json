@@ -364,6 +364,11 @@
       "aliases": []
     },
     {
+      "title": "Action Domain Responder",
+      "url": "https://pmjones.io/adr/",
+      "aliases": ["Action-Domain-Responder"]
+    },
+    {
       "title": "Wikipedia: Entity–attribute–value model",
       "url": "https://en.wikipedia.org/wiki/Entity%E2%80%93attribute%E2%80%93value_model",
       "aliases": []

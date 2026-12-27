@@ -3991,5 +3991,86 @@
         }
       ]
     }
+  },
+  {
+    "slug": "action-domain-responder",
+    "definition": "Action-Domain-Responder organizes one HTTP request and response into three roles. The Action collects inputs from the request, invokes the Domain, and hands the results to the Responder. The Domain is an entry point into application logic such as a Transaction Script, Service Layer, or Application Service. The Responder builds the entire HTTP response, including status, headers, cookies, and body. Unlike Model-View-Controller, the Domain and the Responder do not notify each other; the collaboration is one request in and one response out.",
+    "problem": "Server-side Model 2 MVC borrows names from a client-side GUI pattern that does not match HTTP. Controller methods often collect input, run business rules, choose a template, and also set status codes and headers. Views typically own only the body, so presentation is split across two places. Domain logic leaks into controllers, and an action becomes hard to test without constructing a request and a template. Action-Domain-Responder names the server-side roles for a single interaction and keeps the whole response in one presentation object.",
+    "symptoms": [
+      "Controller methods both call domain logic and set HTTP status, headers, or cookies.",
+      "A view renders HTML while the controller still owns the rest of the response.",
+      "One controller class holds several unrelated actions with different dependencies.",
+      "Domain code is hard to exercise without constructing an HTTP request and a template."
+    ],
+    "warnings": [
+      "Each interaction needs extra Action and Responder classes that a tiny handler does not justify.",
+      "A trivial read that returns JSON may not need three objects until the flow grows.",
+      "Keep the Action free of conditionals; validation, exceptions, and authorization belong in the Domain.",
+      "ADR does not replace Front Controller. Routing, unmatched requests, and shared gates still sit in the web handler.",
+      "Do not use ADR for a client-side GUI; MVC, MVP, and MVVM already cover that setting."
+    ],
+    "source": {
+      "title": "Action Domain Responder",
+      "authors": "Paul M. Jones",
+      "year": 2014,
+      "note": "Jones published Action-Domain-Responder in 2014 as a web-specific alternative to Model 2 MVC. The working draft is maintained at pmjones.io/adr."
+    },
+    "diagram": {
+      "caption": "A web handler dispatches the request to an Action, which invokes the Domain and then asks the Responder to build the HTTP response.",
+      "nodes": [
+        {
+          "id": "req",
+          "label": "HTTP request",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "action",
+          "label": "Action",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "domain",
+          "label": "Domain",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "resp",
+          "label": "Responder",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "out",
+          "label": "HTTP response",
+          "col": 2,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "req",
+          "to": "action",
+          "label": "dispatches"
+        },
+        {
+          "from": "action",
+          "to": "domain",
+          "label": "invokes"
+        },
+        {
+          "from": "action",
+          "to": "resp",
+          "label": "hands results"
+        },
+        {
+          "from": "resp",
+          "to": "out",
+          "label": "builds"
+        }
+      ]
+    }
   }
 ]

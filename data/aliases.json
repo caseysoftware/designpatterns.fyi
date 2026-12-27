@@ -310,5 +310,6 @@
   "chaos-engineering": ["Chaos testing"],
   "retry-storm": ["Retry amplification"],
   "immutable-infrastructure": ["Immutable servers"],
-  "entity-attribute-value": ["EAV", "Entity–attribute–value", "Open schema", "Vertical database model"]
+  "entity-attribute-value": ["EAV", "Entity–attribute–value", "Open schema", "Vertical database model"],
+  "action-domain-responder": ["ADR", "Action Domain Responder"]
 }

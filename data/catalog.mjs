@@ -243,6 +243,15 @@ export const catalogs = [
     summary:
       "A public description of the entity–attribute–value data model for sparse or user-defined attributes.",
   },
+  {
+    slug: "adr",
+    name: "Action Domain Responder",
+    year: 2014,
+    authors: "Paul M. Jones",
+    url: "https://pmjones.io/adr/",
+    summary:
+      "A web-specific alternative to Model 2 MVC that splits one HTTP interaction into Action, Domain, and Responder.",
+  },
 ];
 
 function p(name, category, summary, catalogs, extra = {}) {
@@ -625,4 +634,7 @@ export const patterns = [
 
   // --- Wikipedia EAV ---
   p("Entity-Attribute-Value", "enterprise", "Store sparse or user-defined attributes as entity, attribute, and value rows.", ["wikipedia-eav"], { aliases: ["EAV", "Entity–attribute–value", "Open schema", "Vertical database model"], related: ["entity", "serialized-lob", "metadata-mapping", "single-table-inheritance", "index-table", "materialized-view"], categories: ["enterprise"] }),
+
+  // --- Action Domain Responder ---
+  p("Action-Domain-Responder", ["enterprise", "architectural"], "Split one HTTP interaction into an Action, a Domain entry point, and a Responder that builds the response.", ["adr"], { aliases: ["ADR", "Action Domain Responder"], related: ["model-view-controller", "page-controller", "front-controller", "service-layer", "transaction-script", "template-view", "transform-view", "two-step-view"], categories: ["enterprise", "architectural"] }),
 ];

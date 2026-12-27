@@ -77,6 +77,12 @@
                 </ul>
               </article>
 <article class="card">
+                <h2><a href="../patterns/action-domain-responder/">Action-Domain-Responder</a></h2>
+                <ul class="plain">
+                  <li>Each interaction needs extra Action and Responder classes that a tiny handler does not justify.</li><li>A trivial read that returns JSON may not need three objects until the flow grows.</li><li>Keep the Action free of conditionals; validation, exceptions, and authorization belong in the Domain.</li><li>ADR does not replace Front Controller. Routing, unmatched requests, and shared gates still sit in the web handler.</li><li>Do not use ADR for a client-side GUI; MVC, MVP, and MVVM already cover that setting.</li>
+                </ul>
+              </article>
+<article class="card">
                 <h2><a href="../patterns/active-object/">Active Object</a></h2>
                 <ul class="plain">
                   <li>Every call pays queueing and context-switch cost, which is wasteful for tiny methods.</li><li>Callers that immediately wait on the future recreate synchronous coupling.</li><li>A single servant thread becomes a bottleneck if the object&#x27;s work is CPU-heavy.</li><li>Debugging is harder because the stack that ran the method is not the stack that invoked it.</li>

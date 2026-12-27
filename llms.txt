@@ -60,12 +60,14 @@
 - [GRASP](https://designpatterns.fyi/catalogs/grasp/): Nine responsibility-assignment patterns for object-oriented design.
 - [Architecture styles and patterns](https://designpatterns.fyi/catalogs/architecture-styles/): Named architecture styles and system-level patterns such as microservices, hexagonal architecture, and circuit breaker.
 - [Wikipedia: Entity–attribute–value model](https://designpatterns.fyi/catalogs/wikipedia-eav/): A public description of the entity–attribute–value data model for sparse or user-defined attributes.
+- [Action Domain Responder](https://designpatterns.fyi/catalogs/adr/): A web-specific alternative to Model 2 MVC that splits one HTTP interaction into Action, Domain, and Responder.
 
 ## Patterns
 - [API Composition](https://designpatterns.fyi/patterns/api-composition/): Assemble a client response by calling several services and combining their results.
 - [API Gateway](https://designpatterns.fyi/patterns/api-gateway/): Provide a single entry point that routes, aggregates, and offloads work for clients.
 - [Abstract Factory](https://designpatterns.fyi/patterns/abstract-factory/): Create families of related objects without naming their concrete classes.
 - [Acceptor-Connector](https://designpatterns.fyi/patterns/acceptor-connector/): Separate connection setup from the service that runs after a connection is established.
+- [Action-Domain-Responder](https://designpatterns.fyi/patterns/action-domain-responder/): Split one HTTP interaction into an Action, a Domain entry point, and a Responder that builds the response.
 - [Active Object](https://designpatterns.fyi/patterns/active-object/): Decouple method invocation from execution by running the object on its own thread.
 - [Active Record](https://designpatterns.fyi/patterns/active-record/): Wrap a database row in an object that carries both data and domain logic.
 - [Adapter](https://designpatterns.fyi/patterns/adapter/): Convert one interface into another that clients already expect.

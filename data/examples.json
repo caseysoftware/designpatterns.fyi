@@ -311,5 +311,6 @@
   "chaos-engineering": "A team hypothesizes that checkout stays available if one payment instance dies. An experiment stops that instance and measures checkout; the run aborts if errors exceed the bound.",
   "retry-storm": "A payment API slows down. Hundreds of checkout clients retry at once, the extra load keeps the API down, and the retries continue until operators shed traffic.",
   "immutable-infrastructure": "A config change is baked into a new image. Old instances are replaced with that image; nobody patches the live servers in place.",
-  "entity-attribute-value": "A clinic visit stores only the findings that were recorded. Blood pressure and a rare allergy each become one row of visit, attribute, and value."
+  "entity-attribute-value": "A clinic visit stores only the findings that were recorded. Blood pressure and a rare allergy each become one row of visit, attribute, and value.",
+  "action-domain-responder": "A checkout POST reaches PlaceOrderAction. The action passes the cart id to the order domain, then hands the result to PlaceOrderResponder, which returns 201 with a JSON receipt or 422 with the validation errors."
 }
