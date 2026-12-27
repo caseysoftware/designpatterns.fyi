@@ -188,6 +188,11 @@ input, select {
 
 .answer h2 { margin-top: 1rem; }
 
+#faq h3 {
+  font-size: 1.05rem;
+  margin: 1.1rem 0 0.35rem;
+}
+
 .section-nav {
   display: flex;
   flex-wrap: wrap;

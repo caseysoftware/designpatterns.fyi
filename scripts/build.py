@@ -681,6 +681,7 @@ def build() -> None:
         )
         symptoms = "".join(f"<li>{escape(item)}</li>" for item in writeup["symptoms"])
         warnings = "".join(f"<li>{escape(item)}</li>" for item in writeup["warnings"])
+        source = writeup["source"]
         short_answer = f"""
           <section id="answer" class="answer">
             <h2>Short answer</h2>
@@ -689,7 +690,30 @@ def build() -> None:
             <p>Avoid it when this is true: {escape(writeup['warnings'][0])}</p>
           </section>
         """
-        source = writeup["source"]
+        faq_items = [
+            (f"What is {pattern['name']}?", writeup["definition"]),
+            (f"What problem does {pattern['name']} solve?", writeup["problem"]),
+            (
+                f"When should I use {pattern['name']}?",
+                " ".join(writeup["symptoms"]),
+            ),
+            (
+                f"When should I avoid {pattern['name']}?",
+                " ".join(writeup["warnings"]),
+            ),
+            (
+                f"Where was {pattern['name']} first published?",
+                f"{source['title']}, {source['authors']}, {source['year']}.",
+            ),
+        ]
+        faq_html = (
+            '<section id="faq"><h2>FAQ</h2>'
+            + "".join(
+                f"<h3>{escape(question)}</h3><p>{escape(answer)}</p>"
+                for question, answer in faq_items
+            )
+            + "</section>"
+        )
         source_note = (
             f"<p>{escape(source['note'])}</p>" if source.get("note") else ""
         )
@@ -714,6 +738,7 @@ def build() -> None:
             <a href="#warnings">Warnings</a>
             <a href="#diagram">Diagram</a>
             <a href="#source">Source</a>
+            <a href="#faq">FAQ</a>
           </nav>
           <dl class="meta">
             <div><dt>Categories</dt><dd>{category_links}</dd></div>
@@ -749,6 +774,7 @@ def build() -> None:
             {source_note}
           </section>
           {related_html}
+          {faq_html}
         """,
                 json_ld={
                     "@context": "https://schema.org",
@@ -766,6 +792,20 @@ def build() -> None:
                                 "alternateName": pattern["aliases"],
                                 "inDefinedTermSet": canonical_url("/patterns/"),
                             },
+                        },
+                        {
+                            "@type": "FAQPage",
+                            "mainEntity": [
+                                {
+                                    "@type": "Question",
+                                    "name": question,
+                                    "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": answer,
+                                    },
+                                }
+                                for question, answer in faq_items
+                            ],
                         },
                         breadcrumb_ld(
                             [
