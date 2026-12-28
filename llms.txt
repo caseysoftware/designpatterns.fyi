@@ -13,6 +13,7 @@
 - [Catalogs](https://designpatterns.fyi/catalogs/): Source catalogs used to build the library
 - [Glossary](https://designpatterns.fyi/glossary/): Terms used on this site
 - [Sitemap](https://designpatterns.fyi/sitemap/): Full site map
+- [Full library extract](https://designpatterns.fyi/llms-full.txt): Short answers for every pattern
 
 ## Categories
 - [Creational](https://designpatterns.fyi/categories/creational/): Patterns that decide how objects, aggregates, and families of objects come into existence.

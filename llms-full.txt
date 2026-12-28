@@ -1,0 +1,3145 @@
+# designpatterns.fyi full library
+
+> A clearing house of software design patterns, published by CaseySoftware, LLC. Updated 2026-12-27. The library holds 314 patterns in 12 categories, drawn from 36 source catalogs. Each entry below is the short answer from the pattern page.
+
+## Patterns
+
+### API Composition
+
+https://designpatterns.fyi/patterns/api-composition/
+
+API Composition is a cloud design pattern. Assemble a client response by calling several services and combining their results.
+
+Use API Composition when a screen or API needs fields that live in more than one service.
+
+Avoid API Composition: In-memory joins of large datasets are inefficient; composition fits modest result sets.
+
+### API Gateway
+
+https://designpatterns.fyi/patterns/api-gateway/
+
+API Gateway is a distributed and cloud pattern. Provide a single entry point that routes, aggregates, and offloads work for clients.
+
+Use API Gateway when clients call many services directly and must be updated when topology changes.
+
+Avoid API Gateway: The gateway can become a bottleneck and a single point of failure if it is not scaled and isolated.
+
+### Abstract Factory
+
+https://designpatterns.fyi/patterns/abstract-factory/
+
+Abstract Factory is a creational pattern. Create families of related objects without naming their concrete classes.
+
+Use Abstract Factory when construction sites repeat the same family switch for several related types.
+
+Avoid Abstract Factory: Adding a new product role forces every factory implementation to grow a new method.
+
+### Acceptor-Connector
+
+https://designpatterns.fyi/patterns/acceptor-connector/
+
+Acceptor-Connector is a concurrency pattern. Separate connection setup from the service that runs after a connection is established.
+
+Use Acceptor-Connector when service handlers currently also listen, accept, or connect.
+
+Avoid Acceptor-Connector: An acceptor that creates handlers without a bound on connections can exhaust file descriptors.
+
+### Action-Domain-Responder
+
+https://designpatterns.fyi/patterns/action-domain-responder/
+
+Action-Domain-Responder is an enterprise application pattern. Split one HTTP interaction into an Action, a Domain entry point, and a Responder that builds the response.
+
+Use Action-Domain-Responder when controller methods both call domain logic and set HTTP status, headers, or cookies.
+
+Avoid Action-Domain-Responder: Each interaction needs extra Action and Responder classes that a tiny handler does not justify.
+
+### Active Object
+
+https://designpatterns.fyi/patterns/active-object/
+
+Active Object is a concurrency pattern. Decouple method invocation from execution by running the object on its own thread.
+
+Use Active Object when many threads call methods on one object that owns mutable state.
+
+Avoid Active Object: Every call pays queueing and context-switch cost, which is wasteful for tiny methods.
+
+### Active Record
+
+https://designpatterns.fyi/patterns/active-record/
+
+Active Record is an enterprise application pattern. Wrap a database row in an object that carries both data and domain logic.
+
+Use Active Record when each important table already corresponds to one business concept with a handful of methods.
+
+Avoid Active Record: Active Record couples the domain to the schema, so a normalized redesign forces changes through business types.
+
+### Adapter
+
+https://designpatterns.fyi/patterns/adapter/
+
+Adapter is a structural pattern. Convert one interface into another that clients already expect.
+
+Use Adapter when a useful class cannot be passed where the client expects a different interface.
+
+Avoid Adapter: An adapter that adds new behavior is doing decorator or facade work under the wrong name.
+
+### Aggregate
+
+https://designpatterns.fyi/patterns/aggregate/
+
+Aggregate is a domain modeling pattern. Cluster entities and value objects behind a root that enforces invariants.
+
+Use Aggregate when invariants that span parent and child records are checked in UI or service code after the data has already been written.
+
+Avoid Aggregate: An aggregate that is too large becomes a contention hotspot and a slow load; keep the boundary around true invariants.
+
+### Aggregator
+
+https://designpatterns.fyi/patterns/aggregator/
+
+Aggregator is an integration pattern. Collect related messages and combine them into one.
+
+Use Aggregator when a later step cannot proceed until several related replies have arrived.
+
+Avoid Aggregator: Aggregator state must be durable if a crash would otherwise lose collected fragments.
+
+### Ambassador
+
+https://designpatterns.fyi/patterns/ambassador/
+
+Ambassador is a distributed and cloud pattern. Send network requests through a helper process that handles retries, logging, or security.
+
+Use Ambassador when each service implements its own retry, timeout, and TLS settings for the same dependency.
+
+Avoid Ambassador: The extra hop adds latency and another process that must be deployed, monitored, and patched.
+
+### Anti-Corruption Layer
+
+https://designpatterns.fyi/patterns/anti-corruption-layer/
+
+Anti-Corruption Layer is a domain modeling pattern. Translate between a new model and a legacy or foreign model so the new model stays clean.
+
+Use Anti-Corruption Layer when local domain objects carry legacy status codes, table names, or vendor field names that domain experts do not use.
+
+Avoid Anti-Corruption Layer: A translation layer adds latency, mapping code, and a second model of the same facts; skip it when the other model is already a good fit.
+
+### Application Controller
+
+https://designpatterns.fyi/patterns/application-controller/
+
+Application Controller is an enterprise application pattern. Centralize screen navigation and the flow of an application.
+
+Use Application Controller when the next screen depends on user role, prior answers, or a multi-step wizard.
+
+Avoid Application Controller: An Application Controller is unnecessary when each request has a fixed, obvious next view.
+
+### Association Table Mapping
+
+https://designpatterns.fyi/patterns/association-table-mapping/
+
+Association Table Mapping is an enterprise application pattern. Store a many-to-many association as a table of foreign keys.
+
+Use Association Table Mapping when objects on both sides hold collections of the other type, and the schema has no place for those links.
+
+Avoid Association Table Mapping: Updating a many-to-many collection by deleting all links and reinserting them can break concurrent editors and audit history.
+
+### Asynchronous Completion Token
+
+https://designpatterns.fyi/patterns/asynchronous-completion-token/
+
+Asynchronous Completion Token is a concurrency pattern. Carry the state needed to finish an asynchronous operation when it later completes.
+
+Use Asynchronous Completion Token when completions arrive later with little more than a handle and a status.
+
+Avoid Asynchronous Completion Token: A token that outlives its buffers produces use-after-free on completion.
+
+### Asynchronous Request-Reply
+
+https://designpatterns.fyi/patterns/asynchronous-request-reply/
+
+Asynchronous Request-Reply is a distributed and cloud pattern. Accept a request immediately and let the client poll or wait for the result.
+
+Use Asynchronous Request-Reply when clients time out even though the server later completes the work.
+
+Avoid Asynchronous Request-Reply: Clients must handle pending, succeeded, and failed states; a fire-and-forget reply is not enough.
+
+### Backends for Frontends
+
+https://designpatterns.fyi/patterns/backends-for-frontends/
+
+Backends for Frontends is a distributed and cloud pattern. Give each frontend its own backend tailored to that client's needs.
+
+Use Backends for Frontends when one API payload tries to satisfy mobile, web, and partner clients at once.
+
+Avoid Backends for Frontends: Each extra backend is another deployable with its own auth, monitoring, and drift risk.
+
+### Balking
+
+https://designpatterns.fyi/patterns/balking/
+
+Balking is a concurrency pattern. Skip an action when the object is not in a state that can accept it.
+
+Use Balking when an operation is legal only in a particular object state, such as idle or dirty.
+
+Avoid Balking: A silent balk can drop work that the caller assumed had happened.
+
+### Big Ball of Mud
+
+https://designpatterns.fyi/patterns/big-ball-of-mud/
+
+Big Ball of Mud is a domain modeling pattern. Recognize a system with no clear boundaries so it can be contained or replaced.
+
+Use Big Ball of Mud when a change in one feature regularly breaks unrelated features that share tables, globals, or utility modules.
+
+Avoid Big Ball of Mud: Calling a system a big ball of mud is a diagnosis, not a license to rewrite everything at once.
+
+### Binding Properties
+
+https://designpatterns.fyi/patterns/binding-properties/
+
+Binding Properties is a concurrency pattern. Keep properties on different objects synchronized through coordinated observers.
+
+Use Binding Properties when the same value lives on a widget, a view model, and sometimes a domain object.
+
+Avoid Binding Properties: Two-way bindings can loop unless updates are marked as originating from the binding.
+
+### Blackboard
+
+https://designpatterns.fyi/patterns/blackboard/
+
+Blackboard is an architectural pattern. Let independent specialists contribute knowledge to a shared store until a solution emerges.
+
+Use Blackboard when several independent heuristics contribute partial answers to one evolving solution.
+
+Avoid Blackboard: A shared board becomes a contention and consistency hotspot if specialists write without a clear protocol.
+
+### Bounded Context
+
+https://designpatterns.fyi/patterns/bounded-context/
+
+Bounded Context is a domain modeling pattern. Draw an explicit boundary around a model and the language that belongs to it.
+
+Use Bounded Context when the same term, such as customer or product, means different things in two departments and the code still uses one class for both.
+
+Avoid Bounded Context: A bounded context is a model boundary, which is not automatically the same thing as a microservice or a repository.
+
+### Bridge
+
+https://designpatterns.fyi/patterns/bridge/
+
+Bridge is a structural pattern. Split an abstraction from its implementation so each can vary independently.
+
+Use Bridge when class names encode two independent dimensions, such as shape and renderer.
+
+Avoid Bridge: A single implementation with no second axis does not need a bridge.
+
+### Broker
+
+https://designpatterns.fyi/patterns/broker/
+
+Broker is an architectural pattern. Coordinate remote service invocation so distributed components stay decoupled.
+
+Use Broker when clients embed host names, ports, or protocol details for remote services.
+
+Avoid Broker: The broker is a central dependency; if it fails, clients cannot find servers.
+
+### Builder
+
+https://designpatterns.fyi/patterns/builder/
+
+Builder is a creational pattern. Construct a complex object step by step, separating construction from representation.
+
+Use Builder when constructors take long lists of optional arguments that callers struggle to read.
+
+Avoid Builder: A type with a handful of required fields is clearer with a plain constructor.
+
+### Bulkhead
+
+https://designpatterns.fyi/patterns/bulkhead/
+
+Bulkhead is a distributed and cloud pattern. Isolate resources into pools so a failure in one pool does not sink the rest.
+
+Use Bulkhead when a slow downstream service causes timeouts on unrelated endpoints.
+
+Avoid Bulkhead: Idle capacity in one partition cannot always help a busy partition, so utilization drops.
+
+### Business Delegate
+
+https://designpatterns.fyi/patterns/business-delegate/
+
+Business Delegate is an enterprise application pattern. Give presentation code a local stand-in for remote business services.
+
+Use Business Delegate when presentation classes contain JNDI lookups, remote stubs, and network exception handling.
+
+Avoid Business Delegate: A Business Delegate that exposes every remote method one-for-one does not reduce coupling.
+
+### Business Object
+
+https://designpatterns.fyi/patterns/business-object/
+
+Business Object is an enterprise application pattern. Model a domain concept with its data and behavior as a business-tier object.
+
+Use Business Object when domain rules are implemented in session beans that only manipulate data holders.
+
+Avoid Business Object: Business Objects that are exposed as remote fine-grained components create network chatter.
+
+### CQRS
+
+https://designpatterns.fyi/patterns/cqrs/
+
+CQRS is a distributed and cloud pattern. Use different models for reading data and for updating it.
+
+Use CQRS when read queries fight the write schema with heavy joins or repeated aggregations.
+
+Avoid CQRS: Most CRUD systems do not need CQRS; the split adds moving parts and eventual consistency.
+
+### Cache-Aside
+
+https://designpatterns.fyi/patterns/cache-aside/
+
+Cache-Aside is a distributed and cloud pattern. Load data into a cache on demand and keep the cache and store loosely coupled.
+
+Use Cache-Aside when the same records are read from the database far more often than they change.
+
+Avoid Cache-Aside: Stale reads are possible between a store write and cache invalidation.
+
+### Caching
+
+https://designpatterns.fyi/patterns/caching/
+
+Caching is a resource management pattern. Keep frequently used resources close at hand and preserve their identity.
+
+Use Caching when the same resource is fetched repeatedly with little change.
+
+Avoid Caching: Stale cache entries serve wrong data unless invalidation or expiry is designed.
+
+### Canonical Data Model
+
+https://designpatterns.fyi/patterns/canonical-data-model/
+
+Canonical Data Model is an integration pattern. Agree on one data format that every application translates to and from.
+
+Use Canonical Data Model when the integration estate has a growing set of pairwise format converters.
+
+Avoid Canonical Data Model: A canonical model that tries to include every application's quirks becomes a bloated union nobody likes.
+
+### Chain of Responsibility
+
+https://designpatterns.fyi/patterns/chain-of-responsibility/
+
+Chain of Responsibility is a behavioral pattern. Pass a request along a chain of handlers until one of them handles it.
+
+Use Chain of Responsibility when the same request is checked by several independent rules before any real work happens.
+
+Avoid Chain of Responsibility: A request can fall off the end of the chain with no handler, so the design needs an explicit default or failure path.
+
+### Channel Adapter
+
+https://designpatterns.fyi/patterns/channel-adapter/
+
+Channel Adapter is an integration pattern. Connect an application to a messaging system through an adapter.
+
+Use Channel Adapter when a vendor product can write files or expose a database but cannot publish to the broker.
+
+Avoid Channel Adapter: An adapter that polls too aggressively can overload the application it is meant to protect.
+
+### Channel Purger
+
+https://designpatterns.fyi/patterns/channel-purger/
+
+Channel Purger is an integration pattern. Remove leftover messages from a channel.
+
+Use Channel Purger when a test run left messages on a queue that the next test will consume by mistake.
+
+Avoid Channel Purger: Purging a production channel destroys business messages that may still be needed.
+
+### Chaos Engineering
+
+https://designpatterns.fyi/patterns/chaos-engineering/
+
+Chaos Engineering is a cloud design pattern. Inject controlled failures to learn how a system behaves under fault.
+
+Use Chaos Engineering when failover and retry behavior have never been exercised under realistic faults.
+
+Avoid Chaos Engineering: Experiments need a stop condition, a blast radius, and an owner who can abort.
+
+### Choreography
+
+https://designpatterns.fyi/patterns/choreography/
+
+Choreography is a distributed and cloud pattern. Let each service decide the next step of a business operation without a central orchestrator.
+
+Use Choreography when a business process spans several services that already publish domain events.
+
+Avoid Choreography: The workflow is implicit, so tracing, timeouts, and compensation are harder to reason about.
+
+### Circuit Breaker
+
+https://designpatterns.fyi/patterns/circuit-breaker/
+
+Circuit Breaker is a distributed and cloud pattern. Stop calling a failing dependency for a while so it can recover and callers fail fast.
+
+Use Circuit Breaker when callers block until timeout whenever a dependency slows down.
+
+Avoid Circuit Breaker: A breaker that trips too easily turns a few errors into a self-inflicted outage.
+
+### Claim Check
+
+https://designpatterns.fyi/patterns/claim-check/
+
+Claim Check is an integration pattern. Store a large payload and send a token that can retrieve it later.
+
+Use Claim Check when messages regularly approach or exceed the broker's size limit.
+
+Avoid Claim Check: If the store entry expires or is deleted before a late consumer retrieves it, the claim cannot be honored.
+
+### Class Table Inheritance
+
+https://designpatterns.fyi/patterns/class-table-inheritance/
+
+Class Table Inheritance is an enterprise application pattern. Store an inheritance hierarchy with one table per class.
+
+Use Class Table Inheritance when subclasses add substantial fields that would leave a single table sparse.
+
+Avoid Class Table Inheritance: Loading a subclass requires joins across every level of the hierarchy, which can be costly.
+
+### Client Session State
+
+https://designpatterns.fyi/patterns/client-session-state/
+
+Client Session State is an enterprise application pattern. Store session state on the client.
+
+Use Client Session State when the application runs on several servers and sticky sessions are undesirable.
+
+Avoid Client Session State: Clients can read and alter session data unless it is signed or encrypted.
+
+### Client-Dispatcher-Server
+
+https://designpatterns.fyi/patterns/client-dispatcher-server/
+
+Client-Dispatcher-Server is a distributed and cloud pattern. Use a dispatcher to locate servers and hide connection setup from clients.
+
+Use Client-Dispatcher-Server when clients contain hostnames or ports that must change whenever a server is redeployed.
+
+Avoid Client-Dispatcher-Server: The dispatcher becomes an availability dependency; if it is down, clients cannot find servers even when those servers are healthy.
+
+### Client-Server
+
+https://designpatterns.fyi/patterns/client-server/
+
+Client-Server is an architectural pattern. Split requesters and providers so clients ask servers for services.
+
+Use Client-Server when several users or programs need the same data or computation.
+
+Avoid Client-Server: The server is a capacity and availability bottleneck unless it is scaled and monitored.
+
+### Coarse-Grained Lock
+
+https://designpatterns.fyi/patterns/coarse-grained-lock/
+
+Coarse-Grained Lock is a concurrency pattern. Lock a set of related objects with a single lock.
+
+Use Coarse-Grained Lock when invariants span a parent object and its children, such as an order and its lines.
+
+Avoid Coarse-Grained Lock: A coarse lock reduces concurrency when sessions often need only one member of the group.
+
+### Command
+
+https://designpatterns.fyi/patterns/command/
+
+Command is a behavioral pattern. Encapsulate a request as an object so it can be queued, logged, or undone.
+
+Use Command when the same operation is triggered from menus, shortcuts, and remote calls, each with its own copy of the call.
+
+Avoid Command: Every distinct action becomes a class or closure, which can explode the type count in a large UI.
+
+### Command Message
+
+https://designpatterns.fyi/patterns/command-message/
+
+Command Message is an integration pattern. Send a message whose purpose is to invoke a procedure on the receiver.
+
+Use Command Message when a producer needs another service to perform a write, not just observe a state change.
+
+Avoid Command Message: A command implies a single owner; broadcasting the same instruction to many consumers invites duplicate side effects.
+
+### Command Processor
+
+https://designpatterns.fyi/patterns/command-processor/
+
+Command Processor is a behavioral pattern. Manage command objects, including scheduling and undo.
+
+Use Command Processor when commands already exist, but undo history and execution order are handled ad hoc in the UI.
+
+Avoid Command Processor: A single processor can become a throughput bottleneck if every command must pass through it.
+
+### Compensating Transaction
+
+https://designpatterns.fyi/patterns/compensating-transaction/
+
+Compensating Transaction is a distributed and cloud pattern. Undo completed steps when a later step of an eventually consistent operation fails.
+
+Use Compensating Transaction when a multi-step operation can fail after some services have already committed.
+
+Avoid Compensating Transaction: Compensation is semantic, not a perfect rollback; other transactions may have observed the intermediate state.
+
+### Competing Consumers
+
+https://designpatterns.fyi/patterns/competing-consumers/
+
+Competing Consumers is an integration pattern. Let several consumers pull from the same channel so work is shared.
+
+Use Competing Consumers when queue depth grows because one consumer cannot keep up.
+
+Avoid Competing Consumers: Competing consumers destroy arrival order unless a resequencer or partitioning restores it.
+
+### Component Configurator
+
+https://designpatterns.fyi/patterns/component-configurator/
+
+Component Configurator is an architectural pattern. Link and unlink component implementations at runtime without rewriting the application.
+
+Use Component Configurator when the service must stay up while a component implementation is replaced or patched.
+
+Avoid Component Configurator: Hot swap is unsafe if in-flight calls still hold the old implementation.
+
+### Composed Message Processor
+
+https://designpatterns.fyi/patterns/composed-message-processor/
+
+Composed Message Processor is an integration pattern. Split a message, route the parts, and reaggregate the results.
+
+Use Composed Message Processor when a single request contains items that belong to different backend systems.
+
+Avoid Composed Message Processor: Partial failure is the hard case: the processor must define whether to compensate, retry, or return a mixed result.
+
+### Composite
+
+https://designpatterns.fyi/patterns/composite/
+
+Composite is a structural pattern. Treat individual objects and compositions of objects through the same interface.
+
+Use Composite when operations on a tree start with type tests for leaf versus group.
+
+Avoid Composite: A composite interface that includes child-management methods forces leaves to stub those methods.
+
+### Composite Entity
+
+https://designpatterns.fyi/patterns/composite-entity/
+
+Composite Entity is an enterprise application pattern. Represent a graph of related persistent objects as one coarse-grained entity.
+
+Use Composite Entity when clients make many remote calls to load a parent and each of its children.
+
+Avoid Composite Entity: A Composite Entity that grows to include loosely related objects becomes a large, hard-to-lock aggregate.
+
+### Composite View
+
+https://designpatterns.fyi/patterns/composite-view/
+
+Composite View is an enterprise application pattern. Build a page from smaller view fragments.
+
+Use Composite View when the same header and footer markup is pasted into every template.
+
+Avoid Composite View: Too many tiny fragments make it hard to see the page as a whole.
+
+### Compute Resource Consolidation
+
+https://designpatterns.fyi/patterns/compute-resource-consolidation/
+
+Compute Resource Consolidation is a distributed and cloud pattern. Combine several tasks into one computational unit to reduce overhead.
+
+Use Compute Resource Consolidation when many compute instances sit mostly idle between short tasks.
+
+Avoid Compute Resource Consolidation: A failure or resource leak in the shared unit can affect every consolidated task.
+
+### Concrete Table Inheritance
+
+https://designpatterns.fyi/patterns/concrete-table-inheritance/
+
+Concrete Table Inheritance is an enterprise application pattern. Store an inheritance hierarchy with one table per concrete class.
+
+Use Concrete Table Inheritance when most queries and screens deal with one concrete subclass at a time.
+
+Avoid Concrete Table Inheritance: Duplicated base columns can drift if a shared field is added to one concrete table and not the others.
+
+### Conformist
+
+https://designpatterns.fyi/patterns/conformist/
+
+Conformist is a domain modeling pattern. Adopt the upstream model as-is when translation is not worth the cost.
+
+Use Conformist when the upstream team rejects requests to change names, fields, or workflows for downstream convenience.
+
+Avoid Conformist: Conformist is a poor choice when the upstream model would corrupt a core domain that is the product's distinctive value.
+
+### Content Enricher
+
+https://designpatterns.fyi/patterns/content-enricher/
+
+Content Enricher is an integration pattern. Add missing data to a message before it continues.
+
+Use Content Enricher when several consumers perform the same lookup to fill in fields the producer omitted.
+
+Avoid Content Enricher: Enrichment against stale reference data writes outdated values into the message.
+
+### Content Filter
+
+https://designpatterns.fyi/patterns/content-filter/
+
+Content Filter is an integration pattern. Remove unneeded data from a message.
+
+Use Content Filter when consumers receive large payloads and ignore most of the fields.
+
+Avoid Content Filter: Removing a field that a later hop still needs causes failures far from the filter.
+
+### Content-Based Router
+
+https://designpatterns.fyi/patterns/content-based-router/
+
+Content-Based Router is an integration pattern. Route a message according to fields inside the message.
+
+Use Content-Based Router when the same message type must be handled by different systems depending on a field value.
+
+Avoid Content-Based Router: Routing on payload fields couples the router to the message schema; a field rename breaks the policy.
+
+### Context Map
+
+https://designpatterns.fyi/patterns/context-map/
+
+Context Map is a domain modeling pattern. Describe the relationships among bounded contexts.
+
+Use Context Map when nobody can say which team owns a given term or which system is allowed to change a shared identifier.
+
+Avoid Context Map: A context map that is drawn once and never updated becomes fiction as soon as a new integration appears.
+
+### Context Object
+
+https://designpatterns.fyi/patterns/context-object/
+
+Context Object is an enterprise application pattern. Carry request or protocol state in a form the rest of the application can use without depending on the container.
+
+Use Context Object when service methods take an HTTP request or servlet context as a parameter.
+
+Avoid Context Object: A Context Object that exposes the raw request recreates the coupling it was meant to hide.
+
+### Control Bus
+
+https://designpatterns.fyi/patterns/control-bus/
+
+Control Bus is an integration pattern. Use a separate messaging path to administer and monitor the integration solution.
+
+Use Control Bus when operators SSH to individual hosts to restart adapters or change log levels.
+
+Avoid Control Bus: A control bus with weak authentication is a remote administration back door.
+
+### Controller
+
+https://designpatterns.fyi/patterns/controller/
+
+Controller is a responsibility assignment pattern. Give system-event handling to a non-UI object that represents a use case or the system.
+
+Use Controller when UI classes contain the sequence of domain operations for a use case.
+
+Avoid Controller: A single system-wide controller becomes a bloated facade if every event lands there.
+
+### Coordinator
+
+https://designpatterns.fyi/patterns/coordinator/
+
+Coordinator is a resource management pattern. Coordinate access to resources that several participants share.
+
+Use Coordinator when several participants must share a limited set of resources.
+
+Avoid Coordinator: The coordinator is a bottleneck and a single point of failure unless it is made resilient.
+
+### Core Domain
+
+https://designpatterns.fyi/patterns/core-domain/
+
+Core Domain is a domain modeling pattern. Identify the part of the model that is the product's distinctive value.
+
+Use Core Domain when the rules that sales or operations treat as the company's advantage live in spreadsheets or in one person's head.
+
+Avoid Core Domain: Calling everything core is the same as calling nothing core; the label has to exclude most of the system.
+
+### Correlation Identifier
+
+https://designpatterns.fyi/patterns/correlation-identifier/
+
+Correlation Identifier is an integration pattern. Mark a reply with an identifier that matches it to the original request.
+
+Use Correlation Identifier when a client has several outstanding requests and replies arrive on one shared queue.
+
+Avoid Correlation Identifier: Reusing identifiers, or generating ones that can collide, matches the wrong reply to a request.
+
+### Counted Pointer
+
+https://designpatterns.fyi/patterns/counted-pointer/
+
+Counted Pointer is a resource management pattern. Share a dynamically allocated object through handles that maintain a reference count.
+
+Use Counted Pointer when several objects must share one heap instance and none of them is the clear owner.
+
+Avoid Counted Pointer: Cycles of counted pointers keep the count above zero and leak unless a weak handle breaks the cycle.
+
+### Creator
+
+https://designpatterns.fyi/patterns/creator/
+
+Creator is a responsibility assignment pattern. Assign creation of an object to a class that contains, records, or closely uses it.
+
+Use Creator when callers construct child objects that another class will immediately store.
+
+Avoid Creator: Creator is a poor fit when construction is complex, conditional, or needs a family of types; a factory may be clearer.
+
+### Customer-Supplier
+
+https://designpatterns.fyi/patterns/customer-supplier/
+
+Customer-Supplier is a domain modeling pattern. Make the downstream team's needs an explicit input to the upstream team's planning.
+
+Use Customer-Supplier when a downstream release regularly slips because an upstream API changed without notice.
+
+Avoid Customer-Supplier: Customer-supplier requires some upstream willingness to negotiate; if that willingness is absent, conformist or an anti-corruption layer may be the honest choice.
+
+### Data Lake
+
+https://designpatterns.fyi/patterns/data-lake/
+
+Data Lake is a cloud design pattern. Store large volumes of structured and unstructured data in native form for later analysis.
+
+Use Data Lake when analysts cannot answer new questions because only pre-aggregated data was kept.
+
+Avoid Data Lake: A lake without catalog, ownership, and quality rules becomes unusable.
+
+### Data Mapper
+
+https://designpatterns.fyi/patterns/data-mapper/
+
+Data Mapper is an enterprise application pattern. Move data between objects and a database while keeping each independent of the other.
+
+Use Data Mapper when domain classes contain connection objects, SQL strings, or ORM annotations that dominate the type.
+
+Avoid Data Mapper: Hand-written mappers are expensive; for simple CRUD, Active Record or a gateway may be enough.
+
+### Data Transfer Object
+
+https://designpatterns.fyi/patterns/data-transfer-object/
+
+Data Transfer Object is a distributed and cloud pattern. Carry a bundle of data between processes in one call.
+
+Use Data Transfer Object when clients issue many calls to assemble one view of related data.
+
+Avoid Data Transfer Object: A DTO that mirrors the entire domain becomes a second model that must be kept in sync.
+
+### Database Session State
+
+https://designpatterns.fyi/patterns/database-session-state/
+
+Database Session State is an enterprise application pattern. Store session data as committed data in the database.
+
+Use Database Session State when users lose wizards or shopping carts when an application server restarts.
+
+Avoid Database Session State: Every request that touches the session now pays a database read and write.
+
+### Datatype Channel
+
+https://designpatterns.fyi/patterns/datatype-channel/
+
+Datatype Channel is an integration pattern. Use a separate channel for each data type.
+
+Use Datatype Channel when consumers contain large switch statements on a message-type field.
+
+Avoid Datatype Channel: One channel per type multiplies operational objects; hundreds of rarely used channels are hard to manage.
+
+### Dead Letter Channel
+
+https://designpatterns.fyi/patterns/dead-letter-channel/
+
+Dead Letter Channel is an integration pattern. Move messages that cannot be delivered to a channel for later inspection.
+
+Use Dead Letter Channel when messages disappear after a retry limit and nobody can recover the payload.
+
+Avoid Dead Letter Channel: Dead letters that are not alerted on will accumulate until a business process is quietly broken.
+
+### Decorator
+
+https://designpatterns.fyi/patterns/decorator/
+
+Decorator is a structural pattern. Attach extra responsibilities to an object at runtime while keeping its interface.
+
+Use Decorator when subclass names list combinations of optional features.
+
+Avoid Decorator: A long decorator stack makes runtime behavior hard to see in a debugger.
+
+### Delegation
+
+https://designpatterns.fyi/patterns/delegation/
+
+Delegation is a structural pattern. Extend behavior by forwarding work to a composed object instead of subclassing.
+
+Use Delegation when a subclass exists only to reuse a handful of methods from an unrelated parent.
+
+Avoid Delegation: Forwarding every method by hand is tedious and drifts when the helper interface grows.
+
+### Dependency Injection
+
+https://designpatterns.fyi/patterns/dependency-injection/
+
+Dependency Injection is a creational pattern. Supply an object with its collaborators from the outside instead of constructing them internally.
+
+Use Dependency Injection when constructors or methods call new on infrastructure types the class does not own.
+
+Avoid Dependency Injection: Injecting every primitive and local helper produces constructors that no human can read.
+
+### Dependent Mapping
+
+https://designpatterns.fyi/patterns/dependent-mapping/
+
+Dependent Mapping is an enterprise application pattern. Let one class perform the database mapping for a child class.
+
+Use Dependent Mapping when child rows are always inserted, updated, and deleted together with a parent row.
+
+Avoid Dependent Mapping: If another aggregate needs to reference the child by identity, the child is no longer a dependent.
+
+### Deployment Stamps
+
+https://designpatterns.fyi/patterns/deployment-stamps/
+
+Deployment Stamps is a distributed and cloud pattern. Deploy independent copies of an application, including its data stores, as stamps.
+
+Use Deployment Stamps when one tenant's load or data volume degrades service for everyone else.
+
+Avoid Deployment Stamps: Every stamp multiplies infrastructure cost, monitoring, and upgrade work.
+
+### Detour
+
+https://designpatterns.fyi/patterns/detour/
+
+Detour is an integration pattern. Send a message through extra validation or diagnostic steps when a condition is met.
+
+Use Detour when a new validation step should apply only to some messages or only during a trial.
+
+Avoid Detour: A detour that is left on forever becomes an accidental permanent hop with extra failure modes.
+
+### Dispatcher View
+
+https://designpatterns.fyi/patterns/dispatcher-view/
+
+Dispatcher View is an enterprise application pattern. Let a controller dispatch to a view, with business processing deferred until view rendering.
+
+Use Dispatcher View when many pages only display data and do not run a multi-step business transaction.
+
+Avoid Dispatcher View: Deferring business processing into the view pulls logic into templates and helpers.
+
+### Document Message
+
+https://designpatterns.fyi/patterns/document-message/
+
+Document Message is an integration pattern. Send a message whose purpose is to pass a data document.
+
+Use Document Message when a producer publishes a complete record that several consumers interpret differently.
+
+Avoid Document Message: A document that silently implies a command, such as 'here is an order, so ship it', confuses ownership of the side effect.
+
+### Domain Event
+
+https://designpatterns.fyi/patterns/domain-event/
+
+Domain Event is a domain modeling pattern. Record something meaningful that happened in the domain.
+
+Use Domain Event when a single domain operation has grown a list of follow-up calls to unrelated modules.
+
+Avoid Domain Event: An event is a statement of fact; using it as a disguised command hides who is responsible for accepting or rejecting the work.
+
+### Domain Model
+
+https://designpatterns.fyi/patterns/domain-model/
+
+Domain Model is an enterprise application pattern. Represent the domain as objects that combine behavior and data.
+
+Use Domain Model when the same entity is updated from several use cases, and each path applies a slightly different set of rules.
+
+Avoid Domain Model: A Domain Model is costly when the application is mostly data entry with little behavior beyond persistence.
+
+### Domain Service
+
+https://designpatterns.fyi/patterns/domain-service/
+
+Domain Service is a domain modeling pattern. Place a domain operation on a standalone service when it does not belong to an entity or value object.
+
+Use Domain Service when a business operation needs two or more aggregates, and neither one can own the rule without loading the other.
+
+Avoid Domain Service: A domain service that only forwards getters and setters is a sign the model has become anemic.
+
+### Domain Store
+
+https://designpatterns.fyi/patterns/domain-store/
+
+Domain Store is an enterprise application pattern. Persist a domain object model with a separate persistence mechanism.
+
+Use Domain Store when business objects extend persistence base classes or carry container callbacks.
+
+Avoid Domain Store: Transparent persistence can hide expensive loads and writes behind ordinary field access.
+
+### Double-Checked Locking
+
+https://designpatterns.fyi/patterns/double-checked-locking/
+
+Double-Checked Locking is a concurrency pattern. Avoid locking on the common path by checking a condition before and after acquiring the lock.
+
+Use Double-Checked Locking when a resource is expensive to create and is needed only after first use.
+
+Avoid Double-Checked Locking: Without a correct memory model—volatile, atomic, or equivalent—the first check can see a partially constructed object.
+
+### Durable Subscriber
+
+https://designpatterns.fyi/patterns/durable-subscriber/
+
+Durable Subscriber is an integration pattern. Keep a subscription alive so a consumer still receives messages sent while it was offline.
+
+Use Durable Subscriber when a subscriber misses events whenever it is restarted or deployed.
+
+Avoid Durable Subscriber: Durable subscriptions accumulate backlog while a consumer is down; disk and retention limits still apply.
+
+### Dynamic Router
+
+https://designpatterns.fyi/patterns/dynamic-router/
+
+Dynamic Router is an integration pattern. Let routing rules change while the system is running.
+
+Use Dynamic Router when destinations are added or removed more often than the router is released.
+
+Avoid Dynamic Router: A mutable rule store is a production control plane; bad updates can misroute the entire stream.
+
+### Eager Acquisition
+
+https://designpatterns.fyi/patterns/eager-acquisition/
+
+Eager Acquisition is a resource management pattern. Acquire resources up front so later access is predictable.
+
+Use Eager Acquisition when every request path needs the same resource.
+
+Avoid Eager Acquisition: Eager setup lengthens startup and can acquire resources the current run never uses.
+
+### Embedded Value
+
+https://designpatterns.fyi/patterns/embedded-value/
+
+Embedded Value is an enterprise application pattern. Map a value object onto columns of its owner's table.
+
+Use Embedded Value when a domain type is a value object whose fields always travel with one owner.
+
+Avoid Embedded Value: Embedding a large or rarely used value widens the owner table and loads unused columns on every read.
+
+### Entity
+
+https://designpatterns.fyi/patterns/entity/
+
+Entity is a domain modeling pattern. Model an object whose identity stays the same even as its attributes change.
+
+Use Entity when users ask whether two records are the same person or account even after names, emails, or addresses have changed.
+
+Avoid Entity: Do not invent entities for concepts that have no continuity; many of those are value objects.
+
+### Entity-Attribute-Value
+
+https://designpatterns.fyi/patterns/entity-attribute-value/
+
+Entity-Attribute-Value is an enterprise application pattern. Store sparse or user-defined attributes as entity, attribute, and value rows.
+
+Use Entity-Attribute-Value when each instance uses only a small fraction of a large, shared attribute catalog.
+
+Avoid Entity-Attribute-Value: The database engine cannot enforce types, ranges, or required fields on a generic value column; that work moves into metadata and application code.
+
+### Envelope Wrapper
+
+https://designpatterns.fyi/patterns/envelope-wrapper/
+
+Envelope Wrapper is an integration pattern. Wrap a message with headers or encryption required by the next hop.
+
+Use Envelope Wrapper when a partner or gateway rejects messages that lack required headers or signatures.
+
+Avoid Envelope Wrapper: Forgetting to unwrap leaves downstream systems parsing the envelope instead of the payload.
+
+### Event Message
+
+https://designpatterns.fyi/patterns/event-message/
+
+Event Message is an integration pattern. Send a message that announces that something happened.
+
+Use Event Message when several downstream systems need to know that a business fact changed.
+
+Avoid Event Message: An event that is really a disguised command leaves nobody clearly responsible for the required action.
+
+### Event Sourcing
+
+https://designpatterns.fyi/patterns/event-sourcing/
+
+Event Sourcing is a distributed and cloud pattern. Store every change as an event and rebuild state by replaying those events.
+
+Use Event Sourcing when the business needs a trustworthy history of every change, not only the latest row.
+
+Avoid Event Sourcing: Event schemas must evolve carefully; old events remain in the log forever.
+
+### Event-Based Asynchronous
+
+https://designpatterns.fyi/patterns/event-based-asynchronous/
+
+Event-Based Asynchronous is a concurrency pattern. Report completion of asynchronous work through events rather than blocking waits.
+
+Use Event-Based Asynchronous when a UI or event-loop thread must start work that cannot finish before the current handler returns.
+
+Avoid Event-Based Asynchronous: Completion handlers that touch UI state must run on the thread the UI requires.
+
+### Event-Driven Architecture
+
+https://designpatterns.fyi/patterns/event-driven-architecture/
+
+Event-Driven Architecture is an architectural pattern. Have components communicate by producing and reacting to events.
+
+Use Event-Driven Architecture when one business action must notify several independent downstream systems.
+
+Avoid Event-Driven Architecture: Eventual consistency is harder to explain to users and to debug than a single transaction.
+
+### Event-Driven Consumer
+
+https://designpatterns.fyi/patterns/event-driven-consumer/
+
+Event-Driven Consumer is an integration pattern. Have the messaging system deliver a message as soon as it arrives.
+
+Use Event-Driven Consumer when users or downstream systems notice delay that matches the poll interval.
+
+Avoid Event-Driven Consumer: A push consumer that cannot keep up needs prefetch limits and backpressure, or it will be flooded.
+
+### Evictor
+
+https://designpatterns.fyi/patterns/evictor/
+
+Evictor is a resource management pattern. Decide when and which unused resources to release.
+
+Use Evictor when a cache, pool, or session table grows until the process hits a limit.
+
+Avoid Evictor: An aggressive evictor causes thrashing if it drops resources that are about to be used again.
+
+### Extension Interface
+
+https://designpatterns.fyi/patterns/extension-interface/
+
+Extension Interface is a structural pattern. Export multiple interfaces from a component so it can grow without breaking clients.
+
+Use Extension Interface when a component interface grows with every new client feature request.
+
+Avoid Extension Interface: A query that returns a loosely typed extension pushes cast errors to runtime.
+
+### Extension Object
+
+https://designpatterns.fyi/patterns/extension-object/
+
+Extension Object is a structural pattern. Add optional interfaces to an object without changing its core type.
+
+Use Extension Object when a core interface grows methods that only one client family calls.
+
+Avoid Extension Object: Stringly named extensions lose compile-time checking and collide across teams.
+
+### External Configuration Store
+
+https://designpatterns.fyi/patterns/external-configuration-store/
+
+External Configuration Store is a distributed and cloud pattern. Keep configuration outside the deployment package in a central store.
+
+Use External Configuration Store when the same build cannot be promoted because environment values are baked in.
+
+Avoid External Configuration Store: The configuration store becomes a runtime dependency; cache values and define startup behavior if it is down.
+
+### Facade
+
+https://designpatterns.fyi/patterns/facade/
+
+Facade is a structural pattern. Offer a simple, unified interface to a larger subsystem.
+
+Use Facade when clients import many subsystem types to complete one routine task.
+
+Avoid Facade: A facade that grows every subsystem method becomes a second, messier API.
+
+### Factory
+
+https://designpatterns.fyi/patterns/factory/
+
+Factory is a creational pattern. Encapsulate creation of a complex object or aggregate.
+
+Use Factory when clients assemble an aggregate in several steps and can save it half-built.
+
+Avoid Factory: A factory for a simple value with a clear constructor adds a type without adding safety.
+
+### Factory Method
+
+https://designpatterns.fyi/patterns/factory-method/
+
+Factory Method is a creational pattern. Define a creation interface and let subclasses choose the concrete class to instantiate.
+
+Use Factory Method when a shared algorithm constructs a collaborator with a hard-coded concrete class.
+
+Avoid Factory Method: A creator hierarchy that exists only to call constructors adds types without buying flexibility.
+
+### Federated Identity
+
+https://designpatterns.fyi/patterns/federated-identity/
+
+Federated Identity is a distributed and cloud pattern. Delegate authentication to an external identity provider.
+
+Use Federated Identity when users must create a separate account for an application that already knows them through another provider.
+
+Avoid Federated Identity: The identity provider is now on the login path; its outage blocks sign-in.
+
+### File Transfer
+
+https://designpatterns.fyi/patterns/file-transfer/
+
+File Transfer is an integration pattern. Have one application write a file that another application later reads.
+
+Use File Transfer when operators copy CSV or XML dumps between systems on a nightly schedule.
+
+Avoid File Transfer: File exchange is a poor fit when the consumer needs a result within seconds.
+
+### Fluent Interface
+
+https://designpatterns.fyi/patterns/fluent-interface/
+
+Fluent Interface is a behavioral pattern. Design an API so method calls chain and read as a small language.
+
+Use Fluent Interface when object setup requires many setter calls whose order and completeness are easy to get wrong.
+
+Avoid Fluent Interface: A fluent chain can hide that intermediate calls mutate shared state or perform I/O.
+
+### Flyweight
+
+https://designpatterns.fyi/patterns/flyweight/
+
+Flyweight is a structural pattern. Share common state so a large number of similar objects stay cheap.
+
+Use Flyweight when memory grows linearly with item count even though most items share the same core data.
+
+Avoid Flyweight: Mutable intrinsic state lets one client's change appear in every other client.
+
+### Foreign Key Mapping
+
+https://designpatterns.fyi/patterns/foreign-key-mapping/
+
+Foreign Key Mapping is an enterprise application pattern. Map an object association to a foreign key between tables.
+
+Use Foreign Key Mapping when an object holds a reference to another object, and the schema already has a foreign-key column for that link.
+
+Avoid Foreign Key Mapping: Many-to-many associations do not fit a single foreign key on either side; they need an association table.
+
+### Format Indicator
+
+https://designpatterns.fyi/patterns/format-indicator/
+
+Format Indicator is an integration pattern. Mark a message with the format of its data.
+
+Use Format Indicator when a channel currently carries two schema versions during a rolling upgrade.
+
+Avoid Format Indicator: An indicator that nobody validates is useless; consumers must reject unknown formats instead of guessing.
+
+### Forwarder-Receiver
+
+https://designpatterns.fyi/patterns/forwarder-receiver/
+
+Forwarder-Receiver is an integration pattern. Decouple peers from the details of sending and receiving messages.
+
+Use Forwarder-Receiver when application classes open sockets or HTTP clients directly and mix protocol handling with domain logic.
+
+Avoid Forwarder-Receiver: A thin proxy that still leaks transport types into the domain interface does not actually isolate the peers.
+
+### Front Controller
+
+https://designpatterns.fyi/patterns/front-controller/
+
+Front Controller is an enterprise application pattern. Send all requests through one handler that coordinates the response.
+
+Use Front Controller when some pages enforce login and others forget, because each handler is independent.
+
+Avoid Front Controller: A Front Controller that also contains business logic becomes a bottleneck and a god object.
+
+### Future
+
+https://designpatterns.fyi/patterns/future/
+
+Future is a concurrency pattern. Return a placeholder for a result that will be available later.
+
+Use Future when a caller starts work that will finish later and still needs the result.
+
+Avoid Future: Waiting on a future from the same thread that must fulfill it deadlocks.
+
+### Gatekeeper
+
+https://designpatterns.fyi/patterns/gatekeeper/
+
+Gatekeeper is a distributed and cloud pattern. Validate and sanitize requests on a dedicated host before they reach private backends.
+
+Use Gatekeeper when backend services with sensitive data are reachable from the public network.
+
+Avoid Gatekeeper: The gatekeeper is a choke point; it must be scaled, patched, and monitored as a critical component.
+
+### Gateway
+
+https://designpatterns.fyi/patterns/gateway/
+
+Gateway is an enterprise application pattern. Encapsulate access to an external system or resource.
+
+Use Gateway when vendor SDK types appear in domain or service method signatures.
+
+Avoid Gateway: A Gateway that merely forwards every vendor method without translation adds a layer and little isolation.
+
+### Gateway Aggregation
+
+https://designpatterns.fyi/patterns/gateway-aggregation/
+
+Gateway Aggregation is a distributed and cloud pattern. Have a gateway combine several backend calls into one client request.
+
+Use Gateway Aggregation when a client issues several backend calls to render one view.
+
+Avoid Gateway Aggregation: The gateway's latency is roughly the slowest backend call, plus aggregation time.
+
+### Gateway Offloading
+
+https://designpatterns.fyi/patterns/gateway-offloading/
+
+Gateway Offloading is a distributed and cloud pattern. Move shared work such as TLS termination or authentication onto a gateway.
+
+Use Gateway Offloading when each service implements its own TLS, token validation, or compression.
+
+Avoid Gateway Offloading: Offloaded authentication must still be enforced; backends should not trust unsigned headers from the open network.
+
+### Gateway Routing
+
+https://designpatterns.fyi/patterns/gateway-routing/
+
+Gateway Routing is a distributed and cloud pattern. Expose one endpoint that routes requests to the right backend service.
+
+Use Gateway Routing when clients are configured with a growing list of service URLs.
+
+Avoid Gateway Routing: A misconfigured route can send traffic to the wrong service or drop it entirely.
+
+### Generic Subdomain
+
+https://designpatterns.fyi/patterns/generic-subdomain/
+
+Generic Subdomain is a domain modeling pattern. Treat supporting capabilities that are not distinctive as generic subdomains.
+
+Use Generic Subdomain when the team is writing a custom identity, notification, or ledger system that several vendors already sell.
+
+Avoid Generic Subdomain: Generic does not mean unimportant; a failed login or a wrong ledger posting can still sink the product.
+
+### Geo-Replication
+
+https://designpatterns.fyi/patterns/geo-replication/
+
+Geo-Replication is a cloud design pattern. Copy data across regions so reads stay local and a region failure does not lose the dataset.
+
+Use Geo-Replication when users far from the primary region see slow reads.
+
+Avoid Geo-Replication: Replication lag means readers can see stale data unless the application accounts for it.
+
+### Geode
+
+https://designpatterns.fyi/patterns/geode/
+
+Geode is a distributed and cloud pattern. Run backend nodes in several geographies, each able to serve any client.
+
+Use Geode when users far from the primary region see consistently high latency.
+
+Avoid Geode: Multi-region writes need a conflict and consistency story; replication lag is visible to users.
+
+### Guaranteed Delivery
+
+https://designpatterns.fyi/patterns/guaranteed-delivery/
+
+Guaranteed Delivery is an integration pattern. Persist messages so they survive a crash of the messaging system.
+
+Use Guaranteed Delivery when a broker restart causes orders or payments to disappear from the queue.
+
+Avoid Guaranteed Delivery: Durable writes add latency and disk cost; not every telemetry ping needs this guarantee.
+
+### Guarded Suspension
+
+https://designpatterns.fyi/patterns/guarded-suspension/
+
+Guarded Suspension is a concurrency pattern. Wait until both a lock and a precondition are available before proceeding.
+
+Use Guarded Suspension when a thread must wait until a shared object reaches a particular state, such as non-empty.
+
+Avoid Guarded Suspension: A missed signal leaves the waiter asleep even after the guard becomes true.
+
+### HTTP Header Routing
+
+https://designpatterns.fyi/patterns/http-header-routing/
+
+HTTP Header Routing is a cloud design pattern. Route API requests by an HTTP header rather than by hostname or path.
+
+Use HTTP Header Routing when public paths cannot change, but requests still need to reach different backends.
+
+Avoid HTTP Header Routing: Caches and CDNs often ignore custom headers unless they are configured to vary on them.
+
+### Half-Sync/Half-Async
+
+https://designpatterns.fyi/patterns/half-sync-half-async/
+
+Half-Sync/Half-Async is a concurrency pattern. Split a system into synchronous and asynchronous layers joined by a queue.
+
+Use Half-Sync/Half-Async when I/O must stay event-driven, while business services are written as blocking calls.
+
+Avoid Half-Sync/Half-Async: The queue is a new source of latency, overflow, and back-pressure decisions.
+
+### Health Endpoint Monitoring
+
+https://designpatterns.fyi/patterns/health-endpoint-monitoring/
+
+Health Endpoint Monitoring is a distributed and cloud pattern. Expose endpoints that external tools can poll to check application health.
+
+Use Health Endpoint Monitoring when load balancers send traffic to instances that cannot reach their database.
+
+Avoid Health Endpoint Monitoring: A health endpoint that always returns success is worse than none, because it hides failure.
+
+### Hexagonal Architecture
+
+https://designpatterns.fyi/patterns/hexagonal-architecture/
+
+Hexagonal Architecture is an architectural pattern. Put the domain at the center and attach UI, storage, and other adapters through ports.
+
+Use Hexagonal Architecture when domain tests require a database, web server, or vendor SDK.
+
+Avoid Hexagonal Architecture: Ports that merely mirror a framework API do not isolate the core.
+
+### High Cohesion
+
+https://designpatterns.fyi/patterns/high-cohesion/
+
+High Cohesion is a responsibility assignment pattern. Keep the responsibilities of a class or subsystem focused and related.
+
+Use High Cohesion when a class has methods that serve unrelated actors or use cases.
+
+Avoid High Cohesion: Extreme splitting can produce classes so small that understanding a use case requires hopping through many types.
+
+### Hostname Routing
+
+https://designpatterns.fyi/patterns/hostname-routing/
+
+Hostname Routing is a cloud design pattern. Expose each API service on its own hostname.
+
+Use Hostname Routing when service teams collide on a shared reverse-proxy or gateway configuration.
+
+Avoid Hostname Routing: Clients and SDKs must track multiple hostnames, or a directory has to hide them.
+
+### Idempotent Receiver
+
+https://designpatterns.fyi/patterns/idempotent-receiver/
+
+Idempotent Receiver is an integration pattern. Make repeated delivery of the same message safe.
+
+Use Idempotent Receiver when duplicate rows or double charges appear after consumer restarts.
+
+Avoid Idempotent Receiver: Idempotency keys must be stable; generating a new id on retry defeats the check.
+
+### Identity Field
+
+https://designpatterns.fyi/patterns/identity-field/
+
+Identity Field is an enterprise application pattern. Store a database identity on an object so memory and row stay matched.
+
+Use Identity Field when updates locate rows by name or other mutable attributes and occasionally hit the wrong record.
+
+Avoid Identity Field: Exposing a surrogate key as a business identifier couples clients to persistence details.
+
+### Identity Map
+
+https://designpatterns.fyi/patterns/identity-map/
+
+Identity Map is an enterprise application pattern. Load each object once and look it up from a map on later references.
+
+Use Identity Map when the same customer object appears twice in memory with different field values after two loads.
+
+Avoid Identity Map: A process-wide Identity Map becomes a stale cache and a memory leak unless entries are expired or scoped.
+
+### Immutable Infrastructure
+
+https://designpatterns.fyi/patterns/immutable-infrastructure/
+
+Immutable Infrastructure is a cloud design pattern. Replace servers or images instead of changing them in place.
+
+Use Immutable Infrastructure when production hosts differ from each other and from the documented baseline.
+
+Avoid Immutable Infrastructure: Immutable replacement requires automated image builds and a deploy path that can drain traffic.
+
+### Implicit Lock
+
+https://designpatterns.fyi/patterns/implicit-lock/
+
+Implicit Lock is a concurrency pattern. Let framework or supertype code acquire offline locks on behalf of application code.
+
+Use Implicit Lock when application methods sometimes forget to acquire the offline lock before editing.
+
+Avoid Implicit Lock: Implicit locking can acquire locks the developer did not expect, including on read paths.
+
+### Inbox and Outbox
+
+https://designpatterns.fyi/patterns/inbox-and-outbox/
+
+Inbox and Outbox is a distributed and cloud pattern. Persist incoming and outgoing messages with local state so delivery stays reliable.
+
+Use Inbox and Outbox when state changes commit but the corresponding events sometimes never appear.
+
+Avoid Inbox and Outbox: The relay can publish a message more than once; consumers still need idempotency.
+
+### Index Table
+
+https://designpatterns.fyi/patterns/index-table/
+
+Index Table is a distributed and cloud pattern. Maintain indexes over fields that queries frequently filter on.
+
+Use Index Table when queries filter on a field that is not the store's primary key.
+
+Avoid Index Table: Index tables can drift from the source data unless writes update both, or a reliable projector exists.
+
+### Indirection
+
+https://designpatterns.fyi/patterns/indirection/
+
+Indirection is a responsibility assignment pattern. Insert an intermediate object so two other objects are not directly coupled.
+
+Use Indirection when domain or UI code imports a concrete infrastructure or vendor type.
+
+Avoid Indirection: An intermediary that only forwards calls without adapting or protecting anything is extra noise.
+
+### Information Expert
+
+https://designpatterns.fyi/patterns/information-expert/
+
+Information Expert is a responsibility assignment pattern. Assign a responsibility to the class that has the information needed to fulfill it.
+
+Use Information Expert when callers extract fields from an object only to compute a value the object could compute.
+
+Avoid Information Expert: The expert may be the wrong owner if the operation would overload that class or couple it to unrelated concerns.
+
+### Inheritance Mappers
+
+https://designpatterns.fyi/patterns/inheritance-mappers/
+
+Inheritance Mappers is an enterprise application pattern. Organize mappers that persist an inheritance hierarchy.
+
+Use Inheritance Mappers when finders contain growing switch statements on a discriminator or table name.
+
+Avoid Inheritance Mappers: Inheritance Mappers add structure that is wasted on a hierarchy with one concrete class.
+
+### Intention-Revealing Interfaces
+
+https://designpatterns.fyi/patterns/intention-revealing-interfaces/
+
+Intention-Revealing Interfaces is a domain modeling pattern. Name types and operations so they say what they do in the ubiquitous language.
+
+Use Intention-Revealing Interfaces when callers set several flags in a particular order to achieve a business result that has no named operation.
+
+Avoid Intention-Revealing Interfaces: A revealing name cannot rescue an operation that does the wrong thing; the implementation still has to match the promise.
+
+### Interceptor
+
+https://designpatterns.fyi/patterns/interceptor/
+
+Interceptor is a behavioral pattern. Insert services transparently into a framework's request path.
+
+Use Interceptor when the same cross-cutting step is copied into many request handlers.
+
+Avoid Interceptor: A long interceptor stack makes the real handler hard to find and the failure path hard to follow.
+
+### Interpreter
+
+https://designpatterns.fyi/patterns/interpreter/
+
+Interpreter is a behavioral pattern. Represent a grammar and evaluate sentences written in that language.
+
+Use Interpreter when users or configuration files express rules in a small, repeating grammar.
+
+Avoid Interpreter: Each grammar rule becomes a class, so a growing language produces a large, rigid hierarchy.
+
+### Invalid Message Channel
+
+https://designpatterns.fyi/patterns/invalid-message-channel/
+
+Invalid Message Channel is an integration pattern. Route messages a receiver cannot process onto a dedicated channel.
+
+Use Invalid Message Channel when a consumer loops on the same malformed message and stops processing the queue.
+
+Avoid Invalid Message Channel: An invalid channel that nobody watches becomes a silent graveyard of lost business.
+
+### Iterator
+
+https://designpatterns.fyi/patterns/iterator/
+
+Iterator is a behavioral pattern. Walk through a collection without exposing how the collection is stored.
+
+Use Iterator when client loops contain storage-specific details such as indexes, child pointers, or page tokens.
+
+Avoid Iterator: An iterator that assumes a frozen collection will skip or repeat elements if the collection mutates during the walk.
+
+### Join
+
+https://designpatterns.fyi/patterns/join/
+
+Join is a concurrency pattern. Coordinate concurrent work by waiting for a set of messages or tasks to arrive together.
+
+Use Join when a later step must wait for several independent messages or tasks to finish.
+
+Avoid Join: A join that waits for a message that never arrives hangs unless a timeout or cancel path exists.
+
+### Layer Supertype
+
+https://designpatterns.fyi/patterns/layer-supertype/
+
+Layer Supertype is an enterprise application pattern. Give every type in a layer a common supertype.
+
+Use Layer Supertype when every domain class repeats the same identity, dirty-tracking, or validation scaffolding.
+
+Avoid Layer Supertype: A Layer Supertype that accumulates unrelated helpers becomes a god base class.
+
+### Layered Architecture
+
+https://designpatterns.fyi/patterns/layered-architecture/
+
+Layered Architecture is an architectural pattern. Isolate the domain layer from UI, application, and infrastructure concerns.
+
+Use Layered Architecture when business rules are scattered across UI handlers and database procedures.
+
+Avoid Layered Architecture: An anemic domain layer that only holds data does not justify the extra mapping.
+
+### Layers
+
+https://designpatterns.fyi/patterns/layers/
+
+Layers is an architectural pattern. Organize a system into levels of abstraction, each using the services of the level below.
+
+Use Layers when UI code opens database connections or speaks a wire protocol directly.
+
+Avoid Layers: Strict layering adds hops and mapping code that a small program may not need.
+
+### Lazy Acquisition
+
+https://designpatterns.fyi/patterns/lazy-acquisition/
+
+Lazy Acquisition is a resource management pattern. Acquire a resource only when it is first needed.
+
+Use Lazy Acquisition when startup opens resources that many runs never use.
+
+Avoid Lazy Acquisition: The first request after idle time pays a latency spike that eager setup would have hidden.
+
+### Lazy Initialization
+
+https://designpatterns.fyi/patterns/lazy-initialization/
+
+Lazy Initialization is a creational pattern. Delay creating an object or computing a value until it is first needed.
+
+Use Lazy Initialization when startup time is dominated by objects a typical request never touches.
+
+Avoid Lazy Initialization: The first request pays a latency spike that eager setup would have absorbed at start.
+
+### Lazy Load
+
+https://designpatterns.fyi/patterns/lazy-load/
+
+Lazy Load is an enterprise application pattern. Return an object that does not yet hold all its data, and fetch the rest when needed.
+
+Use Lazy Load when a list screen loads full object graphs even though it only displays names and identifiers.
+
+Avoid Lazy Load: Lazy Load can produce the N+1 query problem when a loop touches an association on every item.
+
+### Leader Election
+
+https://designpatterns.fyi/patterns/leader-election/
+
+Leader Election is a distributed and cloud pattern. Elect one instance to coordinate work among a set of peers.
+
+Use Leader Election when a scheduled job runs once per replica instead of once per cluster.
+
+Avoid Leader Election: Split brain is the central hazard; fencing tokens or equivalent protection are required for exclusive writes.
+
+### Leader/Followers
+
+https://designpatterns.fyi/patterns/leader-followers/
+
+Leader/Followers is a concurrency pattern. Let a pool of threads take turns waiting for events and promoting a new leader.
+
+Use Leader/Followers when a pool of threads must wait on a shared set of event handles.
+
+Avoid Leader/Followers: Leader promotion is subtle: a bug can leave the handle set with no waiter.
+
+### Leasing
+
+https://designpatterns.fyi/patterns/leasing/
+
+Leasing is a resource management pattern. Grant time-limited access to a resource and reclaim it when the lease expires.
+
+Use Leasing when clients crash or disconnect while holding resources.
+
+Avoid Leasing: A lease that expires while the client is still working causes sudden loss of access.
+
+### Lock
+
+https://designpatterns.fyi/patterns/lock/
+
+Lock is a concurrency pattern. Give one thread exclusive access to a resource while others wait.
+
+Use Lock when shared mutable state is read and written from more than one thread.
+
+Avoid Lock: Locks held too long serialize the system and destroy throughput.
+
+### Lookup
+
+https://designpatterns.fyi/patterns/lookup/
+
+Lookup is a resource management pattern. Find a resource through a lookup service instead of hard-wiring its location.
+
+Use Lookup when clients embed addresses, paths, or connection strings for shared resources.
+
+Avoid Lookup: The lookup service is itself a dependency that must be available and secured.
+
+### Low Coupling
+
+https://designpatterns.fyi/patterns/low-coupling/
+
+Low Coupling is a responsibility assignment pattern. Assign responsibilities so dependencies between elements stay weak.
+
+Use Low Coupling when a change in one class repeatedly breaks several others.
+
+Avoid Low Coupling: Driving coupling to zero can scatter a simple collaboration across too many intermediaries.
+
+### Mapper
+
+https://designpatterns.fyi/patterns/mapper/
+
+Mapper is an enterprise application pattern. Set up communication between two independent objects.
+
+Use Mapper when two layers currently reference each other's concrete types just to exchange data.
+
+Avoid Mapper: A Mapper that both sides depend on becomes a hidden coupling point.
+
+### Marker Interface
+
+https://designpatterns.fyi/patterns/marker-interface/
+
+Marker Interface is a structural pattern. Use an empty interface to attach metadata or a role to a class.
+
+Use Marker Interface when a framework branches on class names or package names to decide whether an object is eligible.
+
+Avoid Marker Interface: A marker that later needs methods forces every implementer to change, so add methods only when the role truly requires them.
+
+### Master-Slave
+
+https://designpatterns.fyi/patterns/master-slave/
+
+Master-Slave is a behavioral pattern. Have a master split work among identical slaves and combine their results.
+
+Use Master-Slave when a computation can be partitioned into independent subproblems with a clear combine step.
+
+Avoid Master-Slave: If slaves must share mutable state, the master-slave split hides races rather than removing them.
+
+### Materialized View
+
+https://designpatterns.fyi/patterns/materialized-view/
+
+Materialized View is a distributed and cloud pattern. Keep a precomputed view of data shaped for the queries that read it.
+
+Use Materialized View when the same expensive join or aggregation runs on every page load.
+
+Avoid Materialized View: Views go stale unless the update path is designed; readers must tolerate or detect lag.
+
+### Mediator
+
+https://designpatterns.fyi/patterns/mediator/
+
+Mediator is a behavioral pattern. Centralize communication so colleagues do not refer to each other directly.
+
+Use Mediator when objects hold many references to peers solely to keep those peers in sync.
+
+Avoid Mediator: The mediator can grow into a god object that knows every rule in the screen or workflow.
+
+### Memento
+
+https://designpatterns.fyi/patterns/memento/
+
+Memento is a behavioral pattern. Capture an object's state so it can be restored later without breaking encapsulation.
+
+Use Memento when users need undo, redo, or a return to a named checkpoint.
+
+Avoid Memento: Snapshots of large object graphs consume memory quickly if history is unbounded.
+
+### Message
+
+https://designpatterns.fyi/patterns/message/
+
+Message is an integration pattern. Package data as a message that can travel through a messaging system.
+
+Use Message when producers dump unstructured payloads onto a queue and consumers guess the type from context.
+
+Avoid Message: Stuffing an entire database row or file into every message wastes bandwidth and couples consumers to unused fields.
+
+### Message Broker
+
+https://designpatterns.fyi/patterns/message-broker/
+
+Message Broker is an integration pattern. Decouple senders and receivers through a central broker.
+
+Use Message Broker when each application holds connection details for several other applications.
+
+Avoid Message Broker: A broker is shared infrastructure; its outage or misconfiguration affects every connected application.
+
+### Message Bus
+
+https://designpatterns.fyi/patterns/message-bus/
+
+Message Bus is an integration pattern. Give applications a shared communication backbone with a common command set.
+
+Use Message Bus when the integration map is a tangle of one-off connections between systems.
+
+Avoid Message Bus: A bus that every team writes to without governance becomes a dumping ground of incompatible messages.
+
+### Message Channel
+
+https://designpatterns.fyi/patterns/message-channel/
+
+Message Channel is an integration pattern. Connect applications through a virtual pipe that carries messages.
+
+Use Message Channel when producers currently hold connection strings for each downstream process.
+
+Avoid Message Channel: A single catch-all channel mixes unrelated traffic and makes routing and security harder.
+
+### Message Dispatcher
+
+https://designpatterns.fyi/patterns/message-dispatcher/
+
+Message Dispatcher is an integration pattern. Have one consumer receive messages and hand them to a pool of performers.
+
+Use Message Dispatcher when one process must handle many messages concurrently without opening many broker connections.
+
+Avoid Message Dispatcher: If the dispatcher acknowledges before a performer finishes, a crash can lose work.
+
+### Message Expiration
+
+https://designpatterns.fyi/patterns/message-expiration/
+
+Message Expiration is an integration pattern. Give a message a lifetime after which it should be discarded.
+
+Use Message Expiration when consumers occasionally apply updates that are older than the data they already have.
+
+Avoid Message Expiration: Expiring a message silently can hide a real outage; expired items still need monitoring.
+
+### Message Filter
+
+https://designpatterns.fyi/patterns/message-filter/
+
+Message Filter is an integration pattern. Drop messages that do not match a criterion.
+
+Use Message Filter when a consumer acknowledges most messages without doing any work.
+
+Avoid Message Filter: A filter that drops messages silently can hide producer bugs if the criterion is wrong.
+
+### Message History
+
+https://designpatterns.fyi/patterns/message-history/
+
+Message History is an integration pattern. Record the path a message took through the system.
+
+Use Message History when a failed message cannot be traced through the integration hops it visited.
+
+Avoid Message History: History that grows without a cap bloats every message on a long path.
+
+### Message Router
+
+https://designpatterns.fyi/patterns/message-router/
+
+Message Router is an integration pattern. Consume from one channel and republish to another based on conditions.
+
+Use Message Router when producers contain destination names for several downstream systems.
+
+Avoid Message Router: A router that embeds too much business workflow becomes a hard-to-test process engine.
+
+### Message Sequence
+
+https://designpatterns.fyi/patterns/message-sequence/
+
+Message Sequence is an integration pattern. Split a large payload into a numbered sequence of messages.
+
+Use Message Sequence when a payload exceeds the broker's maximum message size.
+
+Avoid Message Sequence: Reassembly state must time out; otherwise incomplete sequences leak memory on the consumer.
+
+### Message Store
+
+https://designpatterns.fyi/patterns/message-store/
+
+Message Store is an integration pattern. Keep a copy of messages for later audit or replay.
+
+Use Message Store when after a consumer bug, the original messages are no longer available to reprocess.
+
+Avoid Message Store: A message store that keeps payloads forever becomes a retention and privacy liability.
+
+### Message Translator
+
+https://designpatterns.fyi/patterns/message-translator/
+
+Message Translator is an integration pattern. Convert a message from one format to another.
+
+Use Message Translator when a consumer rejects messages because field names or encodings do not match its schema.
+
+Avoid Message Translator: A translator that silently drops unknown fields can hide data the receiver actually needed.
+
+### Messaging
+
+https://designpatterns.fyi/patterns/messaging/
+
+Messaging is an integration pattern. Have applications communicate by sending messages through a common messaging system.
+
+Use Messaging when a producer must keep working even when a consumer is restarting or overloaded.
+
+Avoid Messaging: Messaging adds brokers, queues, and operational monitoring that a simple request-response API may not need.
+
+### Messaging Bridge
+
+https://designpatterns.fyi/patterns/messaging-bridge/
+
+Messaging Bridge is an integration pattern. Connect two messaging systems so messages can cross between them.
+
+Use Messaging Bridge when a acquired company runs a different message broker from the parent platform.
+
+Avoid Messaging Bridge: A bridge that copies everything creates a hidden coupling between two operational domains.
+
+### Messaging Endpoint
+
+https://designpatterns.fyi/patterns/messaging-endpoint/
+
+Messaging Endpoint is an integration pattern. Connect an application to a messaging channel.
+
+Use Messaging Endpoint when business handlers contain broker-specific connection and acknowledgement code.
+
+Avoid Messaging Endpoint: An endpoint that swallows errors and acknowledges anyway loses messages.
+
+### Messaging Gateway
+
+https://designpatterns.fyi/patterns/messaging-gateway/
+
+Messaging Gateway is an integration pattern. Hide messaging behind a domain-specific interface.
+
+Use Messaging Gateway when domain services build message headers and wait on reply queues.
+
+Avoid Messaging Gateway: A gateway that blocks for a reply still exposes callers to messaging timeouts and partial failure.
+
+### Messaging Mapper
+
+https://designpatterns.fyi/patterns/messaging-mapper/
+
+Messaging Mapper is an integration pattern. Move data between domain objects and messages.
+
+Use Messaging Mapper when send and receive handlers contain long field-by-field copy code.
+
+Avoid Messaging Mapper: A mapper that also enforces business rules mixes translation with policy.
+
+### Metadata Mapping
+
+https://designpatterns.fyi/patterns/metadata-mapping/
+
+Metadata Mapping is an enterprise application pattern. Hold object-relational mapping details in metadata rather than code.
+
+Use Metadata Mapping when dozens of mappers contain nearly identical load and save loops that differ only by field names.
+
+Avoid Metadata Mapping: Metadata that is harder to read than the code it replaces slows debugging of mapping bugs.
+
+### Microkernel
+
+https://designpatterns.fyi/patterns/microkernel/
+
+Microkernel is an architectural pattern. Keep a minimal core and plug extended or customer-specific services into it.
+
+Use Microkernel when the product ships in several editions that share a common core.
+
+Avoid Microkernel: A core that is too small pushes essential behavior into plugins and recreates coupling through the plugin API.
+
+### Microservices
+
+https://designpatterns.fyi/patterns/microservices/
+
+Microservices is an architectural pattern. Decompose a system into independently deployable services organized around business capabilities.
+
+Use Microservices when release coordination across teams has become the main delivery bottleneck.
+
+Avoid Microservices: Network calls, partial failure, and distributed data make operations much harder than a single process.
+
+### Model-View-Controller
+
+https://designpatterns.fyi/patterns/model-view-controller/
+
+Model-View-Controller is an architectural pattern. Separate domain state, presentation, and input handling in an interactive application.
+
+Use Model-View-Controller when the same domain data must appear in more than one view.
+
+Avoid Model-View-Controller: MVC variants disagree about who updates the view; mixing them in one codebase causes confusion.
+
+### Model-View-Presenter
+
+https://designpatterns.fyi/patterns/model-view-presenter/
+
+Model-View-Presenter is an architectural pattern. Keep a passive view and put presentation logic in a presenter.
+
+Use Model-View-Presenter when view classes contain branching that decides what the user is allowed to do.
+
+Avoid Model-View-Presenter: A presenter that knows widget types is no longer toolkit-independent.
+
+### Model-View-ViewModel
+
+https://designpatterns.fyi/patterns/model-view-viewmodel/
+
+Model-View-ViewModel is an architectural pattern. Bind a view to a view-model that exposes presentation state and commands.
+
+Use Model-View-ViewModel when the UI toolkit supports data binding between controls and objects.
+
+Avoid Model-View-ViewModel: A view-model that exposes domain entities directly leaks the model into the view.
+
+### Modular Monolith
+
+https://designpatterns.fyi/patterns/modular-monolith/
+
+Modular Monolith is an architectural pattern. Keep one deployable unit while enforcing module boundaries inside it.
+
+Use Modular Monolith when the codebase is one deployable, but packages already cluster around business capabilities.
+
+Avoid Modular Monolith: Module boundaries that are only folders, with free imports across them, will erode quickly.
+
+### Module
+
+https://designpatterns.fyi/patterns/module/
+
+Module is a structural pattern. Group related classes and operations into one named unit with a clear boundary.
+
+Use Module when unrelated features import each other's internal types.
+
+Avoid Module: Modules drawn around teams or frameworks rather than concepts recreate the same coupling under new names.
+
+### Money
+
+https://designpatterns.fyi/patterns/money/
+
+Money is a domain modeling pattern. Represent a monetary amount together with its currency.
+
+Use Money when totals drift by a cent after tax, discount, or allocation because rounding happens in several places with different rules.
+
+Avoid Money: A Money type does not remove the need for an agreed rounding policy; it only gives that policy one home.
+
+### Monitor Object
+
+https://designpatterns.fyi/patterns/monitor-object/
+
+Monitor Object is a concurrency pattern. Allow only one thread at a time to execute an object's synchronized methods.
+
+Use Monitor Object when a shared object has several methods that all touch the same mutable fields.
+
+Avoid Monitor Object: Synchronizing every method can serialize unrelated reads that a read-write lock would allow.
+
+### Multiton
+
+https://designpatterns.fyi/patterns/multiton/
+
+Multiton is a creational pattern. Keep a named set of instances and provide access to each by key.
+
+Use Multiton when callers independently construct objects that should be unique for a given name.
+
+Avoid Multiton: A multiton is still global state, keyed rather than singular, and complicates tests.
+
+### Naked Objects
+
+https://designpatterns.fyi/patterns/naked-objects/
+
+Naked Objects is an architectural pattern. Expose domain objects directly as the user interface, with behavior on the objects themselves.
+
+Use Naked Objects when the same entity fields and rules are restated in forms, services, and mapping code.
+
+Avoid Naked Objects: Generated screens rarely match the workflow or visual design that a public product needs.
+
+### Normalizer
+
+https://designpatterns.fyi/patterns/normalizer/
+
+Normalizer is an integration pattern. Convert messages that arrive in different formats into one common format.
+
+Use Normalizer when the same business event arrives as XML from one partner and JSON from another.
+
+Avoid Normalizer: A normalizer that maps distinct meanings onto the same field creates false uniformity.
+
+### Null Object
+
+https://designpatterns.fyi/patterns/null-object/
+
+Null Object is a behavioral pattern. Provide a do-nothing object so callers can avoid null checks.
+
+Use Null Object when call sites repeat the same null check before every use of an optional collaborator.
+
+Avoid Null Object: A null object can hide a missing dependency that should have been treated as an error.
+
+### Object Pool
+
+https://designpatterns.fyi/patterns/object-pool/
+
+Object Pool is a resource management pattern. Reuse a set of expensive objects instead of creating and destroying them on demand.
+
+Use Object Pool when construction of a type routinely opens a scarce operating-system or network resource.
+
+Avoid Object Pool: Pooled objects that retain caller-specific state will leak data across requests unless reset is mandatory and tested.
+
+### Observer
+
+https://designpatterns.fyi/patterns/observer/
+
+Observer is a behavioral pattern. Notify dependents automatically when a subject changes.
+
+Use Observer when several independent views or services must stay aligned with one changing source of truth.
+
+Avoid Observer: Notification order is rarely guaranteed, so observers must not depend on seeing updates in a particular sequence.
+
+### Open Host Service
+
+https://designpatterns.fyi/patterns/open-host-service/
+
+Open Host Service is a domain modeling pattern. Publish a protocol that other contexts can use to integrate.
+
+Use Open Host Service when each new consumer receives a custom query, file drop, or internal API tailored to that consumer alone.
+
+Avoid Open Host Service: An open host service is wasted effort when there is only one consumer and no prospect of more.
+
+### Optimistic Offline Lock
+
+https://designpatterns.fyi/patterns/optimistic-offline-lock/
+
+Optimistic Offline Lock is a concurrency pattern. Detect conflicting business transactions and roll back the loser.
+
+Use Optimistic Offline Lock when users edit the same records in sessions that last longer than a database transaction.
+
+Avoid Optimistic Offline Lock: High contention turns optimistic locking into a retry storm and wasted work.
+
+### Page Controller
+
+https://designpatterns.fyi/patterns/page-controller/
+
+Page Controller is an enterprise application pattern. Handle a request for one page or action with a dedicated controller.
+
+Use Page Controller when each URL or form post has a distinct flow that does not share much logic with other pages.
+
+Avoid Page Controller: Cross-cutting concerns such as authentication get copied into every page controller unless a shared layer exists.
+
+### Partial Acquisition
+
+https://designpatterns.fyi/patterns/partial-acquisition/
+
+Partial Acquisition is a resource management pattern. Acquire only the part of a resource that is needed now.
+
+Use Partial Acquisition when resources are large, and typical operations touch only a small part.
+
+Avoid Partial Acquisition: Partial loads add bookkeeping for which pieces are present and which are still missing.
+
+### Partnership
+
+https://designpatterns.fyi/patterns/partnership/
+
+Partnership is a domain modeling pattern. Have two teams coordinate planning so their contexts succeed or fail together.
+
+Use Partnership when a feature is worthless unless both contexts ship their half in the same release.
+
+Avoid Partnership: Partnership has a high coordination cost; do not use it for ordinary one-way consumption.
+
+### Path Routing
+
+https://designpatterns.fyi/patterns/path-routing/
+
+Path Routing is a cloud design pattern. Expose each API service as a path under a shared hostname.
+
+Use Path Routing when API consumers want one hostname for many services.
+
+Avoid Path Routing: A mistaken path rule can take down unrelated services on the same host.
+
+### Peer-to-Peer
+
+https://designpatterns.fyi/patterns/peer-to-peer/
+
+Peer-to-Peer is an architectural pattern. Let nodes act as both clients and servers without a central coordinator.
+
+Use Peer-to-Peer when participants can contribute storage, bandwidth, or computation.
+
+Avoid Peer-to-Peer: Discovery, trust, and consistency are harder without a central authority.
+
+### Pessimistic Offline Lock
+
+https://designpatterns.fyi/patterns/pessimistic-offline-lock/
+
+Pessimistic Offline Lock is a concurrency pattern. Allow only one business transaction at a time to work with a piece of data.
+
+Use Pessimistic Offline Lock when conflicts on the same records are common enough that retrying lost work is expensive.
+
+Avoid Pessimistic Offline Lock: A session that crashes while holding the lock blocks others until a timeout or cleanup runs.
+
+### Pipes and Filters
+
+https://designpatterns.fyi/patterns/pipes-and-filters/
+
+Pipes and Filters is an architectural pattern. Process a stream of data through independent filters connected by pipes.
+
+Use Pipes and Filters when data already moves through a sequence of independent transformations.
+
+Avoid Pipes and Filters: Shared global state between filters destroys the independence the style depends on.
+
+### Plugin
+
+https://designpatterns.fyi/patterns/plugin/
+
+Plugin is an enterprise application pattern. Link implementations during configuration rather than compilation.
+
+Use Plugin when test and production need different implementations of the same interface.
+
+Avoid Plugin: Plugin configuration that is wrong fails at runtime, often late, unless startup validates the binding.
+
+### Point-to-Point Channel
+
+https://designpatterns.fyi/patterns/point-to-point-channel/
+
+Point-to-Point Channel is an integration pattern. Deliver each message on a channel to exactly one receiver.
+
+Use Point-to-Point Channel when a command must be executed once, not once per subscriber.
+
+Avoid Point-to-Point Channel: Point-to-point delivery does not notify other systems that the work happened; they need a separate event.
+
+### Polling Consumer
+
+https://designpatterns.fyi/patterns/polling-consumer/
+
+Polling Consumer is an integration pattern. Have the consumer ask for the next message when it is ready.
+
+Use Polling Consumer when the consumer must finish one unit of work before it can accept another.
+
+Avoid Polling Consumer: A long poll interval adds latency even when the consumer is idle.
+
+### Polymorphism
+
+https://designpatterns.fyi/patterns/polymorphism/
+
+Polymorphism is a responsibility assignment pattern. Handle type-based variation with polymorphic operations instead of explicit branching.
+
+Use Polymorphism when several methods switch on the same type code or enumeration.
+
+Avoid Polymorphism: Polymorphism is unnecessary when there is only one behavior and no predicted variation.
+
+### Presentation-Abstraction-Control
+
+https://designpatterns.fyi/patterns/presentation-abstraction-control/
+
+Presentation-Abstraction-Control is an architectural pattern. Structure an interactive system as a hierarchy of agents, each with presentation, abstraction, and control.
+
+Use Presentation-Abstraction-Control when the interface is a hierarchy of panes, each with its own data and controls.
+
+Avoid Presentation-Abstraction-Control: A deep agent tree adds many small objects and messages that a simple form does not need.
+
+### Priority Queue
+
+https://designpatterns.fyi/patterns/priority-queue/
+
+Priority Queue is a distributed and cloud pattern. Process higher-priority requests before lower-priority ones.
+
+Use Priority Queue when interactive requests wait behind batch jobs on the same queue.
+
+Avoid Priority Queue: Low-priority work can starve unless aging or reserved capacity is designed in.
+
+### Private Class Data
+
+https://designpatterns.fyi/patterns/private-class-data/
+
+Private Class Data is a structural pattern. Restrict write access to an object's attributes by exposing them through a separate data holder.
+
+Use Private Class Data when fields that should be stable after construction still have setters.
+
+Avoid Private Class Data: Attributes that must change during the object's life do not belong in a write-once holder.
+
+### Proactor
+
+https://designpatterns.fyi/patterns/proactor/
+
+Proactor is a concurrency pattern. Complete asynchronous operations first, then dispatch the finished results to handlers.
+
+Use Proactor when the platform can complete reads and writes asynchronously and report the result later.
+
+Avoid Proactor: Proactor designs depend on OS or library support that not every platform provides equally.
+
+### Process Manager
+
+https://designpatterns.fyi/patterns/process-manager/
+
+Process Manager is an integration pattern. Keep the state of a multi-step process and decide the next message.
+
+Use Process Manager when a business flow waits for replies from several systems before choosing the next action.
+
+Avoid Process Manager: A process manager that also implements business rules from every participant becomes a monolith.
+
+### Protected Variations
+
+https://designpatterns.fyi/patterns/protected-variations/
+
+Protected Variations is a responsibility assignment pattern. Wrap predicted points of change behind a stable interface.
+
+Use Protected Variations when a vendor, format, or algorithm has already changed more than once.
+
+Avoid Protected Variations: Protecting every conceivable variation produces speculative interfaces that never pay off.
+
+### Prototype
+
+https://designpatterns.fyi/patterns/prototype/
+
+Prototype is a creational pattern. Create new objects by copying a prototypical instance.
+
+Use Prototype when object setup repeats expensive I/O or computation for nearly identical instances.
+
+Avoid Prototype: A shallow copy that shares mutable nested state lets one clone corrupt another.
+
+### Proxy
+
+https://designpatterns.fyi/patterns/proxy/
+
+Proxy is a structural pattern. Stand in for another object to control access, defer work, or hide location.
+
+Use Proxy when clients construct a heavy object long before any method is called.
+
+Avoid Proxy: A proxy that changes method meanings surprises clients who thought they held the real subject.
+
+### Publish-Subscribe Channel
+
+https://designpatterns.fyi/patterns/publish-subscribe-channel/
+
+Publish-Subscribe Channel is an integration pattern. Deliver a copy of each message to every interested subscriber.
+
+Use Publish-Subscribe Channel when multiple independent systems must each receive a copy of the same event.
+
+Avoid Publish-Subscribe Channel: Fan-out multiplies load; a slow subscriber can accumulate a private backlog.
+
+### Published Language
+
+https://designpatterns.fyi/patterns/published-language/
+
+Published Language is a domain modeling pattern. Use a well-documented shared language for communication between contexts.
+
+Use Published Language when consumers deserialize the producer's internal classes or copy its database column names into their own model.
+
+Avoid Published Language: A published language that nobody documents or versions is just another implicit coupling.
+
+### Publisher-Subscriber
+
+https://designpatterns.fyi/patterns/publisher-subscriber/
+
+Publisher-Subscriber is an integration pattern. Propagate state changes from one publisher to any number of subscribers.
+
+Use Publisher-Subscriber when a producer maintains a list of concrete listeners and updates that list whenever a new consumer appears.
+
+Avoid Publisher-Subscriber: Anonymous fan-out makes it hard to know who consumed an event and whether they succeeded.
+
+### Pure Fabrication
+
+https://designpatterns.fyi/patterns/pure-fabrication/
+
+Pure Fabrication is a responsibility assignment pattern. Invent a class that is not a domain concept when that assignment better serves coupling and cohesion.
+
+Use Pure Fabrication when a domain class is accumulating persistence, formatting, or integration duties.
+
+Avoid Pure Fabrication: Inventing fabrications for every operation produces an anemic domain and a pile of procedural services.
+
+### Quarantine
+
+https://designpatterns.fyi/patterns/quarantine/
+
+Quarantine is a distributed and cloud pattern. Hold external assets until they meet an agreed quality or security bar.
+
+Use Quarantine when production builds pull packages or images directly from public registries.
+
+Avoid Quarantine: Quarantine slows intake; emergency patches need a documented exception path.
+
+### Query Object
+
+https://designpatterns.fyi/patterns/query-object/
+
+Query Object is an enterprise application pattern. Represent a database query as an object.
+
+Use Query Object when a repository has a long list of findBy methods that differ only by optional filters.
+
+Avoid Query Object: A Query Object API that can express any SQL becomes a second, weaker query language.
+
+### Queue-Based Load Leveling
+
+https://designpatterns.fyi/patterns/queue-based-load-leveling/
+
+Queue-Based Load Leveling is a distributed and cloud pattern. Put a queue between producers and consumers to smooth bursts of load.
+
+Use Queue-Based Load Leveling when traffic arrives in bursts that overwhelm a downstream service.
+
+Avoid Queue-Based Load Leveling: The queue adds delay; callers that need an immediate result need another pattern.
+
+### RAII
+
+https://designpatterns.fyi/patterns/raii/
+
+RAII is a resource management pattern. Tie a resource's lifetime to an object's lifetime so acquisition and release stay paired.
+
+Use RAII when functions acquire a lock, file, or handle and must remember to release it on every exit.
+
+Avoid RAII: RAII depends on deterministic destruction; garbage-collected languages need an explicit close or using-style construct.
+
+### Rate Limiting
+
+https://designpatterns.fyi/patterns/rate-limiting/
+
+Rate Limiting is a distributed and cloud pattern. Cap how quickly a client or service may consume a resource.
+
+Use Rate Limiting when one client or tenant can exhaust a shared API or database.
+
+Avoid Rate Limiting: Limits that are too tight reject legitimate bursts and look like an outage.
+
+### Reactor
+
+https://designpatterns.fyi/patterns/reactor/
+
+Reactor is a concurrency pattern. Demultiplex incoming events and dispatch them to the handlers that registered for them.
+
+Use Reactor when one process must serve many connections or handles without a thread per handle.
+
+Avoid Reactor: A handler that blocks stalls every other handle on the same reactor thread.
+
+### Read-Write Lock
+
+https://designpatterns.fyi/patterns/read-write-lock/
+
+Read-Write Lock is a concurrency pattern. Allow many concurrent readers, but give writers exclusive access.
+
+Use Read-Write Lock when a shared structure is read often and written rarely.
+
+Avoid Read-Write Lock: Writer starvation occurs if a steady stream of readers never lets the write lock in.
+
+### Recipient List
+
+https://designpatterns.fyi/patterns/recipient-list/
+
+Recipient List is an integration pattern. Send a message to a computed list of recipients.
+
+Use Recipient List when the destinations for a message depend on data in the message or on a lookup.
+
+Avoid Recipient List: Partial fan-out is a real failure mode: some recipients get the message and others do not.
+
+### Record Set
+
+https://designpatterns.fyi/patterns/record-set/
+
+Record Set is an enterprise application pattern. Represent tabular data in memory.
+
+Use Record Set when UI grids and reports bind naturally to tables rather than to object graphs.
+
+Avoid Record Set: Record Set leaks column names into business logic and makes refactoring the schema harder.
+
+### Reflection
+
+https://designpatterns.fyi/patterns/reflection/
+
+Reflection is an architectural pattern. Split a system into a base level and a meta level that can inspect and change the base.
+
+Use Reflection when tools need to inspect types, wiring, or configuration of a running system.
+
+Avoid Reflection: A meta level that can change anything makes behavior hard to follow from the base code alone.
+
+### Registry
+
+https://designpatterns.fyi/patterns/registry/
+
+Registry is an enterprise application pattern. Provide a well-known object that others use to find shared services.
+
+Use Registry when many classes construct the same gateway or configuration object independently.
+
+Avoid Registry: A Registry hides dependencies, so a class's collaborators are no longer visible in its constructor.
+
+### Remote Facade
+
+https://designpatterns.fyi/patterns/remote-facade/
+
+Remote Facade is a distributed and cloud pattern. Offer a coarse-grained facade over fine-grained objects to cut network chatter.
+
+Use Remote Facade when a single user action triggers a burst of small remote calls.
+
+Avoid Remote Facade: A facade that grows without bound becomes a god interface that is hard to version.
+
+### Remote Procedure Invocation
+
+https://designpatterns.fyi/patterns/remote-procedure-invocation/
+
+Remote Procedure Invocation is an integration pattern. Have one application call a procedure in another application and wait for the result.
+
+Use Remote Procedure Invocation when a user-facing request cannot complete until another system returns a price, identity, or authorization decision.
+
+Avoid Remote Procedure Invocation: A blocking remote call fails when the callee is slow, partitioned, or down; local-call assumptions do not hold.
+
+### Repository
+
+https://designpatterns.fyi/patterns/repository/
+
+Repository is an enterprise application pattern. Mediate between the domain and mapping layers with a collection-like interface.
+
+Use Repository when use-case code constructs SQL or mapper calls in order to obtain domain objects.
+
+Avoid Repository: A repository that exposes query-builder internals or returns record sets is a gateway with a different name.
+
+### Request-Reply
+
+https://designpatterns.fyi/patterns/request-reply/
+
+Request-Reply is an integration pattern. Pair a request message with a reply so the sender can receive a result.
+
+Use Request-Reply when a caller needs a result from a service that is only reachable through queues.
+
+Avoid Request-Reply: Waiting forever for a reply turns messaging back into a fragile blocking call.
+
+### Resequencer
+
+https://designpatterns.fyi/patterns/resequencer/
+
+Resequencer is an integration pattern. Put a stream of out-of-order messages back into sequence.
+
+Use Resequencer when consumers apply updates in arrival order and occasionally overwrite newer state with older state.
+
+Avoid Resequencer: A missing sequence number stalls the resequencer unless there is a timeout or skip policy.
+
+### Resource Lifecycle Manager
+
+https://designpatterns.fyi/patterns/resource-lifecycle-manager/
+
+Resource Lifecycle Manager is a resource management pattern. Manage the full lifecycle of resources on behalf of users.
+
+Use Resource Lifecycle Manager when many callers construct the same kind of resource with slightly different cleanup code.
+
+Avoid Resource Lifecycle Manager: A lifecycle manager that hides too much makes resource cost invisible to callers.
+
+### Retry
+
+https://designpatterns.fyi/patterns/retry/
+
+Retry is a distributed and cloud pattern. Repeat a failed operation when the failure is likely to be temporary.
+
+Use Retry when users see failures that succeed when they click again a second later.
+
+Avoid Retry: Retrying a non-idempotent operation can charge a card or create a record twice.
+
+### Retry Storm
+
+https://designpatterns.fyi/patterns/retry-storm/
+
+Retry Storm is a cloud design pattern. A failure mode in which many clients retry at once and overload an already struggling service.
+
+Watch for Retry Storm when a brief dependency slowdown is followed by a sharp rise in request volume.
+
+Avoid Retry Storm: Do not treat retry storms as a pattern to implement; they are a hazard to prevent.
+
+### Return Address
+
+https://designpatterns.fyi/patterns/return-address/
+
+Return Address is an integration pattern. Tell the receiver where to send the reply.
+
+Use Return Address when one request queue is consumed by a service that must answer many independent clients.
+
+Avoid Return Address: A return address that points at a private queue must be cleaned up, or orphaned queues accumulate.
+
+### Routing Slip
+
+https://designpatterns.fyi/patterns/routing-slip/
+
+Routing Slip is an integration pattern. Attach the route to the message so each step knows the next hop.
+
+Use Routing Slip when different messages of the same type must pass through different sequences of processors.
+
+Avoid Routing Slip: A routing slip is a poor fit when later steps depend on branching decisions made mid-flight; a process manager handles that better.
+
+### Row Data Gateway
+
+https://designpatterns.fyi/patterns/row-data-gateway/
+
+Row Data Gateway is an enterprise application pattern. Use one object as the gateway to a single record.
+
+Use Row Data Gateway when code loads a row into loose variables, mutates them, and later reconstructs an UPDATE by hand.
+
+Avoid Row Data Gateway: Adding substantial business rules to a Row Data Gateway turns it into Active Record without an explicit design choice.
+
+### Runtime Reconfiguration
+
+https://designpatterns.fyi/patterns/runtime-reconfiguration/
+
+Runtime Reconfiguration is a cloud design pattern. Change an application's configuration without redeploying or restarting it.
+
+Use Runtime Reconfiguration when operators restart the fleet to change a timeout or flag.
+
+Avoid Runtime Reconfiguration: Not every setting is safe to change live; connection pools and thread counts may need a restart.
+
+### Saga
+
+https://designpatterns.fyi/patterns/saga/
+
+Saga is a distributed and cloud pattern. Coordinate a long-running business transaction as a sequence of local transactions.
+
+Use Saga when one business operation must update several services that own separate data.
+
+Avoid Saga: Sagas provide eventual consistency; other readers can observe intermediate states.
+
+### Saga Orchestration
+
+https://designpatterns.fyi/patterns/saga-orchestration/
+
+Saga Orchestration is a cloud design pattern. Use a central orchestrator to drive a saga and trigger compensation when a step fails.
+
+Use Saga Orchestration when a business process has many steps and branches that operators need to see in one place.
+
+Avoid Saga Orchestration: The orchestrator is a coupling point and can become a single point of failure if it is not made durable.
+
+### Scatter-Gather
+
+https://designpatterns.fyi/patterns/scatter-gather/
+
+Scatter-Gather is an integration pattern. Broadcast a request and aggregate the replies.
+
+Use Scatter-Gather when a client currently calls several providers and merges the responses in application code.
+
+Avoid Scatter-Gather: Waiting for every recipient makes latency equal to the slowest one; timeouts and partial gathers are usually required.
+
+### Scheduler
+
+https://designpatterns.fyi/patterns/scheduler/
+
+Scheduler is a concurrency pattern. Control explicitly when threads may run a piece of work.
+
+Use Scheduler when several threads or tasks compete for CPU time or a scarce execution slot.
+
+Avoid Scheduler: A custom scheduler that fights the OS scheduler can add latency and priority inversion.
+
+### Scheduler Agent Supervisor
+
+https://designpatterns.fyi/patterns/scheduler-agent-supervisor/
+
+Scheduler Agent Supervisor is a distributed and cloud pattern. Coordinate distributed actions with a scheduler, agents, and a supervisor.
+
+Use Scheduler Agent Supervisor when multi-step remote work is lost when the coordinating process restarts.
+
+Avoid Scheduler Agent Supervisor: The durable state store for schedules and progress is now a critical dependency.
+
+### Scoped Locking
+
+https://designpatterns.fyi/patterns/scoped-locking/
+
+Scoped Locking is a concurrency pattern. Acquire a lock on scope entry and release it automatically on scope exit.
+
+Use Scoped Locking when methods acquire a lock and have several return or throw paths that must all release it.
+
+Avoid Scoped Locking: A scoped guard that is copied or stored beyond the scope can unlock at the wrong time.
+
+### Selective Consumer
+
+https://designpatterns.fyi/patterns/selective-consumer/
+
+Selective Consumer is an integration pattern. Let a consumer accept only messages that match a criterion.
+
+Use Selective Consumer when a consumer currently receives every message and discards most of them after inspection.
+
+Avoid Selective Consumer: If no consumer's selector matches a message, that message can sit unconsumed.
+
+### Separate Ways
+
+https://designpatterns.fyi/patterns/separate-ways/
+
+Separate Ways is a domain modeling pattern. Keep two contexts independent when integration costs more than duplication.
+
+Use Separate Ways when an integration project spends more effort mapping concepts than either side spends using the exchanged data.
+
+Avoid Separate Ways: Separate ways is a poor choice when duplicated data must stay strictly consistent for money, safety, or legal reasons.
+
+### Separated Interface
+
+https://designpatterns.fyi/patterns/separated-interface/
+
+Separated Interface is an enterprise application pattern. Define an interface in a different package from its implementation.
+
+Use Separated Interface when a high-level package imports an infrastructure package only to call one implementation class.
+
+Avoid Separated Interface: Separating every interface into its own package for a small application adds noise without benefit.
+
+### Sequential Convoy
+
+https://designpatterns.fyi/patterns/sequential-convoy/
+
+Sequential Convoy is a distributed and cloud pattern. Process related messages in order without blocking unrelated groups.
+
+Use Sequential Convoy when updates for the same entity are applied out of order under concurrent consumers.
+
+Avoid Sequential Convoy: The grouping key must be chosen carefully; a hot key becomes a sequential bottleneck.
+
+### Serialized LOB
+
+https://designpatterns.fyi/patterns/serialized-lob/
+
+Serialized LOB is an enterprise application pattern. Save a graph of objects by serializing it into one large database field.
+
+Use Serialized LOB when the application always loads and saves an entire graph and never queries inside it.
+
+Avoid Serialized LOB: Once data lives in a LOB, SQL cannot filter, join, or index the nested fields without extra extraction.
+
+### Servant
+
+https://designpatterns.fyi/patterns/servant/
+
+Servant is a behavioral pattern. Put shared behavior in a helper that operates on a group of classes.
+
+Use Servant when several classes implement the same operation with nearly identical code.
+
+Avoid Servant: A servant that reaches into private fields forces the served classes to expose more than they should.
+
+### Server Session State
+
+https://designpatterns.fyi/patterns/server-session-state/
+
+Server Session State is an enterprise application pattern. Keep session state on the server in serialized form.
+
+Use Server Session State when the conversation includes data that must not be visible or editable on the client.
+
+Avoid Server Session State: Local in-memory sessions break when requests move across servers unless sessions are sticky or replicated.
+
+### Serverless Architecture
+
+https://designpatterns.fyi/patterns/serverless-architecture/
+
+Serverless Architecture is a cloud design pattern. Run application logic as managed functions that scale with demand and hide server operations.
+
+Use Serverless Architecture when servers sit idle most of the day and then fail to absorb short spikes.
+
+Avoid Serverless Architecture: Cold starts, execution time limits, and vendor APIs constrain what belongs on functions.
+
+### Service Activator
+
+https://designpatterns.fyi/patterns/service-activator/
+
+Service Activator is an integration pattern. Invoke a service when a message arrives.
+
+Use Service Activator when a domain service already implements the operation, but work arrives on a queue.
+
+Avoid Service Activator: An activator that maps every failure to a retry can loop forever on a permanent business error.
+
+### Service Layer
+
+https://designpatterns.fyi/patterns/service-layer/
+
+Service Layer is an enterprise application pattern. Define the application's boundary as a set of operations that coordinate a response.
+
+Use Service Layer when web controllers, API handlers, and batch jobs each contain the same multi-step workflow with small variations.
+
+Avoid Service Layer: A Service Layer that absorbs all domain rules becomes a procedural script with extra types.
+
+### Service Locator
+
+https://designpatterns.fyi/patterns/service-locator/
+
+Service Locator is an enterprise application pattern. Hide lookup of services and components behind one locator.
+
+Use Service Locator when many classes repeat the same naming-directory lookup code.
+
+Avoid Service Locator: Service Locator hides dependencies in the same way a Registry does.
+
+### Service Stub
+
+https://designpatterns.fyi/patterns/service-stub/
+
+Service Stub is an enterprise application pattern. Replace a problematic service with a stub during testing.
+
+Use Service Stub when automated tests fail when an external sandbox is down or rate-limited.
+
+Avoid Service Stub: A stub that diverges from the real service's contract gives false confidence.
+
+### Service to Worker
+
+https://designpatterns.fyi/patterns/service-to-worker/
+
+Service to Worker is an enterprise application pattern. Perform business processing first, then dispatch to a view.
+
+Use Service to Worker when a request must run a business transaction before any page is chosen.
+
+Avoid Service to Worker: Service to Worker is heavier than needed for static or simple read-only pages.
+
+### Service-Based Architecture
+
+https://designpatterns.fyi/patterns/service-based-architecture/
+
+Service-Based Architecture is an architectural pattern. Split a system into a handful of coarse-grained domain services, often sharing a database.
+
+Use Service-Based Architecture when a handful of domain areas already map to distinct teams or release cadences.
+
+Avoid Service-Based Architecture: A shared database keeps services coupled at the schema even if binaries deploy separately.
+
+### Service-Oriented Architecture
+
+https://designpatterns.fyi/patterns/service-oriented-architecture/
+
+Service-Oriented Architecture is an architectural pattern. Expose reusable business capabilities as services with explicit contracts.
+
+Use Service-Oriented Architecture when several applications reimplement the same business capability.
+
+Avoid Service-Oriented Architecture: A heavy enterprise bus can become a central bottleneck and a governance chokepoint.
+
+### Session Facade
+
+https://designpatterns.fyi/patterns/session-facade/
+
+Session Facade is an enterprise application pattern. Expose coarse-grained business services and hide the objects behind them.
+
+Use Session Facade when a single user action currently requires several remote calls to entity or service objects.
+
+Avoid Session Facade: A Session Facade that becomes a dumping ground for unrelated operations is hard to evolve.
+
+### Sharding
+
+https://designpatterns.fyi/patterns/sharding/
+
+Sharding is a distributed and cloud pattern. Split a data store into horizontal partitions.
+
+Use Sharding when the primary data store is near its storage or write-throughput limit.
+
+Avoid Sharding: A poor shard key creates hot shards that recreate the original bottleneck.
+
+### Shared Database
+
+https://designpatterns.fyi/patterns/shared-database/
+
+Shared Database is an integration pattern. Have applications integrate by reading and writing a common database.
+
+Use Shared Database when two products already query the same operational database for overlapping entities.
+
+Avoid Shared Database: A shared schema freezes the data model; independent evolution of each application becomes expensive.
+
+### Shared Kernel
+
+https://designpatterns.fyi/patterns/shared-kernel/
+
+Shared Kernel is a domain modeling pattern. Share a small, carefully managed subset of the model between two teams.
+
+Use Shared Kernel when two teams keep nearly identical copies of a small set of types and spend time reconciling accidental differences.
+
+Avoid Shared Kernel: A shared kernel that keeps growing becomes a de facto enterprise model and erases the context boundary.
+
+### Side-Effect-Free Functions
+
+https://designpatterns.fyi/patterns/side-effect-free-functions/
+
+Side-Effect-Free Functions is a domain modeling pattern. Put queries and calculations in operations that do not change observable state.
+
+Use Side-Effect-Free Functions when calling a getter twice produces different results or writes to the database.
+
+Avoid Side-Effect-Free Functions: Some operations must change state; forcing every command to look like a query hides the real effect.
+
+### Sidecar
+
+https://designpatterns.fyi/patterns/sidecar/
+
+Sidecar is a distributed and cloud pattern. Deploy a helper component beside an application to provide supporting features.
+
+Use Sidecar when each language stack implements its own logging shipper, proxy, or config watcher.
+
+Avoid Sidecar: Each sidecar consumes CPU and memory on every instance.
+
+### Single Table Inheritance
+
+https://designpatterns.fyi/patterns/single-table-inheritance/
+
+Single Table Inheritance is an enterprise application pattern. Store an inheritance hierarchy in one table with columns for every subclass field.
+
+Use Single Table Inheritance when queries frequently load mixed subclasses of one hierarchy and need a simple polymorphic result.
+
+Avoid Single Table Inheritance: Many subclasses with many exclusive fields produce a wide table full of nulls.
+
+### Singleton
+
+https://designpatterns.fyi/patterns/singleton/
+
+Singleton is a creational pattern. Ensure a class has one instance and provide a well-known access point to it.
+
+Use Singleton when two independently constructed objects contend for one underlying resource.
+
+Avoid Singleton: A singleton is global mutable state and makes unit tests order-dependent.
+
+### Smart Proxy
+
+https://designpatterns.fyi/patterns/smart-proxy/
+
+Smart Proxy is an integration pattern. Track request-reply pairs on behalf of a service that cannot store return addresses.
+
+Use Smart Proxy when a backend can accept a request but always replies to a fixed channel without correlation data.
+
+Avoid Smart Proxy: The proxy's conversation store must expire, or abandoned requests leak memory.
+
+### Space-Based Architecture
+
+https://designpatterns.fyi/patterns/space-based-architecture/
+
+Space-Based Architecture is an architectural pattern. Remove the central database bottleneck by keeping processing and data together in memory grids.
+
+Use Space-Based Architecture when traffic spikes overwhelm a central database even after application servers are scaled out.
+
+Avoid Space-Based Architecture: In-memory grids complicate consistency, failover, and operational expertise.
+
+### Special Case
+
+https://designpatterns.fyi/patterns/special-case/
+
+Special Case is a behavioral pattern. Provide a subclass with special behavior for particular cases.
+
+Use Special Case when callers repeatedly test for the same sentinel, such as unknown customer or missing price.
+
+Avoid Special Case: Too many special-case subclasses fragment the model and hide a missing domain concept.
+
+### Specification
+
+https://designpatterns.fyi/patterns/specification/
+
+Specification is a behavioral pattern. Express business rules as combinable boolean objects.
+
+Use Specification when the same eligibility rule is rewritten in a query, a service method, and a form validator.
+
+Avoid Specification: A specification that cannot be translated into a query forces the application to load and filter in memory.
+
+### Splitter
+
+https://designpatterns.fyi/patterns/splitter/
+
+Splitter is an integration pattern. Break a composite message into a sequence of individual messages.
+
+Use Splitter when a consumer loops over line items inside one large message and cannot retry a single line.
+
+Avoid Splitter: Splitting without a correlation id makes it hard to know which children belong to which parent.
+
+### State
+
+https://designpatterns.fyi/patterns/state/
+
+State is a behavioral pattern. Let an object change its behavior when its internal state changes.
+
+Use State when methods begin with long switches or nested ifs on a status field.
+
+Avoid State: Each state becomes a class, which is heavy when there are only two modes and little behavior.
+
+### Static Content Hosting
+
+https://designpatterns.fyi/patterns/static-content-hosting/
+
+Static Content Hosting is a distributed and cloud pattern. Serve static assets from storage built for direct client delivery.
+
+Use Static Content Hosting when application instances spend significant capacity serving images, scripts, or downloads.
+
+Avoid Static Content Hosting: Deploying assets separately means cache invalidation and versioned URLs must be part of the release.
+
+### Strangler Fig
+
+https://designpatterns.fyi/patterns/strangler-fig/
+
+Strangler Fig is a distributed and cloud pattern. Replace a legacy system gradually by routing more functionality to a new system.
+
+Use Strangler Fig when a rewrite has been underway for a long time with no production traffic on the new system.
+
+Avoid Strangler Fig: The routing facade can become a permanent tangle if nobody retires old paths.
+
+### Strategized Locking
+
+https://designpatterns.fyi/patterns/strategized-locking/
+
+Strategized Locking is a concurrency pattern. Parameterize a component with the locking strategy it should use.
+
+Use Strategized Locking when the same component must run both single-threaded and multi-threaded.
+
+Avoid Strategized Locking: A null lock installed in a concurrent deployment silently removes protection.
+
+### Strategy
+
+https://designpatterns.fyi/patterns/strategy/
+
+Strategy is a behavioral pattern. Encapsulate a family of algorithms and make them interchangeable.
+
+Use Strategy when a method contains a growing switch that selects among algorithms for the same job.
+
+Avoid Strategy: Clients must know the strategy variants in order to choose among them, which leaks policy names outward.
+
+### Table Data Gateway
+
+https://designpatterns.fyi/patterns/table-data-gateway/
+
+Table Data Gateway is an enterprise application pattern. Use one object as the gateway to all rows of a database table.
+
+Use Table Data Gateway when the same SELECT or UPDATE for a table is copied into several procedures with small WHERE-clause differences.
+
+Avoid Table Data Gateway: A gateway that returns raw record sets pushes mapping and null-handling back onto every caller.
+
+### Table Module
+
+https://designpatterns.fyi/patterns/table-module/
+
+Table Module is an enterprise application pattern. Handle business logic for all rows of a table or view in one instance.
+
+Use Table Module when business calculations are written against datasets or data tables rather than against individual entities.
+
+Avoid Table Module: Table Module is a poor fit when behavior is naturally per-instance, such as an order with a rich lifecycle.
+
+### Template Method
+
+https://designpatterns.fyi/patterns/template-method/
+
+Template Method is a behavioral pattern. Define an algorithm skeleton and let subclasses fill in selected steps.
+
+Use Template Method when several classes repeat the same multi-step procedure with only a few steps changed.
+
+Avoid Template Method: Inheritance locks subclasses to one base class and makes the hook contract hard to evolve.
+
+### Template View
+
+https://designpatterns.fyi/patterns/template-view/
+
+Template View is an enterprise application pattern. Render HTML by embedding markers in a page template.
+
+Use Template View when HTML is assembled in application code with long string concatenations.
+
+Avoid Template View: Templates that contain loops, queries, and business rules become programs that are hard to test.
+
+### Test Message
+
+https://designpatterns.fyi/patterns/test-message/
+
+Test Message is an integration pattern. Inject a message that confirms a component is healthy.
+
+Use Test Message when a consumer process is up, but messages are not being handled correctly.
+
+Avoid Test Message: A test message that is not marked as a test can create real orders, charges, or emails.
+
+### Thread Pool
+
+https://designpatterns.fyi/patterns/thread-pool/
+
+Thread Pool is a concurrency pattern. Keep a set of worker threads that pull tasks from a queue.
+
+Use Thread Pool when request rate varies, and creating a thread per request has already caused resource exhaustion.
+
+Avoid Thread Pool: An unbounded queue turns overload into memory growth and rising latency.
+
+### Thread-Safe Interface
+
+https://designpatterns.fyi/patterns/thread-safe-interface/
+
+Thread-Safe Interface is a concurrency pattern. Have public methods lock, then call unlocked implementation methods to avoid self-deadlock.
+
+Use Thread-Safe Interface when public methods on a locked object call other methods on the same object.
+
+Avoid Thread-Safe Interface: An implementation method that is accidentally made public becomes an unlocked entry point.
+
+### Thread-Specific Storage
+
+https://designpatterns.fyi/patterns/thread-specific-storage/
+
+Thread-Specific Storage is a concurrency pattern. Give each thread its own copy of otherwise global data.
+
+Use Thread-Specific Storage when a library API reads or writes a process-wide global that is not thread-safe.
+
+Avoid Thread-Specific Storage: Thread pools reuse threads, so leftover thread-specific values leak into the next task.
+
+### Throttling
+
+https://designpatterns.fyi/patterns/throttling/
+
+Throttling is a distributed and cloud pattern. Control resource consumption by applications, tenants, or services.
+
+Use Throttling when one tenant or job can saturate a shared service.
+
+Avoid Throttling: Throttling that is invisible to callers causes retry storms.
+
+### Transaction Script
+
+https://designpatterns.fyi/patterns/transaction-script/
+
+Transaction Script is an enterprise application pattern. Organize business logic as procedures, one per request from the presentation.
+
+Use Transaction Script when the same validation or pricing rule appears in several controllers with small, drifting differences.
+
+Avoid Transaction Script: Scripts grow tangled once rules start depending on each other across requests; at that point a domain model usually pays for itself.
+
+### Transactional Client
+
+https://designpatterns.fyi/patterns/transactional-client/
+
+Transactional Client is an integration pattern. Let a client control transactions with the messaging system.
+
+Use Transactional Client when a crash between a database write and a message acknowledgement causes duplicates or lost work.
+
+Avoid Transactional Client: Distributed transactions across a broker and a database are operationally heavy and not always available.
+
+### Transfer Object Assembler
+
+https://designpatterns.fyi/patterns/transfer-object-assembler/
+
+Transfer Object Assembler is an enterprise application pattern. Build a composite transfer object from several sources.
+
+Use Transfer Object Assembler when a screen or remote client currently calls several services and merges the results.
+
+Avoid Transfer Object Assembler: An assembler that also performs updates mixes read composition with write workflows.
+
+### Transform View
+
+https://designpatterns.fyi/patterns/transform-view/
+
+Transform View is an enterprise application pattern. Transform domain data element by element into HTML.
+
+Use Transform View when the input to rendering is already XML or another tree, and the output is a projection of that tree.
+
+Avoid Transform View: Transform View is harder for visual designers to edit than a page template.
+
+### Twin
+
+https://designpatterns.fyi/patterns/twin/
+
+Twin is a structural pattern. Model multiple inheritance by pairing two cooperating objects in a language that lacks it.
+
+Use Twin when a class must be substitutable for two concrete parents that both carry implementation.
+
+Avoid Twin: Two objects that must stay consistent are harder to reason about than one object with one parent.
+
+### Two Step View
+
+https://designpatterns.fyi/patterns/two-step-view/
+
+Two Step View is an enterprise application pattern. Turn domain data into a logical page first, then render that page as HTML.
+
+Use Two Step View when a rebrand requires editing dozens of templates that each encode the same layout conventions.
+
+Avoid Two Step View: Two stages add indirection that a small site with a stable design does not need.
+
+### Ubiquitous Language
+
+https://designpatterns.fyi/patterns/ubiquitous-language/
+
+Ubiquitous Language is a domain modeling pattern. Use one shared language among domain experts and developers inside a bounded context.
+
+Use Ubiquitous Language when meetings stall while people map expert terms onto class names that mean something else.
+
+Avoid Ubiquitous Language: A ubiquitous language belongs to one bounded context; forcing one enterprise glossary usually papers over real differences.
+
+### Unit of Work
+
+https://designpatterns.fyi/patterns/unit-of-work/
+
+Unit of Work is an enterprise application pattern. Track objects changed in a business transaction and write them out together.
+
+Use Unit of Work when a single request updates several related objects, and partial saves have already caused inconsistent data.
+
+Avoid Unit of Work: A Unit of Work that stays open across user think-time holds locks or stale state far too long.
+
+### Valet Key
+
+https://designpatterns.fyi/patterns/valet-key/
+
+Valet Key is a distributed and cloud pattern. Issue a limited token that lets a client access a specific resource directly.
+
+Use Valet Key when application servers spend most of their capacity streaming files.
+
+Avoid Valet Key: A token that is too broad or long-lived becomes a stolen master key.
+
+### Value List Handler
+
+https://designpatterns.fyi/patterns/value-list-handler/
+
+Value List Handler is an enterprise application pattern. Run a query, cache the results, and let the client page through them.
+
+Use Value List Handler when search screens currently load entire result sets into the client.
+
+Avoid Value List Handler: Caching large result lists per user can exhaust server memory.
+
+### Value Object
+
+https://designpatterns.fyi/patterns/value-object/
+
+Value Object is a domain modeling pattern. Model a small object whose equality is based on attributes, not identity.
+
+Use Value Object when equality checks on dates, amounts, or addresses fail because the code compares object identity instead of the fields that matter.
+
+Avoid Value Object: Do not give a value object a durable identity just to make persistence or ORM mapping easier.
+
+### View Handler
+
+https://designpatterns.fyi/patterns/view-handler/
+
+View Handler is a behavioral pattern. Open, coordinate, and dispose of the views a system presents.
+
+Use View Handler when windows or pages are constructed from many call sites with inconsistent setup.
+
+Avoid View Handler: A view handler that also contains presentation logic becomes a second controller layer.
+
+### View Helper
+
+https://designpatterns.fyi/patterns/view-helper/
+
+View Helper is an enterprise application pattern. Keep formatting and presentation helpers out of the view's core markup.
+
+Use View Helper when templates contain long formatting expressions and nested conditionals.
+
+Avoid View Helper: Helpers that load data or enforce business rules pull domain work into the view layer.
+
+### Visitor
+
+https://designpatterns.fyi/patterns/visitor/
+
+Visitor is a behavioral pattern. Add operations to an object structure without changing the classes of the elements.
+
+Use Visitor when element classes accumulate methods for printing, checking, exporting, and other unrelated jobs.
+
+Avoid Visitor: Adding a new element type forces every visitor to gain a matching method.
+
+### Web Service Broker
+
+https://designpatterns.fyi/patterns/web-service-broker/
+
+Web Service Broker is an integration pattern. Expose services through XML web services and hide the details of invocation.
+
+Use Web Service Broker when client code contains hard-coded service URLs and hand-built XML request documents.
+
+Avoid Web Service Broker: A broker that merely forwards XML without a stable client contract still couples callers to provider schemas.
+
+### Whole-Part
+
+https://designpatterns.fyi/patterns/whole-part/
+
+Whole-Part is a structural pattern. Aggregate parts into a whole that presents one interface and hides the parts.
+
+Use Whole-Part when clients reach into an object's internals to update related pieces by hand.
+
+Avoid Whole-Part: A whole that merely forwards every part method without adding coordination is a hollow shell.
+
+### Wire Tap
+
+https://designpatterns.fyi/patterns/wire-tap/
+
+Wire Tap is an integration pattern. Copy each message to a second channel for inspection without disturbing the main flow.
+
+Use Wire Tap when support cannot see the payload that passed between two components.
+
+Avoid Wire Tap: A wire tap that copies sensitive payloads into a loosely protected channel is a data leak.
+
+### Wrapper Facade
+
+https://designpatterns.fyi/patterns/wrapper-facade/
+
+Wrapper Facade is a structural pattern. Wrap low-level functions and data in a concise, type-safe object interface.
+
+Use Wrapper Facade when application code passes raw handles and checks integer error codes after every call.
+
+Avoid Wrapper Facade: A wrapper that merely renames each native function one-for-one adds a layer without cohesion.

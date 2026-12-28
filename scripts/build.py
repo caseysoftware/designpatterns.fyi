@@ -254,6 +254,22 @@ def indefinite_article(phrase: str) -> str:
     return "an" if phrase[:1].lower() in "aeiou" else "a"
 
 
+def pattern_short_answer_parts(pattern: dict, writeup: dict, category_name: str) -> tuple[str, str, str]:
+    category_phrase = category_pattern_phrase(category_name)
+    hazard = pattern["summary"].lower().startswith("a failure mode")
+    use_verb = "Watch for" if hazard else "Use"
+    warning = " ".join(writeup["warnings"][0].split()).rstrip(".")
+    lead = (
+        f"{pattern['name']} is {indefinite_article(category_phrase)} {category_phrase}. "
+        f"{pattern['summary']}"
+    )
+    use_line = (
+        f"{use_verb} {pattern['name']} when {symptom_clause(writeup['symptoms'][0])}."
+    )
+    avoid_line = f"Avoid {pattern['name']}: {warning}."
+    return lead, use_line, avoid_line
+
+
 def json_ld_script(payload: dict | list) -> str:
     return (
         '<script type="application/ld+json">'
@@ -1497,6 +1513,7 @@ def build() -> None:
         f"- [Catalogs]({canonical_url('/catalogs/')}): Source catalogs used to build the library",
         f"- [Glossary]({canonical_url('/glossary/')}): Terms used on this site",
         f"- [Sitemap]({canonical_url('/sitemap/')}): Full site map",
+        f"- [Full library extract]({canonical_url('/llms-full.txt')}): Short answers for every pattern",
         "",
         "## Categories",
     ]
@@ -1521,6 +1538,34 @@ def build() -> None:
     )
     llms.append("")
     (ROOT / "llms.txt").write_text("\n".join(llms))
+
+    llms_full = [
+        "# designpatterns.fyi full library",
+        "",
+        f"> A clearing house of software design patterns, published by {PUBLISHER}. Updated {UPDATED}. The library holds {counts['patterns']} patterns in {counts['categories']} categories, drawn from {counts['catalogs']} source catalogs. Each entry below is the short answer from the pattern page.",
+        "",
+        "## Patterns",
+        "",
+    ]
+    for pattern in sorted(patterns, key=lambda item: item["name"]):
+        lead, use_line, avoid_line = pattern_short_answer_parts(
+            pattern, writeups[pattern["slug"]], category_by_slug[pattern["category"]]["name"]
+        )
+        llms_full.extend(
+            [
+                f"### {pattern['name']}",
+                "",
+                canonical_url(f"/patterns/{pattern['slug']}/"),
+                "",
+                lead,
+                "",
+                use_line,
+                "",
+                avoid_line,
+                "",
+            ]
+        )
+    (ROOT / "llms-full.txt").write_text("\n".join(llms_full))
 
     write_page(
         "404.html",
