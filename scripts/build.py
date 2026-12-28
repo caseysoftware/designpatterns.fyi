@@ -226,6 +226,19 @@ def as_clause(text: str) -> str:
     return value
 
 
+def symptom_clause(text: str) -> str:
+    return as_clause(text)
+
+
+def category_pattern_phrase(name: str) -> str:
+    value = name.lower()
+    if value.endswith(" patterns"):
+        return value[: -len(" patterns")] + " pattern"
+    if value.endswith(" pattern"):
+        return value
+    return f"{value} pattern"
+
+
 def indefinite_article(phrase: str) -> str:
     return "an" if phrase[:1].lower() in "aeiou" else "a"
 
@@ -859,12 +872,17 @@ def build() -> None:
         symptoms = "".join(f"<li>{escape(item)}</li>" for item in writeup["symptoms"])
         warnings = "".join(f"<li>{escape(item)}</li>" for item in writeup["warnings"])
         source = writeup["source"]
+        category_phrase = category_pattern_phrase(category_by_slug[pattern["category"]]["name"])
+        hazard = pattern["summary"].lower().startswith("a failure mode")
+        use_verb = "Watch for" if hazard else "Use"
+        warning = " ".join(writeup["warnings"][0].split()).rstrip(".")
+        avoid_line = f"Avoid {escape(pattern['name'])}: {escape(warning)}."
         short_answer = f"""
           <section id="answer" class="answer">
             <h2>Short answer</h2>
-            <p><strong>{escape(pattern['name'])}</strong> is {indefinite_article(category_by_slug[pattern['category']]['name'])} {escape(category_by_slug[pattern['category']]['name'].lower())} pattern. {escape(pattern['summary'])}</p>
-            <p>Use {escape(pattern['name'])} when {escape(as_clause(writeup['symptoms'][0]))}.</p>
-            <p>Avoid {escape(pattern['name'])} when {escape(as_clause(writeup['warnings'][0]))}.</p>
+            <p><strong>{escape(pattern['name'])}</strong> is {indefinite_article(category_phrase)} {escape(category_phrase)}. {escape(pattern['summary'])}</p>
+            <p>{use_verb} {escape(pattern['name'])} when {escape(symptom_clause(writeup['symptoms'][0]))}.</p>
+            <p>{avoid_line}</p>
           </section>
         """
         faq_items = [

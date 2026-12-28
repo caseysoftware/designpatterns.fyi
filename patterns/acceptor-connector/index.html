@@ -62,7 +62,7 @@
             <h2>Short answer</h2>
             <p><strong>Acceptor-Connector</strong> is a concurrency pattern. Separate connection setup from the service that runs after a connection is established.</p>
             <p>Use Acceptor-Connector when service handlers currently also listen, accept, or connect.</p>
-            <p>Avoid Acceptor-Connector when an acceptor that creates handlers without a bound on connections can exhaust file descriptors.</p>
+            <p>Avoid Acceptor-Connector: An acceptor that creates handlers without a bound on connections can exhaust file descriptors.</p>
           </section>
         
           <nav class="section-nav" aria-label="On this page">

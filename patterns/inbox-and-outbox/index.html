@@ -62,7 +62,7 @@
             <h2>Short answer</h2>
             <p><strong>Inbox and Outbox</strong> is a distributed and cloud pattern. Persist incoming and outgoing messages with local state so delivery stays reliable.</p>
             <p>Use Inbox and Outbox when state changes commit but the corresponding events sometimes never appear.</p>
-            <p>Avoid Inbox and Outbox when the relay can publish a message more than once; consumers still need idempotency.</p>
+            <p>Avoid Inbox and Outbox: The relay can publish a message more than once; consumers still need idempotency.</p>
           </section>
         
           <nav class="section-nav" aria-label="On this page">

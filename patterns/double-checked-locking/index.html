@@ -62,7 +62,7 @@
             <h2>Short answer</h2>
             <p><strong>Double-Checked Locking</strong> is a concurrency pattern. Avoid locking on the common path by checking a condition before and after acquiring the lock.</p>
             <p>Use Double-Checked Locking when a resource is expensive to create and is needed only after first use.</p>
-            <p>Avoid Double-Checked Locking when without a correct memory model—volatile, atomic, or equivalent—the first check can see a partially constructed object.</p>
+            <p>Avoid Double-Checked Locking: Without a correct memory model—volatile, atomic, or equivalent—the first check can see a partially constructed object.</p>
           </section>
         
           <nav class="section-nav" aria-label="On this page">

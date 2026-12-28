@@ -62,7 +62,7 @@
             <h2>Short answer</h2>
             <p><strong>Leader/Followers</strong> is a concurrency pattern. Let a pool of threads take turns waiting for events and promoting a new leader.</p>
             <p>Use Leader/Followers when a pool of threads must wait on a shared set of event handles.</p>
-            <p>Avoid Leader/Followers when leader promotion is subtle: a bug can leave the handle set with no waiter.</p>
+            <p>Avoid Leader/Followers: Leader promotion is subtle: a bug can leave the handle set with no waiter.</p>
           </section>
         
           <nav class="section-nav" aria-label="On this page">

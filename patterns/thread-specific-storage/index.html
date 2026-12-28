@@ -62,7 +62,7 @@
             <h2>Short answer</h2>
             <p><strong>Thread-Specific Storage</strong> is a concurrency pattern. Give each thread its own copy of otherwise global data.</p>
             <p>Use Thread-Specific Storage when a library API reads or writes a process-wide global that is not thread-safe.</p>
-            <p>Avoid Thread-Specific Storage when thread pools reuse threads, so leftover thread-specific values leak into the next task.</p>
+            <p>Avoid Thread-Specific Storage: Thread pools reuse threads, so leftover thread-specific values leak into the next task.</p>
           </section>
         
           <nav class="section-nav" aria-label="On this page">
