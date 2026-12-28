@@ -30,7 +30,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/site.css?v=7a8d6cf563">
-  <script src="/js/chrome.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Concrete Table Inheritance", "name": "Concrete Table Inheritance", "description": "Concrete Table Inheritance stores each concrete class in its own table, and that table contains both inherited and subclass fields. There is no shared base table. A query for one concrete type hits a single table; a polymorphic query must union the concrete tables. Shared columns are duplicated in the schema, which is acceptable when instances are almost always handled as their concrete type.", "url": "https://designpatterns.fyi/patterns/concrete-table-inheritance/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Patterns of Enterprise Application Architecture", "author": "Martin Fowler", "datePublished": "2002", "url": "https://martinfowler.com/books/eaa.html"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Concrete Table Inheritance", "description": "Concrete Table Inheritance stores each concrete class in its own table, and that table contains both inherited and subclass fields. There is no shared base table. A query for one concrete type hits a single table; a polymorphic query must union the concrete tables. Shared columns are duplicated in the schema, which is acceptable when instances are almost always handled as their concrete type.", "alternateName": ["Table per concrete class"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Concrete Table Inheritance?", "acceptedAnswer": {"@type": "Answer", "text": "Concrete Table Inheritance stores each concrete class in its own table, and that table contains both inherited and subclass fields. There is no shared base table. A query for one concrete type hits a single table; a polymorphic query must union the concrete tables. Shared columns are duplicated in the schema, which is acceptable when instances are almost always handled as their concrete type."}}, {"@type": "Question", "name": "What problem does Concrete Table Inheritance solve?", "acceptedAnswer": {"@type": "Answer", "text": "When applications rarely query the base type and each subclass is stored and loaded on its own, joins through a class table add cost without benefit. A single table, meanwhile, mixes unrelated subclass columns. Concrete Table Inheritance gives each leaf class a self-contained table that matches how the application actually uses the types."}}, {"@type": "Question", "name": "When should I use Concrete Table Inheritance?", "acceptedAnswer": {"@type": "Answer", "text": "Most queries and screens deal with one concrete subclass at a time. Polymorphic queries against the whole hierarchy are rare. Joins required by Class Table Inheritance dominate load time for a concrete type. Each subclass has a distinct set of fields and its own access path."}}, {"@type": "Question", "name": "When should I avoid Concrete Table Inheritance?", "acceptedAnswer": {"@type": "Answer", "text": "Duplicated base columns can drift if a shared field is added to one concrete table and not the others. A query for all instances of the base type needs a UNION and a common projection. Foreign keys that should point at the base type have no single table to reference. Refactoring a field from a subclass up to the base requires altering every concrete table."}}, {"@type": "Question", "name": "Where was Concrete Table Inheritance first published?", "acceptedAnswer": {"@type": "Answer", "text": "Patterns of Enterprise Application Architecture, Martin Fowler, 2002."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Concrete Table Inheritance", "item": "https://designpatterns.fyi/patterns/concrete-table-inheritance/"}]}]}</script>
   
 </head>
@@ -40,7 +39,18 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header" id="site-header"></header>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-row">
+  <a class="brand" href="/">DesignPatterns.fyi</a>
+  <nav aria-label="Primary">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/about/">About</a>
+  </nav>
+</div>
+  </header>
   <main id="content" class="wrap">
     
           <p class="kicker"><a href="../">Library</a> · <a href="../../categories/enterprise/">Enterprise application</a></p>
@@ -134,6 +144,20 @@
           </dl>
         
   </main>
-  <footer class="site-footer" id="site-footer"></footer>
+  <footer class="site-footer" id="site-footer">
+    <div class="wrap">
+  <nav aria-label="Footer">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/glossary/">Glossary</a>
+    <a href="/about/">About</a>
+    <a href="/sitemap/">Sitemap</a>
+  </nav>
+  <p>A clearing house of software design patterns.</p>
+  <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
+</div>
+  </footer>
 </body>
 </html>

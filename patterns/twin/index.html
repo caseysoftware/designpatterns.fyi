@@ -30,7 +30,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/site.css?v=7a8d6cf563">
-  <script src="/js/chrome.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Twin", "name": "Twin", "description": "The twin pattern models multiple inheritance in a language that allows a class to extend only one parent. Two tightly coupled objects, the twins, each inherit from one of the desired parents and hold a reference to the other. Messages that belong to one parent arrive at the matching twin, which can call across to its partner when the other parent's behavior is required. Together the pair behaves as one conceptual object with two compatible faces.", "url": "https://designpatterns.fyi/patterns/twin/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Twin – A Design Pattern for Modeling Multiple Inheritance", "author": "Mössenböck", "datePublished": "1999", "url": "https://ssw.jku.at/Research/Papers/Moe99/Paper.pdf"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Twin", "description": "The twin pattern models multiple inheritance in a language that allows a class to extend only one parent. Two tightly coupled objects, the twins, each inherit from one of the desired parents and hold a reference to the other. Messages that belong to one parent arrive at the matching twin, which can call across to its partner when the other parent's behavior is required. Together the pair behaves as one conceptual object with two compatible faces.", "alternateName": ["Twin pattern"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Twin?", "acceptedAnswer": {"@type": "Answer", "text": "The twin pattern models multiple inheritance in a language that allows a class to extend only one parent. Two tightly coupled objects, the twins, each inherit from one of the desired parents and hold a reference to the other. Messages that belong to one parent arrive at the matching twin, which can call across to its partner when the other parent's behavior is required. Together the pair behaves as one conceptual object with two compatible faces."}}, {"@type": "Question", "name": "What problem does Twin solve?", "acceptedAnswer": {"@type": "Answer", "text": "A type sometimes needs the implementation of two concrete parents, such as a game item that is also a schedulable thread. Interfaces alone cannot inherit method bodies, and copying those bodies duplicates the parents. In a single-inheritance language the class must pick one parent and reimplement the other. The design needs a pair of subclasses that stay linked so each parent hierarchy can treat the pair as one of its own."}}, {"@type": "Question", "name": "When should I use Twin?", "acceptedAnswer": {"@type": "Answer", "text": "A class must be substitutable for two concrete parents that both carry implementation. The language allows only one superclass, so one parent's code is being copied. Callers in two different hierarchies need to store the same conceptual object in their own collections. Interface-only workarounds cannot reuse the non-abstract methods of the second parent."}}, {"@type": "Question", "name": "When should I avoid Twin?", "acceptedAnswer": {"@type": "Answer", "text": "Two objects that must stay consistent are harder to reason about than one object with one parent. Identity checks fail when one hierarchy holds twin A and another holds twin B. If the second parent can be expressed as an interface plus composition, twins add needless pairing. Lifecycle operations such as disposal must run on both twins or one parent leaks resources."}}, {"@type": "Question", "name": "Where was Twin first published?", "acceptedAnswer": {"@type": "Answer", "text": "Twin – A Design Pattern for Modeling Multiple Inheritance, Mössenböck, 1999."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Twin", "item": "https://designpatterns.fyi/patterns/twin/"}]}]}</script>
   
 </head>
@@ -40,7 +39,18 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header" id="site-header"></header>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-row">
+  <a class="brand" href="/">DesignPatterns.fyi</a>
+  <nav aria-label="Primary">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/about/">About</a>
+  </nav>
+</div>
+  </header>
   <main id="content" class="wrap">
     
           <p class="kicker"><a href="../">Library</a> · <a href="../../categories/structural/">Structural</a></p>
@@ -132,6 +142,20 @@
           </dl>
         
   </main>
-  <footer class="site-footer" id="site-footer"></footer>
+  <footer class="site-footer" id="site-footer">
+    <div class="wrap">
+  <nav aria-label="Footer">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/glossary/">Glossary</a>
+    <a href="/about/">About</a>
+    <a href="/sitemap/">Sitemap</a>
+  </nav>
+  <p>A clearing house of software design patterns.</p>
+  <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
+</div>
+  </footer>
 </body>
 </html>

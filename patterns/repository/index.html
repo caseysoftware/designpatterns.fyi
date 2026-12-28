@@ -30,7 +30,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/site.css?v=7a8d6cf563">
-  <script src="/js/chrome.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Repository", "name": "Repository", "description": "Repository presents a collection-like interface for obtaining and storing domain objects. Callers add, remove, and find instances without knowing whether the objects came from a database, a cache, or an in-memory list. Behind that interface, mappers and query objects do the actual persistence work. The domain talks about aggregates and identities; the repository hides the mapping layer.", "url": "https://designpatterns.fyi/patterns/repository/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Patterns of Enterprise Application Architecture", "author": "Martin Fowler", "datePublished": "2002", "url": "https://martinfowler.com/books/eaa.html"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Repository", "description": "Repository presents a collection-like interface for obtaining and storing domain objects. Callers add, remove, and find instances without knowing whether the objects came from a database, a cache, or an in-memory list. Behind that interface, mappers and query objects do the actual persistence work. The domain talks about aggregates and identities; the repository hides the mapping layer.", "alternateName": ["Collection-like repository"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Repository?", "acceptedAnswer": {"@type": "Answer", "text": "Repository presents a collection-like interface for obtaining and storing domain objects. Callers add, remove, and find instances without knowing whether the objects came from a database, a cache, or an in-memory list. Behind that interface, mappers and query objects do the actual persistence work. The domain talks about aggregates and identities; the repository hides the mapping layer."}}, {"@type": "Question", "name": "What problem does Repository solve?", "acceptedAnswer": {"@type": "Answer", "text": "If domain and application code call mappers or SQL directly, persistence details leak into every use case and tests need a real database. A naive generic data-access class that returns tables still forces callers to reconstruct objects. Repository gives the domain a collection of aggregates so persistence can change without rewriting business logic."}}, {"@type": "Question", "name": "When should I use Repository?", "acceptedAnswer": {"@type": "Answer", "text": "Use-case code constructs SQL or mapper calls in order to obtain domain objects. The same finder logic is duplicated in several services. Unit tests of domain workflows currently require a database because there is no collection seam. The team wants to swap an in-memory store for a database without changing domain code."}}, {"@type": "Question", "name": "When should I avoid Repository?", "acceptedAnswer": {"@type": "Answer", "text": "A repository that exposes query-builder internals or returns record sets is a gateway with a different name. One repository per table, rather than per aggregate, encourages loading incomplete graphs. Generic repositories with unrestricted query methods become a back door around the domain model. Putting business rules inside repository methods hides invariants that belong on the aggregate."}}, {"@type": "Question", "name": "Where was Repository first published?", "acceptedAnswer": {"@type": "Answer", "text": "Patterns of Enterprise Application Architecture, Martin Fowler, 2002."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Repository", "item": "https://designpatterns.fyi/patterns/repository/"}]}]}</script>
   
 </head>
@@ -40,7 +39,18 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header" id="site-header"></header>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-row">
+  <a class="brand" href="/">DesignPatterns.fyi</a>
+  <nav aria-label="Primary">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/about/">About</a>
+  </nav>
+</div>
+  </header>
   <main id="content" class="wrap">
     
           <p class="kicker"><a href="../">Library</a> · <a href="../../categories/enterprise/">Enterprise application</a></p>
@@ -129,6 +139,20 @@
           </dl>
         
   </main>
-  <footer class="site-footer" id="site-footer"></footer>
+  <footer class="site-footer" id="site-footer">
+    <div class="wrap">
+  <nav aria-label="Footer">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/glossary/">Glossary</a>
+    <a href="/about/">About</a>
+    <a href="/sitemap/">Sitemap</a>
+  </nav>
+  <p>A clearing house of software design patterns.</p>
+  <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
+</div>
+  </footer>
 </body>
 </html>

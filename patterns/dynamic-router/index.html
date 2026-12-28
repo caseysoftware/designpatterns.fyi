@@ -30,7 +30,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/site.css?v=7a8d6cf563">
-  <script src="/js/chrome.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Dynamic Router", "name": "Dynamic Router", "description": "A dynamic router keeps its routing rules in a store that can change while the system is running. Control messages or an admin interface update the map of conditions to destinations. In-flight traffic then follows the new rules without a redeploy. This fits environments where destinations appear, drain, or move often.", "url": "https://designpatterns.fyi/patterns/dynamic-router/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Enterprise Integration Patterns", "author": "Gregor Hohpe, Bobby Woolf", "datePublished": "2003", "url": "https://www.enterpriseintegrationpatterns.com/"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Dynamic Router", "description": "A dynamic router keeps its routing rules in a store that can change while the system is running. Control messages or an admin interface update the map of conditions to destinations. In-flight traffic then follows the new rules without a redeploy. This fits environments where destinations appear, drain, or move often.", "alternateName": ["Dynamic Router pattern"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Dynamic Router?", "acceptedAnswer": {"@type": "Answer", "text": "A dynamic router keeps its routing rules in a store that can change while the system is running. Control messages or an admin interface update the map of conditions to destinations. In-flight traffic then follows the new rules without a redeploy. This fits environments where destinations appear, drain, or move often."}}, {"@type": "Question", "name": "What problem does Dynamic Router solve?", "acceptedAnswer": {"@type": "Answer", "text": "Static routing tables baked into a deploy cannot follow a destination that comes online for a few hours or a tenant that is moved to a new cluster. Restarting the router to change a rule drops or delays traffic. The design problem is to let operators or the system itself revise routing policy without taking the path down."}}, {"@type": "Question", "name": "When should I use Dynamic Router?", "acceptedAnswer": {"@type": "Answer", "text": "Destinations are added or removed more often than the router is released. A failover requires traffic to shift to a standby consumer within minutes. Tenants are migrated between processing clusters while messages keep flowing. Routing changes currently require a configuration deploy and a restart."}}, {"@type": "Question", "name": "When should I avoid Dynamic Router?", "acceptedAnswer": {"@type": "Answer", "text": "A mutable rule store is a production control plane; bad updates can misroute the entire stream. Rules that change between related messages can split a conversation across destinations. Without an audit log of rule changes, operators cannot explain why a message went where it did. If destinations are stable, a dynamic router adds moving parts that a static table does not need."}}, {"@type": "Question", "name": "Where was Dynamic Router first published?", "acceptedAnswer": {"@type": "Answer", "text": "Enterprise Integration Patterns, Gregor Hohpe, Bobby Woolf, 2003."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Dynamic Router", "item": "https://designpatterns.fyi/patterns/dynamic-router/"}]}]}</script>
   
 </head>
@@ -40,7 +39,18 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header" id="site-header"></header>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-row">
+  <a class="brand" href="/">DesignPatterns.fyi</a>
+  <nav aria-label="Primary">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/about/">About</a>
+  </nav>
+</div>
+  </header>
   <main id="content" class="wrap">
     
           <p class="kicker"><a href="../">Library</a> · <a href="../../categories/integration/">Integration</a></p>
@@ -134,6 +144,20 @@
           </dl>
         
   </main>
-  <footer class="site-footer" id="site-footer"></footer>
+  <footer class="site-footer" id="site-footer">
+    <div class="wrap">
+  <nav aria-label="Footer">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/glossary/">Glossary</a>
+    <a href="/about/">About</a>
+    <a href="/sitemap/">Sitemap</a>
+  </nav>
+  <p>A clearing house of software design patterns.</p>
+  <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
+</div>
+  </footer>
 </body>
 </html>

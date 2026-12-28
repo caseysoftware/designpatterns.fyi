@@ -30,7 +30,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/site.css?v=7a8d6cf563">
-  <script src="/js/chrome.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Service Layer", "name": "Service Layer", "description": "Service Layer defines the application's boundary as a set of operations that a client can invoke. Each operation coordinates domain objects, persistence, and outbound calls, then returns a result the presentation can use. The layer is the place for transaction demarcation, authorization checks that belong to the use case, and orchestration that should not leak into the UI. Domain objects still hold their own invariants; the service decides which of those objects participate in a given request.", "url": "https://designpatterns.fyi/patterns/service-layer/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Patterns of Enterprise Application Architecture", "author": "Martin Fowler", "datePublished": "2002", "url": "https://martinfowler.com/books/eaa.html"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Service Layer", "description": "Service Layer defines the application's boundary as a set of operations that a client can invoke. Each operation coordinates domain objects, persistence, and outbound calls, then returns a result the presentation can use. The layer is the place for transaction demarcation, authorization checks that belong to the use case, and orchestration that should not leak into the UI. Domain objects still hold their own invariants; the service decides which of those objects participate in a given request.", "alternateName": ["Application Service"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Service Layer?", "acceptedAnswer": {"@type": "Answer", "text": "Service Layer defines the application's boundary as a set of operations that a client can invoke. Each operation coordinates domain objects, persistence, and outbound calls, then returns a result the presentation can use. The layer is the place for transaction demarcation, authorization checks that belong to the use case, and orchestration that should not leak into the UI. Domain objects still hold their own invariants; the service decides which of those objects participate in a given request."}}, {"@type": "Question", "name": "What problem does Service Layer solve?", "acceptedAnswer": {"@type": "Answer", "text": "When controllers talk directly to repositories, mappers, and remote systems, every client—web, API, batch—reimplements the same sequence of steps and transaction boundaries. A naive facade that only forwards calls does not establish a stable application API, so presentation code still knows too much about persistence. Service Layer names the operations the application actually offers and keeps that choreography in one place."}}, {"@type": "Question", "name": "When should I use Service Layer?", "acceptedAnswer": {"@type": "Answer", "text": "Web controllers, API handlers, and batch jobs each contain the same multi-step workflow with small variations. Transaction begin and commit calls appear in presentation code. A use case needs several aggregates or gateways, and no single domain object should own that coordination. Clients of the application cannot list the operations it supports without reading UI code."}}, {"@type": "Question", "name": "When should I avoid Service Layer?", "acceptedAnswer": {"@type": "Answer", "text": "A Service Layer that absorbs all domain rules becomes a procedural script with extra types. Too many tiny services, one per repository method, add indirection without a real application boundary. Remote clients should not call a chatty service API designed for in-process use; a coarser facade may be needed. Authorization that belongs to a domain invariant should stay in the model, not only in the service method."}}, {"@type": "Question", "name": "Where was Service Layer first published?", "acceptedAnswer": {"@type": "Answer", "text": "Patterns of Enterprise Application Architecture, Martin Fowler, 2002."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Service Layer", "item": "https://designpatterns.fyi/patterns/service-layer/"}]}]}</script>
   
 </head>
@@ -40,7 +39,18 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header" id="site-header"></header>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-row">
+  <a class="brand" href="/">DesignPatterns.fyi</a>
+  <nav aria-label="Primary">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/about/">About</a>
+  </nav>
+</div>
+  </header>
   <main id="content" class="wrap">
     
           <p class="kicker"><a href="../">Library</a> · <a href="../../categories/enterprise/">Enterprise application</a></p>
@@ -134,6 +144,20 @@
           </dl>
         
   </main>
-  <footer class="site-footer" id="site-footer"></footer>
+  <footer class="site-footer" id="site-footer">
+    <div class="wrap">
+  <nav aria-label="Footer">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/glossary/">Glossary</a>
+    <a href="/about/">About</a>
+    <a href="/sitemap/">Sitemap</a>
+  </nav>
+  <p>A clearing house of software design patterns.</p>
+  <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
+</div>
+  </footer>
 </body>
 </html>

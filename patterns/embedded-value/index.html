@@ -30,7 +30,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/site.css?v=7a8d6cf563">
-  <script src="/js/chrome.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Embedded Value", "name": "Embedded Value", "description": "Embedded Value maps a value object onto columns of its owner's table instead of giving the value its own table. A money amount, date range, or address can live as several columns on the order or customer row. The mapper reconstructs the value object when it loads the owner and writes the columns back when the owner is saved. Because the value has no identity of its own, sharing it across owners means copying the fields.", "url": "https://designpatterns.fyi/patterns/embedded-value/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Patterns of Enterprise Application Architecture", "author": "Martin Fowler", "datePublished": "2002", "url": "https://martinfowler.com/books/eaa.html"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Embedded Value", "description": "Embedded Value maps a value object onto columns of its owner's table instead of giving the value its own table. A money amount, date range, or address can live as several columns on the order or customer row. The mapper reconstructs the value object when it loads the owner and writes the columns back when the owner is saved. Because the value has no identity of its own, sharing it across owners means copying the fields.", "alternateName": ["Embedded Value Object"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Embedded Value?", "acceptedAnswer": {"@type": "Answer", "text": "Embedded Value maps a value object onto columns of its owner's table instead of giving the value its own table. A money amount, date range, or address can live as several columns on the order or customer row. The mapper reconstructs the value object when it loads the owner and writes the columns back when the owner is saved. Because the value has no identity of its own, sharing it across owners means copying the fields."}}, {"@type": "Question", "name": "What problem does Embedded Value solve?", "acceptedAnswer": {"@type": "Answer", "text": "Small value objects do not need independent rows, yet storing them as unstructured strings loses type and queryability. A naive extra table for every value object adds joins and identity management for data that is never shared. Embedded Value keeps the fields on the owner row while still presenting a typed object in memory."}}, {"@type": "Question", "name": "When should I use Embedded Value?", "acceptedAnswer": {"@type": "Answer", "text": "A domain type is a value object whose fields always travel with one owner. The schema already stores those fields as columns on the owner's table. Queries filter on parts of the value, such as currency or postal code, so a blob is a poor fit. Creating a separate table for the value would add joins without any independent lifecycle."}}, {"@type": "Question", "name": "When should I avoid Embedded Value?", "acceptedAnswer": {"@type": "Answer", "text": "Embedding a large or rarely used value widens the owner table and loads unused columns on every read. If two owners must share one value instance with identity, Embedded Value is the wrong mapping. Changing the value object's shape requires a schema change on every owner table that embeds it. Null handling for a multi-column value needs a clear rule, or partial values will be reconstructed incorrectly."}}, {"@type": "Question", "name": "Where was Embedded Value first published?", "acceptedAnswer": {"@type": "Answer", "text": "Patterns of Enterprise Application Architecture, Martin Fowler, 2002."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Embedded Value", "item": "https://designpatterns.fyi/patterns/embedded-value/"}]}]}</script>
   
 </head>
@@ -40,7 +39,18 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header" id="site-header"></header>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-row">
+  <a class="brand" href="/">DesignPatterns.fyi</a>
+  <nav aria-label="Primary">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/about/">About</a>
+  </nav>
+</div>
+  </header>
   <main id="content" class="wrap">
     
           <p class="kicker"><a href="../">Library</a> · <a href="../../categories/enterprise/">Enterprise application</a></p>
@@ -134,6 +144,20 @@
           </dl>
         
   </main>
-  <footer class="site-footer" id="site-footer"></footer>
+  <footer class="site-footer" id="site-footer">
+    <div class="wrap">
+  <nav aria-label="Footer">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/glossary/">Glossary</a>
+    <a href="/about/">About</a>
+    <a href="/sitemap/">Sitemap</a>
+  </nav>
+  <p>A clearing house of software design patterns.</p>
+  <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
+</div>
+  </footer>
 </body>
 </html>

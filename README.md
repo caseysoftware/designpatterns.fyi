@@ -21,7 +21,7 @@ python3 scripts/build.py
 
 The source of truth is `data/catalog.mjs`. GitHub Pages can serve the generated files from the repository root.
 
-The shared header and footer live in `header.html` and `footer.html`. Pages load those files in the browser, so a nav change does not require editing every generated page.
+The shared header and footer live in `header.html` and `footer.html`. The build writes those fragments into every page, so a nav change needs a rebuild and does not require editing every generated page by hand.
 
 ## Local preview
 

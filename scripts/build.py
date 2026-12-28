@@ -271,6 +271,10 @@ def publisher_ld() -> dict:
     }
 
 
+def chrome_fragment(name: str) -> str:
+    return (ROOT / name).read_text().strip()
+
+
 def page(
     title: str,
     description: str,
@@ -319,7 +323,6 @@ def page(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{css_href(prefix)}">
-  <script src="/js/chrome.js" defer></script>
   {json_ld_script(json_ld) if json_ld else ""}
   {extra_head}
 </head>
@@ -329,11 +332,15 @@ def page(
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header" id="site-header"></header>
+  <header class="site-header" id="site-header">
+    {chrome_fragment("header.html")}
+  </header>
   <main id="content" class="wrap">
     {body}
   </main>
-  <footer class="site-footer" id="site-footer"></footer>
+  <footer class="site-footer" id="site-footer">
+    {chrome_fragment("footer.html")}
+  </footer>
 </body>
 </html>
 """

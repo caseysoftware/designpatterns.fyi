@@ -30,7 +30,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/site.css?v=7a8d6cf563">
-  <script src="/js/chrome.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Sidecar", "name": "Sidecar", "description": "A sidecar is a helper process or container deployed beside an application and sharing its lifecycle. The application handles business work. The sidecar handles supporting work such as logging, proxying, configuration sync, or platform integration. Because the sidecar is separate, it can be reused across languages and updated without rewriting the application.", "url": "https://designpatterns.fyi/patterns/sidecar/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Design Patterns for Container-based Distributed Systems", "author": "Brendan Burns and David Oppenheimer", "datePublished": "2016", "url": "https://www.usenix.org/conference/hotcloud16/workshop-program/presentation/burns"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Sidecar", "description": "A sidecar is a helper process or container deployed beside an application and sharing its lifecycle. The application handles business work. The sidecar handles supporting work such as logging, proxying, configuration sync, or platform integration. Because the sidecar is separate, it can be reused across languages and updated without rewriting the application.", "alternateName": ["Sidecar pattern"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Sidecar?", "acceptedAnswer": {"@type": "Answer", "text": "A sidecar is a helper process or container deployed beside an application and sharing its lifecycle. The application handles business work. The sidecar handles supporting work such as logging, proxying, configuration sync, or platform integration. Because the sidecar is separate, it can be reused across languages and updated without rewriting the application."}}, {"@type": "Question", "name": "What problem does Sidecar solve?", "acceptedAnswer": {"@type": "Answer", "text": "Cross-cutting features tend to be reimplemented in every service runtime. Legacy applications cannot always load a new library. Putting those features in the main process also couples their failures and release cycles to business code. A remote shared service can help, but some tasks need local files, localhost networking, or the same host identity as the application."}}, {"@type": "Question", "name": "When should I use Sidecar?", "acceptedAnswer": {"@type": "Answer", "text": "Each language stack implements its own logging shipper, proxy, or config watcher. A supporting feature cannot be added because the application cannot be modified. Upgrading a shared library requires redeploying every service that embeds it. Platform integration code is tangled with business logic in the same process."}}, {"@type": "Question", "name": "When should I avoid Sidecar?", "acceptedAnswer": {"@type": "Answer", "text": "Each sidecar consumes CPU and memory on every instance. The application and sidecar versions must be tested together; independent deploys still interact. If the sidecar is required for traffic, its failure takes the application down with it. A library is simpler when every service shares one runtime and can be updated together."}}, {"@type": "Question", "name": "Where was Sidecar first published?", "acceptedAnswer": {"@type": "Answer", "text": "Design Patterns for Container-based Distributed Systems, Brendan Burns and David Oppenheimer, 2016."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Sidecar", "item": "https://designpatterns.fyi/patterns/sidecar/"}]}]}</script>
   
 </head>
@@ -40,7 +39,18 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header" id="site-header"></header>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-row">
+  <a class="brand" href="/">DesignPatterns.fyi</a>
+  <nav aria-label="Primary">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/about/">About</a>
+  </nav>
+</div>
+  </header>
   <main id="content" class="wrap">
     
           <p class="kicker"><a href="../">Library</a> · <a href="../../categories/distributed/">Distributed and cloud</a> · <a href="../../categories/cloud/">Cloud Design Patterns</a></p>
@@ -132,6 +142,20 @@
           </dl>
         
   </main>
-  <footer class="site-footer" id="site-footer"></footer>
+  <footer class="site-footer" id="site-footer">
+    <div class="wrap">
+  <nav aria-label="Footer">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/glossary/">Glossary</a>
+    <a href="/about/">About</a>
+    <a href="/sitemap/">Sitemap</a>
+  </nav>
+  <p>A clearing house of software design patterns.</p>
+  <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
+</div>
+  </footer>
 </body>
 </html>

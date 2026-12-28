@@ -30,7 +30,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/site.css?v=7a8d6cf563">
-  <script src="/js/chrome.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Reactor", "name": "Reactor", "description": "A reactor waits for readiness events on many handles, then dispatches each ready handle to the handler that registered for it. Application code reacts to the event by doing a non-blocking read, write, or accept. One thread can serve many connections because it never blocks on a single handle. Demultiplexing and dispatch stay in the reactor; protocol work stays in the handlers.", "url": "https://designpatterns.fyi/patterns/reactor/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Pattern-Oriented Software Architecture Volume 2: Patterns for Concurrent and Networked Objects", "author": "Schmidt, Stal, Rohnert, Buschmann", "datePublished": "2000", "url": "https://en.wikipedia.org/wiki/Pattern-Oriented_Software_Architecture"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Reactor", "description": "A reactor waits for readiness events on many handles, then dispatches each ready handle to the handler that registered for it. Application code reacts to the event by doing a non-blocking read, write, or accept. One thread can serve many connections because it never blocks on a single handle. Demultiplexing and dispatch stay in the reactor; protocol work stays in the handlers.", "alternateName": ["Dispatcher reactor"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Reactor?", "acceptedAnswer": {"@type": "Answer", "text": "A reactor waits for readiness events on many handles, then dispatches each ready handle to the handler that registered for it. Application code reacts to the event by doing a non-blocking read, write, or accept. One thread can serve many connections because it never blocks on a single handle. Demultiplexing and dispatch stay in the reactor; protocol work stays in the handlers."}}, {"@type": "Question", "name": "What problem does Reactor solve?", "acceptedAnswer": {"@type": "Answer", "text": "A server that dedicates a thread to each connection spends memory and context switches as the connection count grows. Blocking on one socket while others have data wastes the thread. Polling every handle in a busy loop burns CPU. The process needs one wait that wakes for whichever handle is ready."}}, {"@type": "Question", "name": "When should I use Reactor?", "acceptedAnswer": {"@type": "Answer", "text": "One process must serve many connections or handles without a thread per handle. Handlers can do a bounded amount of work when a handle becomes ready. A thread-per-connection design is already exhausting memory or scheduler time. Event sources include sockets, timers, and signals that should share one wait loop."}}, {"@type": "Question", "name": "When should I avoid Reactor?", "acceptedAnswer": {"@type": "Answer", "text": "A handler that blocks stalls every other handle on the same reactor thread. Long CPU work on the reactor thread adds latency for unrelated connections. Registration and cancellation races can dispatch events to handlers that have already closed. If the operating system completes the I/O before dispatch, a proactor may fit better."}}, {"@type": "Question", "name": "Where was Reactor first published?", "acceptedAnswer": {"@type": "Answer", "text": "Pattern-Oriented Software Architecture Volume 2: Patterns for Concurrent and Networked Objects, Schmidt, Stal, Rohnert, Buschmann, 2000."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Reactor", "item": "https://designpatterns.fyi/patterns/reactor/"}]}]}</script>
   
 </head>
@@ -40,7 +39,18 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header" id="site-header"></header>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-row">
+  <a class="brand" href="/">DesignPatterns.fyi</a>
+  <nav aria-label="Primary">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/about/">About</a>
+  </nav>
+</div>
+  </header>
   <main id="content" class="wrap">
     
           <p class="kicker"><a href="../">Library</a> · <a href="../../categories/concurrency/">Concurrency</a></p>
@@ -129,6 +139,20 @@
           </dl>
         
   </main>
-  <footer class="site-footer" id="site-footer"></footer>
+  <footer class="site-footer" id="site-footer">
+    <div class="wrap">
+  <nav aria-label="Footer">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/glossary/">Glossary</a>
+    <a href="/about/">About</a>
+    <a href="/sitemap/">Sitemap</a>
+  </nav>
+  <p>A clearing house of software design patterns.</p>
+  <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
+</div>
+  </footer>
 </body>
 </html>

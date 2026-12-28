@@ -30,7 +30,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/site.css?v=7a8d6cf563">
-  <script src="/js/chrome.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Domain Event", "name": "Domain Event", "description": "A domain event is an immutable record that something of business interest has already happened. It names the fact in the domain language, carries the data needed to understand it, and can be stored, published, or replayed. Other parts of the system react to the fact without the originating model needing to know every consumer. The event describes a completed change, which is why its name is usually in the past tense.", "url": "https://designpatterns.fyi/patterns/domain-event/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Domain Event", "author": "Martin Fowler", "datePublished": "2005", "url": "https://martinfowler.com/eaaDev/DomainEvent.html"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Domain Event", "description": "A domain event is an immutable record that something of business interest has already happened. It names the fact in the domain language, carries the data needed to understand it, and can be stored, published, or replayed. Other parts of the system react to the fact without the originating model needing to know every consumer. The event describes a completed change, which is why its name is usually in the past tense.", "alternateName": ["Domain Events"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Domain Event?", "acceptedAnswer": {"@type": "Answer", "text": "A domain event is an immutable record that something of business interest has already happened. It names the fact in the domain language, carries the data needed to understand it, and can be stored, published, or replayed. Other parts of the system react to the fact without the originating model needing to know every consumer. The event describes a completed change, which is why its name is usually in the past tense."}}, {"@type": "Question", "name": "What problem does Domain Event solve?", "acceptedAnswer": {"@type": "Answer", "text": "When a model method both changes state and directly calls every interested party, the originator becomes coupled to email, billing, search indexing, and whatever else appears next. Failures in a side effect can roll back a business change that already succeeded, or the side effect can be skipped with no record that it was owed. Reconstructing why a balance or status changed is hard if the system stored only the latest snapshot and never named the occurrence that produced it."}}, {"@type": "Question", "name": "When should I use Domain Event?", "acceptedAnswer": {"@type": "Answer", "text": "A single domain operation has grown a list of follow-up calls to unrelated modules. Support staff cannot explain a state change because the system kept the new value and discarded the occurrence. Downstream work such as notification or projection is skipped when a later step fails, and there is no durable fact to retry from. Teams argue about whether a status flag means a request, a command, or something that already took place."}}, {"@type": "Question", "name": "When should I avoid Domain Event?", "acceptedAnswer": {"@type": "Answer", "text": "An event is a statement of fact; using it as a disguised command hides who is responsible for accepting or rejecting the work. Publishing events without a clear owner, schema, and delivery story creates silent consumers and duplicate reactions. Not every field change deserves an event; noise events bury the occurrences the business actually cares about. Event storage and replay add operational cost, so do not adopt a full event-sourced design just to notify one listener."}}, {"@type": "Question", "name": "Where was Domain Event first published?", "acceptedAnswer": {"@type": "Answer", "text": "Domain Event, Martin Fowler, 2005."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Domain Event", "item": "https://designpatterns.fyi/patterns/domain-event/"}]}]}</script>
   
 </head>
@@ -40,7 +39,18 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header" id="site-header"></header>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-row">
+  <a class="brand" href="/">DesignPatterns.fyi</a>
+  <nav aria-label="Primary">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/about/">About</a>
+  </nav>
+</div>
+  </header>
   <main id="content" class="wrap">
     
           <p class="kicker"><a href="../">Library</a> · <a href="../../categories/domain-modeling/">Domain modeling</a></p>
@@ -129,6 +139,20 @@
           </dl>
         
   </main>
-  <footer class="site-footer" id="site-footer"></footer>
+  <footer class="site-footer" id="site-footer">
+    <div class="wrap">
+  <nav aria-label="Footer">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/glossary/">Glossary</a>
+    <a href="/about/">About</a>
+    <a href="/sitemap/">Sitemap</a>
+  </nav>
+  <p>A clearing house of software design patterns.</p>
+  <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
+</div>
+  </footer>
 </body>
 </html>

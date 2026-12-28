@@ -30,7 +30,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/site.css?v=7a8d6cf563">
-  <script src="/js/chrome.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Client-Server", "name": "Client-Server", "description": "Client-server splits a system into requesters and providers. Clients initiate work and present results; servers wait for requests, perform shared services, and return replies. Several clients can share one server, which concentrates data, policy, or expensive computation in one place. The split is the basic shape of most networked applications, from databases to web APIs.", "url": "https://designpatterns.fyi/patterns/client-server/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "The Essential Client/Server Survival Guide", "author": "Orfali, Harkey, Edwards", "datePublished": "1994", "url": "https://en.wikipedia.org/wiki/Robert_Orfali"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Client-Server", "description": "Client-server splits a system into requesters and providers. Clients initiate work and present results; servers wait for requests, perform shared services, and return replies. Several clients can share one server, which concentrates data, policy, or expensive computation in one place. The split is the basic shape of most networked applications, from databases to web APIs.", "alternateName": ["Client/Server"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Client-Server?", "acceptedAnswer": {"@type": "Answer", "text": "Client-server splits a system into requesters and providers. Clients initiate work and present results; servers wait for requests, perform shared services, and return replies. Several clients can share one server, which concentrates data, policy, or expensive computation in one place. The split is the basic shape of most networked applications, from databases to web APIs."}}, {"@type": "Question", "name": "What problem does Client-Server solve?", "acceptedAnswer": {"@type": "Answer", "text": "If every workstation keeps its own copy of shared data and rules, updates diverge and access control is unenforceable. Putting all logic on the client also forces every machine to hold credentials and business rules that should stay central. A single shared process with no request protocol cannot serve many users at once or survive a client crash."}}, {"@type": "Question", "name": "When should I use Client-Server?", "acceptedAnswer": {"@type": "Answer", "text": "Several users or programs need the same data or computation. Clients currently embed rules or credentials that should stay central. A shared resource must be accessed through a controlled request interface. The team needs to upgrade server logic without replacing every client."}}, {"@type": "Question", "name": "When should I avoid Client-Server?", "acceptedAnswer": {"@type": "Answer", "text": "The server is a capacity and availability bottleneck unless it is scaled and monitored. Chatty client-server protocols waste latency on fine-grained calls. A thick client that duplicates server rules will drift out of sync. Peer workloads with no shared authority may fit poorly on a single server role."}}, {"@type": "Question", "name": "Where was Client-Server first published?", "acceptedAnswer": {"@type": "Answer", "text": "The Essential Client/Server Survival Guide, Orfali, Harkey, Edwards, 1994."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Client-Server", "item": "https://designpatterns.fyi/patterns/client-server/"}]}]}</script>
   
 </head>
@@ -40,7 +39,18 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header" id="site-header"></header>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-row">
+  <a class="brand" href="/">DesignPatterns.fyi</a>
+  <nav aria-label="Primary">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/about/">About</a>
+  </nav>
+</div>
+  </header>
   <main id="content" class="wrap">
     
           <p class="kicker"><a href="../">Library</a> · <a href="../../categories/architectural/">Architectural</a></p>
@@ -132,6 +142,20 @@
           </dl>
         
   </main>
-  <footer class="site-footer" id="site-footer"></footer>
+  <footer class="site-footer" id="site-footer">
+    <div class="wrap">
+  <nav aria-label="Footer">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/glossary/">Glossary</a>
+    <a href="/about/">About</a>
+    <a href="/sitemap/">Sitemap</a>
+  </nav>
+  <p>A clearing house of software design patterns.</p>
+  <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
+</div>
+  </footer>
 </body>
 </html>

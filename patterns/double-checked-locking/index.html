@@ -30,7 +30,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/site.css?v=7a8d6cf563">
-  <script src="/js/chrome.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Double-Checked Locking", "name": "Double-Checked Locking", "description": "A lazy initialization path first tests a condition without taking a lock, then takes the lock and tests again before creating the resource. After the resource exists, later callers skip the lock on the common path. The second check prevents two threads that both saw the empty state from both constructing it. The pattern is an optimization around a rarer locked path.", "url": "https://designpatterns.fyi/patterns/double-checked-locking/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Pattern-Oriented Software Architecture Volume 2: Patterns for Concurrent and Networked Objects", "author": "Schmidt, Stal, Rohnert, Buschmann", "datePublished": "2000", "url": "https://en.wikipedia.org/wiki/Pattern-Oriented_Software_Architecture"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Double-Checked Locking", "description": "A lazy initialization path first tests a condition without taking a lock, then takes the lock and tests again before creating the resource. After the resource exists, later callers skip the lock on the common path. The second check prevents two threads that both saw the empty state from both constructing it. The pattern is an optimization around a rarer locked path.", "alternateName": ["DCL"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Double-Checked Locking?", "acceptedAnswer": {"@type": "Answer", "text": "A lazy initialization path first tests a condition without taking a lock, then takes the lock and tests again before creating the resource. After the resource exists, later callers skip the lock on the common path. The second check prevents two threads that both saw the empty state from both constructing it. The pattern is an optimization around a rarer locked path."}}, {"@type": "Question", "name": "What problem does Double-Checked Locking solve?", "acceptedAnswer": {"@type": "Answer", "text": "Lazy singletons and caches want to avoid locking on every read after the first construction. Checking without a lock and then constructing without a second check races. Always locking serializes every reader. The design needs a cheap fast path that still constructs the resource once."}}, {"@type": "Question", "name": "When should I use Double-Checked Locking?", "acceptedAnswer": {"@type": "Answer", "text": "A resource is expensive to create and is needed only after first use. After initialization, reads are frequent and must not pay for a lock. A naive unsynchronized lazy init has already produced duplicate instances. Always taking the lock on the read path shows up as contention."}}, {"@type": "Question", "name": "When should I avoid Double-Checked Locking?", "acceptedAnswer": {"@type": "Answer", "text": "Without a correct memory model—volatile, atomic, or equivalent—the first check can see a partially constructed object. The pattern is easy to get wrong in languages whose compilers reorder writes. Eager initialization or a holder idiom is often simpler and just as fast. Using it for ordinary mutable fields, not just one-time publication, invites subtle races."}}, {"@type": "Question", "name": "Where was Double-Checked Locking first published?", "acceptedAnswer": {"@type": "Answer", "text": "Pattern-Oriented Software Architecture Volume 2: Patterns for Concurrent and Networked Objects, Schmidt, Stal, Rohnert, Buschmann, 2000."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Double-Checked Locking", "item": "https://designpatterns.fyi/patterns/double-checked-locking/"}]}]}</script>
   
 </head>
@@ -40,7 +39,18 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header" id="site-header"></header>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-row">
+  <a class="brand" href="/">DesignPatterns.fyi</a>
+  <nav aria-label="Primary">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/about/">About</a>
+  </nav>
+</div>
+  </header>
   <main id="content" class="wrap">
     
           <p class="kicker"><a href="../">Library</a> · <a href="../../categories/concurrency/">Concurrency</a></p>
@@ -137,6 +147,20 @@
           </dl>
         
   </main>
-  <footer class="site-footer" id="site-footer"></footer>
+  <footer class="site-footer" id="site-footer">
+    <div class="wrap">
+  <nav aria-label="Footer">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/glossary/">Glossary</a>
+    <a href="/about/">About</a>
+    <a href="/sitemap/">Sitemap</a>
+  </nav>
+  <p>A clearing house of software design patterns.</p>
+  <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
+</div>
+  </footer>
 </body>
 </html>

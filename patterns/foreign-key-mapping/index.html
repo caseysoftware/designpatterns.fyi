@@ -30,7 +30,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/site.css?v=7a8d6cf563">
-  <script src="/js/chrome.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Foreign Key Mapping", "name": "Foreign Key Mapping", "description": "Foreign Key Mapping stores an object association by writing the related object's identity into a foreign-key column. When a mapper loads the owner, it reads that key and either loads the target or installs a lazy reference. Single-valued associations, such as an order pointing at a customer, fit this shape directly. Collections can also use it when the foreign key lives on the child table and points back at the parent.", "url": "https://designpatterns.fyi/patterns/foreign-key-mapping/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Patterns of Enterprise Application Architecture", "author": "Martin Fowler", "datePublished": "2002", "url": "https://martinfowler.com/books/eaa.html"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Foreign Key Mapping", "description": "Foreign Key Mapping stores an object association by writing the related object's identity into a foreign-key column. When a mapper loads the owner, it reads that key and either loads the target or installs a lazy reference. Single-valued associations, such as an order pointing at a customer, fit this shape directly. Collections can also use it when the foreign key lives on the child table and points back at the parent.", "alternateName": ["Foreign Key"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Foreign Key Mapping?", "acceptedAnswer": {"@type": "Answer", "text": "Foreign Key Mapping stores an object association by writing the related object's identity into a foreign-key column. When a mapper loads the owner, it reads that key and either loads the target or installs a lazy reference. Single-valued associations, such as an order pointing at a customer, fit this shape directly. Collections can also use it when the foreign key lives on the child table and points back at the parent."}}, {"@type": "Question", "name": "What problem does Foreign Key Mapping solve?", "acceptedAnswer": {"@type": "Answer", "text": "In-memory associations are object references, but a relational database stores keys. A naive serializer that dumps nested objects into the parent row cannot support shared targets or independent queries. Foreign Key Mapping keeps the association as a key so both sides can be loaded, joined, and updated with ordinary SQL."}}, {"@type": "Question", "name": "When should I use Foreign Key Mapping?", "acceptedAnswer": {"@type": "Answer", "text": "An object holds a reference to another object, and the schema already has a foreign-key column for that link. Saving a parent currently embeds child data instead of storing the child's identity. Queries need to join two tables that correspond to associated objects. A child row must point back at its parent so a collection can be reconstructed."}}, {"@type": "Question", "name": "When should I avoid Foreign Key Mapping?", "acceptedAnswer": {"@type": "Answer", "text": "Many-to-many associations do not fit a single foreign key on either side; they need an association table. Updating a foreign key without updating the in-memory reference leaves the object graph and the database out of sync. Cascading deletes through foreign keys can remove more data than the domain intended. Bidirectional associations require a clear owner of the key, or both sides will try to write it."}}, {"@type": "Question", "name": "Where was Foreign Key Mapping first published?", "acceptedAnswer": {"@type": "Answer", "text": "Patterns of Enterprise Application Architecture, Martin Fowler, 2002."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Foreign Key Mapping", "item": "https://designpatterns.fyi/patterns/foreign-key-mapping/"}]}]}</script>
   
 </head>
@@ -40,7 +39,18 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header" id="site-header"></header>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-row">
+  <a class="brand" href="/">DesignPatterns.fyi</a>
+  <nav aria-label="Primary">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/about/">About</a>
+  </nav>
+</div>
+  </header>
   <main id="content" class="wrap">
     
           <p class="kicker"><a href="../">Library</a> · <a href="../../categories/enterprise/">Enterprise application</a></p>
@@ -134,6 +144,20 @@
           </dl>
         
   </main>
-  <footer class="site-footer" id="site-footer"></footer>
+  <footer class="site-footer" id="site-footer">
+    <div class="wrap">
+  <nav aria-label="Footer">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/glossary/">Glossary</a>
+    <a href="/about/">About</a>
+    <a href="/sitemap/">Sitemap</a>
+  </nav>
+  <p>A clearing house of software design patterns.</p>
+  <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
+</div>
+  </footer>
 </body>
 </html>

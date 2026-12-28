@@ -30,7 +30,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/site.css?v=7a8d6cf563">
-  <script src="/js/chrome.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Scoped Locking", "name": "Scoped Locking", "description": "A guard object acquires a lock in its constructor or entry path and releases it when the scope ends, including on exceptions. Application code creates the guard on the stack and then runs the critical section. Early returns cannot skip the unlock. The lock lifetime matches the lexical scope.", "url": "https://designpatterns.fyi/patterns/scoped-locking/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Pattern-Oriented Software Architecture Volume 2: Patterns for Concurrent and Networked Objects", "author": "Schmidt, Stal, Rohnert, Buschmann", "datePublished": "2000", "url": "https://en.wikipedia.org/wiki/Pattern-Oriented_Software_Architecture"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Scoped Locking", "description": "A guard object acquires a lock in its constructor or entry path and releases it when the scope ends, including on exceptions. Application code creates the guard on the stack and then runs the critical section. Early returns cannot skip the unlock. The lock lifetime matches the lexical scope.", "alternateName": ["Guard lock"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Scoped Locking?", "acceptedAnswer": {"@type": "Answer", "text": "A guard object acquires a lock in its constructor or entry path and releases it when the scope ends, including on exceptions. Application code creates the guard on the stack and then runs the critical section. Early returns cannot skip the unlock. The lock lifetime matches the lexical scope."}}, {"@type": "Question", "name": "What problem does Scoped Locking solve?", "acceptedAnswer": {"@type": "Answer", "text": "Manual lock and unlock calls are easy to mismatch, especially when a method has several returns or can throw. A missed unlock stalls every waiter. Duplicating unlock calls on every path clutters the method and still misses a path. Acquisition and release need to be tied to a scope the language already understands."}}, {"@type": "Question", "name": "When should I use Scoped Locking?", "acceptedAnswer": {"@type": "Answer", "text": "Methods acquire a lock and have several return or throw paths that must all release it. A missed unlock has already frozen waiters in production. Critical sections are lexical blocks rather than hand-offs across callbacks. Reviewers cannot easily see whether every path unlocks."}}, {"@type": "Question", "name": "When should I avoid Scoped Locking?", "acceptedAnswer": {"@type": "Answer", "text": "A scoped guard that is copied or stored beyond the scope can unlock at the wrong time. Holding a scoped lock across a blocking call still stalls other threads for the whole wait. Languages without deterministic destruction need try-with-resources or an equivalent. The guard does not choose the right lock or the right order; it only automates release."}}, {"@type": "Question", "name": "Where was Scoped Locking first published?", "acceptedAnswer": {"@type": "Answer", "text": "Pattern-Oriented Software Architecture Volume 2: Patterns for Concurrent and Networked Objects, Schmidt, Stal, Rohnert, Buschmann, 2000."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Scoped Locking", "item": "https://designpatterns.fyi/patterns/scoped-locking/"}]}]}</script>
   
 </head>
@@ -40,7 +39,18 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header" id="site-header"></header>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-row">
+  <a class="brand" href="/">DesignPatterns.fyi</a>
+  <nav aria-label="Primary">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/about/">About</a>
+  </nav>
+</div>
+  </header>
   <main id="content" class="wrap">
     
           <p class="kicker"><a href="../">Library</a> · <a href="../../categories/concurrency/">Concurrency</a></p>
@@ -132,6 +142,20 @@
           </dl>
         
   </main>
-  <footer class="site-footer" id="site-footer"></footer>
+  <footer class="site-footer" id="site-footer">
+    <div class="wrap">
+  <nav aria-label="Footer">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/glossary/">Glossary</a>
+    <a href="/about/">About</a>
+    <a href="/sitemap/">Sitemap</a>
+  </nav>
+  <p>A clearing house of software design patterns.</p>
+  <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
+</div>
+  </footer>
 </body>
 </html>

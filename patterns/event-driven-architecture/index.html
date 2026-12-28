@@ -30,7 +30,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/site.css?v=7a8d6cf563">
-  <script src="/js/chrome.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Event-Driven Architecture", "name": "Event-Driven Architecture", "description": "Event-driven architecture has components communicate by producing events that describe something that already happened and by reacting to events they care about. Producers do not call consumers directly; a broker, bus, or log delivers the events. Consumers can be added or replaced without changing the producer. The style fits workflows that fan out, that must absorb bursts, or that should continue when one participant is temporarily down.", "url": "https://designpatterns.fyi/patterns/event-driven-architecture/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Event-Driven Architecture Overview", "author": "Brenda M. Michelson", "datePublished": "2006", "url": "https://www.customers.com/articles/event-driven-architecture-overview/"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Event-Driven Architecture", "description": "Event-driven architecture has components communicate by producing events that describe something that already happened and by reacting to events they care about. Producers do not call consumers directly; a broker, bus, or log delivers the events. Consumers can be added or replaced without changing the producer. The style fits workflows that fan out, that must absorb bursts, or that should continue when one participant is temporarily down.", "alternateName": ["EDA"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Event-Driven Architecture?", "acceptedAnswer": {"@type": "Answer", "text": "Event-driven architecture has components communicate by producing events that describe something that already happened and by reacting to events they care about. Producers do not call consumers directly; a broker, bus, or log delivers the events. Consumers can be added or replaced without changing the producer. The style fits workflows that fan out, that must absorb bursts, or that should continue when one participant is temporarily down."}}, {"@type": "Question", "name": "What problem does Event-Driven Architecture solve?", "acceptedAnswer": {"@type": "Answer", "text": "When every collaborator is invoked synchronously, the caller must know every downstream system and wait for the slowest one. Adding a new reaction means editing the producer. A failure or deploy in one consumer then blocks the original request, even if that consumer's work could have happened later."}}, {"@type": "Question", "name": "When should I use Event-Driven Architecture?", "acceptedAnswer": {"@type": "Answer", "text": "One business action must notify several independent downstream systems. Producers currently hard-code calls to every consumer. The system must absorb bursts without making callers wait for every reaction. New consumers keep appearing after the original producer has shipped."}}, {"@type": "Question", "name": "When should I avoid Event-Driven Architecture?", "acceptedAnswer": {"@type": "Answer", "text": "Eventual consistency is harder to explain to users and to debug than a single transaction. Events that are really commands in disguise recreate request-response coupling. Without correlation, tracing, and idempotent consumers, duplicate or out-of-order events cause subtle bugs. A simple linear workflow with one caller and one callee rarely needs a broker."}}, {"@type": "Question", "name": "Where was Event-Driven Architecture first published?", "acceptedAnswer": {"@type": "Answer", "text": "Event-Driven Architecture Overview, Brenda M. Michelson, 2006."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Event-Driven Architecture", "item": "https://designpatterns.fyi/patterns/event-driven-architecture/"}]}]}</script>
   
 </head>
@@ -40,7 +39,18 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header" id="site-header"></header>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-row">
+  <a class="brand" href="/">DesignPatterns.fyi</a>
+  <nav aria-label="Primary">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/about/">About</a>
+  </nav>
+</div>
+  </header>
   <main id="content" class="wrap">
     
           <p class="kicker"><a href="../">Library</a> · <a href="../../categories/architectural/">Architectural</a></p>
@@ -134,6 +144,20 @@
           </dl>
         
   </main>
-  <footer class="site-footer" id="site-footer"></footer>
+  <footer class="site-footer" id="site-footer">
+    <div class="wrap">
+  <nav aria-label="Footer">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/glossary/">Glossary</a>
+    <a href="/about/">About</a>
+    <a href="/sitemap/">Sitemap</a>
+  </nav>
+  <p>A clearing house of software design patterns.</p>
+  <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
+</div>
+  </footer>
 </body>
 </html>

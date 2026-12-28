@@ -30,7 +30,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/site.css?v=7a8d6cf563">
-  <script src="/js/chrome.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Abstract Factory", "name": "Abstract Factory", "description": "An abstract factory is a creation interface that produces a matching set of products, such as widgets that share a visual theme or drivers that share a platform. Client code asks the factory for each product by role and receives objects that are designed to work together. Swapping the factory instance changes the whole family at once, so the rest of the program never names the concrete classes. The pattern is useful when mixing products from different families would be a bug.", "url": "https://designpatterns.fyi/patterns/abstract-factory/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Design Patterns: Elements of Reusable Object-Oriented Software", "author": "Gamma, Helm, Johnson, Vlissides", "datePublished": "1994", "url": "https://en.wikipedia.org/wiki/Design_Patterns"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Abstract Factory", "description": "An abstract factory is a creation interface that produces a matching set of products, such as widgets that share a visual theme or drivers that share a platform. Client code asks the factory for each product by role and receives objects that are designed to work together. Swapping the factory instance changes the whole family at once, so the rest of the program never names the concrete classes. The pattern is useful when mixing products from different families would be a bug.", "alternateName": ["Kit"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Abstract Factory?", "acceptedAnswer": {"@type": "Answer", "text": "An abstract factory is a creation interface that produces a matching set of products, such as widgets that share a visual theme or drivers that share a platform. Client code asks the factory for each product by role and receives objects that are designed to work together. Swapping the factory instance changes the whole family at once, so the rest of the program never names the concrete classes. The pattern is useful when mixing products from different families would be a bug."}}, {"@type": "Question", "name": "What problem does Abstract Factory solve?", "acceptedAnswer": {"@type": "Answer", "text": "A program that must support several product families often grows a thicket of conditionals that pick a button class here, a scrollbar class there, and a dialog class somewhere else. Those choices drift out of sync: a dark-theme button can end up next to a light-theme menu because one call site was missed. Hard-coding the concrete types also forces every new family to touch every construction site. The design needs one place that decides which family is active and then hands out only members of that family."}}, {"@type": "Question", "name": "When should I use Abstract Factory?", "acceptedAnswer": {"@type": "Answer", "text": "Construction sites repeat the same family switch for several related types. A new product family requires edits in many modules that only needed to create objects. Runtime bugs appear when objects from two families are combined by accident. Tests stub one product type but still construct sibling types from the real family."}}, {"@type": "Question", "name": "When should I avoid Abstract Factory?", "acceptedAnswer": {"@type": "Answer", "text": "Adding a new product role forces every factory implementation to grow a new method. A single family with no realistic second family rarely pays for the extra types. Factories that also configure, cache, or look up services become hidden service locators. Clients that downcast factory products back to concrete classes undo the isolation the pattern bought."}}, {"@type": "Question", "name": "Where was Abstract Factory first published?", "acceptedAnswer": {"@type": "Answer", "text": "Design Patterns: Elements of Reusable Object-Oriented Software, Gamma, Helm, Johnson, Vlissides, 1994."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Abstract Factory", "item": "https://designpatterns.fyi/patterns/abstract-factory/"}]}]}</script>
   
 </head>
@@ -40,7 +39,18 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header" id="site-header"></header>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-row">
+  <a class="brand" href="/">DesignPatterns.fyi</a>
+  <nav aria-label="Primary">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/about/">About</a>
+  </nav>
+</div>
+  </header>
   <main id="content" class="wrap">
     
           <p class="kicker"><a href="../">Library</a> · <a href="../../categories/creational/">Creational</a></p>
@@ -129,6 +139,20 @@
           </dl>
         
   </main>
-  <footer class="site-footer" id="site-footer"></footer>
+  <footer class="site-footer" id="site-footer">
+    <div class="wrap">
+  <nav aria-label="Footer">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/glossary/">Glossary</a>
+    <a href="/about/">About</a>
+    <a href="/sitemap/">Sitemap</a>
+  </nav>
+  <p>A clearing house of software design patterns.</p>
+  <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
+</div>
+  </footer>
 </body>
 </html>

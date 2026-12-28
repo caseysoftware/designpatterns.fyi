@@ -30,7 +30,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/site.css?v=7a8d6cf563">
-  <script src="/js/chrome.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Static Content Hosting", "name": "Static Content Hosting", "description": "Static content hosting serves files such as scripts, styles, images, and downloads from storage and a delivery network built for that job. Application servers no longer stream those bytes. Clients fetch static assets directly from the hosting endpoint, often cached close to the user. Dynamic requests stay on the application tier.", "url": "https://designpatterns.fyi/patterns/static-content-hosting/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Cloud Design Patterns", "author": "Alex Homer, John Sharp, Larry Brader, Masashi Narumoto, and Trent Swanson", "datePublished": "2014", "url": "https://learn.microsoft.com/en-us/previous-versions/msp-n-p/dn568099(v=pandp.10)"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Static Content Hosting", "description": "Static content hosting serves files such as scripts, styles, images, and downloads from storage and a delivery network built for that job. Application servers no longer stream those bytes. Clients fetch static assets directly from the hosting endpoint, often cached close to the user. Dynamic requests stay on the application tier.", "alternateName": ["Static Content Hosting pattern"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Static Content Hosting?", "acceptedAnswer": {"@type": "Answer", "text": "Static content hosting serves files such as scripts, styles, images, and downloads from storage and a delivery network built for that job. Application servers no longer stream those bytes. Clients fetch static assets directly from the hosting endpoint, often cached close to the user. Dynamic requests stay on the application tier."}}, {"@type": "Question", "name": "What problem does Static Content Hosting solve?", "acceptedAnswer": {"@type": "Answer", "text": "Application servers are expensive places to serve unchanging files. Each asset request occupies a worker that could have handled business logic. Scaling the app tier just to push images wastes money and still leaves users far from the origin. Mixing static and dynamic traffic also complicates caching, because the two have different lifetimes and security needs."}}, {"@type": "Question", "name": "When should I use Static Content Hosting?", "acceptedAnswer": {"@type": "Answer", "text": "Application instances spend significant capacity serving images, scripts, or downloads. Page load time is dominated by asset delivery from the app origin. Scaling the web tier is driven by static traffic rather than dynamic requests. Cache headers and CDN behavior are hard to apply because assets share the app host."}}, {"@type": "Question", "name": "When should I avoid Static Content Hosting?", "acceptedAnswer": {"@type": "Answer", "text": "Deploying assets separately means cache invalidation and versioned URLs must be part of the release. Private files still need authorization; public hosting is the wrong default for user data. A mismatch between app version and cached assets can break the UI after a deploy. Small internal tools may not repay the extra hosting path."}}, {"@type": "Question", "name": "Where was Static Content Hosting first published?", "acceptedAnswer": {"@type": "Answer", "text": "Cloud Design Patterns, Alex Homer, John Sharp, Larry Brader, Masashi Narumoto, and Trent Swanson, 2014."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Static Content Hosting", "item": "https://designpatterns.fyi/patterns/static-content-hosting/"}]}]}</script>
   
 </head>
@@ -40,7 +39,18 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header" id="site-header"></header>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-row">
+  <a class="brand" href="/">DesignPatterns.fyi</a>
+  <nav aria-label="Primary">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/about/">About</a>
+  </nav>
+</div>
+  </header>
   <main id="content" class="wrap">
     
           <p class="kicker"><a href="../">Library</a> · <a href="../../categories/distributed/">Distributed and cloud</a> · <a href="../../categories/cloud/">Cloud Design Patterns</a></p>
@@ -130,6 +140,20 @@
           </dl>
         
   </main>
-  <footer class="site-footer" id="site-footer"></footer>
+  <footer class="site-footer" id="site-footer">
+    <div class="wrap">
+  <nav aria-label="Footer">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/glossary/">Glossary</a>
+    <a href="/about/">About</a>
+    <a href="/sitemap/">Sitemap</a>
+  </nav>
+  <p>A clearing house of software design patterns.</p>
+  <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
+</div>
+  </footer>
 </body>
 </html>

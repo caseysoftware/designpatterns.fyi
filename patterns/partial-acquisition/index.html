@@ -30,7 +30,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/site.css?v=7a8d6cf563">
-  <script src="/js/chrome.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Partial Acquisition", "name": "Partial Acquisition", "description": "Partial Acquisition obtains only the portion of a resource that is needed now, rather than the whole resource. A large file may be read in pages, a composite object may load one subgraph, or a device may be reserved for one channel. Later work can acquire further parts if they become necessary. The pattern reduces memory, lock time, and transfer cost when the full resource is large and usage is sparse.", "url": "https://designpatterns.fyi/patterns/partial-acquisition/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Pattern-Oriented Software Architecture Volume 3: Patterns for Resource Management", "author": "Kircher, Jain", "datePublished": "2004", "url": "https://en.wikipedia.org/wiki/Pattern-Oriented_Software_Architecture"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Partial Acquisition", "description": "Partial Acquisition obtains only the portion of a resource that is needed now, rather than the whole resource. A large file may be read in pages, a composite object may load one subgraph, or a device may be reserved for one channel. Later work can acquire further parts if they become necessary. The pattern reduces memory, lock time, and transfer cost when the full resource is large and usage is sparse.", "alternateName": ["Partial resource acquisition"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Partial Acquisition?", "acceptedAnswer": {"@type": "Answer", "text": "Partial Acquisition obtains only the portion of a resource that is needed now, rather than the whole resource. A large file may be read in pages, a composite object may load one subgraph, or a device may be reserved for one channel. Later work can acquire further parts if they become necessary. The pattern reduces memory, lock time, and transfer cost when the full resource is large and usage is sparse."}}, {"@type": "Question", "name": "What problem does Partial Acquisition solve?", "acceptedAnswer": {"@type": "Answer", "text": "Loading an entire document, image, or aggregate to use one field wastes memory and time, and it may lock more of a shared resource than the task requires. Streaming the whole resource still occupies buffers and bandwidth for parts that will be discarded. Callers that always fetch everything also make it harder to serve many concurrent users from a limited cache."}}, {"@type": "Question", "name": "When should I use Partial Acquisition?", "acceptedAnswer": {"@type": "Answer", "text": "Resources are large, and typical operations touch only a small part. Full loads cause memory spikes or long lock durations. Network transfer of unused portions dominates request time. The resource format already supports ranges, pages, or subgraphs."}}, {"@type": "Question", "name": "When should I avoid Partial Acquisition?", "acceptedAnswer": {"@type": "Answer", "text": "Partial loads add bookkeeping for which pieces are present and which are still missing. A later access to an unloaded part pays extra latency and can fail independently. Inconsistent snapshots appear if parts are loaded at different times without a version check. If most uses need the whole resource, partial acquisition adds complexity for little gain."}}, {"@type": "Question", "name": "Where was Partial Acquisition first published?", "acceptedAnswer": {"@type": "Answer", "text": "Pattern-Oriented Software Architecture Volume 3: Patterns for Resource Management, Kircher, Jain, 2004."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Partial Acquisition", "item": "https://designpatterns.fyi/patterns/partial-acquisition/"}]}]}</script>
   
 </head>
@@ -40,7 +39,18 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header" id="site-header"></header>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-row">
+  <a class="brand" href="/">DesignPatterns.fyi</a>
+  <nav aria-label="Primary">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/about/">About</a>
+  </nav>
+</div>
+  </header>
   <main id="content" class="wrap">
     
           <p class="kicker"><a href="../">Library</a> · <a href="../../categories/resource-management/">Resource management</a></p>
@@ -134,6 +144,20 @@
           </dl>
         
   </main>
-  <footer class="site-footer" id="site-footer"></footer>
+  <footer class="site-footer" id="site-footer">
+    <div class="wrap">
+  <nav aria-label="Footer">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/glossary/">Glossary</a>
+    <a href="/about/">About</a>
+    <a href="/sitemap/">Sitemap</a>
+  </nav>
+  <p>A clearing house of software design patterns.</p>
+  <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
+</div>
+  </footer>
 </body>
 </html>

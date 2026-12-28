@@ -30,7 +30,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/site.css?v=7a8d6cf563">
-  <script src="/js/chrome.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Prototype", "name": "Prototype", "description": "A prototype creates a new object by copying an existing instance that already holds the desired configuration. The client asks the instance to clone itself and then adjusts only the fields that must differ. This avoids reconstructing expensive graphs from scratch and avoids encoding every variant as a subclass. The clone operation must decide which parts are shared and which parts are duplicated.", "url": "https://designpatterns.fyi/patterns/prototype/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Design Patterns: Elements of Reusable Object-Oriented Software", "author": "Gamma, Helm, Johnson, Vlissides", "datePublished": "1994", "url": "https://en.wikipedia.org/wiki/Design_Patterns"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Prototype", "description": "A prototype creates a new object by copying an existing instance that already holds the desired configuration. The client asks the instance to clone itself and then adjusts only the fields that must differ. This avoids reconstructing expensive graphs from scratch and avoids encoding every variant as a subclass. The clone operation must decide which parts are shared and which parts are duplicated.", "alternateName": ["Clone"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Prototype?", "acceptedAnswer": {"@type": "Answer", "text": "A prototype creates a new object by copying an existing instance that already holds the desired configuration. The client asks the instance to clone itself and then adjusts only the fields that must differ. This avoids reconstructing expensive graphs from scratch and avoids encoding every variant as a subclass. The clone operation must decide which parts are shared and which parts are duplicated."}}, {"@type": "Question", "name": "What problem does Prototype solve?", "acceptedAnswer": {"@type": "Answer", "text": "Some objects are costly to build because they load assets, compile expressions, or assemble deep graphs, yet the program needs many near-copies with small differences. Reconstructing each copy from raw inputs repeats that cost and duplicates the setup logic at every call site. Subclassing every variant explodes the type hierarchy when the differences are data, not behavior. The design needs a way to start from a prepared instance and produce an independent working copy."}}, {"@type": "Question", "name": "When should I use Prototype?", "acceptedAnswer": {"@type": "Answer", "text": "Object setup repeats expensive I/O or computation for nearly identical instances. Call sites copy field by field and miss a nested object when the type evolves. A combinatorial set of subclasses exists only to hold different default data. Runtime configuration must spawn objects whose classes are not known at compile time."}}, {"@type": "Question", "name": "When should I avoid Prototype?", "acceptedAnswer": {"@type": "Answer", "text": "A shallow copy that shares mutable nested state lets one clone corrupt another. Clone methods that skip invariants can produce objects constructors would have rejected. Prototypes that hide identity, such as database keys, clone the wrong kind of uniqueness. Languages with cheap constructors and immutable values rarely need a dedicated clone protocol."}}, {"@type": "Question", "name": "Where was Prototype first published?", "acceptedAnswer": {"@type": "Answer", "text": "Design Patterns: Elements of Reusable Object-Oriented Software, Gamma, Helm, Johnson, Vlissides, 1994."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Prototype", "item": "https://designpatterns.fyi/patterns/prototype/"}]}]}</script>
   
 </head>
@@ -40,7 +39,18 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header" id="site-header"></header>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-row">
+  <a class="brand" href="/">DesignPatterns.fyi</a>
+  <nav aria-label="Primary">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/about/">About</a>
+  </nav>
+</div>
+  </header>
   <main id="content" class="wrap">
     
           <p class="kicker"><a href="../">Library</a> · <a href="../../categories/creational/">Creational</a></p>
@@ -127,6 +137,20 @@
           </dl>
         
   </main>
-  <footer class="site-footer" id="site-footer"></footer>
+  <footer class="site-footer" id="site-footer">
+    <div class="wrap">
+  <nav aria-label="Footer">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/glossary/">Glossary</a>
+    <a href="/about/">About</a>
+    <a href="/sitemap/">Sitemap</a>
+  </nav>
+  <p>A clearing house of software design patterns.</p>
+  <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
+</div>
+  </footer>
 </body>
 </html>

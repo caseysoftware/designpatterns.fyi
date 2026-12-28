@@ -30,7 +30,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/site.css?v=7a8d6cf563">
-  <script src="/js/chrome.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Thread-Specific Storage", "name": "Thread-Specific Storage", "description": "Each thread receives its own copy of a value that would otherwise be a process-wide global. Access goes through a key or slot that the runtime resolves to the calling thread's copy. Threads can use familiar global-style APIs without locking, because they never share the instance. Cleanup must still run when the thread ends.", "url": "https://designpatterns.fyi/patterns/thread-specific-storage/", "image": "https://designpatterns.fyi/og.png", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "citation": {"@type": "CreativeWork", "name": "Pattern-Oriented Software Architecture Volume 2: Patterns for Concurrent and Networked Objects", "author": "Schmidt, Stal, Rohnert, Buschmann", "datePublished": "2000", "url": "https://en.wikipedia.org/wiki/Pattern-Oriented_Software_Architecture"}, "publisher": {"@type": "Organization", "name": "CaseySoftware, LLC", "url": "https://designpatterns.fyi/"}, "about": {"@type": "DefinedTerm", "name": "Thread-Specific Storage", "description": "Each thread receives its own copy of a value that would otherwise be a process-wide global. Access goes through a key or slot that the runtime resolves to the calling thread's copy. Threads can use familiar global-style APIs without locking, because they never share the instance. Cleanup must still run when the thread ends.", "alternateName": ["Thread Local Storage"], "inDefinedTermSet": "https://designpatterns.fyi/patterns/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Thread-Specific Storage?", "acceptedAnswer": {"@type": "Answer", "text": "Each thread receives its own copy of a value that would otherwise be a process-wide global. Access goes through a key or slot that the runtime resolves to the calling thread's copy. Threads can use familiar global-style APIs without locking, because they never share the instance. Cleanup must still run when the thread ends."}}, {"@type": "Question", "name": "What problem does Thread-Specific Storage solve?", "acceptedAnswer": {"@type": "Answer", "text": "Legacy libraries and request contexts often assume a global errno, transaction, or user identity. Sharing one instance across threads races. Passing the context through every call signature can be impractical in an existing stack. Each thread needs a private copy that looks global from inside that thread."}}, {"@type": "Question", "name": "When should I use Thread-Specific Storage?", "acceptedAnswer": {"@type": "Answer", "text": "A library API reads or writes a process-wide global that is not thread-safe. Each request or thread needs its own context, such as identity or a transaction. Threading the context through every function signature would break a large existing stack. Locking the global would serialize threads that do not actually share data."}}, {"@type": "Question", "name": "When should I avoid Thread-Specific Storage?", "acceptedAnswer": {"@type": "Answer", "text": "Thread pools reuse threads, so leftover thread-specific values leak into the next task. Code that hops threads loses the context unless it is copied explicitly. Hidden globals make data flow harder to see than an explicit parameter. Failing to destroy thread-specific objects leaks memory when threads exit."}}, {"@type": "Question", "name": "Where was Thread-Specific Storage first published?", "acceptedAnswer": {"@type": "Answer", "text": "Pattern-Oriented Software Architecture Volume 2: Patterns for Concurrent and Networked Objects, Schmidt, Stal, Rohnert, Buschmann, 2000."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Library", "item": "https://designpatterns.fyi/patterns/"}, {"@type": "ListItem", "position": 3, "name": "Thread-Specific Storage", "item": "https://designpatterns.fyi/patterns/thread-specific-storage/"}]}]}</script>
   
 </head>
@@ -40,7 +39,18 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header" id="site-header"></header>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-row">
+  <a class="brand" href="/">DesignPatterns.fyi</a>
+  <nav aria-label="Primary">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/about/">About</a>
+  </nav>
+</div>
+  </header>
   <main id="content" class="wrap">
     
           <p class="kicker"><a href="../">Library</a> · <a href="../../categories/concurrency/">Concurrency</a></p>
@@ -134,6 +144,20 @@
           </dl>
         
   </main>
-  <footer class="site-footer" id="site-footer"></footer>
+  <footer class="site-footer" id="site-footer">
+    <div class="wrap">
+  <nav aria-label="Footer">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/glossary/">Glossary</a>
+    <a href="/about/">About</a>
+    <a href="/sitemap/">Sitemap</a>
+  </nav>
+  <p>A clearing house of software design patterns.</p>
+  <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
+</div>
+  </footer>
 </body>
 </html>
