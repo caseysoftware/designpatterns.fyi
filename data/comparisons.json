@@ -335,5 +335,160 @@
       }
     ],
     "guidance": "Use Circuit Breaker to fail fast against a failing dependency. Use Bulkhead to keep one workload from exhausting shared resources. The two patterns often sit together."
+  },
+  {
+    "slug": "mvc-vs-action-domain-responder",
+    "title": "MVC vs Action-Domain-Responder",
+    "summary": "Model-View-Controller separates domain state, presentation, and input for an interactive interface. Action-Domain-Responder splits one HTTP request into an Action, a Domain entry point, and a Responder that builds the whole response.",
+    "question": "Is the interface a continuing in-memory conversation, or one HTTP request and one HTTP response?",
+    "patterns": ["model-view-controller", "action-domain-responder"],
+    "rows": [
+      {
+        "label": "Setting",
+        "values": [
+          "An interactive interface with models, views, and controllers that can notify each other.",
+          "A server-side HTTP interaction: one request in, one response out."
+        ]
+      },
+      {
+        "label": "Presentation",
+        "values": [
+          "A view renders model state and may observe later changes.",
+          "A Responder builds status, headers, cookies, and body. The Domain does not notify it."
+        ]
+      },
+      {
+        "label": "Use when",
+        "values": [
+          "The same domain state must appear in more than one view of an interactive application.",
+          "A controller currently collects input, runs domain work, and also writes HTTP headers or status."
+        ]
+      }
+    ],
+    "guidance": "Use Model-View-Controller for an interactive interface whose views observe changing state. Use Action-Domain-Responder for a server-side HTTP handler that should keep domain work and response building in separate roles."
+  },
+  {
+    "slug": "lazy-load-vs-lazy-initialization",
+    "title": "Lazy Load vs Lazy Initialization",
+    "summary": "Lazy Initialization delays creating an object or computing a value until it is first needed. Lazy Load returns an object whose missing data is fetched only when a caller asks for it.",
+    "question": "Are you delaying construction of a value, or delaying the fetch of data that belongs to an object already in hand?",
+    "patterns": ["lazy-load", "lazy-initialization"],
+    "rows": [
+      {
+        "label": "What is delayed",
+        "values": [
+          "Loading fields or associations that the object does not yet hold.",
+          "Creating the object or computing the value itself."
+        ]
+      },
+      {
+        "label": "Typical setting",
+        "values": [
+          "An object graph or persistence session that should not pull unused rows.",
+          "A process that should not pay startup cost for work a given run never uses."
+        ]
+      },
+      {
+        "label": "Use when",
+        "values": [
+          "A list screen would otherwise load full graphs just to show names.",
+          "Constructors open files or allocate buffers before any caller needs them."
+        ]
+      }
+    ],
+    "guidance": "Use Lazy Initialization when the object or value itself should not exist until first use. Use Lazy Load when the object is already present and only some of its data should wait."
+  },
+  {
+    "slug": "cache-aside-vs-caching",
+    "title": "Cache-Aside vs Caching",
+    "summary": "Caching keeps frequently used resources close at hand and can preserve their identity. Cache-Aside is the application-owned read path that loads a missing item from the store and writes it into the cache.",
+    "question": "Are you keeping a reusable copy nearby, or deciding who fills the cache on a miss?",
+    "patterns": ["caching", "cache-aside"],
+    "rows": [
+      {
+        "label": "Focus",
+        "values": [
+          "Reuse and identity of frequently used resources.",
+          "A read path in which application code looks in the cache, then the store, then fills the cache."
+        ]
+      },
+      {
+        "label": "Who owns the miss",
+        "values": [
+          "The cache itself may insert, serve, invalidate, or evict entries.",
+          "The application loads the store on a miss and writes the result into the cache."
+        ]
+      },
+      {
+        "label": "Use when",
+        "values": [
+          "Repeated fetches dominate latency, or callers need stable identity for one resource.",
+          "Hot keys are read far more often than they change, and the store remains the system of record."
+        ]
+      }
+    ],
+    "guidance": "Use Caching when the design problem is reuse of expensive resources. Use Cache-Aside when the application should own the miss path and keep the cache as a disposable copy of the store."
+  },
+  {
+    "slug": "page-controller-vs-front-controller",
+    "title": "Page Controller vs Front Controller",
+    "summary": "Page Controller gives each page or action its own handler. Front Controller sends every request through one handler that applies shared policy and then dispatches.",
+    "question": "Does each page own its request flow, or should every request enter through one door?",
+    "patterns": ["page-controller", "front-controller"],
+    "rows": [
+      {
+        "label": "Entry point",
+        "values": [
+          "One controller per page or action.",
+          "One handler for the whole application, then a dispatch to the specific action."
+        ]
+      },
+      {
+        "label": "Shared policy",
+        "values": [
+          "Authentication and decoding are easy to copy or forget unless a shared layer exists.",
+          "Security, logging, and request decoding run in one place before any action."
+        ]
+      },
+      {
+        "label": "Use when",
+        "values": [
+          "Pages are mostly independent and a central dispatcher would be premature.",
+          "Some pages enforce login and others forget, or URLs should map to commands through configuration."
+        ]
+      }
+    ],
+    "guidance": "Use Page Controller for a modest site whose pages do not share much flow. Use Front Controller when every request must pass the same policy before the specific action runs."
+  },
+  {
+    "slug": "gateway-aggregation-vs-api-composition",
+    "title": "Gateway Aggregation vs API Composition",
+    "summary": "Gateway Aggregation has a gateway combine several backend calls into one client request. API Composition answers a query by calling the services that own the pieces and joining the results in memory.",
+    "question": "Are you giving a client one edge request, or choosing a query strategy after each service owns its data?",
+    "patterns": ["gateway-aggregation", "api-composition"],
+    "rows": [
+      {
+        "label": "Focus",
+        "values": [
+          "The client makes one request; the gateway fans out and returns one response.",
+          "A composer queries several services and joins their results because a SQL join no longer spans the data."
+        ]
+      },
+      {
+        "label": "Where it sits",
+        "values": [
+          "At the edge, often inside an API gateway.",
+          "In a composer, which may be a gateway or a dedicated query service."
+        ]
+      },
+      {
+        "label": "Use when",
+        "values": [
+          "A mobile client would otherwise wait on several high-latency round trips.",
+          "A screen needs fields that live in more than one service after a database-per-service split."
+        ]
+      }
+    ],
+    "guidance": "Use Gateway Aggregation when the problem is chatty clients at the edge. Use API Composition when the problem is querying data that now lives in several services. A gateway can implement composition, but the two names answer different questions."
   }
 ]

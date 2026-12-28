@@ -109,6 +109,26 @@
               <h2><a href="./circuit-breaker-vs-bulkhead/">Circuit Breaker vs Bulkhead</a></h2>
               <p>Circuit Breaker stops calling a failing dependency. Bulkhead isolates resources so one failing workload cannot exhaust the capacity used by others.</p>
             </article>
+<article class="card">
+              <h2><a href="./mvc-vs-action-domain-responder/">MVC vs Action-Domain-Responder</a></h2>
+              <p>Model-View-Controller separates domain state, presentation, and input for an interactive interface. Action-Domain-Responder splits one HTTP request into an Action, a Domain entry point, and a Responder that builds the whole response.</p>
+            </article>
+<article class="card">
+              <h2><a href="./lazy-load-vs-lazy-initialization/">Lazy Load vs Lazy Initialization</a></h2>
+              <p>Lazy Initialization delays creating an object or computing a value until it is first needed. Lazy Load returns an object whose missing data is fetched only when a caller asks for it.</p>
+            </article>
+<article class="card">
+              <h2><a href="./cache-aside-vs-caching/">Cache-Aside vs Caching</a></h2>
+              <p>Caching keeps frequently used resources close at hand and can preserve their identity. Cache-Aside is the application-owned read path that loads a missing item from the store and writes it into the cache.</p>
+            </article>
+<article class="card">
+              <h2><a href="./page-controller-vs-front-controller/">Page Controller vs Front Controller</a></h2>
+              <p>Page Controller gives each page or action its own handler. Front Controller sends every request through one handler that applies shared policy and then dispatches.</p>
+            </article>
+<article class="card">
+              <h2><a href="./gateway-aggregation-vs-api-composition/">Gateway Aggregation vs API Composition</a></h2>
+              <p>Gateway Aggregation has a gateway combine several backend calls into one client request. API Composition answers a query by calling the services that own the pieces and joining the results in memory.</p>
+            </article>
         </div>
       
   </main>

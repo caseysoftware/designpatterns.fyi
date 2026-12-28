@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NC6Z2C8H');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lazy Load vs Lazy Initialization · designpatterns.fyi</title>
+  <meta name="description" content="Lazy Initialization delays creating an object or computing a value until it is first needed. Lazy Load returns an object whose missing data is fetched…">
+  <link rel="canonical" href="https://designpatterns.fyi/compare/lazy-load-vs-lazy-initialization/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="designpatterns.fyi">
+  <meta property="og:title" content="Lazy Load vs Lazy Initialization · designpatterns.fyi">
+  <meta property="og:description" content="Lazy Initialization delays creating an object or computing a value until it is first needed. Lazy Load returns an object whose missing data is fetched…">
+  <meta property="og:url" content="https://designpatterns.fyi/compare/lazy-load-vs-lazy-initialization/">
+  <meta property="og:image" content="https://designpatterns.fyi/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lazy Load vs Lazy Initialization · designpatterns.fyi">
+  <meta name="twitter:description" content="Lazy Initialization delays creating an object or computing a value until it is first needed. Lazy Load returns an object whose missing data is fetched…">
+  <meta name="twitter:image" content="https://designpatterns.fyi/og.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css?v=7a8d6cf563">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Lazy Load vs Lazy Initialization", "url": "https://designpatterns.fyi/compare/lazy-load-vs-lazy-initialization/", "description": "Lazy Initialization delays creating an object or computing a value until it is first needed. Lazy Load returns an object whose missing data is fetched only when a caller asks for it."}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Comparisons", "item": "https://designpatterns.fyi/compare/"}, {"@type": "ListItem", "position": 3, "name": "Lazy Load vs Lazy Initialization", "item": "https://designpatterns.fyi/compare/lazy-load-vs-lazy-initialization/"}]}]}</script>
+  
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC6Z2C8H"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-row">
+  <a class="brand" href="/">DesignPatterns.fyi</a>
+  <nav aria-label="Primary">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/about/">About</a>
+  </nav>
+</div>
+  </header>
+  <main id="content" class="wrap">
+    
+          <p class="kicker"><a href="../">Comparisons</a></p>
+          <h1>Lazy Load vs Lazy Initialization</h1>
+          <p class="lede">Lazy Initialization delays creating an object or computing a value until it is first needed. Lazy Load returns an object whose missing data is fetched only when a caller asks for it.</p>
+          <section class="answer">
+            <h2>Short answer</h2>
+            <p>Are you delaying construction of a value, or delaying the fetch of data that belongs to an object already in hand?</p>
+            <p>Use Lazy Initialization when the object or value itself should not exist until first use. Use Lazy Load when the object is already present and only some of its data should wait.</p>
+          </section>
+          <table class="compare">
+            <thead><tr><th></th><th><a href="../../patterns/lazy-load/">Lazy Load</a></th><th><a href="../../patterns/lazy-initialization/">Lazy Initialization</a></th></tr></thead>
+            <tbody>
+              <tr><th>What is delayed</th><td>Loading fields or associations that the object does not yet hold.</td><td>Creating the object or computing the value itself.</td></tr>
+<tr><th>Typical setting</th><td>An object graph or persistence session that should not pull unused rows.</td><td>A process that should not pay startup cost for work a given run never uses.</td></tr>
+<tr><th>Use when</th><td>A list screen would otherwise load full graphs just to show names.</td><td>Constructors open files or allocate buffers before any caller needs them.</td></tr>
+            </tbody>
+          </table>
+        
+  </main>
+  <footer class="site-footer" id="site-footer">
+    <div class="wrap">
+  <nav aria-label="Footer">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/glossary/">Glossary</a>
+    <a href="/about/">About</a>
+    <a href="/sitemap/">Sitemap</a>
+  </nav>
+  <p>A clearing house of software design patterns.</p>
+  <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
+</div>
+  </footer>
+</body>
+</html>

@@ -35,6 +35,11 @@
   <url><loc>https://designpatterns.fyi/compare/decorator-vs-proxy/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://designpatterns.fyi/compare/singleton-vs-multiton/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://designpatterns.fyi/compare/circuit-breaker-vs-bulkhead/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://designpatterns.fyi/compare/mvc-vs-action-domain-responder/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://designpatterns.fyi/compare/lazy-load-vs-lazy-initialization/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://designpatterns.fyi/compare/cache-aside-vs-caching/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://designpatterns.fyi/compare/page-controller-vs-front-controller/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://designpatterns.fyi/compare/gateway-aggregation-vs-api-composition/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://designpatterns.fyi/catalogs/gof/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://designpatterns.fyi/catalogs/wikipedia/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://designpatterns.fyi/catalogs/posa1/</loc><lastmod>2026-12-27</lastmod></url>
