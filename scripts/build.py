@@ -196,7 +196,7 @@ def clip_description(text: str, limit: int = 155) -> str:
 def pattern_description(pattern: dict) -> str:
     summary = pattern["summary"].rstrip(".")
     return clip_description(
-        f"{pattern['name']}: {summary}. Definition, problem, symptoms, warnings, and source."
+        f"{pattern['name']}: {summary}. Definition, problem, symptoms, warnings, example, and source."
     )
 
 
@@ -461,7 +461,7 @@ def build() -> None:
         page(
             "Software design patterns · designpatterns.fyi",
             clip_description(
-                "A clearing house of software design patterns: definitions, problems, symptoms, warnings, diagrams, and sources."
+                "A clearing house of software design patterns: definitions, problems, symptoms, warnings, diagrams, examples, and sources."
             ),
             "/",
             f"""
@@ -471,7 +471,7 @@ def build() -> None:
           <p class="lede">Named solutions, the problems they solve, the symptoms that call for them, and the catalogs that recorded them.</p>
           <section class="answer">
             <h2>Short answer</h2>
-            <p>designpatterns.fyi is a clearing house of software design patterns. Each pattern page states the problem, the symptoms that call for the pattern, the warnings against using it, an original diagram, and the earliest or best-known source.</p>
+            <p>designpatterns.fyi is a clearing house of software design patterns. Each pattern page states the problem, the symptoms that call for the pattern, the warnings against using it, an original diagram, a worked example, and the earliest or best-known source.</p>
             <p>The library currently holds {counts['patterns']} patterns in {counts['categories']} categories, drawn from {counts['catalogs']} source catalogs.</p>
           </section>
           <p class="stats"><strong>{counts['patterns']}</strong> patterns · <strong>{counts['categories']}</strong> categories · <strong>{counts['catalogs']}</strong> source catalogs</p>
@@ -777,13 +777,13 @@ def build() -> None:
         page(
             "Pattern library · designpatterns.fyi",
             clip_description(
-                "Search the designpatterns.fyi library by name, alias, symptom, or problem, then open a pattern page for the definition, problem, symptoms, warnings, diagram, and source."
+                "Search the designpatterns.fyi library by name, alias, symptom, or problem, then open a pattern page for the definition, problem, symptoms, warnings, diagram, example, and source."
             ),
             "/patterns/",
             f"""
         <p class="kicker">Library</p>
         <h1>Pattern library</h1>
-        <p class="lede">{len(patterns)} patterns gathered from the source catalogs. Search by name, alias, symptom, or problem, then filter by category or catalog. Each pattern page covers the definition, problem, symptoms, warnings, diagram, and source.</p>
+        <p class="lede">{len(patterns)} patterns gathered from the source catalogs. Search by name, alias, symptom, or problem, then filter by category or catalog. Each pattern page covers the definition, problem, symptoms, warnings, diagram, worked example, and source.</p>
         <form class="filters" id="library-filters">
           <label>Search <input type="search" id="q" name="q" placeholder="Name, alias, symptom, or problem"></label>
           <label>Category
@@ -1339,7 +1339,7 @@ def build() -> None:
             f"""
         <p class="kicker">Site</p>
         <h1>Sitemap</h1>
-        <p class="lede">The map of the site. Each pattern page carries a definition, problem, symptoms, warnings, diagram, and source.</p>
+        <p class="lede">The map of the site. Each pattern page carries a definition, problem, symptoms, warnings, diagram, worked example, and source.</p>
         {''.join(
             f'''<section>
               <h2>{escape(title)}</h2>

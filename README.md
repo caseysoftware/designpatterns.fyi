@@ -11,7 +11,7 @@ A clearing house of software design patterns.
 - Human sitemap and `sitemap.xml`
 - A page for every cataloged pattern
 
-Each pattern page includes a definition, the problem, symptoms, warnings, an original diagram, and the earliest or best-known source. Write-ups live in `data/writeups/`.
+Each pattern page includes a definition, the problem, symptoms, warnings, an original diagram, a worked example, and the earliest or best-known source. Write-ups live in `data/writeups/`.
 
 ## Build
 
