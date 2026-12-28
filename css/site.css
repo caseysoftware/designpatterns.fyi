@@ -178,6 +178,11 @@ input, select {
 .meta dt { font-weight: 700; }
 .meta dd { margin: 0; }
 
+.byline {
+  color: var(--muted);
+  margin: 0 0 1.5rem;
+}
+
 .aliases { color: var(--muted); }
 
 .answer {
