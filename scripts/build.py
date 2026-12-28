@@ -902,7 +902,7 @@ def build() -> None:
             (f"When should I use {pattern['name']}?", writeup["symptoms"]),
             (f"When should I avoid {pattern['name']}?", writeup["warnings"]),
             (
-                f"Where was {pattern['name']} first published?",
+                f"Which source does this page cite for {pattern['name']}?",
                 f"{source['title']}, {source['authors']}, {source['year']}.",
             ),
         ]
@@ -1450,7 +1450,7 @@ def build() -> None:
     llms = [
         "# designpatterns.fyi",
         "",
-        f"> A clearing house of software design patterns, published by {PUBLISHER}. Updated {UPDATED}. Each pattern page gives a short answer, a definition, the problem, symptoms, warnings, a diagram, a worked example, an FAQ, and the earliest or best-known source.",
+        f"> A clearing house of software design patterns, published by {PUBLISHER}. Updated {UPDATED}. The library holds {counts['patterns']} patterns in {counts['categories']} categories, drawn from {counts['catalogs']} source catalogs. Each pattern page gives a short answer, a definition, the problem, symptoms, warnings, a diagram, a worked example, an FAQ, and the earliest or best-known source.",
         "",
         "## Site",
         f"- [Home]({canonical_url('/')}): Library overview",
