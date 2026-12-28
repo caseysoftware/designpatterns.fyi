@@ -1173,6 +1173,34 @@ def build() -> None:
             + "</tr>"
             for row in comparison["rows"]
         )
+        names = [pattern_by_slug[slug]["name"] for slug in comparison["patterns"]]
+        if len(names) == 2:
+            difference_q = f"What is the difference between {names[0]} and {names[1]}?"
+        else:
+            difference_q = f"What is the difference among {', '.join(names[:-1])}, and {names[-1]}?"
+        faq_items = [
+            (difference_q, comparison["summary"]),
+            (comparison["question"], comparison["guidance"]),
+        ]
+        use_when = next((row for row in comparison["rows"] if row["label"] == "Use when"), None)
+        if use_when:
+            faq_items.append(
+                (
+                    "When should I use each pattern?",
+                    " ".join(
+                        f"{pattern_by_slug[slug]['name']}: {value}"
+                        for slug, value in zip(comparison["patterns"], use_when["values"])
+                    ),
+                )
+            )
+        faq_html = (
+            '<section id="faq"><h2>FAQ</h2>'
+            + "".join(
+                f"<h3>{escape(question)}</h3><p>{escape(answer)}</p>"
+                for question, answer in faq_items
+            )
+            + "</section>"
+        )
         write_page(
             f"compare/{comparison['slug']}/index.html",
             page(
@@ -1194,6 +1222,7 @@ def build() -> None:
               {rows}
             </tbody>
           </table>
+          {faq_html}
         """,
                 json_ld={
                     "@context": "https://schema.org",
@@ -1203,6 +1232,20 @@ def build() -> None:
                             "name": comparison["title"],
                             "url": canonical_url(f"/compare/{comparison['slug']}/"),
                             "description": comparison["summary"],
+                        },
+                        {
+                            "@type": "FAQPage",
+                            "mainEntity": [
+                                {
+                                    "@type": "Question",
+                                    "name": question,
+                                    "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": answer,
+                                    },
+                                }
+                                for question, answer in faq_items
+                            ],
                         },
                         breadcrumb_ld(
                             [
