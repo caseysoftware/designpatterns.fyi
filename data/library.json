@@ -141,6 +141,82 @@
     {
       "slug": "adr",
       "name": "Action Domain Responder"
+    },
+    {
+      "slug": "fowler-di",
+      "name": "Inversion of Control Containers and the Dependency Injection pattern"
+    },
+    {
+      "slug": "sbpp",
+      "name": "Smalltalk Best Practice Patterns"
+    },
+    {
+      "slug": "odocherty",
+      "name": "Object-Oriented Analysis and Design: Understanding System Development with UML 2.0"
+    },
+    {
+      "slug": "cpp-evolution",
+      "name": "The Design and Evolution of C++"
+    },
+    {
+      "slug": "lieberman-delegation",
+      "name": "Using Prototypical Objects to Implement Shared Behavior in Object-Oriented Systems"
+    },
+    {
+      "slug": "plopd3",
+      "name": "Pattern Languages of Program Design 3"
+    },
+    {
+      "slug": "patterns-in-java",
+      "name": "Patterns in Java, Volume 1"
+    },
+    {
+      "slug": "twin-paper",
+      "name": "Twin \u2013 A Design Pattern for Modeling Multiple Inheritance"
+    },
+    {
+      "slug": "fluent-interface",
+      "name": "FluentInterface"
+    },
+    {
+      "slug": "specifications",
+      "name": "Specifications"
+    },
+    {
+      "slug": "naked-objects",
+      "name": "Naked Objects"
+    },
+    {
+      "slug": "cpj",
+      "name": "Concurrent Programming in Java: Design Principles and Patterns"
+    },
+    {
+      "slug": "ms-eap",
+      "name": "Event-based Asynchronous Pattern Overview"
+    },
+    {
+      "slug": "join-calculus",
+      "name": "The Join Calculus: A Language for Distributed Mobile Programming"
+    },
+    {
+      "slug": "dijkstra-lock",
+      "name": "Solution of a Problem in Concurrent Programming Control"
+    },
+    {
+      "slug": "readers-writers",
+      "name": "Concurrent Control with Readers and Writers"
+    },
+    {
+      "slug": "multilisp",
+      "name": "Multilisp: A Language for Concurrent Symbolic Computation"
+    },
+    {
+      "slug": "potel-mvp",
+      "name": "MVP: Model-View-Presenter. The Taligent Programming Model for C++ and Java"
+    },
+    {
+      "slug": "gossman-mvvm",
+      "name": "Introduction to Model/View/ViewModel pattern for building WPF apps"
     }
   ],
   "patterns": [
@@ -255,7 +331,8 @@
       ],
       "summary": "Supply an object with its collaborators from the outside instead of constructing them internally.",
       "catalogs": [
-        "wikipedia"
+        "wikipedia",
+        "fowler-di"
       ],
       "aliases": [
         "DI",
@@ -277,7 +354,8 @@
       ],
       "summary": "Delay creating an object or computing a value until it is first needed.",
       "catalogs": [
-        "wikipedia"
+        "wikipedia",
+        "sbpp"
       ],
       "aliases": [
         "Lazy init"
@@ -297,7 +375,8 @@
       ],
       "summary": "Keep a named set of instances and provide access to each by key.",
       "catalogs": [
-        "wikipedia"
+        "wikipedia",
+        "odocherty"
       ],
       "aliases": [
         "Registry of singletons"
@@ -338,7 +417,8 @@
       ],
       "summary": "Tie a resource's lifetime to an object's lifetime so acquisition and release stay paired.",
       "catalogs": [
-        "wikipedia"
+        "wikipedia",
+        "cpp-evolution"
       ],
       "aliases": [
         "Resource Acquisition Is Initialization"
@@ -526,7 +606,8 @@
       ],
       "summary": "Extend behavior by forwarding work to a composed object instead of subclassing.",
       "catalogs": [
-        "wikipedia"
+        "wikipedia",
+        "lieberman-delegation"
       ],
       "aliases": [
         "Forwarding"
@@ -546,7 +627,8 @@
       ],
       "summary": "Add optional interfaces to an object without changing its core type.",
       "catalogs": [
-        "wikipedia"
+        "wikipedia",
+        "plopd3"
       ],
       "aliases": [
         "Extension Objects"
@@ -565,7 +647,8 @@
       ],
       "summary": "Use an empty interface to attach metadata or a role to a class.",
       "catalogs": [
-        "wikipedia"
+        "wikipedia",
+        "patterns-in-java"
       ],
       "aliases": [
         "Marker"
@@ -603,7 +686,8 @@
       ],
       "summary": "Model multiple inheritance by pairing two cooperating objects in a language that lacks it.",
       "catalogs": [
-        "wikipedia"
+        "wikipedia",
+        "twin-paper"
       ],
       "aliases": [
         "Twin pattern"
@@ -622,7 +706,8 @@
       ],
       "summary": "Restrict write access to an object's attributes by exposing them through a separate data holder.",
       "catalogs": [
-        "wikipedia"
+        "wikipedia",
+        "patterns-in-java"
       ],
       "aliases": [
         "Class Data"
@@ -903,7 +988,8 @@
       ],
       "summary": "Design an API so method calls chain and read as a small language.",
       "catalogs": [
-        "wikipedia"
+        "wikipedia",
+        "fluent-interface"
       ],
       "aliases": [
         "Fluent API"
@@ -921,7 +1007,8 @@
       ],
       "summary": "Provide a do-nothing object so callers can avoid null checks.",
       "catalogs": [
-        "wikipedia"
+        "wikipedia",
+        "plopd3"
       ],
       "aliases": [
         "Optional object"
@@ -939,7 +1026,8 @@
       ],
       "summary": "Put shared behavior in a helper that operates on a group of classes.",
       "catalogs": [
-        "wikipedia"
+        "wikipedia",
+        "patterns-in-java"
       ],
       "aliases": [
         "Helper servant"
@@ -958,7 +1046,8 @@
       ],
       "summary": "Express business rules as combinable boolean objects.",
       "catalogs": [
-        "wikipedia"
+        "wikipedia",
+        "specifications"
       ],
       "aliases": [
         "Specification pattern"
@@ -976,7 +1065,8 @@
       ],
       "summary": "Expose domain objects directly as the user interface, with behavior on the objects themselves.",
       "catalogs": [
-        "wikipedia"
+        "wikipedia",
+        "naked-objects"
       ],
       "aliases": [
         "Naked Objects pattern"
@@ -1018,7 +1108,8 @@
       ],
       "summary": "Skip an action when the object is not in a state that can accept it.",
       "catalogs": [
-        "wikipedia"
+        "wikipedia",
+        "cpj"
       ],
       "aliases": [
         "Balk"
@@ -1074,7 +1165,8 @@
       ],
       "summary": "Report completion of asynchronous work through events rather than blocking waits.",
       "catalogs": [
-        "wikipedia"
+        "wikipedia",
+        "ms-eap"
       ],
       "aliases": [
         "EAP",
@@ -1094,7 +1186,8 @@
       ],
       "summary": "Wait until both a lock and a precondition are available before proceeding.",
       "catalogs": [
-        "wikipedia"
+        "wikipedia",
+        "cpj"
       ],
       "aliases": [
         "Guarded wait"
@@ -1113,7 +1206,8 @@
       ],
       "summary": "Coordinate concurrent work by waiting for a set of messages or tasks to arrive together.",
       "catalogs": [
-        "wikipedia"
+        "wikipedia",
+        "join-calculus"
       ],
       "aliases": [
         "Join pattern"
@@ -1132,7 +1226,8 @@
       ],
       "summary": "Give one thread exclusive access to a resource while others wait.",
       "catalogs": [
-        "wikipedia"
+        "wikipedia",
+        "dijkstra-lock"
       ],
       "aliases": [
         "Mutex",
@@ -1214,7 +1309,8 @@
       ],
       "summary": "Allow many concurrent readers, but give writers exclusive access.",
       "catalogs": [
-        "wikipedia"
+        "wikipedia",
+        "readers-writers"
       ],
       "aliases": [
         "Readers-Writer Lock",
@@ -1233,7 +1329,8 @@
       ],
       "summary": "Control explicitly when threads may run a piece of work.",
       "catalogs": [
-        "wikipedia"
+        "wikipedia",
+        "cpj"
       ],
       "aliases": [
         "Thread scheduler"
@@ -1251,7 +1348,8 @@
       ],
       "summary": "Keep a set of worker threads that pull tasks from a queue.",
       "catalogs": [
-        "wikipedia"
+        "wikipedia",
+        "patterns-in-java"
       ],
       "aliases": [
         "Worker pool"
@@ -1500,7 +1598,8 @@
       ],
       "summary": "Return a placeholder for a result that will be available later.",
       "catalogs": [
-        "wikipedia"
+        "wikipedia",
+        "multilisp"
       ],
       "aliases": [
         "Promise"
@@ -2006,7 +2105,8 @@
       ],
       "summary": "Keep a passive view and put presentation logic in a presenter.",
       "catalogs": [
-        "wikipedia"
+        "wikipedia",
+        "potel-mvp"
       ],
       "aliases": [
         "MVP"
@@ -2024,7 +2124,8 @@
       ],
       "summary": "Bind a view to a view-model that exposes presentation state and commands.",
       "catalogs": [
-        "wikipedia"
+        "wikipedia",
+        "gossman-mvvm"
       ],
       "aliases": [
         "MVVM"

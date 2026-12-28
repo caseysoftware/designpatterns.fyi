@@ -252,6 +252,189 @@ export const catalogs = [
     summary:
       "A web-specific alternative to Model 2 MVC that splits one HTTP interaction into Action, Domain, and Responder.",
   },
+  {
+    slug: "fowler-di",
+    name: "Inversion of Control Containers and the Dependency Injection pattern",
+    shortName: "Fowler Dependency Injection",
+    year: 2004,
+    authors: "Martin Fowler",
+    url: "https://martinfowler.com/articles/injection.html",
+    summary:
+      "The article that named Dependency Injection and distinguished it from Service Locator.",
+  },
+  {
+    slug: "sbpp",
+    name: "Smalltalk Best Practice Patterns",
+    year: 1997,
+    authors: "Kent Beck",
+    url: "https://en.wikipedia.org/wiki/Kent_Beck",
+    summary:
+      "Kent Beck's catalog of Smalltalk coding patterns, including lazy initialization.",
+  },
+  {
+    slug: "odocherty",
+    name: "Object-Oriented Analysis and Design: Understanding System Development with UML 2.0",
+    shortName: "O'Docherty OOAD",
+    year: 2005,
+    authors: "Mike O'Docherty",
+    url: "https://catdir.loc.gov/catdir/toc/ecip058/2005004182.html",
+    summary:
+      "A UML textbook whose pattern chapter includes an early catalog treatment of Multiton.",
+  },
+  {
+    slug: "cpp-evolution",
+    name: "The Design and Evolution of C++",
+    year: 1994,
+    authors: "Bjarne Stroustrup",
+    url: "https://en.wikipedia.org/wiki/The_Design_and_Evolution_of_C%2B%2B",
+    summary:
+      "Stroustrup's account of C++, including resource acquisition tied to object lifetime.",
+  },
+  {
+    slug: "lieberman-delegation",
+    name: "Using Prototypical Objects to Implement Shared Behavior in Object-Oriented Systems",
+    shortName: "Lieberman Delegation",
+    year: 1986,
+    authors: "Henry Lieberman",
+    url: "https://dl.acm.org/doi/10.1145/960112.28718",
+    summary:
+      "The OOPSLA paper that described delegation as sharing behavior through prototypes.",
+  },
+  {
+    slug: "plopd3",
+    name: "Pattern Languages of Program Design 3",
+    shortName: "PLoPD 3",
+    year: 1998,
+    authors: "Martin, Riehle, Buschmann",
+    url: "https://www.hillside.net/plop/plop97/Proceedings/",
+    summary:
+      "The third PLoPD volume, including Extension Object and Null Object.",
+  },
+  {
+    slug: "patterns-in-java",
+    name: "Patterns in Java, Volume 1",
+    year: 1998,
+    authors: "Mark Grand",
+    url: "https://en.wikipedia.org/wiki/Mark_Grand",
+    summary:
+      "Grand's Java catalog covering Marker Interface, Private Class Data, Servant, and Thread Pool.",
+  },
+  {
+    slug: "twin-paper",
+    name: "Twin – A Design Pattern for Modeling Multiple Inheritance",
+    shortName: "Twin",
+    year: 1999,
+    authors: "Hanspeter Mössenböck",
+    url: "https://ssw.jku.at/Research/Papers/Moe99/Paper.pdf",
+    summary:
+      "The paper that named Twin as a way to model multiple inheritance with paired objects.",
+  },
+  {
+    slug: "fluent-interface",
+    name: "FluentInterface",
+    year: 2005,
+    authors: "Martin Fowler",
+    url: "https://martinfowler.com/bliki/FluentInterface.html",
+    summary:
+      "Fowler's note on APIs whose method calls chain and read as a small language.",
+  },
+  {
+    slug: "specifications",
+    name: "Specifications",
+    year: 1997,
+    authors: "Evans, Fowler",
+    url: "https://martinfowler.com/apsupp/spec.pdf",
+    summary:
+      "The paper that treated business rules as combinable specification objects.",
+  },
+  {
+    slug: "naked-objects",
+    name: "Naked Objects",
+    year: 2002,
+    authors: "Pawson, Matthews",
+    url: "https://en.wikipedia.org/wiki/Naked_objects",
+    summary:
+      "The book that argued for exposing domain objects directly as the user interface.",
+  },
+  {
+    slug: "cpj",
+    name: "Concurrent Programming in Java: Design Principles and Patterns",
+    shortName: "Concurrent Programming in Java",
+    year: 1997,
+    authors: "Doug Lea",
+    url: "https://gee.cs.oswego.edu/dl/cpj/",
+    summary:
+      "Lea's Java concurrency catalog, including Balking, Guarded Suspension, and Scheduler.",
+  },
+  {
+    slug: "ms-eap",
+    name: "Event-based Asynchronous Pattern Overview",
+    shortName: "Event-based Asynchronous Pattern",
+    year: 2005,
+    authors: "Microsoft",
+    url: "https://learn.microsoft.com/en-us/dotnet/standard/asynchronous-programming-patterns/event-based-asynchronous-pattern-overview",
+    summary:
+      "Microsoft's description of reporting asynchronous completion through events.",
+  },
+  {
+    slug: "join-calculus",
+    name: "The Join Calculus: A Language for Distributed Mobile Programming",
+    shortName: "Join Calculus",
+    year: 1996,
+    authors: "Fournet, Gonthier",
+    url: "https://www.microsoft.com/en-us/research/publication/join-calculus-language-distributed-mobile-programming/",
+    summary:
+      "The paper that coordinated concurrent work by joining messages that arrive together.",
+  },
+  {
+    slug: "dijkstra-lock",
+    name: "Solution of a Problem in Concurrent Programming Control",
+    shortName: "Dijkstra mutual exclusion",
+    year: 1965,
+    authors: "Edsger W. Dijkstra",
+    url: "https://dl.acm.org/doi/10.1145/365559.365617",
+    summary:
+      "Dijkstra's paper on giving one process exclusive access while others wait.",
+  },
+  {
+    slug: "readers-writers",
+    name: "Concurrent Control with Readers and Writers",
+    year: 1971,
+    authors: "Courtois, Heymans, Parnas",
+    url: "https://dl.acm.org/doi/10.1145/362759.362813",
+    summary:
+      "The paper that distinguished shared reader access from exclusive writer access.",
+  },
+  {
+    slug: "multilisp",
+    name: "Multilisp: A Language for Concurrent Symbolic Computation",
+    shortName: "Multilisp",
+    year: 1985,
+    authors: "Robert H. Halstead",
+    url: "https://doi.org/10.1145/4472.4478",
+    summary:
+      "The Multilisp paper that introduced futures as placeholders for later results.",
+  },
+  {
+    slug: "potel-mvp",
+    name: "MVP: Model-View-Presenter. The Taligent Programming Model for C++ and Java",
+    shortName: "Taligent MVP",
+    year: 1996,
+    authors: "Mike Potel",
+    url: "https://wildcrest.com/Potel/Portfolio/mvp.pdf",
+    summary:
+      "Potel's Taligent paper describing Model-View-Presenter with a passive view.",
+  },
+  {
+    slug: "gossman-mvvm",
+    name: "Introduction to Model/View/ViewModel pattern for building WPF apps",
+    shortName: "Gossman MVVM",
+    year: 2005,
+    authors: "John Gossman",
+    url: "https://learn.microsoft.com/en-us/archive/blogs/johngossman/introduction-to-modelviewviewmodel-pattern-for-building-wpf-apps",
+    summary:
+      "Gossman's note introducing Model-View-ViewModel for WPF applications.",
+  },
 ];
 
 function p(name, category, summary, catalogs, extra = {}) {
@@ -286,11 +469,11 @@ export const patterns = [
   p("Singleton", "creational", "Ensure a class has one instance and provide a well-known access point to it.", ["gof", "wikipedia"], { related: ["multiton", "registry"], categories: ["creational"] }),
 
   // --- Wikipedia / later creational ---
-  p("Dependency Injection", "creational", "Supply an object with its collaborators from the outside instead of constructing them internally.", ["wikipedia"], { related: ["plugin", "service-locator"], categories: ["creational"] }),
-  p("Lazy Initialization", "creational", "Delay creating an object or computing a value until it is first needed.", ["wikipedia"], { related: ["lazy-load", "lazy-acquisition", "proxy"], categories: ["creational"] }),
-  p("Multiton", "creational", "Keep a named set of instances and provide access to each by key.", ["wikipedia"], { related: ["singleton", "registry"], categories: ["creational"] }),
+  p("Dependency Injection", "creational", "Supply an object with its collaborators from the outside instead of constructing them internally.", ["wikipedia", "fowler-di"], { related: ["plugin", "service-locator"], categories: ["creational"] }),
+  p("Lazy Initialization", "creational", "Delay creating an object or computing a value until it is first needed.", ["wikipedia", "sbpp"], { related: ["lazy-load", "lazy-acquisition", "proxy"], categories: ["creational"] }),
+  p("Multiton", "creational", "Keep a named set of instances and provide access to each by key.", ["wikipedia", "odocherty"], { related: ["singleton", "registry"], categories: ["creational"] }),
   p("Object Pool", "resource-management", "Reuse a set of expensive objects instead of creating and destroying them on demand.", ["wikipedia", "posa3"], { aliases: ["Pooling"], related: ["thread-pool", "caching"], categories: ["resource-management"] }),
-  p("RAII", "resource-management", "Tie a resource's lifetime to an object's lifetime so acquisition and release stay paired.", ["wikipedia"], { aliases: ["Resource Acquisition Is Initialization"], related: ["scoped-locking"], categories: ["resource-management"] }),
+  p("RAII", "resource-management", "Tie a resource's lifetime to an object's lifetime so acquisition and release stay paired.", ["wikipedia", "cpp-evolution"], { aliases: ["Resource Acquisition Is Initialization"], related: ["scoped-locking"], categories: ["resource-management"] }),
 
   // --- GoF structural ---
   p("Adapter", "structural", "Convert one interface into another that clients already expect.", ["gof", "wikipedia"], { aliases: ["Wrapper", "Translator"], related: ["facade", "bridge", "anti-corruption-layer"], categories: ["structural"] }),
@@ -302,12 +485,12 @@ export const patterns = [
   p("Proxy", "structural", "Stand in for another object to control access, defer work, or hide location.", ["gof", "wikipedia", "posa1"], { related: ["decorator", "adapter"], categories: ["structural"] }),
 
   // --- Wikipedia / later structural ---
-  p("Delegation", "structural", "Extend behavior by forwarding work to a composed object instead of subclassing.", ["wikipedia"], { related: ["decorator", "strategy"], categories: ["structural"] }),
-  p("Extension Object", "structural", "Add optional interfaces to an object without changing its core type.", ["wikipedia"], { related: ["extension-interface", "visitor"], categories: ["structural"] }),
-  p("Marker Interface", "structural", "Use an empty interface to attach metadata or a role to a class.", ["wikipedia"], { aliases: ["Marker"], categories: ["structural"], related: ["adapter", "plugin"] }),
+  p("Delegation", "structural", "Extend behavior by forwarding work to a composed object instead of subclassing.", ["wikipedia", "lieberman-delegation"], { related: ["decorator", "strategy"], categories: ["structural"] }),
+  p("Extension Object", "structural", "Add optional interfaces to an object without changing its core type.", ["wikipedia", "plopd3"], { related: ["extension-interface", "visitor"], categories: ["structural"] }),
+  p("Marker Interface", "structural", "Use an empty interface to attach metadata or a role to a class.", ["wikipedia", "patterns-in-java"], { aliases: ["Marker"], categories: ["structural"], related: ["adapter", "plugin"] }),
   p("Module", "structural", "Group related classes and operations into one named unit with a clear boundary.", ["wikipedia", "ddd"], { related: ["facade"], categories: ["structural"] }),
-  p("Twin", "structural", "Model multiple inheritance by pairing two cooperating objects in a language that lacks it.", ["wikipedia"], { categories: ["structural"], related: ["bridge", "delegation"] }),
-  p("Private Class Data", "structural", "Restrict write access to an object's attributes by exposing them through a separate data holder.", ["wikipedia"], { categories: ["structural"], related: ["memento", "value-object"] }),
+  p("Twin", "structural", "Model multiple inheritance by pairing two cooperating objects in a language that lacks it.", ["wikipedia", "twin-paper"], { categories: ["structural"], related: ["bridge", "delegation"] }),
+  p("Private Class Data", "structural", "Restrict write access to an object's attributes by exposing them through a separate data holder.", ["wikipedia", "patterns-in-java"], { categories: ["structural"], related: ["memento", "value-object"] }),
 
   // --- GoF behavioral ---
   p("Chain of Responsibility", "behavioral", "Pass a request along a chain of handlers until one of them handles it.", ["gof", "wikipedia"], { related: ["command", "interceptor"], categories: ["behavioral"] }),
@@ -324,27 +507,27 @@ export const patterns = [
 
   // --- Wikipedia / later behavioral ---
   p("Blackboard", "architectural", "Let independent specialists contribute knowledge to a shared store until a solution emerges.", ["wikipedia", "posa1"], { related: ["observer"], categories: ["architectural"] }),
-  p("Fluent Interface", "behavioral", "Design an API so method calls chain and read as a small language.", ["wikipedia"], { related: ["builder"], categories: ["behavioral"] }),
-  p("Null Object", "behavioral", "Provide a do-nothing object so callers can avoid null checks.", ["wikipedia"], { related: ["special-case"], categories: ["behavioral"] }),
-  p("Servant", "behavioral", "Put shared behavior in a helper that operates on a group of classes.", ["wikipedia"], { categories: ["behavioral"], related: ["visitor", "command"] }),
-  p("Specification", "behavioral", "Express business rules as combinable boolean objects.", ["wikipedia"], { related: ["strategy"], categories: ["behavioral"] }),
-  p("Naked Objects", "architectural", "Expose domain objects directly as the user interface, with behavior on the objects themselves.", ["wikipedia"], { categories: ["architectural"], related: ["domain-model", "model-view-controller"] }),
+  p("Fluent Interface", "behavioral", "Design an API so method calls chain and read as a small language.", ["wikipedia", "fluent-interface"], { related: ["builder"], categories: ["behavioral"] }),
+  p("Null Object", "behavioral", "Provide a do-nothing object so callers can avoid null checks.", ["wikipedia", "plopd3"], { related: ["special-case"], categories: ["behavioral"] }),
+  p("Servant", "behavioral", "Put shared behavior in a helper that operates on a group of classes.", ["wikipedia", "patterns-in-java"], { categories: ["behavioral"], related: ["visitor", "command"] }),
+  p("Specification", "behavioral", "Express business rules as combinable boolean objects.", ["wikipedia", "specifications"], { related: ["strategy"], categories: ["behavioral"] }),
+  p("Naked Objects", "architectural", "Expose domain objects directly as the user interface, with behavior on the objects themselves.", ["wikipedia", "naked-objects"], { categories: ["architectural"], related: ["domain-model", "model-view-controller"] }),
 
   // --- Concurrency ---
   p("Active Object", "concurrency", "Decouple method invocation from execution by running the object on its own thread.", ["wikipedia", "posa2"], { related: ["command", "future"], categories: ["concurrency"] }),
-  p("Balking", "concurrency", "Skip an action when the object is not in a state that can accept it.", ["wikipedia"], { related: ["guarded-suspension"], categories: ["concurrency"] }),
+  p("Balking", "concurrency", "Skip an action when the object is not in a state that can accept it.", ["wikipedia", "cpj"], { related: ["guarded-suspension"], categories: ["concurrency"] }),
   p("Binding Properties", "concurrency", "Keep properties on different objects synchronized through coordinated observers.", ["wikipedia"], { related: ["observer"], categories: ["concurrency"] }),
   p("Double-Checked Locking", "concurrency", "Avoid locking on the common path by checking a condition before and after acquiring the lock.", ["wikipedia", "posa2"], { related: ["singleton"], categories: ["concurrency"] }),
-  p("Event-Based Asynchronous", "concurrency", "Report completion of asynchronous work through events rather than blocking waits.", ["wikipedia"], { categories: ["concurrency"], related: ["future", "observer"] }),
-  p("Guarded Suspension", "concurrency", "Wait until both a lock and a precondition are available before proceeding.", ["wikipedia"], { related: ["balking", "monitor-object"], categories: ["concurrency"] }),
-  p("Join", "concurrency", "Coordinate concurrent work by waiting for a set of messages or tasks to arrive together.", ["wikipedia"], { categories: ["concurrency"], related: ["future", "active-object"] }),
-  p("Lock", "concurrency", "Give one thread exclusive access to a resource while others wait.", ["wikipedia"], { related: ["read-write-lock", "monitor-object"], categories: ["concurrency"] }),
+  p("Event-Based Asynchronous", "concurrency", "Report completion of asynchronous work through events rather than blocking waits.", ["wikipedia", "ms-eap"], { categories: ["concurrency"], related: ["future", "observer"] }),
+  p("Guarded Suspension", "concurrency", "Wait until both a lock and a precondition are available before proceeding.", ["wikipedia", "cpj"], { related: ["balking", "monitor-object"], categories: ["concurrency"] }),
+  p("Join", "concurrency", "Coordinate concurrent work by waiting for a set of messages or tasks to arrive together.", ["wikipedia", "join-calculus"], { categories: ["concurrency"], related: ["future", "active-object"] }),
+  p("Lock", "concurrency", "Give one thread exclusive access to a resource while others wait.", ["wikipedia", "dijkstra-lock"], { related: ["read-write-lock", "monitor-object"], categories: ["concurrency"] }),
   p("Monitor Object", "concurrency", "Allow only one thread at a time to execute an object's synchronized methods.", ["wikipedia", "posa2"], { related: ["lock"], categories: ["concurrency"] }),
   p("Reactor", "concurrency", "Demultiplex incoming events and dispatch them to the handlers that registered for them.", ["wikipedia", "posa2"], { related: ["proactor", "observer"], categories: ["concurrency"] }),
   p("Proactor", "concurrency", "Complete asynchronous operations first, then dispatch the finished results to handlers.", ["posa2"], { related: ["reactor"], categories: ["concurrency"] }),
-  p("Read-Write Lock", "concurrency", "Allow many concurrent readers, but give writers exclusive access.", ["wikipedia"], { related: ["lock"], categories: ["concurrency"] }),
-  p("Scheduler", "concurrency", "Control explicitly when threads may run a piece of work.", ["wikipedia"], { related: ["active-object"], categories: ["concurrency"] }),
-  p("Thread Pool", "concurrency", "Keep a set of worker threads that pull tasks from a queue.", ["wikipedia"], { related: ["object-pool", "half-sync-half-async"], categories: ["concurrency"] }),
+  p("Read-Write Lock", "concurrency", "Allow many concurrent readers, but give writers exclusive access.", ["wikipedia", "readers-writers"], { related: ["lock"], categories: ["concurrency"] }),
+  p("Scheduler", "concurrency", "Control explicitly when threads may run a piece of work.", ["wikipedia", "cpj"], { related: ["active-object"], categories: ["concurrency"] }),
+  p("Thread Pool", "concurrency", "Keep a set of worker threads that pull tasks from a queue.", ["wikipedia", "patterns-in-java"], { related: ["object-pool", "half-sync-half-async"], categories: ["concurrency"] }),
   p("Thread-Specific Storage", "concurrency", "Give each thread its own copy of otherwise global data.", ["wikipedia", "posa2"], { categories: ["concurrency"], related: ["thread-pool", "singleton"] }),
   p("Scoped Locking", "concurrency", "Acquire a lock on scope entry and release it automatically on scope exit.", ["posa2"], { related: ["raii", "strategized-locking"], categories: ["concurrency"] }),
   p("Strategized Locking", "concurrency", "Parameterize a component with the locking strategy it should use.", ["posa2"], { related: ["strategy", "scoped-locking"], categories: ["concurrency"] }),
@@ -357,7 +540,7 @@ export const patterns = [
   p("Component Configurator", "architectural", "Link and unlink component implementations at runtime without rewriting the application.", ["posa2"], { related: ["plugin"], categories: ["architectural"] }),
   p("Interceptor", "behavioral", "Insert services transparently into a framework's request path.", ["posa2", "j2ee"], { aliases: ["Intercepting Filter"], related: ["decorator", "chain-of-responsibility"], categories: ["behavioral"] }),
   p("Extension Interface", "structural", "Export multiple interfaces from a component so it can grow without breaking clients.", ["posa2"], { related: ["extension-object"], categories: ["structural"] }),
-  p("Future", "concurrency", "Return a placeholder for a result that will be available later.", ["wikipedia"], { related: ["active-object"], categories: ["concurrency"] }),
+  p("Future", "concurrency", "Return a placeholder for a result that will be available later.", ["wikipedia", "multilisp"], { related: ["active-object"], categories: ["concurrency"] }),
 
   // --- POSA1 architectural / design ---
   p("Layers", "architectural", "Organize a system into levels of abstraction, each using the services of the level below.", ["posa1", "architecture-styles", "ddd"], { related: ["hexagonal-architecture", "layered-architecture"], categories: ["architectural"] }),
@@ -386,8 +569,8 @@ export const patterns = [
   p("Event-Driven Architecture", "architectural", "Have components communicate by producing and reacting to events.", ["architecture-styles"], { related: ["publisher-subscriber", "event-sourcing"], categories: ["architectural"] }),
   p("Client-Server", "architectural", "Split requesters and providers so clients ask servers for services.", ["architecture-styles"], { categories: ["architectural"], related: ["broker", "peer-to-peer"] }),
   p("Peer-to-Peer", "architectural", "Let nodes act as both clients and servers without a central coordinator.", ["architecture-styles"], { related: ["forwarder-receiver"], categories: ["architectural"] }),
-  p("Model-View-Presenter", "architectural", "Keep a passive view and put presentation logic in a presenter.", ["wikipedia"], { related: ["model-view-controller"], categories: ["architectural"] }),
-  p("Model-View-ViewModel", "architectural", "Bind a view to a view-model that exposes presentation state and commands.", ["wikipedia"], { related: ["model-view-controller"], categories: ["architectural"] }),
+  p("Model-View-Presenter", "architectural", "Keep a passive view and put presentation logic in a presenter.", ["wikipedia", "potel-mvp"], { related: ["model-view-controller"], categories: ["architectural"] }),
+  p("Model-View-ViewModel", "architectural", "Bind a view to a view-model that exposes presentation state and commands.", ["wikipedia", "gossman-mvvm"], { related: ["model-view-controller"], categories: ["architectural"] }),
 
   // --- PoEAA domain logic ---
   p("Transaction Script", "enterprise", "Organize business logic as procedures, one per request from the presentation.", ["poeaa"], { related: ["domain-model", "table-module"], categories: ["enterprise"] }),

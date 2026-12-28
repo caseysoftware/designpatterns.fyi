@@ -1,6 +1,6 @@
 # designpatterns.fyi
 
-> A clearing house of software design patterns, published by CaseySoftware, LLC. Updated 2026-12-27. The library holds 314 patterns in 12 categories, drawn from 17 source catalogs. Each pattern page gives a short answer, a definition, the problem, symptoms, warnings, a diagram, a worked example, an FAQ, and the earliest or best-known source.
+> A clearing house of software design patterns, published by CaseySoftware, LLC. Updated 2026-12-27. The library holds 314 patterns in 12 categories, drawn from 36 source catalogs. Each pattern page gives a short answer, a definition, the problem, symptoms, warnings, a diagram, a worked example, an FAQ, and the earliest or best-known source.
 
 ## Site
 - [Home](https://designpatterns.fyi/): Library overview
@@ -66,6 +66,25 @@
 - [Architecture styles and patterns](https://designpatterns.fyi/catalogs/architecture-styles/): Named architecture styles and system-level patterns such as microservices, hexagonal architecture, and circuit breaker.
 - [Wikipedia: Entity–attribute–value model](https://designpatterns.fyi/catalogs/wikipedia-eav/): A public description of the entity–attribute–value data model for sparse or user-defined attributes.
 - [Action Domain Responder](https://designpatterns.fyi/catalogs/adr/): A web-specific alternative to Model 2 MVC that splits one HTTP interaction into Action, Domain, and Responder.
+- [Inversion of Control Containers and the Dependency Injection pattern](https://designpatterns.fyi/catalogs/fowler-di/): The article that named Dependency Injection and distinguished it from Service Locator.
+- [Smalltalk Best Practice Patterns](https://designpatterns.fyi/catalogs/sbpp/): Kent Beck's catalog of Smalltalk coding patterns, including lazy initialization.
+- [Object-Oriented Analysis and Design: Understanding System Development with UML 2.0](https://designpatterns.fyi/catalogs/odocherty/): A UML textbook whose pattern chapter includes an early catalog treatment of Multiton.
+- [The Design and Evolution of C++](https://designpatterns.fyi/catalogs/cpp-evolution/): Stroustrup's account of C++, including resource acquisition tied to object lifetime.
+- [Using Prototypical Objects to Implement Shared Behavior in Object-Oriented Systems](https://designpatterns.fyi/catalogs/lieberman-delegation/): The OOPSLA paper that described delegation as sharing behavior through prototypes.
+- [Pattern Languages of Program Design 3](https://designpatterns.fyi/catalogs/plopd3/): The third PLoPD volume, including Extension Object and Null Object.
+- [Patterns in Java, Volume 1](https://designpatterns.fyi/catalogs/patterns-in-java/): Grand's Java catalog covering Marker Interface, Private Class Data, Servant, and Thread Pool.
+- [Twin – A Design Pattern for Modeling Multiple Inheritance](https://designpatterns.fyi/catalogs/twin-paper/): The paper that named Twin as a way to model multiple inheritance with paired objects.
+- [FluentInterface](https://designpatterns.fyi/catalogs/fluent-interface/): Fowler's note on APIs whose method calls chain and read as a small language.
+- [Specifications](https://designpatterns.fyi/catalogs/specifications/): The paper that treated business rules as combinable specification objects.
+- [Naked Objects](https://designpatterns.fyi/catalogs/naked-objects/): The book that argued for exposing domain objects directly as the user interface.
+- [Concurrent Programming in Java: Design Principles and Patterns](https://designpatterns.fyi/catalogs/cpj/): Lea's Java concurrency catalog, including Balking, Guarded Suspension, and Scheduler.
+- [Event-based Asynchronous Pattern Overview](https://designpatterns.fyi/catalogs/ms-eap/): Microsoft's description of reporting asynchronous completion through events.
+- [The Join Calculus: A Language for Distributed Mobile Programming](https://designpatterns.fyi/catalogs/join-calculus/): The paper that coordinated concurrent work by joining messages that arrive together.
+- [Solution of a Problem in Concurrent Programming Control](https://designpatterns.fyi/catalogs/dijkstra-lock/): Dijkstra's paper on giving one process exclusive access while others wait.
+- [Concurrent Control with Readers and Writers](https://designpatterns.fyi/catalogs/readers-writers/): The paper that distinguished shared reader access from exclusive writer access.
+- [Multilisp: A Language for Concurrent Symbolic Computation](https://designpatterns.fyi/catalogs/multilisp/): The Multilisp paper that introduced futures as placeholders for later results.
+- [MVP: Model-View-Presenter. The Taligent Programming Model for C++ and Java](https://designpatterns.fyi/catalogs/potel-mvp/): Potel's Taligent paper describing Model-View-Presenter with a passive view.
+- [Introduction to Model/View/ViewModel pattern for building WPF apps](https://designpatterns.fyi/catalogs/gossman-mvvm/): Gossman's note introducing Model-View-ViewModel for WPF applications.
 
 ## Patterns
 - [API Composition](https://designpatterns.fyi/patterns/api-composition/): Assemble a client response by calling several services and combining their results.
