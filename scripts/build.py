@@ -999,6 +999,7 @@ def build() -> None:
             <div><dt>Categories</dt><dd>{category_links}</dd></div>
             <div><dt>Catalogs</dt><dd>{catalog_links}</dd></div>
           </dl>
+          <p class="byline">Published by {escape(PUBLISHER)}. Updated {escape(UPDATED_LABEL)}.</p>
         """,
                 json_ld={
                     "@context": "https://schema.org",
@@ -1270,26 +1271,50 @@ def build() -> None:
             ),
         )
 
+    glossary_terms = [
+        (
+            "Pattern",
+            "A named, reusable approach to a recurring design problem. It is a description and a template, not a library.",
+        ),
+        (
+            "Catalog",
+            "A published collection that recorded one or more patterns, such as a book, paper, or public reference.",
+        ),
+        (
+            "Category",
+            "A family used to browse patterns by the kind of problem they address. A pattern may belong to more than one family.",
+        ),
+        ("Alias", "Another name people use for the same pattern."),
+        ("Short answer", "A compact statement of what the pattern is, when to use it, and when to avoid it."),
+        ("Symptom", "A sign that the pattern may be necessary."),
+        ("Warning", "A reason not to use the pattern, or a cost it introduces."),
+        ("Diagram", "An original figure that shows the participants and how they collaborate."),
+        ("Example", "A short worked situation that shows the pattern in use."),
+        ("Source", "The earliest or best-known published description cited on the pattern page."),
+        ("FAQ", "The questions a pattern or comparison page answers in a form that can be quoted directly."),
+        (
+            "Related pattern",
+            "A neighboring pattern that is often confused with this one or used beside it.",
+        ),
+    ]
+    glossary_html = "\n".join(
+        f"          <div><dt>{escape(name)}</dt><dd>{escape(description)}</dd></div>"
+        for name, description in glossary_terms
+    )
     write_page(
         "glossary/index.html",
         page(
             "Glossary · designpatterns.fyi",
             clip_description(
-                "Definitions of the design-pattern terms used on designpatterns.fyi, including category, catalog, symptom, and warning."
+                "Definitions of the design-pattern terms used on designpatterns.fyi, including short answer, category, catalog, symptom, warning, example, and source."
             ),
             "/glossary/",
-            """
+            f"""
         <p class="kicker">Site</p>
         <h1>Glossary</h1>
         <p class="lede">These are the terms this site uses on every pattern page.</p>
         <dl class="meta">
-          <div><dt>Pattern</dt><dd>A named, reusable approach to a recurring design problem. It is a description and a template, not a library.</dd></div>
-          <div><dt>Catalog</dt><dd>A published collection that recorded one or more patterns, such as a book, paper, or public reference.</dd></div>
-          <div><dt>Category</dt><dd>A family used to browse patterns by the kind of problem they address. A pattern may belong to more than one family.</dd></div>
-          <div><dt>Alias</dt><dd>Another name people use for the same pattern.</dd></div>
-          <div><dt>Symptom</dt><dd>A sign that the pattern may be necessary.</dd></div>
-          <div><dt>Warning</dt><dd>A reason not to use the pattern, or a cost it introduces.</dd></div>
-          <div><dt>Related pattern</dt><dd>A neighboring pattern that is often confused with this one or used beside it.</dd></div>
+{glossary_html}
         </dl>
       """,
             json_ld={
@@ -1299,6 +1324,15 @@ def build() -> None:
                         "@type": "DefinedTermSet",
                         "name": "designpatterns.fyi glossary",
                         "url": canonical_url("/glossary/"),
+                        "hasDefinedTerm": [
+                            {
+                                "@type": "DefinedTerm",
+                                "name": name,
+                                "description": description,
+                                "inDefinedTermSet": canonical_url("/glossary/"),
+                            }
+                            for name, description in glossary_terms
+                        ],
                     },
                     breadcrumb_ld([("Home", "/"), ("Glossary", "/glossary/")]),
                 ],
