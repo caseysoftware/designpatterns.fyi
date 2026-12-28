@@ -179,6 +179,17 @@ OG_IMAGE = "/og.png"
 UPDATED_LABEL = "27 December 2026"
 
 
+def catalog_count_label(count: int) -> str:
+    noun = "pattern" if count == 1 else "patterns"
+    return f"{count} {noun}"
+
+
+def catalog_membership_sentence(count: int) -> str:
+    if count == 1:
+        return "1 pattern from this catalog appears in the library."
+    return f"{count} patterns from this catalog appear in the library."
+
+
 def canonical_url(path: str) -> str:
     if path == "/":
         return f"{SITE_ORIGIN}/"
@@ -1053,7 +1064,7 @@ def build() -> None:
         <div class="grid two">
           {''.join(
             f'''<article class="card">
-                <p class="kicker">{catalog['year']} · {len([p for p in patterns if catalog['slug'] in p['catalogs']])} patterns on this site</p>
+                <p class="kicker">{catalog['year']} · {catalog_count_label(len([p for p in patterns if catalog['slug'] in p['catalogs']]))} on this site</p>
                 <h2><a href="./{catalog['slug']}/">{escape(catalog['name'])}</a></h2>
                 <p>{escape(catalog['summary'])}</p>
               </article>'''
@@ -1098,7 +1109,7 @@ def build() -> None:
           <h1>{escape(catalog['name'])}</h1>
           <p class="lede">{escape(catalog['summary'])}</p>
           <p>{escape(catalog['authors'])} · {catalog['year']} · <a href="{escape(catalog['url'])}">Source</a>{buy_anchor(catalog['name'], affiliates)}</p>
-          <p>{len(members)} patterns from this catalog appear in the library.</p>
+          <p>{catalog_membership_sentence(len(members))}</p>
           <ol class="pattern-index">
             {items}
           </ol>
