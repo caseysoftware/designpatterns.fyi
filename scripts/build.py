@@ -505,6 +505,7 @@ def build() -> None:
             <h2>Short answer</h2>
             <p>designpatterns.fyi is a clearing house of software design patterns. Each pattern page states the problem, the symptoms that call for the pattern, the warnings against using it, an original diagram, a worked example, and the earliest or best-known source.</p>
             <p>The library currently holds {counts['patterns']} patterns in {counts['categories']} categories, drawn from {counts['catalogs']} source catalogs.</p>
+            <p>A read-only <a href="./mcp/">MCP server</a> lets an agent search that library by need and get recommended patterns to read.</p>
           </section>
           <p class="stats"><strong>{counts['patterns']}</strong> patterns · <strong>{counts['categories']}</strong> categories · <strong>{counts['catalogs']}</strong> source catalogs</p>
           <p class="actions">
