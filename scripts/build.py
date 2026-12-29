@@ -172,6 +172,8 @@ def assert_catalog(categories, catalogs, patterns) -> None:
 
 
 SITE_ORIGIN = "https://designpatterns.fyi"
+MCP_ENDPOINT = "https://designpatterns-fyi-mcp.register-317.workers.dev/mcp"
+MCP_SERVER_CARD = "https://designpatterns-fyi-mcp.register-317.workers.dev/mcp/server-card"
 PUBLISHER = "CaseySoftware, LLC"
 PUBLISHED = "2026-12-27"
 UPDATED = "2026-12-27"
@@ -461,12 +463,15 @@ def build() -> None:
                 raise SystemExit(f"Comparison {comparison['slug']} names unknown pattern {slug}")
             comparison_by_pattern.setdefault(slug, []).append(comparison)
 
-    for rel in ["index.html", "about", "why", "categories", "patterns", "catalogs", "sitemap", "compare", "glossary"]:
+    for rel in ["index.html", "about", "why", "categories", "patterns", "catalogs", "sitemap", "compare", "glossary", ".well-known"]:
         target = ROOT / rel
         if target.is_dir():
             shutil.rmtree(target)
         elif target.exists():
             target.unlink()
+    mcp_page = ROOT / "mcp" / "index.html"
+    if mcp_page.exists():
+        mcp_page.unlink()
 
     counts = {
         "patterns": len(patterns),
@@ -1414,6 +1419,7 @@ def build() -> None:
                 ("/criticism/", "When not to use a pattern"),
                 ("/catalogs/", "Catalogs"),
                 ("/glossary/", "Glossary"),
+                ("/mcp/", "MCP server"),
                 ("/sitemap/", "Sitemap"),
             ],
         ),
@@ -1483,6 +1489,7 @@ def build() -> None:
         "/criticism/",
         "/catalogs/",
         "/glossary/",
+        "/mcp/",
         "/sitemap/",
         *[f"/categories/{c['slug']}/" for c in categories],
         *[f"/compare/{item['slug']}/" for item in comparisons],
@@ -1514,6 +1521,7 @@ def build() -> None:
         f"- [Glossary]({canonical_url('/glossary/')}): Terms used on this site",
         f"- [Sitemap]({canonical_url('/sitemap/')}): Full site map",
         f"- [Full library extract]({canonical_url('/llms-full.txt')}): Short answers for every pattern",
+        f"- [MCP server]({canonical_url('/mcp/')}): Read-only tools for searching, reading, and comparing patterns",
         "",
         "## Categories",
     ]
@@ -1566,6 +1574,80 @@ def build() -> None:
             ]
         )
     (ROOT / "llms-full.txt").write_text("\n".join(llms_full))
+
+    write_page(
+        "mcp/index.html",
+        page(
+            "MCP server · designpatterns.fyi",
+            clip_description(
+                "Connect an agent to the designpatterns.fyi library. Search by need, read a pattern, and compare lookalikes."
+            ),
+            "/mcp/",
+            f"""
+        <p class="kicker">Agents</p>
+        <h1>MCP server</h1>
+        <p class="lede">A read-only Model Context Protocol server for this library. An agent can ask for patterns that fit a specific need, then read the recommended pages and choose.</p>
+        <section class="answer">
+          <h2>Short answer</h2>
+          <p>Connect a compatible client to <code>{escape(MCP_ENDPOINT)}</code>. The server reads the same JSON that builds this site.</p>
+          <p>Use <code>search_patterns</code> for a need, <code>get_pattern</code> for one write-up, <code>compare_patterns</code> for lookalikes, and <code>list_library</code> to browse.</p>
+        </section>
+        <h2>Connect</h2>
+        <p>In Cursor, add this to <code>mcp.json</code>:</p>
+        <pre><code>{{
+  "mcpServers": {{
+    "designpatterns": {{
+      "url": "{escape(MCP_ENDPOINT)}"
+    }}
+  }}
+}}</code></pre>
+        <h2>Tools</h2>
+        <ul class="plain">
+          <li><strong>search_patterns</strong> — Recommend patterns for a symptom, problem, alias, or name. Each hit includes use and avoid guidance plus the page URL.</li>
+          <li><strong>get_pattern</strong> — Read one pattern by slug, name, or alias, including warnings and the cited source.</li>
+          <li><strong>compare_patterns</strong> — Return a comparison page, such as Circuit Breaker vs Retry.</li>
+          <li><strong>list_library</strong> — List patterns, optionally filtered by category or catalog.</li>
+        </ul>
+        <h2>Discovery</h2>
+        <ul class="plain">
+          <li><a href="/.well-known/ai-catalog.json">AI catalog</a></li>
+          <li><a href="{escape(MCP_SERVER_CARD)}">Server card</a></li>
+          <li><a href="{escape(MCP_ENDPOINT)}">MCP endpoint</a></li>
+        </ul>
+      """,
+            json_ld={
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "WebPage",
+                        "name": "MCP server",
+                        "url": canonical_url("/mcp/"),
+                        "description": "Read-only MCP server for the designpatterns.fyi library.",
+                    },
+                    breadcrumb_ld([("Home", "/"), ("MCP server", "/mcp/")]),
+                ],
+            },
+        ),
+    )
+
+    well_known = ROOT / ".well-known"
+    well_known.mkdir(parents=True, exist_ok=True)
+    (well_known / "ai-catalog.json").write_text(
+        json.dumps(
+            {
+                "specVersion": "1.0",
+                "entries": [
+                    {
+                        "identifier": "urn:air:designpatterns.fyi:mcp:library",
+                        "type": "application/mcp-server-card+json",
+                        "url": MCP_SERVER_CARD,
+                    }
+                ],
+            },
+            indent=2,
+        )
+        + "\n"
+    )
 
     write_page(
         "404.html",

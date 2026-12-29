@@ -1,0 +1,10 @@
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:designpatterns.fyi:mcp:library",
+      "type": "application/mcp-server-card+json",
+      "url": "https://designpatterns-fyi-mcp.register-317.workers.dev/mcp/server-card"
+    }
+  ]
+}

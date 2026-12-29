@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NC6Z2C8H');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCP server · designpatterns.fyi</title>
+  <meta name="description" content="Connect an agent to the designpatterns.fyi library. Search by need, read a pattern, and compare lookalikes.">
+  <link rel="canonical" href="https://designpatterns.fyi/mcp/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="designpatterns.fyi">
+  <meta property="og:title" content="MCP server · designpatterns.fyi">
+  <meta property="og:description" content="Connect an agent to the designpatterns.fyi library. Search by need, read a pattern, and compare lookalikes.">
+  <meta property="og:url" content="https://designpatterns.fyi/mcp/">
+  <meta property="og:image" content="https://designpatterns.fyi/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MCP server · designpatterns.fyi">
+  <meta name="twitter:description" content="Connect an agent to the designpatterns.fyi library. Search by need, read a pattern, and compare lookalikes.">
+  <meta name="twitter:image" content="https://designpatterns.fyi/og.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css?v=a759a6a13c">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "MCP server", "url": "https://designpatterns.fyi/mcp/", "description": "Read-only MCP server for the designpatterns.fyi library."}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://designpatterns.fyi/"}, {"@type": "ListItem", "position": 2, "name": "MCP server", "item": "https://designpatterns.fyi/mcp/"}]}]}</script>
+  
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC6Z2C8H"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-row">
+  <a class="brand" href="/">DesignPatterns.fyi</a>
+  <nav aria-label="Primary">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/about/">About</a>
+  </nav>
+</div>
+  </header>
+  <main id="content" class="wrap">
+    
+        <p class="kicker">Agents</p>
+        <h1>MCP server</h1>
+        <p class="lede">A read-only Model Context Protocol server for this library. An agent can ask for patterns that fit a specific need, then read the recommended pages and choose.</p>
+        <section class="answer">
+          <h2>Short answer</h2>
+          <p>Connect a compatible client to <code>https://designpatterns-fyi-mcp.register-317.workers.dev/mcp</code>. The server reads the same JSON that builds this site.</p>
+          <p>Use <code>search_patterns</code> for a need, <code>get_pattern</code> for one write-up, <code>compare_patterns</code> for lookalikes, and <code>list_library</code> to browse.</p>
+        </section>
+        <h2>Connect</h2>
+        <p>In Cursor, add this to <code>mcp.json</code>:</p>
+        <pre><code>{
+  "mcpServers": {
+    "designpatterns": {
+      "url": "https://designpatterns-fyi-mcp.register-317.workers.dev/mcp"
+    }
+  }
+}</code></pre>
+        <h2>Tools</h2>
+        <ul class="plain">
+          <li><strong>search_patterns</strong> — Recommend patterns for a symptom, problem, alias, or name. Each hit includes use and avoid guidance plus the page URL.</li>
+          <li><strong>get_pattern</strong> — Read one pattern by slug, name, or alias, including warnings and the cited source.</li>
+          <li><strong>compare_patterns</strong> — Return a comparison page, such as Circuit Breaker vs Retry.</li>
+          <li><strong>list_library</strong> — List patterns, optionally filtered by category or catalog.</li>
+        </ul>
+        <h2>Discovery</h2>
+        <ul class="plain">
+          <li><a href="/.well-known/ai-catalog.json">AI catalog</a></li>
+          <li><a href="https://designpatterns-fyi-mcp.register-317.workers.dev/mcp/server-card">Server card</a></li>
+          <li><a href="https://designpatterns-fyi-mcp.register-317.workers.dev/mcp">MCP endpoint</a></li>
+        </ul>
+      
+  </main>
+  <footer class="site-footer" id="site-footer">
+    <div class="wrap">
+  <nav aria-label="Footer">
+    <a href="/why/">Why</a>
+    <a href="/patterns/">Library</a>
+    <a href="/compare/">Compare</a>
+    <a href="/categories/">Categories</a>
+    <a href="/catalogs/">Catalogs</a>
+    <a href="/criticism/">Criticism</a>
+    <a href="/glossary/">Glossary</a>
+    <a href="/mcp/">MCP</a>
+    <a href="/about/">About</a>
+    <a href="/sitemap/">Sitemap</a>
+  </nav>
+  <p>A clearing house of software design patterns.</p>
+  <p>Published by CaseySoftware, LLC. Updated 27 December 2026.</p>
+</div>
+  </footer>
+</body>
+</html>
