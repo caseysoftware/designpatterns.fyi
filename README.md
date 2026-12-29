@@ -29,7 +29,7 @@ The shared header and footer live in `header.html` and `footer.html`. The build 
 The read-only MCP server lives in `mcp/`. It fetches the published JSON from designpatterns.fyi and answers Streamable HTTP at:
 
 ```
-https://designpatterns-fyi-mcp.register-317.workers.dev/mcp
+https://mcp.designpatterns.fyi/mcp
 ```
 
 ```bash

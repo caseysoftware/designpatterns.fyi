@@ -4,7 +4,7 @@
     {
       "identifier": "urn:air:designpatterns.fyi:mcp:library",
       "type": "application/mcp-server-card+json",
-      "url": "https://designpatterns-fyi-mcp.register-317.workers.dev/mcp/server-card"
+      "url": "https://mcp.designpatterns.fyi/mcp/server-card"
     }
   ]
 }

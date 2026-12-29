@@ -172,8 +172,8 @@ def assert_catalog(categories, catalogs, patterns) -> None:
 
 
 SITE_ORIGIN = "https://designpatterns.fyi"
-MCP_ENDPOINT = "https://designpatterns-fyi-mcp.register-317.workers.dev/mcp"
-MCP_SERVER_CARD = "https://designpatterns-fyi-mcp.register-317.workers.dev/mcp/server-card"
+MCP_ENDPOINT = "https://mcp.designpatterns.fyi/mcp"
+MCP_SERVER_CARD = "https://mcp.designpatterns.fyi/mcp/server-card"
 PUBLISHER = "CaseySoftware, LLC"
 PUBLISHED = "2026-12-27"
 UPDATED = "2026-12-27"
