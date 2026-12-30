@@ -9,9 +9,13 @@ import {
   resolvePattern,
   searchPatterns,
 } from "./library";
+import { readClientContext, type McpClientContext } from "./client";
+import { captureEvent } from "./posthog";
 
 type Env = {
   SITE_ORIGIN: string;
+  POSTHOG_KEY?: string;
+  POSTHOG_HOST?: string;
 };
 
 const SERVER_NAME = "fyi.designpatterns/library";
@@ -32,7 +36,11 @@ function errorResult(message: string) {
   };
 }
 
-function createServer(origin: string) {
+function clip(value: string, max = 200): string {
+  return value.trim().slice(0, max);
+}
+
+function createServer(origin: string, env: Env, ctx: ExecutionContext, client: McpClientContext) {
   const server = new McpServer({
     name: SERVER_NAME,
     version: SERVER_VERSION,
@@ -68,6 +76,17 @@ function createServer(origin: string) {
     async ({ query, category, catalog, limit }) => {
       const data = await loadLibrary(origin);
       const hits = searchPatterns(data, query, { category, catalog, limit });
+      const slugs = hits.map((hit) => hit.slug);
+      captureEvent(env, ctx, "mcp_search_patterns", {
+        query: clip(query),
+        category: category || null,
+        catalog: catalog || null,
+        limit: limit ?? 5,
+        result_count: hits.length,
+        returned_slugs: slugs,
+        top_slug: slugs[0] || null,
+        ...client,
+      });
       if (hits.length === 0) {
         return jsonResult({
           query,
@@ -105,6 +124,13 @@ function createServer(origin: string) {
           name: hit.name,
           url: hit.url,
         }));
+        captureEvent(env, ctx, "mcp_get_pattern", {
+          pattern: clip(pattern),
+          found: false,
+          slug: null,
+          suggestion_slugs: suggestions.map((item) => item.slug),
+          ...client,
+        });
         return errorResult(
           JSON.stringify(
             {
@@ -116,6 +142,13 @@ function createServer(origin: string) {
           ),
         );
       }
+      captureEvent(env, ctx, "mcp_get_pattern", {
+        pattern: clip(pattern),
+        found: true,
+        slug: match.slug,
+        name: match.name,
+        ...client,
+      });
       return jsonResult(patternDetail(data, match));
     },
   );
@@ -262,7 +295,8 @@ export default {
       );
     }
 
-    const handler = createMcpHandler(() => createServer(origin), {
+    const client = await readClientContext(request);
+    const handler = createMcpHandler(() => createServer(origin, env, ctx, client), {
       route: "/mcp",
       responseMode: "json",
     });

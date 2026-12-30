@@ -4,6 +4,9 @@ const catalog = document.getElementById("catalog");
 const list = document.getElementById("library-list");
 const count = document.getElementById("library-count");
 
+let searchTimer = 0;
+let lastSearchSignature = "";
+
 function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
@@ -14,6 +17,47 @@ function matchesQuery(haystack, query) {
     const pattern = new RegExp(`(?:^|[^a-z0-9])${escapeRegExp(token)}`);
     return pattern.test(haystack);
   });
+}
+
+function visibleSlugs() {
+  return [...list.querySelectorAll(".card:not(.hidden)")]
+    .map((card) => card.dataset.slug)
+    .filter(Boolean);
+}
+
+function captureLibrarySearch() {
+  if (!window.posthog || typeof window.posthog.capture !== "function") return;
+
+  const query = (q.value || "").trim().slice(0, 200);
+  const categoryValue = category.value;
+  const catalogValue = catalog.value;
+  if (!query && !categoryValue && !catalogValue) return;
+
+  const slugs = visibleSlugs();
+  const signature = JSON.stringify({
+    query,
+    category: categoryValue,
+    catalog: catalogValue,
+    result_count: slugs.length,
+    top_slug: slugs[0] || null,
+  });
+  if (signature === lastSearchSignature) return;
+  lastSearchSignature = signature;
+
+  window.posthog.capture("library_search", {
+    query: query || null,
+    category: categoryValue || null,
+    catalog: catalogValue || null,
+    result_count: slugs.length,
+    returned_slugs: slugs.slice(0, 20),
+    top_slug: slugs[0] || null,
+    source: "library",
+  });
+}
+
+function scheduleLibrarySearchCapture() {
+  window.clearTimeout(searchTimer);
+  searchTimer = window.setTimeout(captureLibrarySearch, 700);
 }
 
 function applyFilters() {
@@ -35,6 +79,7 @@ function applyFilters() {
   }
 
   count.textContent = `${visible} pattern${visible === 1 ? "" : "s"}`;
+  scheduleLibrarySearchCapture();
 }
 
 for (const el of [q, category, catalog]) {

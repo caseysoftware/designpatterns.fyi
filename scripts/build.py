@@ -17,6 +17,8 @@ from diagrams import render_diagram
 from writeups import assert_writeups, load_writeups
 
 ROOT = Path(__file__).resolve().parent.parent
+POSTHOG_TOKEN = "phc_y7eSLwqeG8nnXo7YqC9Ktq3xTdKaE7KEDhySGqnX8Doc"
+POSTHOG_HOST = "https://us.i.posthog.com"
 CATALOG_PATH = ROOT / "data" / "catalog.mjs"
 AFFILIATE_PATH = ROOT / "data" / "affiliate-books.json"
 CITATION_PATH = ROOT / "data" / "citations.json"
@@ -303,6 +305,17 @@ def css_href(prefix: str) -> str:
 def js_href(prefix: str, name: str) -> str:
     digest = hashlib.sha256((ROOT / "js" / name).read_bytes()).hexdigest()[:10]
     return f"{prefix}/js/{name}?v={digest}"
+
+
+def posthog_snippet() -> str:
+    return f"""<script>
+    !function(t,e){{var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){{function g(t,e){{var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){{t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{{configurable:!0,enumerable:!0,writable:!0,value:function(t){{var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}}}),Object.defineProperty(u.people,"toString",{{configurable:!0,enumerable:!0,writable:!0,value:function(){{return u.toString(1)+".people (stub)"}}}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])}},e.__SV=1)}}(document,window.posthog||[]);
+    posthog.init('{POSTHOG_TOKEN}', {{
+        api_host: '{POSTHOG_HOST}',
+        defaults: '2026-08-30',
+        person_profiles: 'identified_only'
+    }});
+  </script>"""
 
 
 def publisher_ld() -> dict:
@@ -797,7 +810,7 @@ def build() -> None:
     (ROOT / "data" / "library.json").write_text(json.dumps(library, indent=2) + "\n")
 
     library_cards = "\n".join(
-        f"""<article class="card" data-name="{escape(pattern['name'].lower())}" data-aliases="{escape(' '.join(pattern['aliases']).lower())}" data-search="{escape(library_search_text(pattern, writeups[pattern['slug']]))}" data-categories="{' '.join(pattern['categories'])}" data-catalogs="{' '.join(pattern['catalogs'])}">
+        f"""<article class="card" data-slug="{escape(pattern['slug'])}" data-name="{escape(pattern['name'].lower())}" data-aliases="{escape(' '.join(pattern['aliases']).lower())}" data-search="{escape(library_search_text(pattern, writeups[pattern['slug']]))}" data-categories="{' '.join(pattern['categories'])}" data-catalogs="{' '.join(pattern['catalogs'])}">
                 <p class="kicker">{escape(category_labels(pattern, category_by_slug))}</p>
                 <h2><a href="./{pattern['slug']}/">{escape(pattern['name'])}</a></h2>
                 <p>{escape(pattern['summary'])}</p>
@@ -837,7 +850,7 @@ def build() -> None:
           {library_cards}
         </div>
       """,
-            extra_head=f'<script src="{js_href("..", "library.js")}" defer></script>',
+            extra_head=f'{posthog_snippet()}<script src="{js_href("..", "library.js")}" defer></script>',
             json_ld={
                 "@context": "https://schema.org",
                 "@graph": [
